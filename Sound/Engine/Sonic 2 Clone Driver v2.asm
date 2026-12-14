@@ -3883,11 +3883,11 @@ S3D_TrackTable:
 	dc.l	AudioPtr(S2_HTZ_HTZ_Header)
 	dc.l	AudioPtr(S2_MCZ_MCZ_Header)
 	dc.l	AudioPtr(S2_MCZ2P_MCZ_2p_Header)
+	dc.l	AudioPtr(S2_HPZ_HPZ_Header)
 	dc.l	AudioPtr(S2_OOZ_OOZ_Header)
 	dc.l	AudioPtr(S2_MTZ_MTZ_Header)
 	dc.l	AudioPtr(S2_SCZ_SCZ_Header)
 	dc.l	AudioPtr(S2_WFZ_WFZ_Header)
-	dc.l	AudioPtr(S2_HPZ_HPZ_Header)
 	dc.l	AudioPtr(S2_DEZ_DEZ_Header)
 S3D_BossTable:
 	dc.l	AudioPtr(S3D_Snd_Boss1_Header)
