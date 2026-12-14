@@ -69,7 +69,7 @@ GOTwop_Count = 5
 GOLevel_Count = GOCampaign_Count+GOTwop_Count	; 29
 ; 0–12 campaign, 13–17 2P, then one zone per jingle/slot row,
 ; then one zone per S3D act pair (Green Grove through Panic Puppet).
-GOZone_Last = 17+PickerExtra+(S3D_TrackCount/2)
+GOZone_Last = 17+PickerExtra+S12_TrackCount+(S3D_TrackCount/2)
 
 SoundOptions:
 		; Title_screen_option survives a soft reset. 1 PLAYER and
@@ -334,14 +334,24 @@ SoundOptions_ResolveKit:
 .s3d:
 		moveq	#0,d0
 		move.b	(S3D_Track).w,d0
-		cmpi.w	#S3D_TrackCount,d0
+		cmpi.w	#S3D_TrackCount+S12_TrackCount,d0
 		blo.s	.s3dok
 		moveq	#0,d0
 .s3dok:
+		cmpi.w	#S3D_TrackCount,d0
+		bhs.s	.s12
+		move.w	d0,d3
+		addi.w	#GOLevel_Count+PickerExtra+S12_TrackCount,d3
+		move.b	d3,(Sound_playing_event).w
+		lea	(S3D_Kit_Table).w,a0
+		move.b	(a0,d0.w),d2
+		bra.s	.clamp
+.s12:
+		subi.w	#S3D_TrackCount,d0
 		move.w	d0,d3
 		addi.w	#GOLevel_Count+PickerExtra,d3
 		move.b	d3,(Sound_playing_event).w
-		lea	(S3D_Kit_Table).w,a0
+		lea	(S12_Kit_Table).w,a0
 		move.b	(a0,d0.w),d2
 	endif
 .clamp:
@@ -488,7 +498,7 @@ SoundOptions_LevelNav:
 		btst	#button_right,d1
 		beq.s	.a
 		move.b	(Game_options_level_index).w,d0
-		cmpi.b	#GOLevel_Count+PickerExtra+S3D_TrackCount-1,d0
+		cmpi.b	#GOLevel_Count+PickerExtra+S12_TrackCount+S3D_TrackCount-1,d0
 		bhs.s	.a
 		addq.b	#1,(Game_options_level_index).w
 		bsr.w	SoundOptions_NoteAct
@@ -517,7 +527,7 @@ SoundOptions_LevelNav:
 SoundOptions_NoteAct:
 		moveq	#0,d0
 		move.b	(Game_options_level_index).w,d0
-		cmpi.b	#GOLevel_Count+PickerExtra+S3D_TrackCount,d0
+		cmpi.b	#GOLevel_Count+PickerExtra+S12_TrackCount+S3D_TrackCount,d0
 		bhs.s	.done
 		lea	(SoundOptions_LevelActs).l,a1
 		move.b	(a1,d0.w),d0
@@ -556,7 +566,7 @@ SoundOptions_StepZone:
 		beq.s	.got
 .next:
 		addq.w	#1,d0
-		cmpi.w	#GOLevel_Count+PickerExtra+S3D_TrackCount,d0
+		cmpi.w	#GOLevel_Count+PickerExtra+S12_TrackCount+S3D_TrackCount,d0
 		blo.s	.find
 		tst.w	d2
 		bmi.s	.done
@@ -588,18 +598,53 @@ SoundOptions_CycleVersion:
 		move.b	d0,(a1)
 		bra.w	SoundOptions_PlayIfC
 .multi:
+		; Stored 0 is Default. DEFAULT is shown after the first d4 Versions
+		; (the ones older than S3K), so convert to a display slot, step it,
+		; and convert back. d4 = 0 leaves the order as stored.
+		moveq	#0,d4
+		lea	(SoundOptions_DefaultSlot).l,a0
+		cmpi.b	#SoundOptions_DefaultSlot_End-SoundOptions_DefaultSlot,d2
+		bhs.s	.slotok
+		move.b	(a0,d2.w),d4
+.slotok:
+		moveq	#0,d0
+		move.b	(a1),d0
+		bne.s	.nonzero
+		move.b	d4,d0
+		bra.s	.step
+.nonzero:
+		cmp.b	d4,d0
+		bhi.s	.step
+		subq.b	#1,d0
+.step:
 		btst	#button_left,d1
 		beq.s	.up
-		subq.b	#1,(a1)
-		bpl.w	SoundOptions_PlayIfC
-		move.b	d3,(a1)
-		bra.w	SoundOptions_PlayIfC
+		subq.b	#1,d0
+		bpl.s	.store
+		move.b	d3,d0
+		bra.s	.store
 .up:
-		addq.b	#1,(a1)
-		cmp.b	(a1),d3
-		bhs.w	SoundOptions_PlayIfC	; keep while value <= max; past max wraps to 0
-		clr.b	(a1)
+		addq.b	#1,d0
+		cmp.b	d0,d3
+		bhs.s	.store
+		moveq	#0,d0
+.store:
+		cmp.b	d4,d0
+		blo.s	.below
+		bne.s	.above
+		moveq	#0,d0
+		bra.s	.write
+.below:
+		addq.b	#1,d0
+.above:
+.write:
+		move.b	d0,(a1)
 		bra.w	SoundOptions_PlayIfC
+
+SoundOptions_DefaultSlot:
+		dc.b	0, 0, 2, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 1, 3, 3, 1, 0, 2, 4, 2, 2
+SoundOptions_DefaultSlot_End:
+		even
 
 ; d2.b = -1 if this level has no alternate, 0 Flintstones, 1 Meta YDZ.
 ; a1 → that act's version byte when d2 is not -1.
@@ -619,11 +664,11 @@ SoundOptions_VersionInfo:
 		beq.w	.soz1
 		cmpi.b	#17,d0
 		beq.w	.soz2
-		bra.s	.soundid
+		bra.w	.soundid
 .pastzones:
 		subi.b	#GOLevel_Count,d0
 		cmpi.b	#PickerExtra,d0
-		bhs.w	.none
+		bhs.w	.s12ver
 		move.w	d0,d1
 		lea	(SoundOptions_ExtraMode).l,a0
 		move.b	(a0,d0.w),d2
@@ -633,6 +678,21 @@ SoundOptions_VersionInfo:
 		lsl.w	#2,d1
 		lea	(SoundOptions_ExtraPtr).l,a0
 		movea.l	(a0,d1.w),a1
+		rts
+.s12ver:
+		subi.b	#PickerExtra,d0
+		cmpi.b	#S12_TrackCount,d0
+		bhs.w	.none
+		lea	(SoundOptions_S12VerSlot).l,a0
+		moveq	#0,d1
+		move.b	(a0,d0.w),d1
+		cmpi.b	#$FF,d1
+		beq.w	.none
+		lea	(SoundOptions_S12VerMax).l,a0
+		move.b	(a0,d1.w),d3
+		lea	(S12_Ver_Table).w,a1
+		adda.w	d1,a1
+		moveq	#13,d2
 		rts
 .icz1:
 		lea	(Song_Ver_ICZ1).w,a1
@@ -805,6 +865,22 @@ SoundOptions_StampVersion:
 		bra.w	.copy
 .s3d:
 		move.b	(a0),d0
+		cmpi.b	#13,d2
+		beq.w	.proto
+		cmpi.b	#14,d2
+		beq.w	.mode14
+		cmpi.b	#15,d2
+		beq.w	.mode15
+		cmpi.b	#16,d2
+		beq.w	.mode16
+		cmpi.b	#18,d2
+		beq.w	.mode18
+		cmpi.b	#19,d2
+		beq.w	.mode19
+		cmpi.b	#20,d2
+		beq.w	.mode20
+		cmpi.b	#21,d2
+		beq.w	.mode21
 		cmpi.b	#10,d2
 		beq.s	.s3dinv
 		cmpi.b	#9,d2
@@ -841,6 +917,8 @@ SoundOptions_StampVersion:
 		beq.w	.default
 		cmpi.b	#1,d0
 		beq.s	.s3name
+		cmpi.b	#3,d0
+		beq.w	.swname
 		lea	(SoundOptions_S3DName).l,a0
 		moveq	#3-1,d1
 		bra.w	.copy
@@ -854,8 +932,9 @@ SoundOptions_StampVersion:
 .miniboss:
 		tst.b	d0
 		beq.w	.default
-		cmpi.b	#1,d0
-		beq.s	.s3name
+		cmpi.b	#3,d0
+		beq.w	.s3name
+		blo.w	.boss
 		subq.b	#1,d0
 		bra.w	.boss
 .final:
@@ -881,12 +960,16 @@ SoundOptions_StampVersion:
 		tst.b	d0
 		beq.w	.default
 		cmpi.b	#1,d0
+		beq.w	.swname
+		cmpi.b	#2,d0
+		beq.w	.s2name
+		cmpi.b	#3,d0
 		bne.s	.boss2
 		lea	(SoundOptions_Boss1Name).l,a0
 		moveq	#10-1,d1
 		bra.w	.copy
 .boss2:
-		cmpi.b	#2,d0
+		cmpi.b	#4,d0
 		bne.s	.unused
 		lea	(SoundOptions_Boss2Name).l,a0
 		moveq	#10-1,d1
@@ -894,6 +977,99 @@ SoundOptions_StampVersion:
 .unused:
 		lea	(SoundOptions_UnusedName).l,a0
 		moveq	#6-1,d1
+		bra.w	.copy
+.mode14:
+		tst.b	d0
+		beq.w	.default
+		cmpi.b	#1,d0
+		beq.w	.s1name
+		cmpi.b	#2,d0
+		beq.w	.swname
+		cmpi.b	#3,d0
+		beq.w	.s2name
+		bra.w	.s3donly
+.mode15:
+		tst.b	d0
+		beq.w	.default
+		cmpi.b	#1,d0
+		beq.w	.s1name
+		cmpi.b	#2,d0
+		beq.w	.s2name
+		bra.w	.s3name
+.mode16:
+		tst.b	d0
+		beq.w	.default
+		bra.w	.s12name
+.mode18:
+		tst.b	d0
+		beq.w	.default
+		cmpi.b	#1,d0
+		beq.w	.s1name
+		cmpi.b	#2,d0
+		beq.w	.s3name
+		bra.w	.s3donly
+.mode19:
+		tst.b	d0
+		beq.w	.default
+		cmpi.b	#1,d0
+		beq.w	.s1name
+		cmpi.b	#2,d0
+		beq.w	.swname
+		cmpi.b	#3,d0
+		beq.w	.s2name
+		cmpi.b	#4,d0
+		beq.w	.s3name
+		bra.w	.s3donly
+.mode20:
+		tst.b	d0
+		beq.w	.default
+		cmpi.b	#1,d0
+		beq.w	.s12name
+		bra.w	.swname
+.mode21:
+		tst.b	d0
+		beq.w	.default
+		cmpi.b	#1,d0
+		beq.w	.swname
+		cmpi.b	#2,d0
+		beq.w	.s2name
+		bra.w	.s3donly
+.s1name:
+		lea	(SoundOptions_S1Name).l,a0
+		moveq	#2-1,d1
+		bra.w	.copy
+.s2name:
+		lea	(SoundOptions_S2Name).l,a0
+		moveq	#2-1,d1
+		bra.w	.copy
+.s12name:
+		lea	(SoundOptions_S12Name).l,a0
+		moveq	#7-1,d1
+		bra.w	.copy
+.swname:
+		lea	(SoundOptions_SWName).l,a0
+		moveq	#12-1,d1
+		bra.w	.copy
+.proto:
+		tst.b	d0
+		beq.w	.default
+		; Slot = zone's version slot; name = slot*2 + variant - 1.
+		moveq	#0,d1
+		move.b	(Game_options_level_index).w,d1
+		subi.b	#GOLevel_Count+PickerExtra,d1
+		lea	(SoundOptions_S12VerSlot).l,a0
+		moveq	#0,d2
+		move.b	(a0,d1.w),d2
+		add.w	d2,d2
+		andi.w	#$FF,d0
+		add.w	d0,d2
+		subq.w	#1,d2
+		lsl.w	#2,d2
+		lea	(SoundOptions_S12VerNames).l,a0
+		movea.l	(a0,d2.w),a0
+		moveq	#0,d1
+		move.b	(a0)+,d1
+		subq.w	#1,d1
 .copy:
 		addq.w	#1,d1			; PlaceRow wants the character count
 		moveq	#SoundOpt_Version,d0
@@ -983,6 +1159,13 @@ SoundOptions_KitPtr:
 		rts
 .s3dkits:
 		subi.b	#PickerExtra,d0
+		cmpi.b	#S12_TrackCount,d0
+		bhs.s	.s3dkit
+		lea	(S12_Kit_Table).w,a1
+		lea	(a1,d0.w),a1
+		rts
+.s3dkit:
+		subi.b	#S12_TrackCount,d0
 		cmpi.b	#S3D_TrackCount,d0
 		bhs.s	.campaign
 		lea	(S3D_Kit_Table).w,a1
@@ -1016,6 +1199,13 @@ SoundOptions_PlayLevelMusic:
 		jmp	(Play_Music).l
 .s3dplay:
 		subi.b	#PickerExtra,d0
+		cmpi.b	#S12_TrackCount,d0
+		bhs.s	.s3dtrack
+		addi.b	#S3D_TrackCount,d0
+		bra.s	.settrack
+.s3dtrack:
+		subi.b	#S12_TrackCount,d0
+.settrack:
 		move.b	d0,(S3D_Track).w
 		moveq	#$34,d0
 		jmp	(Play_Music).l
@@ -1241,6 +1431,15 @@ SoundOptions_LevelNamePtr:
 		rts
 .s3drow:
 		subi.b	#PickerExtra,d0
+		cmpi.b	#S12_TrackCount,d0
+		bhs.s	.s3dact
+		andi.w	#$FF,d0
+		lsl.w	#2,d0
+		lea	(SoundOptions_S12Names).l,a0
+		movea.l	(a0,d0.w),a1
+		rts
+.s3dact:
+		subi.b	#S12_TrackCount,d0
 		cmpi.b	#S3D_TrackCount,d0
 		blo.s	.s3dname
 		moveq	#0,d0
@@ -1588,6 +1787,14 @@ SoundOptions_S3Name:
 		dc.b	"S3"
 SoundOptions_S3DName:
 		dc.b	"S3D"
+SoundOptions_S1Name:
+		dc.b	"S1"
+SoundOptions_S2Name:
+		dc.b	"S2"
+SoundOptions_SWName:
+		dc.b	"S2 SIMON WAI"
+SoundOptions_S12Name:
+		dc.b	"S1 * S2"
 DrumKit_Names:
 		dc.b "S3K  "
 		dc.b "S2   "
@@ -1621,7 +1828,7 @@ Jingle_Name_GameOver:	levselstr "GAME OVER"
 Jingle_Name_Invinc:	levselstr "INVINCIBILITY"
 Jingle_Name_Knux:	levselstr "KNUCKLES"
 Jingle_Name_Title:	levselstr "TITLE SCREEN"
-Slot_Name_Sphere:	levselstr "SPECIAL STAGE"
+Slot_Name_Sphere:	levselstr "BLUE SPHERE"
 Slot_Name_Boss:		levselstr "BOSS"
 Slot_Name_Comp:		levselstr "COMPETITION MENU"
 Slot_Name_Credits:	levselstr "CREDITS"
@@ -1656,8 +1863,8 @@ SoundOptions_ExtraMusic:
 		even
 ; Version byte, or the zero byte when the row stays Default.
 SoundOptions_ExtraPtr:
-		dc.l	Jingle_Ver_Table, SoundOptions_NoVersion, SoundOptions_NoVersion
-		dc.l	S3_Continue, SoundOptions_NoVersion, SoundOptions_NoVersion
+		dc.l	Jingle_Ver_Table, Jingle_Ver_Table+1, SoundOptions_NoVersion
+		dc.l	S3_Continue, Jingle_Ver_Table+3, Jingle_Ver_Table+4
 		dc.l	S3_Invinc, S3_Knuckles, S3_Title
 		dc.l	S3D_Special, S3D_BossMain, S3D_Menu
 		dc.l	S3D_Credits, S3D_Menu, S3D_Ending
@@ -1667,11 +1874,11 @@ SoundOptions_ExtraPtr:
 	endif
 ; $FF = Default only. Otherwise the StampVersion mode.
 SoundOptions_ExtraMode:
-		dc.b	8, $FF, $FF, 8, $FF, $FF, 10, 8, 8
-		dc.b	12, 2, 6, 10, 6, 10, 3, 7
+		dc.b	15, 20, $FF, 15, 16, 16, 19, 8, 8
+		dc.b	14, 2, 21, 10, 21, 18, 14, 7
 SoundOptions_ExtraMax:
-		dc.b	1, 0, 0, 1, 0, 0, 2, 1, 1
-		dc.b	1, 3, 1, 2, 1, 2, 1, 4
+		dc.b	3, 2, 0, 3, 1, 1, 5, 1, 1
+		dc.b	4, 5, 3, 2, 3, 3, 4, 6
 	if (SoundOptions_ExtraMax-SoundOptions_ExtraMode)<>PickerExtra
 		fatal "SoundOptions_ExtraMode size"
 	endif
@@ -1689,6 +1896,95 @@ SoundOptions_ExtraKit:
 	if (*-SoundOptions_ExtraKit)/4<>PickerExtra
 		fatal "SoundOptions_ExtraKit size"
 	endif
+S12_Name_0:	levselstr "GREEN HILL"
+S12_Name_1:	levselstr "MARBLE"
+S12_Name_2:	levselstr "SPRING YARD"
+S12_Name_3:	levselstr "LABYRINTH"
+S12_Name_4:	levselstr "STAR LIGHT"
+S12_Name_5:	levselstr "SCRAP BRAIN"
+S12_Name_6:	levselstr "FINAL ZONE"
+S12_Name_7:	levselstr "EMERALD HILL"
+S12_Name_8:	levselstr "EMERALD HILL 2P"
+S12_Name_9:	levselstr "CHEMICAL PLANT"
+S12_Name_10:	levselstr "AQUATIC RUIN"
+S12_Name_11:	levselstr "CASINO NIGHT"
+S12_Name_12:	levselstr "CASINO NIGHT 2P"
+S12_Name_13:	levselstr "HILL TOP"
+S12_Name_14:	levselstr "MYSTIC CAVE"
+S12_Name_15:	levselstr "MYSTIC CAVE 2P"
+S12_Name_16:	levselstr "S2 HIDDEN PALACE"
+S12_Name_17:	levselstr "OIL OCEAN"
+S12_Name_18:	levselstr "METROPOLIS"
+S12_Name_19:	levselstr "SKY CHASE"
+S12_Name_20:	levselstr "WING FORTRESS"
+S12_Name_21:	levselstr "DEATH EGG"
+SoundOptions_S12Names:
+		dc.l	S12_Name_0
+		dc.l	S12_Name_1
+		dc.l	S12_Name_2
+		dc.l	S12_Name_3
+		dc.l	S12_Name_4
+		dc.l	S12_Name_5
+		dc.l	S12_Name_6
+		dc.l	S12_Name_7
+		dc.l	S12_Name_8
+		dc.l	S12_Name_9
+		dc.l	S12_Name_10
+		dc.l	S12_Name_11
+		dc.l	S12_Name_12
+		dc.l	S12_Name_13
+		dc.l	S12_Name_14
+		dc.l	S12_Name_15
+		dc.l	S12_Name_16
+		dc.l	S12_Name_17
+		dc.l	S12_Name_18
+		dc.l	S12_Name_19
+		dc.l	S12_Name_20
+		dc.l	S12_Name_21
+	if (*-SoundOptions_S12Names)/4<>S12_TrackCount
+		fatal "SoundOptions_S12Names size"
+	endif
+	save
+	codepage LEVELSELECT
+S12_VerName_0_0:	dc.b	9,"SIMON WAI"
+S12_VerName_1_0:	dc.b	9,"SIMON WAI"
+S12_VerName_2_0:	dc.b	9,"SIMON WAI"
+S12_VerName_3_0:	dc.b	9,"SIMON WAI"
+S12_VerName_4_0:	dc.b	9,"SIMON WAI"
+S12_VerName_5_0:	dc.b	13,"SIMON WAI OOZ"
+S12_VerName_6_0:	dc.b	9,"SIMON WAI"
+S12_VerName_7_0:	dc.b	9,"SIMON WAI"
+S12_VerName_8_0:	dc.b	9,"SIMON WAI"
+S12_VerName_9_0:	dc.b	13,"SIMON WAI SSZ"
+S12_VerName_10_0:	dc.b	9,"SIMON WAI"
+S12_VerName_11_0:	dc.b	9,"SIMON WAI"
+S12_VerName_12_0:	dc.b	9,"SIMON WAI"
+S12_VerName_13_0:	dc.b	9,"SIMON WAI"
+	restore
+	even
+SoundOptions_S12VerNames:
+		dc.l	S12_VerName_0_0, SoundOptions_NoVersion
+		dc.l	S12_VerName_1_0, SoundOptions_NoVersion
+		dc.l	S12_VerName_2_0, SoundOptions_NoVersion
+		dc.l	S12_VerName_3_0, SoundOptions_NoVersion
+		dc.l	S12_VerName_4_0, SoundOptions_NoVersion
+		dc.l	S12_VerName_5_0, SoundOptions_NoVersion
+		dc.l	S12_VerName_6_0, SoundOptions_NoVersion
+		dc.l	S12_VerName_7_0, SoundOptions_NoVersion
+		dc.l	S12_VerName_8_0, SoundOptions_NoVersion
+		dc.l	S12_VerName_9_0, SoundOptions_NoVersion
+		dc.l	S12_VerName_10_0, SoundOptions_NoVersion
+		dc.l	S12_VerName_11_0, SoundOptions_NoVersion
+		dc.l	S12_VerName_12_0, SoundOptions_NoVersion
+		dc.l	S12_VerName_13_0, SoundOptions_NoVersion
+	if (*-SoundOptions_S12VerNames)/4<>S12_VerCount*2
+		fatal "SoundOptions_S12VerNames size"
+	endif
+SoundOptions_S12VerSlot:
+		dc.b	255,255,255,255,255,255,255,0,1,2,3,4,5,6,7,8,255,9,10,11,12,13
+SoundOptions_S12VerMax:
+		dc.b	1,1,1,1,1,1,1,1,1,1,1,1,1,1
+		even
 S3D_Name_GG1:	levselstr "GREEN GROVE 1"
 S3D_Name_GG2:	levselstr "GREEN GROVE 2"
 S3D_Name_RR1:	levselstr "RUSTY RUIN 1"
@@ -1719,14 +2015,16 @@ SoundOptions_LevSelAct:
 		dc.b	$11,$12,$11,$12,$11,$12,$11,0,0,$11,$12,0
 ; Zone ids follow the on-screen list.
 ; 0–12 campaign (SSZ=10, DEZ=11, DDZ=12), 13–17 = 2P one-act,
-; 18–34 = one zone per jingle/slot row, 35–41 = S3D act pairs.
+; 18–34 = one zone per jingle/slot row, 35–56 = S1/S2 zone themes, 57–63 = S3D act pairs.
 SoundOptions_LevelZones:
 		dc.b	0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,11,11,12
 		dc.b	13,14,15,16,17
 		dc.b	18,19,20,21,22,23,24,25,26
 		dc.b	27,28,29,30,31,32,33,34
-		dc.b	35,35,36,36,37,37,38,38,39,39,40,40,41,41
-	if (*-SoundOptions_LevelZones)<>(GOLevel_Count+PickerExtra+S3D_TrackCount)
+		dc.b	35,36,37,38,39,40,41,42,43,44,45
+		dc.b	46,47,48,49,50,51,52,53,54,55,56
+		dc.b	57,57,58,58,59,59,60,60,61,61,62,62,63,63
+	if (*-SoundOptions_LevelZones)<>(GOLevel_Count+PickerExtra+S12_TrackCount+S3D_TrackCount)
 		fatal "SoundOptions_LevelZones size"
 	endif
 ; Act bytes: 1/2 for two-act zones (campaign and S3D). 0 for SSZ/DDZ/2P
@@ -1736,8 +2034,10 @@ SoundOptions_LevelActs:
 		dc.b	0,0,0,0,0
 		dc.b	0,0,0,0,0,0,0,0,0
 		dc.b	0,0,0,0,0,0,0,0
+		dc.b	0,0,0,0,0,0,0,0,0,0,0
+		dc.b	0,0,0,0,0,0,0,0,0,0,0
 		dc.b	1,2,1,2,1,2,1,2,1,2,1,2,1,2
-	if (*-SoundOptions_LevelActs)<>(GOLevel_Count+PickerExtra+S3D_TrackCount)
+	if (*-SoundOptions_LevelActs)<>(GOLevel_Count+PickerExtra+S12_TrackCount+S3D_TrackCount)
 		fatal "SoundOptions_LevelActs size"
 	endif
 SoundOptions_LevelMusic:

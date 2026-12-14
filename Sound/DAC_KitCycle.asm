@@ -64,6 +64,19 @@ DACKit_Lists:
 DACKit_ListS3K:
 	kit	dFinalFightMetalCrash,	dFinalFightMetalCrash_S3D	; Final Fight metal crash
 	kit	dIntroKick,		dIntroKick_S3D			; Intro kick
+	; S1/S2 songs name drums with the S1/S2 ids. Send them to the S3K recordings.
+	kit	dKick,			dKick_S3			; Kick (S1/S2 id)
+	kit	dSnare,			dSnare_S3			; Snare (S1/S2 id)
+	kit	dHiTimpani,		dHiTimpani_S3			; Hi-timpani (S1/S2 id)
+	kit	dMidTimpani,		dMidTimpani_S3			; Mid-timpani (S1/S2 id)
+	kit	dLowTimpani,		dLowTimpani_S3			; Low-timpani (S1/S2 id)
+	kit	dVLowTimpani,		dLowTimpani_S3			; Very low-timpani (S1/S2 id)
+	kit	dClap,			dClap_S3			; Clap (S1/S2 id)
+	kit	dScratch,		dScratch_S3			; Scratch (S1/S2 id)
+	kit	dHiTom,			dHighTom_S3			; Hi-tom (S1/S2 id)
+	kit	dMidTom,		dMidTom_S3			; Mid-tom (S1/S2 id)
+	kit	dLowTom,		dLowTom_S3			; Low-tom (S1/S2 id)
+	kit	dFloorTom,		dFloorTom_S3			; Floor tom (S1/S2 id)
 	dc.b	0
 	even
 
