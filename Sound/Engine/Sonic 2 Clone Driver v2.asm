@@ -3935,9 +3935,17 @@ S3D_Apply:
 	bra.w	.yes
 .menu:
 	move.b	(S3D_Menu).w,d1
-	subq.b	#1,d1
-	cmpi.b	#1,d1
-	bhs.w	.no
+	beq.w	.no
+	cmpi.b	#2,d1
+	blo.s	.menu3d
+	beq.s	.menu2
+	movea.l	#AudioPtr(SW_LvlSel_Mus_LevelSel_Header),a4
+	bra.w	.yes
+.menu2:
+	movea.l	#AudioPtr(S2_Opt_Options_Header),a4
+	bra.w	.yes
+.menu3d:
+	moveq	#0,d1
 	lea	S3D_MenuTable(pc),a1
 	bra.w	.load
 .title:
