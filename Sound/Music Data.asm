@@ -287,8 +287,6 @@ S12_S1_End:	include "Sound/Music/S1/Ending.asm"
 	even
 S12_S2_Drown:	include "Sound/Music/S2/Drowning.asm"
 	even
-S12_S2_1UP:	include "Sound/Music/S2/ExtraLife.asm"
-	even
 S12_S2_Boss:	include "Sound/Music/S2/Boss.asm"
 	even
 S12_SW_Boss:	include "Sound/Music/S2/Proto/Boss.asm"
@@ -302,8 +300,6 @@ S12_S1SpecialStage:	include "Sound/Music/S1/SpecialStage.asm"
 S12_S2GameOver:	include "Sound/Music/S2/GameOver.asm"
 	even
 S12_S1Continue:	include "Sound/Music/S1/Continue.asm"
-	even
-S12_S2Continue:	include "Sound/Music/S2/Continue.asm"
 	even
 S12_S2ActClear:	include "Sound/Music/S2/ActClear.asm"
 	even
@@ -326,5 +322,8 @@ S3_InvincSong:	include "Sound/Music/Invincible (Sonic 3).asm"
 S3_KnucklesSong:	include "Sound/Music/Knuckles (Sonic 3).asm"
 	even
 S3_Ending:	include "Sound/Music/Game Complete (Sonic 3).asm"
+	even
+; Mini Boss version INSPECTOR GADGET: full copy of the Sonic 3 Mini Boss.
+S3_InspectorGadget:	include "Sound/Music/Inspector Gadget.asm"
 	even
 	endif

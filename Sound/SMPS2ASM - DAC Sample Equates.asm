@@ -184,9 +184,8 @@ dFloorTom_HQ2 =			dacHQFloorTom.id
 dClap_HQ2 =			dacHQClap.id
 dScratch_HQ2 =			dacHQScratch.id
 dHighBongo_HQ2 =		dacHQHighBongo.id
-dMidBongo_HQ2 =			dacHQMidBongo.id
+dMidBongo_HQ2 =		dacHQMidBongo.id
 dLowBongo_HQ2 =			dacHQLowBongo.id
-dVLowBongo_HQ2 =		dacHQVLowBongo.id
 dGoSnare_HQ2 =			dacHQGoSnare.id
 dBassHeySnare_HQ2 =		dacHQBassHeySnare.id
 	endif
@@ -194,3 +193,7 @@ dBassHeySnare_HQ2 =		dacHQBassHeySnare.id
 dSega =				dacE0.id
 
 dac__Last = dSega
+
+; Inspector Gadget Mini Boss aliases (Woo / Come On while that version plays)
+dGoGadget =			dacGoGadget.id
+dGoGadgetTail =			dacGoGadgetTail.id
