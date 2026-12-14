@@ -203058,6 +203058,15 @@ SSLayoutData2_Kos:
 		include "Sound/MegaPCM - DAC Table.asm"
 		include "Sound/DAC Samples.asm"
 
+	if HQ_S2_Kit
+		; HQ PCM must sit before EndOfROM so MegaPCM sample offsets stay
+		; inside the ROM image the driver accepts (pad is still below $380000).
+		include "Sound/DAC HQ S2.asm"
+		if *>AudioMapper_Window
+			fatal "HQ S2 samples crossed the song bank"
+		endif
+	endif
+
 ; ---------------------------------------------------------------------------
 ; Clone sound driver subroutines
 ; ---------------------------------------------------------------------------
@@ -203116,14 +203125,6 @@ Init_AudioMapper:
 
 ; end of 'ROM'
 EndOfROM:
-	if HQ_S2_Kit
-		; The pad under the song bank. Each sample stays in this block,
-		; so none of them crosses $380000 into the songs.
-		include "Sound/DAC HQ S2.asm"
-		if *>AudioMapper_Window
-			fatal "HQ S2 samples crossed the song bank"
-		endif
-	endif
 	if AudioMapper
 		; Bank 7. Boot pins this page and leaves it there. ConvSym appends
 		; after the file, so the error handler does not see names here.
