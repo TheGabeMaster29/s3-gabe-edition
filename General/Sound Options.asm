@@ -66,7 +66,7 @@ GOTwop_Count = 5
 GOLevel_Count = GOCampaign_Count+GOTwop_Count	; 29
 ; 0–12 campaign, 13–17 2P, then one zone per jingle/slot row,
 ; then one zone per S3D act pair (Green Grove through Panic Puppet).
-GOZone_Last = 17+PickerExtra+(S3D_TrackCount/2)
+GOZone_Last = 17+PickerExtra+S12_TrackCount+(S3D_TrackCount/2)
 
 SoundOptions:
 		; Title_screen_option survives a soft reset. 1 PLAYER and
@@ -331,14 +331,24 @@ SoundOptions_ResolveKit:
 .s3d:
 		moveq	#0,d0
 		move.b	(S3D_Track).w,d0
-		cmpi.w	#S3D_TrackCount,d0
+		cmpi.w	#S3D_TrackCount+S12_TrackCount,d0
 		blo.s	.s3dok
 		moveq	#0,d0
 .s3dok:
+		cmpi.w	#S3D_TrackCount,d0
+		bhs.s	.s12
+		move.w	d0,d3
+		addi.w	#GOLevel_Count+PickerExtra+S12_TrackCount,d3
+		move.b	d3,(Sound_playing_event).w
+		lea	(S3D_Kit_Table).w,a0
+		move.b	(a0,d0.w),d2
+		bra.s	.clamp
+.s12:
+		subi.w	#S3D_TrackCount,d0
 		move.w	d0,d3
 		addi.w	#GOLevel_Count+PickerExtra,d3
 		move.b	d3,(Sound_playing_event).w
-		lea	(S3D_Kit_Table).w,a0
+		lea	(S12_Kit_Table).w,a0
 		move.b	(a0,d0.w),d2
 	endif
 .clamp:
@@ -485,7 +495,7 @@ SoundOptions_LevelNav:
 		btst	#button_right,d1
 		beq.s	.a
 		move.b	(Game_options_level_index).w,d0
-		cmpi.b	#GOLevel_Count+PickerExtra+S3D_TrackCount-1,d0
+		cmpi.b	#GOLevel_Count+PickerExtra+S12_TrackCount+S3D_TrackCount-1,d0
 		bhs.s	.a
 		addq.b	#1,(Game_options_level_index).w
 		bsr.w	SoundOptions_NoteAct
@@ -514,7 +524,7 @@ SoundOptions_LevelNav:
 SoundOptions_NoteAct:
 		moveq	#0,d0
 		move.b	(Game_options_level_index).w,d0
-		cmpi.b	#GOLevel_Count+PickerExtra+S3D_TrackCount,d0
+		cmpi.b	#GOLevel_Count+PickerExtra+S12_TrackCount+S3D_TrackCount,d0
 		bhs.s	.done
 		lea	(SoundOptions_LevelActs).l,a1
 		move.b	(a1,d0.w),d0
@@ -553,7 +563,7 @@ SoundOptions_StepZone:
 		beq.s	.got
 .next:
 		addq.w	#1,d0
-		cmpi.w	#GOLevel_Count+PickerExtra+S3D_TrackCount,d0
+		cmpi.w	#GOLevel_Count+PickerExtra+S12_TrackCount+S3D_TrackCount,d0
 		blo.s	.find
 		tst.w	d2
 		bmi.s	.done
@@ -972,6 +982,13 @@ SoundOptions_KitPtr:
 		rts
 .s3dkits:
 		subi.b	#PickerExtra,d0
+		cmpi.b	#S12_TrackCount,d0
+		bhs.s	.s3dkit
+		lea	(S12_Kit_Table).w,a1
+		lea	(a1,d0.w),a1
+		rts
+.s3dkit:
+		subi.b	#S12_TrackCount,d0
 		cmpi.b	#S3D_TrackCount,d0
 		bhs.s	.campaign
 		lea	(S3D_Kit_Table).w,a1
@@ -1005,6 +1022,13 @@ SoundOptions_PlayLevelMusic:
 		jmp	(Play_Music).l
 .s3dplay:
 		subi.b	#PickerExtra,d0
+		cmpi.b	#S12_TrackCount,d0
+		bhs.s	.s3dtrack
+		addi.b	#S3D_TrackCount,d0
+		bra.s	.settrack
+.s3dtrack:
+		subi.b	#S12_TrackCount,d0
+.settrack:
 		move.b	d0,(S3D_Track).w
 		moveq	#$34,d0
 		jmp	(Play_Music).l
@@ -1226,6 +1250,15 @@ SoundOptions_LevelNamePtr:
 		rts
 .s3drow:
 		subi.b	#PickerExtra,d0
+		cmpi.b	#S12_TrackCount,d0
+		bhs.s	.s3dact
+		andi.w	#$FF,d0
+		lsl.w	#2,d0
+		lea	(SoundOptions_S12Names).l,a0
+		movea.l	(a0,d0.w),a1
+		rts
+.s3dact:
+		subi.b	#S12_TrackCount,d0
 		cmpi.b	#S3D_TrackCount,d0
 		blo.s	.s3dname
 		moveq	#0,d0
@@ -1660,6 +1693,54 @@ SoundOptions_ExtraKit:
 	if (*-SoundOptions_ExtraKit)/4<>PickerExtra
 		fatal "SoundOptions_ExtraKit size"
 	endif
+S12_Name_0:	levselstr "S1 GREEN HILL"
+S12_Name_1:	levselstr "S1 MARBLE"
+S12_Name_2:	levselstr "S1 SPRING YARD"
+S12_Name_3:	levselstr "S1 LABYRINTH"
+S12_Name_4:	levselstr "S1 STAR LIGHT"
+S12_Name_5:	levselstr "S1 SCRAP BRAIN"
+S12_Name_6:	levselstr "S1 FINAL ZONE"
+S12_Name_7:	levselstr "S2 EMERALD HILL"
+S12_Name_8:	levselstr "S2 EMERALD HILL 2P"
+S12_Name_9:	levselstr "S2 CHEMICAL PLANT"
+S12_Name_10:	levselstr "S2 AQUATIC RUIN"
+S12_Name_11:	levselstr "S2 CASINO NIGHT"
+S12_Name_12:	levselstr "S2 CASINO NIGHT 2P"
+S12_Name_13:	levselstr "S2 HILL TOP"
+S12_Name_14:	levselstr "S2 MYSTIC CAVE"
+S12_Name_15:	levselstr "S2 MYSTIC CAVE 2P"
+S12_Name_16:	levselstr "S2 OIL OCEAN"
+S12_Name_17:	levselstr "S2 METROPOLIS"
+S12_Name_18:	levselstr "S2 SKY CHASE"
+S12_Name_19:	levselstr "S2 WING FORTRESS"
+S12_Name_20:	levselstr "S2 HIDDEN PALACE"
+S12_Name_21:	levselstr "S2 DEATH EGG"
+SoundOptions_S12Names:
+		dc.l	S12_Name_0
+		dc.l	S12_Name_1
+		dc.l	S12_Name_2
+		dc.l	S12_Name_3
+		dc.l	S12_Name_4
+		dc.l	S12_Name_5
+		dc.l	S12_Name_6
+		dc.l	S12_Name_7
+		dc.l	S12_Name_8
+		dc.l	S12_Name_9
+		dc.l	S12_Name_10
+		dc.l	S12_Name_11
+		dc.l	S12_Name_12
+		dc.l	S12_Name_13
+		dc.l	S12_Name_14
+		dc.l	S12_Name_15
+		dc.l	S12_Name_16
+		dc.l	S12_Name_17
+		dc.l	S12_Name_18
+		dc.l	S12_Name_19
+		dc.l	S12_Name_20
+		dc.l	S12_Name_21
+	if (*-SoundOptions_S12Names)/4<>S12_TrackCount
+		fatal "SoundOptions_S12Names size"
+	endif
 S3D_Name_GG1:	levselstr "GREEN GROVE 1"
 S3D_Name_GG2:	levselstr "GREEN GROVE 2"
 S3D_Name_RR1:	levselstr "RUSTY RUIN 1"
@@ -1690,14 +1771,16 @@ SoundOptions_LevSelAct:
 		dc.b	$11,$12,$11,$12,$11,$12,$11,0,0,$11,$12,0
 ; Zone ids follow the on-screen list.
 ; 0–12 campaign (SSZ=10, DEZ=11, DDZ=12), 13–17 = 2P one-act,
-; 18–34 = one zone per jingle/slot row, 35–41 = S3D act pairs.
+; 18–34 = one zone per jingle/slot row, 35–56 = S1/S2 zone themes, 57–63 = S3D act pairs.
 SoundOptions_LevelZones:
 		dc.b	0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,11,11,12
 		dc.b	13,14,15,16,17
 		dc.b	18,19,20,21,22,23,24,25,26
 		dc.b	27,28,29,30,31,32,33,34
-		dc.b	35,35,36,36,37,37,38,38,39,39,40,40,41,41
-	if (*-SoundOptions_LevelZones)<>(GOLevel_Count+PickerExtra+S3D_TrackCount)
+		dc.b	35,36,37,38,39,40,41,42,43,44,45
+		dc.b	46,47,48,49,50,51,52,53,54,55,56
+		dc.b	57,57,58,58,59,59,60,60,61,61,62,62,63,63
+	if (*-SoundOptions_LevelZones)<>(GOLevel_Count+PickerExtra+S12_TrackCount+S3D_TrackCount)
 		fatal "SoundOptions_LevelZones size"
 	endif
 ; Act bytes: 1/2 for two-act zones (campaign and S3D). 0 for SSZ/DDZ/2P
@@ -1707,8 +1790,10 @@ SoundOptions_LevelActs:
 		dc.b	0,0,0,0,0
 		dc.b	0,0,0,0,0,0,0,0,0
 		dc.b	0,0,0,0,0,0,0,0
+		dc.b	0,0,0,0,0,0,0,0,0,0,0
+		dc.b	0,0,0,0,0,0,0,0,0,0,0
 		dc.b	1,2,1,2,1,2,1,2,1,2,1,2,1,2
-	if (*-SoundOptions_LevelActs)<>(GOLevel_Count+PickerExtra+S3D_TrackCount)
+	if (*-SoundOptions_LevelActs)<>(GOLevel_Count+PickerExtra+S12_TrackCount+S3D_TrackCount)
 		fatal "SoundOptions_LevelActs size"
 	endif
 SoundOptions_LevelMusic:

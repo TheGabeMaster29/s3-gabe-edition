@@ -309,6 +309,9 @@ SRAM_driver_ver_soz2	ds.w 1
 ; layout that started kits at $2003F1. Relative order is unchanged.
 S3D_TrackCount = 14		; zone/act themes on dummy id $34
 S3D_OptCount = 12
+; Sonic 1 / Sonic 2 zone themes: S3D_Track values S3D_TrackCount and up,
+; listed in the picker just before the S3D rows.
+S12_TrackCount = 22
 Jingle_Count = 6		; kit/version tables: 1UP, Act Clear, Emerald, Drowning, Game Over, Invincibility
 ; On-screen rows after the 29 zones and before the S3D themes.
 ; Block 1 is the common jingles, alphabetical, including Continue, Knuckles, Title.
@@ -338,6 +341,7 @@ SRAM_s3d_kits		ds.w S3D_TrackCount
 SRAM_jingle_kits	ds.w Jingle_Count
 SRAM_jingle_ver		ds.w Jingle_Count	; 1UP may be 1 (Sonic 3 Alone). The other five stay 0.
 SRAM_slot_kits		ds.w SlotKit_Count	; appended; 0 = S3K. Old saves still line up.
+SRAM_s12_kits		ds.w S12_TrackCount	; appended; 0 = unset (S2 kit), else kit+1
 	endif
 SRAM_end	=		*
 	if SRAM_driver_titlecard<>$2003F9
@@ -1022,6 +1026,14 @@ Loser_time_left			ds.b 1			; left over from Sonic 2
 ; Per-jingle Version bytes. Every max is 0 today (Default only).
 Jingle_Ver_Table		ds.b Jingle_Count
 Slot_Kit_Table			ds.b SlotKit_Count
+	endif
+	if Sonic3_Complete
+; S1/S2 row kits sit in the unused tail of the sound driver RAM. They are
+; refilled from SRAM every time Game Options opens.
+S12_Kit_Table			= Snd_driver_RAM+$3E0
+	if S12_Kit_Table+S12_TrackCount>SegaCD_Mode
+		fatal "S12_Kit_Table overlaps SegaCD_Mode"
+	endif
 	endif
 ; Which picker row is actually playing ($FF = none). Sound_kit_hold tells
 ; the next BGM start to keep the kit the menu just chose. The backup pair

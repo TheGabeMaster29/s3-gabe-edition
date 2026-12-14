@@ -3742,7 +3742,7 @@ S3D_Apply:
 .track:
 	moveq	#0,d1
 	move.b	(S3D_Track).w,d1
-	cmpi.w	#S3D_TrackCount,d1
+	cmpi.w	#S3D_TrackCount+S12_TrackCount,d1
 	blo.s	.tr
 	moveq	#0,d1
 .tr:
@@ -3866,6 +3866,29 @@ S3D_TrackTable:
 	dc.l	AudioPtr(S3D_Snd_GeneGZ2_Header)
 	dc.l	AudioPtr(S3D_Snd_PPZ1_Header)
 	dc.l	AudioPtr(S3D_Snd_PPZ2_Header)
+	; S1/S2 zone themes follow S3D: tracks S3D_TrackCount onward.
+	dc.l	AudioPtr(S1_GHZ_Mus81_GHZ_Header)
+	dc.l	AudioPtr(S1_MZ_Mus83_MZ_Header)
+	dc.l	AudioPtr(S1_SYZ_Mus85_SYZ_Header)
+	dc.l	AudioPtr(S1_LZ_Mus82_LZ_Header)
+	dc.l	AudioPtr(S1_SLZ_Mus84_SLZ_Header)
+	dc.l	AudioPtr(S1_SBZ_Mus86_SBZ_Header)
+	dc.l	AudioPtr(S1_FZ_Mus8D_FZ_Header)
+	dc.l	AudioPtr(S2_EHZ_EHZ_Header)
+	dc.l	AudioPtr(S2_EHZ2P_EHZ_2p_Header)
+	dc.l	AudioPtr(S2_CPZ_CPZ_Header)
+	dc.l	AudioPtr(S2_ARZ_ARZ_Header)
+	dc.l	AudioPtr(S2_CNZ_CNZ_Header)
+	dc.l	AudioPtr(S2_CNZ2P_CNZ_2p_Header)
+	dc.l	AudioPtr(S2_HTZ_HTZ_Header)
+	dc.l	AudioPtr(S2_MCZ_MCZ_Header)
+	dc.l	AudioPtr(S2_MCZ2P_MCZ_2p_Header)
+	dc.l	AudioPtr(S2_OOZ_OOZ_Header)
+	dc.l	AudioPtr(S2_MTZ_MTZ_Header)
+	dc.l	AudioPtr(S2_SCZ_SCZ_Header)
+	dc.l	AudioPtr(S2_WFZ_WFZ_Header)
+	dc.l	AudioPtr(S2_HPZ_HPZ_Header)
+	dc.l	AudioPtr(S2_DEZ_DEZ_Header)
 S3D_BossTable:
 	dc.l	AudioPtr(S3D_Snd_Boss1_Header)
 	dc.l	AudioPtr(S3D_Snd_Boss2_Header)

@@ -196,6 +196,51 @@ S3D_SpecialSong:	include "Sound/Music/S3D/Special Stage.asm"
 	even
 S3D_InvincSong:	include "Sound/Music/S3D/Invincible.asm"
 	even
+; Sonic 1 and Sonic 2 zone themes (Clownacy improved), played on dummy id $34.
+S12_S1_GHZ:	include "Sound/Music/S1/GHZ.asm"
+	even
+S12_S1_MZ:	include "Sound/Music/S1/MZ.asm"
+	even
+S12_S1_SYZ:	include "Sound/Music/S1/SYZ.asm"
+	even
+S12_S1_LZ:	include "Sound/Music/S1/LZ.asm"
+	even
+S12_S1_SLZ:	include "Sound/Music/S1/SLZ.asm"
+	even
+S12_S1_SBZ:	include "Sound/Music/S1/SBZ.asm"
+	even
+S12_S1_FZ:	include "Sound/Music/S1/FZ.asm"
+	even
+S12_S2_EHZ:	include "Sound/Music/S2/EHZ.asm"
+	even
+S12_S2_EHZ2P:	include "Sound/Music/S2/EHZ2P.asm"
+	even
+S12_S2_CPZ:	include "Sound/Music/S2/CPZ.asm"
+	even
+S12_S2_ARZ:	include "Sound/Music/S2/ARZ.asm"
+	even
+S12_S2_CNZ:	include "Sound/Music/S2/CNZ.asm"
+	even
+S12_S2_CNZ2P:	include "Sound/Music/S2/CNZ2P.asm"
+	even
+S12_S2_HTZ:	include "Sound/Music/S2/HTZ.asm"
+	even
+S12_S2_MCZ:	include "Sound/Music/S2/MCZ.asm"
+	even
+S12_S2_MCZ2P:	include "Sound/Music/S2/MCZ2P.asm"
+	even
+S12_S2_OOZ:	include "Sound/Music/S2/OOZ.asm"
+	even
+S12_S2_MTZ:	include "Sound/Music/S2/MTZ.asm"
+	even
+S12_S2_SCZ:	include "Sound/Music/S2/SCZ.asm"
+	even
+S12_S2_WFZ:	include "Sound/Music/S2/WFZ.asm"
+	even
+S12_S2_HPZ:	include "Sound/Music/S2/HPZ.asm"
+	even
+S12_S2_DEZ:	include "Sound/Music/S2/DEZ.asm"
+	even
 ; Sonic 3 Alone songs that Complete does not already link. Miniboss and
 ; the S3 credits are already Music2E and Music26.
 S3_OneUpSong:	include "Sound/Music/1UP (Sonic 3).asm"

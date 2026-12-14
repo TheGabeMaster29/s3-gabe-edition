@@ -127,7 +127,7 @@ SMPS_S3DDACSamples		= 1
 SMPS_SCDACSamples		= 0
 
 SMPS_S1PSGEnvelopes		= 0
-SMPS_S2PSGEnvelopes		= 0
+SMPS_S2PSGEnvelopes		= 1
 SMPS_S3PSGEnvelopes		= 1
 SMPS_SKPSGEnvelopes		= 1
 SMPS_S3DPSGEnvelopes		= 0
