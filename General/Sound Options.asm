@@ -937,10 +937,10 @@ SoundOptions_StampVersion:
 .miniboss:
 		tst.b	d0
 		beq.w	.default
-		cmpi.b	#3,d0
-		beq.w	.s3name
 		cmpi.b	#7,d0
 		beq.s	.gadgetname
+		cmpi.b	#3,d0
+		beq.w	.s3name
 		blo.w	.boss
 		subq.b	#1,d0
 		bra.w	.boss
