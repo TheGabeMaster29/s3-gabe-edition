@@ -59,6 +59,9 @@ SoundOpt_PlaneWidth = 40
 	if strlen("MUSIC VERSION:")+1+strlen("S3D")>SoundOpt_PlaneWidth
 		fatal "S3D version name does not fit the plane"
 	endif
+	if strlen("DRUM KIT:")+1+5>SoundOpt_PlaneWidth
+		fatal "Drum Kit row does not fit the plane"
+	endif
 SoundOpt_DefaultNameLen = 7
 
 GOCampaign_Count = 24
@@ -938,26 +941,26 @@ SoundOptions_PlayIfC:
 .done:
 		rts
 ; ---------------------------------------------------------------------------
-; Right: S3K → HQ2 → S1P → S2P → S2 → S3K. Left is the reverse.
+; Right: S3K → S1P → S2P → S2 → S2 HQ → S3K. Left is the reverse.
 ; Indexed by the stored id, not by the on-screen order.
-; Stored ids stay 0 S3K, 1 S2, 2 S1P, 3 S2P. HQ2 is 4. Cleared RAM
-; is 0, so the row still opens on S3K. Right of S3K is HQ2.
+; Stored ids stay 0 S3K, 1 S2, 2 S1P, 3 S2P. S2 HQ is 4. Cleared RAM
+; is 0, so the row still opens on S3K. Left of S3K is S2 HQ.
 SoundOptions_KitNext:
-		dc.b	DACKit_HQ2	; S3K → HQ2
-		dc.b	DACKit_S3K	; S2  → S3K
+		dc.b	DACKit_S1P	; S3K → S1P
+		dc.b	DACKit_HQ2	; S2  → S2 HQ
 		dc.b	DACKit_S2P	; S1P → S2P
 		dc.b	DACKit_S12	; S2P → S2
-		dc.b	DACKit_S1P	; HQ2 → S1P
+		dc.b	DACKit_S3K	; S2 HQ → S3K
 	if (*-SoundOptions_KitNext)<>(DACKit__Last+1)
 		fatal "SoundOptions_KitNext size"
 	endif
 		even
 SoundOptions_KitPrev:
-		dc.b	DACKit_S12	; S3K → S2
+		dc.b	DACKit_HQ2	; S3K → S2 HQ
 		dc.b	DACKit_S2P	; S2  → S2P
-		dc.b	DACKit_HQ2	; S1P → HQ2
+		dc.b	DACKit_S3K	; S1P → S3K
 		dc.b	DACKit_S1P	; S2P → S1P
-		dc.b	DACKit_S3K	; HQ2 → S3K
+		dc.b	DACKit_S12	; S2 HQ → S2
 	if (*-SoundOptions_KitPrev)<>(DACKit__Last+1)
 		fatal "SoundOptions_KitPrev size"
 	endif
@@ -1080,13 +1083,17 @@ SoundOptions_StampValues:
 		moveq	#DACKit_S3K,d0
 		move.b	d0,(a1)
 .kitok:
-		bsr.w	SoundOptions_NameOff
+		; Five columns, same centering as the other rows. NameOff is
+		; for the 3-wide on/off names, so this row does its own index.
+		move.w	d0,d1
+		lsl.w	#2,d0
+		add.w	d1,d0
 		lea	(DrumKit_Names).l,a0
 		lea	(a0,d0.w),a0
 		moveq	#SoundOpt_Kit,d0
-		moveq	#3,d1
+		moveq	#5,d1
 		bsr.w	SoundOptions_PlaceRow
-		bsr.w	SoundOptions_Copy3
+		bsr.w	SoundOptions_Copy5
 		; Enable FM6
 		moveq	#0,d0
 		move.b	(Clone_Driver_RAM+SMPS_RAM.v_smps_enable_fm6).w,d0
@@ -1396,6 +1403,16 @@ SoundOptions_Copy3:
 		dbf	d1,.char
 		rts
 
+SoundOptions_Copy5:
+		moveq	#5-1,d1
+
+.char:
+		moveq	#0,d0
+		move.b	(a0)+,d0
+		move.w	d0,(a1)+
+		dbf	d1,.char
+		rts
+
 SoundOptions_Copy7:
 		moveq	#SoundOpt_DefaultNameLen-1,d1
 
@@ -1572,12 +1589,12 @@ SoundOptions_S3Name:
 SoundOptions_S3DName:
 		dc.b	"S3D"
 DrumKit_Names:
-		dc.b "S3K"
-		dc.b "S2 "
-		dc.b "S1P"
-		dc.b "S2P"
-		dc.b "HQ2"
-	if (*-DrumKit_Names)<>(DACKit__Last+1)*3
+		dc.b "S3K  "
+		dc.b "S2   "
+		dc.b "S1P  "
+		dc.b "S2P  "
+		dc.b "S2 HQ"
+	if (*-DrumKit_Names)<>(DACKit__Last+1)*5
 		fatal "DrumKit_Names size"
 	endif
 OnOff_Names:

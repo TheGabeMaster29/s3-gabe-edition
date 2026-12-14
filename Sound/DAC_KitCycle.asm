@@ -16,9 +16,9 @@
 ;
 ; Stored ids stay 0 S3K, 1 S2, 2 S1P, 3 S2P. HQ2 is 4, added at the
 ; end so a save that stored 0-3 still names those kits. The menu opens
-; on S3K because that id is 0. Right walks HQ2, S1P, S2P, S2, then S3K.
-; Left is the reverse. On-screen names are "S3K", "S2 ", "S1P", "S2P",
-; and "HQ2".
+; on S3K because that id is 0. Right walks S1P, S2P, S2, S2 HQ, then
+; S3K. Left from S3K is S2 HQ. On-screen names are "S3K", "S2", "S1P",
+; "S2P", and "S2 HQ".
 ;	S3K	retail S3/S&K. The two S3D-only drums use their own samples.
 ;	S2	S1 kick, snare, and timpani, plus S2 clap/scratch/tom/bongo.
 ;		The table label is DACKit_ListS12. Unchanged by S2P.
