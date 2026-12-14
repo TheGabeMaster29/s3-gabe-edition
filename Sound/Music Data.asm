@@ -280,6 +280,23 @@ S12_S2FinalBoss:	include "Sound/Music/S2/FinalBoss.asm"
 	even
 S12_S2SpecialStage:	include "Sound/Music/S2/SpecialStage.asm"
 	even
+; S1/S2/Simon Wai jingles, endings and bosses, offered as Versions.
+S12_S1_Drown:	include "Sound/Music/S1/Drowning.asm"
+	even
+S12_S1_1UP:	include "Sound/Music/S1/ExtraLife.asm"
+	even
+S12_S1_End:	include "Sound/Music/S1/Ending.asm"
+	even
+S12_S2_Drown:	include "Sound/Music/S2/Drowning.asm"
+	even
+S12_S2_1UP:	include "Sound/Music/S2/ExtraLife.asm"
+	even
+S12_S2_End:	include "Sound/Music/S2/Ending.asm"
+	even
+S12_S2_Boss:	include "Sound/Music/S2/Boss.asm"
+	even
+S12_SW_Boss:	include "Sound/Music/S2/Proto/Boss.asm"
+	even
 ; Sonic 3 Alone songs that Complete does not already link. Miniboss and
 ; the S3 credits are already Music2E and Music26.
 S3_OneUpSong:	include "Sound/Music/1UP (Sonic 3).asm"

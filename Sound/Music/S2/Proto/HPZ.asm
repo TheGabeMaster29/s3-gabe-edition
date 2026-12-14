@@ -78,7 +78,7 @@ SW_HPZ_Mus_HPZ_PSG1:
 SW_HPZ_Mus_HPZ_Jump07:
 	dc.b	nRst, $30, nRst, nRst, nRst, nRst, nRst, nRst, nRst
 	smpsCall            SW_HPZ_Mus_HPZ_Call03
-	dc.b	nB5, $24, nMaxPSG, nG5, $18, nMaxPSG, $24, nG5, nE5, $18, nE5, nF5
+	dc.b	nB5, $24, nA5, nG5, $18, nA5, $24, nG5, nE5, $18, nE5, nF5
 	dc.b	$0C, nD5, $30, smpsNoAttack, $0C, smpsNoAttack, $30, smpsNoAttack, $30, nRst, $30, nRst
 	dc.b	nRst, nRst, nC5, $24, nE5, nG5, $18, nF5, $24, nD5, nB4, $18
 	dc.b	nB4, nC5, $0C, nB4, $30, smpsNoAttack, $0C, smpsNoAttack, $30, smpsNoAttack, $30, nC5

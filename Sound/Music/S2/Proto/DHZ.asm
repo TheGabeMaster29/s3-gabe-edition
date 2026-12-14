@@ -162,23 +162,23 @@ SW_DHZ_Mus_DHZ_PSG2:
 
 SW_DHZ_Mus_DHZ_Jump06:
 	dc.b	nRst, $30, nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst
-	dc.b	nRst, nRst, nRst, nRst, nRst, nMaxPSG, $0C, nAb5, nG5, $08, nAb5, $04
+	dc.b	nRst, nRst, nRst, nRst, nRst, nA5, $0C, nAb5, nG5, $08, nAb5, $04
 	dc.b	nG5, $08, nFs5, $04, nF5, $08, $04, nE5, $0C, nEb5, $08, nD5
 	dc.b	$10, nC5, $0C, nC5, nB4, $08, nC5, $0C, nE5, $06, nRst, $2E
-	dc.b	nMaxPSG, $0C, nAb5, nG5, $08, nAb5, $04, nG5, $08, nFs5, $04, nF5
+	dc.b	nA5, $0C, nAb5, nG5, $08, nAb5, $04, nG5, $08, nFs5, $04, nF5
 	dc.b	$08, $04, nE5, $0C, nEb5, $08, nD5, $10, nC5, $0C, nC5, nB4
 	dc.b	$08, nC5, $0C, nA4, $06, nRst, $2E, nC6, $0C, nB5, nBb5, $08
-	dc.b	nB5, $04, nBb5, $08, nMaxPSG, $04, nAb5, $08, $04, nG5, $0C, nFs5
+	dc.b	nB5, $04, nBb5, $08, nA5, $04, nAb5, $08, $04, nG5, $0C, nFs5
 	dc.b	$08, nF5, $10, nE5, $0C, nE5, nD5, $08, nE5, $0C, nG5, $06
-	dc.b	nRst, $2E, nC6, $0C, nB5, nBb5, $08, nB5, $04, nBb5, $08, nMaxPSG
+	dc.b	nRst, $2E, nC6, $0C, nB5, nBb5, $08, nB5, $04, nBb5, $08, nA5
 	dc.b	$04, nAb5, $08, $04, nG5, $0C, nFs5, $08, nF5, $10, nE5, $0C
 	dc.b	nE5, nD5, $08, nE5, $0C, nC5, $06, nRst, $2E
 
 SW_DHZ_Mus_DHZ_Loop04:
-	dc.b	nMaxPSG, $0C, nE6, $08, nMaxPSG, $0C, nD6, nMaxPSG, $04, nC6, $0C, nMaxPSG
-	dc.b	$08, nB5, $0C, nMaxPSG, $04, nC6, $0C
+	dc.b	nA5, $0C, nE6, $08, nA5, $0C, nD6, nA5, $04, nC6, $0C, nA5
+	dc.b	$08, nB5, $0C, nA5, $04, nC6, $0C
 	smpsLoop            $00, $07, SW_DHZ_Mus_DHZ_Loop04
-	dc.b	nMaxPSG, $0C, nE6, $08, nMaxPSG, $0C, nC6, nMaxPSG, $06, nRst, $2E
+	dc.b	nA5, $0C, nE6, $08, nA5, $0C, nC6, nA5, $06, nRst, $2E
 	smpsJump            SW_DHZ_Mus_DHZ_Jump06
 
 ; FM3 Data

@@ -831,6 +831,12 @@ SoundOptions_StampVersion:
 		beq.w	.proto
 		cmpi.b	#14,d2
 		beq.w	.mode14
+		cmpi.b	#15,d2
+		beq.w	.mode15
+		cmpi.b	#16,d2
+		beq.w	.mode16
+		cmpi.b	#18,d2
+		beq.w	.mode18
 		cmpi.b	#10,d2
 		beq.s	.s3dinv
 		cmpi.b	#9,d2
@@ -920,8 +926,40 @@ SoundOptions_StampVersion:
 		moveq	#10-1,d1
 		bra.w	.copy
 .unused:
+		cmpi.b	#4,d0
+		beq.w	.s2name
+		cmpi.b	#5,d0
+		beq.w	.swname
 		lea	(SoundOptions_UnusedName).l,a0
 		moveq	#6-1,d1
+.mode15:
+		tst.b	d0
+		beq.w	.default
+		cmpi.b	#1,d0
+		beq.w	.s3name
+		cmpi.b	#2,d0
+		beq.s	.s1name
+		bra.w	.s2name
+.mode16:
+		tst.b	d0
+		beq.w	.default
+		cmpi.b	#1,d0
+		beq.s	.s1name
+		bra.w	.s2name
+.mode18:
+		tst.b	d0
+		beq.w	.default
+		cmpi.b	#1,d0
+		beq.w	.s3name
+		cmpi.b	#2,d0
+		beq.w	.s3donly
+		cmpi.b	#3,d0
+		beq.s	.s1name
+		bra.w	.s2name
+.s1name:
+		lea	(SoundOptions_S1Name).l,a0
+		moveq	#2-1,d1
+		bra.w	.copy
 .mode14:
 		tst.b	d0
 		beq.w	.default
@@ -1651,6 +1689,8 @@ SoundOptions_S3Name:
 		dc.b	"S3"
 SoundOptions_S3DName:
 		dc.b	"S3D"
+SoundOptions_S1Name:
+		dc.b	"S1"
 SoundOptions_S2Name:
 		dc.b	"S2"
 SoundOptions_SWName:
@@ -1720,7 +1760,7 @@ SoundOptions_ExtraMusic:
 ; Version byte, or the zero byte when the row stays Default.
 SoundOptions_ExtraPtr:
 		dc.l	Jingle_Ver_Table, SoundOptions_NoVersion, SoundOptions_NoVersion
-		dc.l	S3_Continue, SoundOptions_NoVersion, SoundOptions_NoVersion
+		dc.l	S3_Continue, Jingle_Ver_Table+3, SoundOptions_NoVersion
 		dc.l	S3_Invinc, S3_Knuckles, S3_Title
 		dc.l	S3D_Special, S3D_BossMain, S3D_Menu
 		dc.l	S3D_Credits, S3D_Menu, S3D_Ending
@@ -1730,11 +1770,11 @@ SoundOptions_ExtraPtr:
 	endif
 ; $FF = Default only. Otherwise the StampVersion mode.
 SoundOptions_ExtraMode:
-		dc.b	8, $FF, $FF, 8, $FF, $FF, 10, 8, 8
-		dc.b	14, 2, 6, 10, 6, 10, 14, 7
+		dc.b	15, $FF, $FF, 8, 16, $FF, 10, 8, 8
+		dc.b	14, 2, 6, 10, 6, 18, 14, 7
 SoundOptions_ExtraMax:
-		dc.b	1, 0, 0, 1, 0, 0, 3, 1, 1
-		dc.b	3, 3, 1, 2, 1, 2, 3, 4
+		dc.b	3, 0, 0, 1, 2, 0, 3, 1, 1
+		dc.b	3, 5, 1, 2, 1, 4, 3, 4
 	if (SoundOptions_ExtraMax-SoundOptions_ExtraMode)<>PickerExtra
 		fatal "SoundOptions_ExtraMode size"
 	endif
@@ -1768,7 +1808,7 @@ S12_Name_12:	levselstr "CASINO NIGHT 2P"
 S12_Name_13:	levselstr "HILL TOP"
 S12_Name_14:	levselstr "MYSTIC CAVE"
 S12_Name_15:	levselstr "MYSTIC CAVE 2P"
-S12_Name_16:	levselstr "HIDDEN PALACE"
+S12_Name_16:	levselstr "S2 HIDDEN PALACE"
 S12_Name_17:	levselstr "OIL OCEAN"
 S12_Name_18:	levselstr "METROPOLIS"
 S12_Name_19:	levselstr "SKY CHASE"

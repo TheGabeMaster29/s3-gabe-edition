@@ -232,7 +232,7 @@ SW_GHZ_Mus_GHZ_Jump05:
 	smpsPSGAlterVol     $02
 
 SW_GHZ_Mus_GHZ_Loop0B:
-	dc.b	nG5, $30, smpsNoAttack, $30, nMaxPSG, smpsNoAttack, $30, nF5, smpsNoAttack, $30, nE5, smpsNoAttack
+	dc.b	nG5, $30, smpsNoAttack, $30, nA5, smpsNoAttack, $30, nF5, smpsNoAttack, $30, nE5, smpsNoAttack
 	dc.b	$30
 	smpsLoop            $00, $04, SW_GHZ_Mus_GHZ_Loop0B
 	dc.b	nRst, $30, nRst
@@ -248,7 +248,7 @@ SW_GHZ_Mus_GHZ_Loop0B:
 	smpsPSGAlterVol     $FA
 	smpsPSGvoice        fTone_08
 	smpsAlterPitch      $F4
-	dc.b	nRst, $30, nRst, nC6, $06, nRst, nC6, $18, nMaxPSG, $0C, nRst, $30
+	dc.b	nRst, $30, nRst, nC6, $06, nRst, nC6, $18, nA5, $0C, nRst, $30
 	dc.b	nRst, nRst
 	smpsAlterPitch      $0C
 	smpsPSGAlterVol     $01

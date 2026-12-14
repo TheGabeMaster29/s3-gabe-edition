@@ -3738,6 +3738,8 @@ S3D_Apply:
 	beq.w	.oneup
 	cmpi.w	#mus_Knuckles,d0
 	beq.w	.knuckles
+	cmpi.w	#mus_Drowning,d0
+	beq.w	.drown
 	bra.w	.no
 .track:
 	moveq	#0,d1
@@ -3787,6 +3789,16 @@ S3D_Apply:
 	bra.w	.load
 .main:
 	move.b	(S3D_BossMain).w,d1
+	cmpi.b	#4,d1
+	bne.s	.mainnotS2
+	movea.l	#AudioPtr(S2_Boss_Boss_Header),a4
+	bra.w	.yes
+.mainnotS2:
+	cmpi.b	#5,d1
+	bne.s	.mainnotSW
+	movea.l	#AudioPtr(SW_Boss_Mus_Boss_Music),a4
+	bra.w	.yes
+.mainnotSW:
 	subq.b	#1,d1
 	cmpi.b	#3,d1
 	bhs.w	.no
@@ -3829,12 +3841,40 @@ S3D_Apply:
 	movea.l	#AudioPtr(Snd_S3_PresSega_Header),a4
 	bra.w	.yes
 .s3dending:
+	cmpi.b	#3,d1
+	blo.s	.s3dending2
+	beq.s	.s1ending
+	movea.l	#AudioPtr(S2_End_Ending_Header),a4
+	bra.w	.yes
+.s1ending:
+	movea.l	#AudioPtr(S1_End_Mus8B_Ending_Header),a4
+	bra.w	.yes
+.s3dending2:
 	movea.l	#AudioPtr(S3D_Snd_Ending_Header),a4
 	bra.w	.yes
 .oneup:
-	tst.b	(Jingle_Ver_Table).w
+	move.b	(Jingle_Ver_Table).w,d1
 	beq.w	.no
+	cmpi.b	#2,d1
+	blo.s	.oneup3
+	beq.s	.oneup1
+	movea.l	#AudioPtr(S2_1UP_ExtraLife_Header),a4
+	bra.w	.yes
+.oneup1:
+	movea.l	#AudioPtr(S1_1UP_Mus88_Extra_Life_Header),a4
+	bra.w	.yes
+.oneup3:
 	movea.l	#AudioPtr(Snd_S3_1UP_Header),a4
+	bra.w	.yes
+.drown:
+	move.b	(Jingle_Ver_Table+3).w,d1
+	beq.w	.no
+	cmpi.b	#2,d1
+	beq.s	.drown2
+	movea.l	#AudioPtr(S1_Drown_Mus92_Drowning_Header),a4
+	bra.w	.yes
+.drown2:
+	movea.l	#AudioPtr(S2_Drown_Drowning_Header),a4
 	bra.w	.yes
 .special:
 	move.b	(S3D_Special).w,d1

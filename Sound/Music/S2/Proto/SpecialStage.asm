@@ -211,9 +211,9 @@ SW_SpecStg_Mus_SpecStg_PSG1:
 	dc.b	nRst, nRst, nRst
 
 SW_SpecStg_Mus_SpecStg_Loop11:
-	dc.b	nE5, $18, nAb5, $0C, nB5, $18, nMaxPSG, nAb5, $0C, smpsNoAttack, nAb5, nFs5
+	dc.b	nE5, $18, nAb5, $0C, nB5, $18, nA5, nAb5, $0C, smpsNoAttack, nAb5, nFs5
 	dc.b	$18, nE5, nAb5, $0C, nFs5, nE5, nD5, $30, smpsNoAttack, $30, nRst, $30
-	dc.b	nRst, nE5, $18, nAb5, $0C, nB5, $18, nMaxPSG, nAb5, $0C, smpsNoAttack, nAb5
+	dc.b	nRst, nE5, $18, nAb5, $0C, nB5, $18, nA5, nAb5, $0C, smpsNoAttack, nAb5
 	dc.b	nFs5, $18, nE5, nAb5, $0C, nFs5, nE5, nD6, $30, smpsNoAttack, $30, nRst
 	dc.b	$30, nRst
 	smpsLoop            $00, $02, SW_SpecStg_Mus_SpecStg_Loop11
@@ -236,16 +236,16 @@ SW_SpecStg_Mus_SpecStg_PSG2:
 	dc.b	nRst, nRst, nRst
 
 SW_SpecStg_Mus_SpecStg_Jump00:
-	dc.b	nRst, $12, nE5, $18, nAb5, $0C, nB5, $18, nMaxPSG, nAb5, $0C, smpsNoAttack
+	dc.b	nRst, $12, nE5, $18, nAb5, $0C, nB5, $18, nA5, nAb5, $0C, smpsNoAttack
 	dc.b	nAb5, nFs5, $18, nE5, nAb5, $0C, nFs5, nE5, nD5, $30, smpsNoAttack, $30
-	dc.b	nRst, $30, nRst, nE5, $18, nAb5, $0C, nB5, $18, nMaxPSG, nAb5, $0C
+	dc.b	nRst, $30, nRst, nE5, $18, nAb5, $0C, nB5, $18, nA5, nAb5, $0C
 	dc.b	smpsNoAttack, nAb5, nFs5, $18, nE5, nAb5, $0C, nFs5, nE5, nD6, $30, smpsNoAttack
 	dc.b	$30, nRst, $30, nRst, $1E
 	smpsPSGAlterVol     $FC
-	dc.b	nAb5, $18, nB5, $0C, nEb6, $18, nCs6, nB5, $0C, smpsNoAttack, nB5, nMaxPSG
-	dc.b	$18, nAb5, nB5, $0C, nMaxPSG, nAb5, nFs5, $30, smpsNoAttack, $30, nRst, $30
+	dc.b	nAb5, $18, nB5, $0C, nEb6, $18, nCs6, nB5, $0C, smpsNoAttack, nB5, nA5
+	dc.b	$18, nAb5, nB5, $0C, nA5, nAb5, nFs5, $30, smpsNoAttack, $30, nRst, $30
 	dc.b	nRst, nAb5, $18, nB5, $0C, nEb6, $18, nCs6, nB5, $0C, smpsNoAttack, nB5
-	dc.b	nMaxPSG, $18, nAb5, nB5, $0C, nMaxPSG, nAb5, nFs6, $30, smpsNoAttack, $30, nRst
+	dc.b	nA5, $18, nAb5, nB5, $0C, nA5, nAb5, nFs6, $30, smpsNoAttack, $30, nRst
 	dc.b	$30, nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst
 	smpsAlterPitch      $E8
 	dc.b	nAb6, $06, nRst, nAb6, nRst, nA6, nAb6, $12, nB6, $0C, nRst, nB6

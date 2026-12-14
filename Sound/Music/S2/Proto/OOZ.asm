@@ -311,10 +311,10 @@ SW_OOZ_Mus_OOZ_Loop0E:
 	smpsLoop            $00, $02, SW_OOZ_Mus_OOZ_Loop0E
 
 SW_OOZ_Mus_OOZ_Loop0F:
-	dc.b	nRst, $0C, nMaxPSG, nRst, nMaxPSG, nRst, nMaxPSG, nRst, nMaxPSG, nRst, nMaxPSG, nRst
-	dc.b	nMaxPSG, nRst, nMaxPSG, nRst, nMaxPSG
+	dc.b	nRst, $0C, nA5, nRst, nA5, nRst, nA5, nRst, nA5, nRst, nA5, nRst
+	dc.b	nA5, nRst, nA5, nRst, nA5
 	smpsLoop            $00, $03, SW_OOZ_Mus_OOZ_Loop0F
-	dc.b	nRst, $0C, nMaxPSG, nRst, nMaxPSG, nRst, nMaxPSG, nRst, nMaxPSG, nRst, $60
+	dc.b	nRst, $0C, nA5, nRst, nA5, nRst, nA5, nRst, nA5, nRst, $60
 	smpsJump            SW_OOZ_Mus_OOZ_Loop0D
 
 ; PSG3 Data

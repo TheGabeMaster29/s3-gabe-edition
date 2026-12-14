@@ -218,7 +218,7 @@ SW_FinalBoss_Mus_FinalBoss_Loop0B:
 	smpsLoop            $00, $05, SW_FinalBoss_Mus_FinalBoss_Loop0B
 
 SW_FinalBoss_Mus_FinalBoss_Loop0C:
-	dc.b	nRst, $60, nRst, nRst, $0C, nMaxPSG, $06, nB5, nC6, $48, nRst, $0C
+	dc.b	nRst, $60, nRst, nRst, $0C, nA5, $06, nB5, nC6, $48, nRst, $0C
 	dc.b	nB5, $06, nC6, nD6, $48
 	smpsLoop            $00, $02, SW_FinalBoss_Mus_FinalBoss_Loop0C
 	smpsJump            SW_FinalBoss_Mus_FinalBoss_Jump04

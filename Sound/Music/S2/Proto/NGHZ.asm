@@ -241,25 +241,25 @@ SW_NGHZ_Mus_NGHZ_Loop0A:
 	dc.b	nD6, $06, nA6, nD6, nA6, nD6, $18, nRst, $12, nCs6, $06, nCs6
 	dc.b	nRst, $12
 	smpsLoop            $00, $02, SW_NGHZ_Mus_NGHZ_Loop0A
-	dc.b	nRst, $30, nRst, nRst, nF5, $06, nF5, nC6, nMaxPSG, $1E, nRst, $30
+	dc.b	nRst, $30, nRst, nRst, nF5, $06, nF5, nC6, nA5, $1E, nRst, $30
 	dc.b	nRst, nRst, $06, nD6, nRst, nD6, nC6, nRst, nC6, nRst, nBb5, nRst
-	dc.b	nBb5, nRst, nMaxPSG, $03, nRst, nMaxPSG, nRst, $09, nRst, $06, nRst, $30
-	dc.b	nRst, nRst, nF5, $06, nF5, nC6, nMaxPSG, $1E, nRst, $30, nRst, nRst
+	dc.b	nBb5, nRst, nA5, $03, nRst, nA5, nRst, $09, nRst, $06, nRst, $30
+	dc.b	nRst, nRst, nF5, $06, nF5, nC6, nA5, $1E, nRst, $30, nRst, nRst
 	dc.b	$06, nD6, nRst, nD6, nD6, nRst, nC6, nRst, nD6, $0C, nC6, $06
-	dc.b	nD6, $12, nC6, $02, nB5, nMaxPSG, nG5, nF5, nE5
+	dc.b	nD6, $12, nC6, $02, nB5, nA5, nG5, nF5, nE5
 	smpsPSGvoice        fTone_01
 	smpsAlterVol        $FE
 	dc.b	nG5, $0C, nBb5, $06, nD5, $0C, nF5, nG5, $06, nRst, nBb5, nRst
-	dc.b	nD5, nF5, $0C, nG5, $06, nRst, nF5, $0C, nMaxPSG, $06, nC5, $0C
-	dc.b	nE5, nF5, $06, nRst, nMaxPSG, nRst, nC5, nE5, $0C, nF5, $06, nRst
+	dc.b	nD5, nF5, $0C, nG5, $06, nRst, nF5, $0C, nA5, $06, nC5, $0C
+	dc.b	nE5, nF5, $06, nRst, nA5, nRst, nC5, nE5, $0C, nF5, $06, nRst
 	dc.b	nE5, $0C, nG5, $06, nCs5, $0C, nD5, nE5, $06, nRst, nG5, nRst
-	dc.b	nCs5, nD5, $0C, nE5, $06, nRst, nFs5, $0C, nMaxPSG, $06, nD5, $0C
-	dc.b	nE5, nFs5, $06, nRst, nMaxPSG, nRst, nD5, nE5, $0C, nFs5, $06, nRst
+	dc.b	nCs5, nD5, $0C, nE5, $06, nRst, nFs5, $0C, nA5, $06, nD5, $0C
+	dc.b	nE5, nFs5, $06, nRst, nA5, nRst, nD5, nE5, $0C, nFs5, $06, nRst
 	dc.b	nG5, $0C, nBb5, $06, nD5, $0C, nF5, nG5, nBb5, $06, nRst, nD5
-	dc.b	nF5, $0C, nG5, $06, nRst, nF5, $0C, nMaxPSG, $06, nC5, $0C, nE5
-	dc.b	nF5, nMaxPSG, $06, nRst, nC5, nE5, $0C, nF5, $06, nRst, nE5, $0C
+	dc.b	nF5, $0C, nG5, $06, nRst, nF5, $0C, nA5, $06, nC5, $0C, nE5
+	dc.b	nF5, nA5, $06, nRst, nC5, nE5, $0C, nF5, $06, nRst, nE5, $0C
 	dc.b	nG5, $06, nCs5, $0C, nD5, nE5, nG5, $06, nRst, nCs5, nD5, $0C
-	dc.b	nE5, $06, nRst, nMaxPSG, nMaxPSG, nMaxPSG, nRst, $12, nMaxPSG, $06, nMaxPSG, nMaxPSG
+	dc.b	nE5, $06, nRst, nA5, nA5, nA5, nRst, $12, nA5, $06, nA5, nA5
 	dc.b	nRst, $2A
 	smpsAlterVol        $02
 	smpsJump            SW_NGHZ_Mus_NGHZ_Loop0A
@@ -275,15 +275,15 @@ SW_NGHZ_Mus_NGHZ_PSG2:
 SW_NGHZ_Mus_NGHZ_Loop09:
 	dc.b	nRst, $30, nRst
 	smpsPSGvoice        fTone_0A
-	dc.b	nMaxPSG, $06, nE6, nMaxPSG, nE6, nMaxPSG, $18, nRst, $12, nF5, $06, nF5
+	dc.b	nA5, $06, nE6, nA5, nE6, nA5, $18, nRst, $12, nF5, $06, nF5
 	dc.b	nRst, $12
 	smpsLoop            $00, $02, SW_NGHZ_Mus_NGHZ_Loop09
-	dc.b	nRst, $30, nRst, nRst, nC5, $06, nD5, nMaxPSG, nF5, $1E, nRst, $30
-	dc.b	nRst, nRst, $06, nMaxPSG, nRst, nMaxPSG, nG5, nRst, nG5, nRst, nFs5, nRst
+	dc.b	nRst, $30, nRst, nRst, nC5, $06, nD5, nA5, nF5, $1E, nRst, $30
+	dc.b	nRst, nRst, $06, nA5, nRst, nA5, nG5, nRst, nG5, nRst, nFs5, nRst
 	dc.b	nFs5, nRst, nD5, $03, nRst, nD5, nRst, $09, nRst, $06, nRst, $30
-	dc.b	nRst, nRst, nC5, $06, nD5, nMaxPSG, nF5, $1E, nRst, $30, nRst, nRst
-	dc.b	$06, nMaxPSG, nRst, nG5, nMaxPSG, nRst, nG5, nRst, nMaxPSG, $0C, nG5, $06
-	dc.b	nMaxPSG, $12, nG5, $02, nF5, nE5, nD5, nC5, nB4
+	dc.b	nRst, nRst, nC5, $06, nD5, nA5, nF5, $1E, nRst, $30, nRst, nRst
+	dc.b	$06, nA5, nRst, nG5, nA5, nRst, nG5, nRst, nA5, $0C, nG5, $06
+	dc.b	nA5, $12, nG5, $02, nF5, nE5, nD5, nC5, nB4
 	smpsPSGvoice        fTone_01
 	smpsAlterVol        $FE
 	dc.b	nD5, $0C, nG5, $06, nBb4, $0C, nD5, nD5, $06, nRst, nF5, nRst

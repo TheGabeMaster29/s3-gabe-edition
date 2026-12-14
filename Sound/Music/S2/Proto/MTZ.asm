@@ -120,38 +120,38 @@ SW_MTZ_Mus_MTZ_Loop02:
 	dc.b	nC5, $30, smpsNoAttack, $0C
 	smpsLoop            $00, $04, SW_MTZ_Mus_MTZ_Loop02
 	smpsPan             panCenter, $00
-	dc.b	nD6, $06, nC6, nBb5, nMaxPSG
+	dc.b	nD6, $06, nC6, nBb5, nA5
 	smpsPan             panLeft, $00
-	dc.b	nD6, nC6, nBb5, nMaxPSG
+	dc.b	nD6, nC6, nBb5, nA5
 	smpsPan             panRight, $00
-	dc.b	nD6, nC6, nBb5, nMaxPSG
+	dc.b	nD6, nC6, nBb5, nA5
 	smpsPan             panCenter, $00
-	dc.b	nD6, nC6, nBb5, nMaxPSG
+	dc.b	nD6, nC6, nBb5, nA5
 	smpsPan             panLeft, $00
-	dc.b	nD6, nC6, nBb5, nMaxPSG
+	dc.b	nD6, nC6, nBb5, nA5
 	smpsPan             panCenter, $00
-	dc.b	nD6, nC6, nBb5, nMaxPSG
+	dc.b	nD6, nC6, nBb5, nA5
 	smpsPan             panRight, $00
-	dc.b	nD6, nC6, nBb5, nMaxPSG
+	dc.b	nD6, nC6, nBb5, nA5
 	smpsPan             panCenter, $00
-	dc.b	nD6, nC6, nBb5, nMaxPSG, nC5, $0C, $06, nRst, $30, nRst, $12, nBb4
+	dc.b	nD6, nC6, nBb5, nA5, nC5, $0C, $06, nRst, $30, nRst, $12, nBb4
 	dc.b	$0C, nC6, nC6, $06, nRst, $30, nRst, $1E
 	smpsPan             panCenter, $00
-	dc.b	nD6, $06, nC6, nBb5, nMaxPSG
+	dc.b	nD6, $06, nC6, nBb5, nA5
 	smpsPan             panLeft, $00
-	dc.b	nD6, nC6, nBb5, nMaxPSG
+	dc.b	nD6, nC6, nBb5, nA5
 	smpsPan             panRight, $00
-	dc.b	nD6, nC6, nBb5, nMaxPSG
+	dc.b	nD6, nC6, nBb5, nA5
 	smpsPan             panCenter, $00
-	dc.b	nD6, nC6, nBb5, nMaxPSG
+	dc.b	nD6, nC6, nBb5, nA5
 	smpsPan             panLeft, $00
-	dc.b	nD6, nC6, nBb5, nMaxPSG
+	dc.b	nD6, nC6, nBb5, nA5
 	smpsPan             panCenter, $00
-	dc.b	nD6, nC6, nBb5, nMaxPSG
+	dc.b	nD6, nC6, nBb5, nA5
 	smpsPan             panRight, $00
-	dc.b	nD6, nC6, nBb5, nMaxPSG
+	dc.b	nD6, nC6, nBb5, nA5
 	smpsPan             panCenter, $00
-	dc.b	nD6, nC6, nBb5, nMaxPSG, nC6, $0C, $06, nRst, $30, nRst, $1E, nD5
+	dc.b	nD6, nC6, nBb5, nA5, nC6, $0C, $06, nRst, $30, nRst, $1E, nD5
 	dc.b	$06, nFs5, nCs5, nF5, nC5, nE5, nB4, nEb5, nB4, nD5, nBb4, nD5
 	dc.b	nA4, nCs5, nAb4, nC5
 	smpsJump            SW_MTZ_Mus_MTZ_Loop02
