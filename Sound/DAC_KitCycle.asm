@@ -30,9 +30,9 @@
 ;		S2 kit already uses). Simon Wai clap, scratch, and toms.
 ;		No prototype bongo, so wood blocks stay retail S2.
 ;	HQ2	the S2 kit's retail drums from the matched HQ masters.
-;		"Go!" and Bass Hey stay on today's mixes. The mid-pitch
-;		snare stays the Sonic 1 prototype sample. S1P and S2P
-;		are not retargeted.
+;		Go and Bass Hey mixes are in the ROM pad. Mid-pitch snare
+;		is a second SnareHQ row at the S1P rate. S1P and S2P are
+;		not retargeted.
 
 	if (SMPS_S1DACSamples<>1)|(SMPS_S2DACSamples<>1)|(SMPS_S3DACSamples<>1)|(SMPS_SKDACSamples<>1)|(SMPS_S3DDACSamples<>1)
 		fatal "DAC kit cycle needs the S1, S2, S3, S&K, and S3D sample banks enabled in Settings.asm"
@@ -263,9 +263,8 @@ DACKit_ListS2P:
 ; ---------------------------------------------------------------
 ; HQ2 — matched HQ masters, retail S2 pitches
 ; ---------------------------------------------------------------
-; Same song drums as the S2 list. "Go!" and Bass Hey keep the mixes
-; already in the ROM. The mid-pitch snare keeps the S1 prototype
-; sample. Prototype clap, scratch, and toms are not in this list.
+; Same song drums as the S2 list. Go and Bass Hey use the HQ mixes
+; in the pad. Mid-pitch snare uses SnareHQ at the S1P pitch ratio.
 DACKit_ListHQ2:
 	kit	dKickS3,		dKick_HQ2
 	kit	dKick,			dKick_HQ2
@@ -284,7 +283,7 @@ DACKit_ListHQ2:
 	kit	dSnareS3,		dSnare_HQ2
 	kit	dSnare,			dSnare_HQ2
 	kit	dMuffledSnare,		dSnare_HQ2
-	kit	dMidpitchSnare,		dSnare_S1P
+	kit	dMidpitchSnare,		dMidpitchSnare_HQ2
 	kit	dQuickLooseSnare,	dSnare_HQ2
 	kit	dDanceSnare,		dSnare_HQ2
 	kit	dSnareGo,		dGoSnare_HQ2

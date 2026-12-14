@@ -177,6 +177,7 @@ dFloorTom_S2P =			dacS2PFloorTom.id
 ; HQ Sonic 2. Same pitches as the retail S2 rows, from the matched masters.
 dKick_HQ2 =			dacHQKick.id
 dSnare_HQ2 =			dacHQSnare.id
+dMidpitchSnare_HQ2 =		dacHQMidpitchSnare.id
 dTimpani_HQ2 =			dacHQTimpani.id
 dHiTimpani_HQ2 =		dacHQHiTimpani.id
 dMidTimpani_HQ2 =		dacHQMidTimpani.id

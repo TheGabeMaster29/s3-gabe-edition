@@ -188,8 +188,15 @@ dacS2PFloorTom:		dcSample TYPE_PCM, TomS2P, 9371		; $8E pitch $13
 ; the pitch step closest to the retail row.
 ; Stored Hz: kick 32498, snare 21609, clap 31840, scratch 34661,
 ; timpani 23901, tom 12082, bongo 18126.
+; Snare is TYPE_PCM so pitch rows can share SnareHQ. Base is the
+; highest snap (declared 25012, pitch $FE, ~25011 Hz). That is about
+; +87 cents vs retail dac at 23784 Hz on the retail take, or about
+; -427 cents vs the 32 kHz turbo timing this file was encoded for.
+; Mid-pitch is 17233 Hz (~17232 Hz), ratio 16433/23784 vs base, ~-5
+; cents from the retail S1P snare step.
 dacHQKick:		dcSample TYPE_PCM_TURBO, KickHQ, 32000
-dacHQSnare:		dcSample TYPE_PCM_TURBO, SnareHQ, 32000
+dacHQSnare:		dcSample TYPE_PCM, SnareHQ, 25012
+dacHQMidpitchSnare:	dcSample TYPE_PCM, SnareHQ, 17233
 dacHQTimpani:		dcSample TYPE_PCM, TimpaniHQ, 19005	; retail 7328
 dacHQHiTimpani:		dcSample TYPE_PCM, TimpaniHQ, 24913	; retail 9635
 dacHQMidTimpani:	dcSample TYPE_PCM, TimpaniHQ, 22550	; retail 8720
