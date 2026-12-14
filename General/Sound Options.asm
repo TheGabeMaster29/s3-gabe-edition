@@ -602,10 +602,12 @@ SoundOptions_CycleVersion:
 		; (the ones older than S3K), so convert to a display slot, step it,
 		; and convert back. d4 = 0 leaves the order as stored.
 		moveq	#0,d4
+		moveq	#0,d0
+		move.b	d2,d0			; d2's upper bits are stale, index with the byte only
 		lea	(SoundOptions_DefaultSlot).l,a0
-		cmpi.b	#SoundOptions_DefaultSlot_End-SoundOptions_DefaultSlot,d2
+		cmpi.w	#SoundOptions_DefaultSlot_End-SoundOptions_DefaultSlot,d0
 		bhs.s	.slotok
-		move.b	(a0,d2.w),d4
+		move.b	(a0,d0.w),d4
 .slotok:
 		moveq	#0,d0
 		move.b	(a1),d0
