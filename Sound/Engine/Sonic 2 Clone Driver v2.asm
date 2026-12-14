@@ -1373,14 +1373,6 @@ Sound_PlayBGM:
 	move.w	(sp)+,d0
     if Sonic3_Complete
 	bsr.w	SongVersion_Retarget
-	; The S1/S2 drowning theme plays its arpeggio on smpsNoAttack notes
-	; that SMPS 68k keys on, so it plays with No Attack off. Only the
-	; per-song copy is cleared, the menu setting is untouched and the
-	; next song start samples it again.
-	cmpa.l	#AudioPtr(S2_Drown_Drowning_Header),a4
-	bne.s	.drownKeepNoAttack
-	clr.b	SMPS_RAM.v_smps_no_attack_run(a6)
-.drownKeepNoAttack:
     endif
 	move.b	5(a4),SMPS_RAM.variables.v_s3_fm_rest(a6)
 	andi.b	#1,SMPS_RAM.variables.v_s3_fm_rest(a6)

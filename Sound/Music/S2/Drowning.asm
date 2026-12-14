@@ -39,16 +39,27 @@ S2_Drown_Drowning_Loop03:
 	smpsStop
 
 ; FM3 Data
+; Restructured like the S3K Drown theme: the first note of the arpeggio is
+; keyed on, so smpsNoAttack never starts a note on a silent channel (SMPS Z80).
 S2_Drown_Drowning_FM3:
 	smpsSetvoice        $02
+	smpsAlterVol        $FE
+	smpsCall            S2_Drown_Drowning_Call02
 
 S2_Drown_Drowning_Loop02:
 	smpsAlterVol        $FE
-	dc.b	smpsNoAttack, nC6, $02, smpsNoAttack, nCs6, smpsNoAttack, nC6, smpsNoAttack, nCs6, smpsNoAttack, nC6, smpsNoAttack
-	dc.b	nCs6, smpsNoAttack, nC6, smpsNoAttack, nCs6
-	smpsLoop            $00, $1E, S2_Drown_Drowning_Loop02
+	smpsCall            S2_Drown_Drowning_Call03
+	smpsLoop            $00, $1D, S2_Drown_Drowning_Loop02
 	dc.b	nC6, $06
 	smpsStop
+
+S2_Drown_Drowning_Call03:
+	dc.b	smpsNoAttack
+
+S2_Drown_Drowning_Call02:
+	dc.b	nC6, $02, smpsNoAttack, nCs6
+	smpsLoop            $01, $04, S2_Drown_Drowning_Call03
+	smpsReturn
 
 ; FM4 Data
 S2_Drown_Drowning_FM4:
