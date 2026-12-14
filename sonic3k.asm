@@ -184181,6 +184181,25 @@ loc_881F6:
 
 ; =============== S U B R O U T I N E =======================================
 
+; MegaChopper ring drain only. Normal pickups always use retail PlaySFX_Ring.
+Play_MegaChopperDrainSFX:
+		cmpi.b	#1,(Reversed_ring_sfx).w
+		bne.s	.retail
+		lea	(Clone_Driver_RAM+SMPS_RAM.bitfield1).w,a1
+		bchg	#0,(a1)				; v_ring_speaker in driver bitfield1
+		bne.s	.reversed_left
+		moveq	#signextendB(sfx_RingReversedRight),d0
+		bra.s	.play
+.reversed_left:
+		moveq	#signextendB(sfx_RingReversedLeft),d0
+		bra.s	.play
+.retail:
+		moveq	#signextendB(sfx_RingRight),d0
+.play:
+		jmp	(Play_SFX).l
+
+; =============== S U B R O U T I N E =======================================
+
 
 sub_881FE:
 		subq.w	#1,$2E(a0)
@@ -184202,8 +184221,7 @@ loc_88230:
 
 loc_88236:
 		move.w	d0,(Ring_count).w
-		moveq	#signextendB(sfx_RingRight),d0
-		jsr	(Play_SFX).l
+		jsr	(Play_MegaChopperDrainSFX).l
 
 loc_88242:
 		moveq	#0,d0

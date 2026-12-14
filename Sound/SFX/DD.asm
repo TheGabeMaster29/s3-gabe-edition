@@ -10,4 +10,4 @@ Sound_DD_Header:
 Sound_DD_FM5:
 	smpsSetvoice        $00
 	smpsPan             panLeft, $00
-	smpsJump            Sound_ReversedRing_Notes
+	smpsJump            Sound_ReversedRing_Jump00

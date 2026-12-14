@@ -1120,6 +1120,7 @@ Competition_settings =		*			; both items and game type
 Competition_items		ds.b 1			; 0 = Enabled, FF = Disabled.
 Competition_type		ds.b 1			; 0 = grand prix, 3 = match race, -1 = time attack
 _tempFF8C		ds.b 1				; this is used in Sonic 3 Alone, but unused in Sonic & Knuckles and Sonic 3 Complete
+Reversed_ring_sfx :=		_tempFF8C		; 0 retail ring, 1 FM reversed; SRAM copy on backout
 UVB_Setting			ds.b 1			; UVB option (UVB_Opt_*). Soft-reset + SRAM (no menu row)
 Total_bonus_countup		ds.w 1			; the total points to be added due to various bonuses this frame in the end of level results screen
 Current_music			ds.w 1
@@ -1145,7 +1146,7 @@ Emerald_counts =		*			; both Chaos and Super emeralds
 Chaos_emerald_count		ds.b 1
 Super_emerald_count		ds.b 1
 Collected_emeralds_array	ds.b 7			; 1 byte per emerald, 0 = not collected, 1 = Chaos Emerald collected, 2 = grey Super Emerald, 3 = Super Emerald collected
-Reversed_ring_sfx		ds.b 1			; 0 retail ring, 1 FM reversed ring. Default off; SRAM copy
+			ds.b 1				; unused
 
 Emeralds_converted_flag		ds.b 1			; set if at least one emerald has been converted to a Super Emerald
 SK_special_stage_flag		ds.b 1			; set if a Sonic & Knuckles special stage is being run

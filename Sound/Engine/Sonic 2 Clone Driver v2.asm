@@ -1633,16 +1633,6 @@ PWMInitBytes:
 
     if SMPS_RingSFXBehaviour
 PlaySFX_Ring:
-	tst.b	(Reversed_ring_sfx).w
-	beq.s	.retail_ring
-	bchg	#v_ring_speaker,SMPS_RAM.bitfield1(a6)
-	bne.s	.reversed_left
-	move.w	#SndID_RingReversed,d7
-	bra.s	Sound_PlaySFX.play_sfx
-.reversed_left:
-	move.w	#SndID_RingReversedLeft,d7
-	bra.s	Sound_PlaySFX.play_sfx
-.retail_ring:
 	bchg	#v_ring_speaker,SMPS_RAM.bitfield1(a6)	; Is the ring sound playing on right speaker?
 	bne.s	.gotringspeaker				; Branch if not
 	move.w	#SndID_RingLeft,d7			; Play ring sound in left speaker
@@ -1717,6 +1707,10 @@ Sound_PlaySFX:
 .play_sfx:
 
     if SMPS_EnableContSFX
+	cmpi.w	#SndID_RingReversed,d7		; Reversed ring ($E9/$EA) is normal one-shot
+	beq.w	.sfx_notcont
+	cmpi.w	#SndID_RingReversedLeft,d7
+	beq.w	.sfx_notcont
 	cmpi.w	#SMPS_First_ContSFX,d7		; Is this a continuous SFX?
 	bhs.s	.cont_check			; If so, branch
 	bra.w	.sfx_notcont
