@@ -247,6 +247,9 @@ f_pal				= 5
 SMPS_RAM ENDSTRUCT
 
     if MOMPASS=1
+	if SMPS_RAM.len>$3E0
+		fatal "Driver RAM now overlaps S12_Kit_Table"
+	endif
 	message "Sonic 2 Clone Driver v2 RAM size is $\{SMPS_RAM.len} bytes!"
     endif
 

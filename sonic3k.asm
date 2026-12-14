@@ -14723,6 +14723,18 @@ DriverOptions_Load:
 		move.w	sr,-(sp)
 		ori.w	#$0700,sr
 		move.b	#1,(SRAM_access_flag).l
+	if Sonic3_Complete
+		lea	(S12_Kit_Table).w,a1
+		moveq	#S12_TrackCount-1,d1
+.s12def:
+		move.b	#DACKit_S12,(a1)+
+		dbf	d1,.s12def
+		lea	(S12_Ver_Table).w,a1
+		moveq	#S12_VerCount-1,d1
+.s12vdef:
+		clr.b	(a1)+
+		dbf	d1,.s12vdef
+	endif
 		lea	(SRAM_driver_magic).l,a0
 		movep.w	0(a0),d0
 		cmpi.w	#$534B,d0			; 'SK' — per-level kits layout
@@ -14862,9 +14874,9 @@ DriverOptions_Load:
 		bra.s	.slotkits
 ; Indexed by d1 as it counts down. d1=11 is the $34 track, d1=0 is Special Stage.
 .s3dmax:
-		dc.b	1, 1, 2, 1, 1, 1, 2, 2, 1, 3, 4, S3D_TrackCount-1
+		dc.b	4, 1, 5, 3, 1, 3, 3, 2, 4, 5, 6, S3D_TrackCount-1
 .jvermax:
-		dc.b	1, 0, 0, 0, 0, 0
+		dc.b	3, 2, 0, 1, 1, 0
 		even
 .slotkits:
 		lea	(SRAM_slot_kits).l,a0
@@ -14885,6 +14897,35 @@ DriverOptions_Load:
 		move.b	d0,(a1)+
 		addq.w	#2,a0
 		dbf	d1,.slotkit
+		lea	(SRAM_s12_ver).l,a0
+		lea	(S12_Ver_Table).w,a1
+		lea	(SoundOptions_S12VerMax).l,a2
+		moveq	#0,d1
+.s12ver:
+		move.b	(a0),d0
+		cmp.b	(a2,d1.w),d0
+		bls.s	.s12verok
+		moveq	#0,d0
+.s12verok:
+		move.b	d0,(a1)+
+		addq.w	#2,a0
+		addq.w	#1,d1
+		cmpi.w	#S12_VerCount,d1
+		blo.s	.s12ver
+		lea	(SRAM_s12_kits).l,a0
+		lea	(S12_Kit_Table).w,a1
+		moveq	#S12_TrackCount-1,d1
+.s12kit:
+		move.b	(a0),d0
+		beq.s	.s12next
+		subq.b	#1,d0
+		cmpi.b	#DACKit__Last,d0
+		bhi.s	.s12next
+		move.b	d0,(a1)
+.s12next:
+		addq.w	#1,a1
+		addq.w	#2,a0
+		dbf	d1,.s12kit
 	endif
 
 .close:
@@ -15013,9 +15054,9 @@ DriverOptions_Save:
 		blo.s	.jver
 		bra.s	.slotkits
 .s3dmax:
-		dc.b	1, 1, 2, 1, 1, 1, 2, 2, 1, 3, 4, S3D_TrackCount-1
+		dc.b	4, 1, 5, 3, 1, 3, 3, 2, 4, 5, 6, S3D_TrackCount-1
 .jvermax:
-		dc.b	1, 0, 0, 0, 0, 0
+		dc.b	3, 2, 0, 1, 1, 0
 		even
 .slotkits:
 		lea	(SRAM_slot_kits).l,a0
@@ -15034,6 +15075,31 @@ DriverOptions_Save:
 		move.b	d0,(a0)
 		addq.w	#2,a0
 		dbf	d1,.slotkit
+		lea	(SRAM_s12_kits).l,a0
+		lea	(S12_Kit_Table).w,a1
+		moveq	#S12_TrackCount-1,d1
+.s12save:
+		move.b	(a1)+,d0
+		cmpi.b	#DACKit__Last,d0
+		bls.s	.s12ok
+		move.b	#DACKit_S12,d0
+.s12ok:
+		addq.b	#1,d0
+		move.b	d0,(a0)
+		addq.w	#2,a0
+		dbf	d1,.s12save
+		lea	(SRAM_s12_ver).l,a0
+		lea	(S12_Ver_Table).w,a1
+		moveq	#S12_VerCount-1,d1
+.s12versave:
+		move.b	(a1)+,d0
+		cmpi.b	#2,d0
+		bls.s	.s12vsok
+		moveq	#0,d0
+.s12vsok:
+		move.b	d0,(a0)
+		addq.w	#2,a0
+		dbf	d1,.s12versave
 .s3ddone:
 	endif
 		move.b	#0,(SRAM_access_flag).l
