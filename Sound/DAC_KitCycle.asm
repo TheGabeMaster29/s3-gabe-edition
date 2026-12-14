@@ -239,8 +239,12 @@ DACKit_ListS2P:
 	kit	dQuickHit,		dClap_S2P
 
 	kit	dHighTom,		dHiTom_S2P
+	kit	dHiTom,			dHiTom_S2P			; Hi-tom (S1/S2 id)
+	kit	dMidTom,		dMidTom_S2P			; Mid-tom (S1/S2 id)
 	kit	dMidTomS3,		dMidTom_S2P
+	kit	dLowTom,		dLowTom_S2P			; Low-tom (S1/S2 id)
 	kit	dLowTomS3,		dLowTom_S2P
+	kit	dFloorTom,		dFloorTom_S2P			; Floor tom (S1/S2 id)
 	kit	dFloorTomS3,		dFloorTom_S2P
 	kit	dElectricHighTom,	dHiTom_S2P
 	kit	dElectricMidTom,	dMidTom_S2P
@@ -300,8 +304,12 @@ DACKit_ListHQ2:
 	kit	dVLowTimpani,		dVLowTimpani_HQ2
 
 	kit	dHighTom,		dHiTom_HQ2
+	kit	dHiTom,			dHiTom_HQ2			; Hi-tom (S1/S2 id)
+	kit	dMidTom,		dMidTom_HQ2			; Mid-tom (S1/S2 id)
 	kit	dMidTomS3,		dMidTom_HQ2
+	kit	dLowTom,		dLowTom_HQ2			; Low-tom (S1/S2 id)
 	kit	dLowTomS3,		dLowTom_HQ2
+	kit	dFloorTom,		dFloorTom_HQ2			; Floor tom (S1/S2 id)
 	kit	dFloorTomS3,		dFloorTom_HQ2
 	kit	dElectricHighTom,	dHiTom_HQ2
 	kit	dElectricMidTom,	dMidTom_HQ2
