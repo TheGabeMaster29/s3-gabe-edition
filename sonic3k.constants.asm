@@ -292,7 +292,7 @@ SRAM_driver_uvb		ds.w 2			; low byte is UVB option (Origins/1103/Retail/Default)
 SRAM_driver_dacint	ds.w 2			; low byte is Z80 DAC interrupts (0 off, 1 on)
 		ds.w 2
 SRAM_driver_titlecard	ds.w 2			; $2003F9: 0 unset, 1 off, 2 on
-		ds.w 2				; $2003FD and $2003FF, still unused
+SRAM_driver_reversedring	ds.w 2			; $2003FD: low byte is reversed ring SFX (0 off, 1 on)
 ; Per-level kits: one odd byte each, after the retail FeRAM end ($2003FF).
 ; Retail competition / S3 / S&K blocks untouched.
 SongKit_Count = 30			; 29 picker rows + Yellow Desert ($3F), not a row
@@ -374,6 +374,9 @@ SRAM_end	=		*
 	endif
 	if SRAM_driver_dacint<>$2003F1
 		fatal "SRAM_driver_dacint must stay at $2003F1"
+	endif
+	if SRAM_driver_reversedring<>$2003FD
+		fatal "SRAM_driver_reversedring must stay at $2003FD"
 	endif
 	if SRAM_driver_kits<=$2003FF
 		fatal "song kits must start after the retail FeRAM end"
@@ -1142,7 +1145,7 @@ Emerald_counts =		*			; both Chaos and Super emeralds
 Chaos_emerald_count		ds.b 1
 Super_emerald_count		ds.b 1
 Collected_emeralds_array	ds.b 7			; 1 byte per emerald, 0 = not collected, 1 = Chaos Emerald collected, 2 = grey Super Emerald, 3 = Super Emerald collected
-			ds.b 1				; unused
+Reversed_ring_sfx		ds.b 1			; 0 retail ring, 1 FM reversed ring. Default off; SRAM copy
 
 Emeralds_converted_flag		ds.b 1			; set if at least one emerald has been converted to a Super Emerald
 SK_special_stage_flag		ds.b 1			; set if a Sonic & Knuckles special stage is being run

@@ -1633,6 +1633,16 @@ PWMInitBytes:
 
     if SMPS_RingSFXBehaviour
 PlaySFX_Ring:
+	tst.b	(Reversed_ring_sfx).w
+	beq.s	.retail_ring
+	bchg	#v_ring_speaker,SMPS_RAM.bitfield1(a6)
+	bne.s	.reversed_left
+	move.w	#SndID_RingReversed,d7
+	bra.s	Sound_PlaySFX.play_sfx
+.reversed_left:
+	move.w	#SndID_RingReversedLeft,d7
+	bra.s	Sound_PlaySFX.play_sfx
+.retail_ring:
 	bchg	#v_ring_speaker,SMPS_RAM.bitfield1(a6)	; Is the ring sound playing on right speaker?
 	bne.s	.gotringspeaker				; Branch if not
 	move.w	#SndID_RingLeft,d7			; Play ring sound in left speaker

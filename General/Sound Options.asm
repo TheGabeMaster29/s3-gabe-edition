@@ -4,7 +4,7 @@
 ;
 ; Rows: Music Event: <name>, Version, Drum Kit (per shared picker index),
 ;       Enable FM6, Z80 No Attack, Delay First Frame, Z80 DAC Interrupts,
-;       Comp Title Card, Sound Test, Back.
+;       Comp Title Card, Reversed Ring SFX, Sound Test, Back.
 ; Campaign + 2P share one picker. Kits: Song_Kit_Table ↔ FeRAM.
 ; ---------------------------------------------------------------------------
 
@@ -17,14 +17,16 @@ SoundOpt_Delay = 5
     if SMPS_Z80DACInterrupts
 SoundOpt_DACInt = 6
 SoundOpt_TitleCard = 7
+SoundOpt_ReversedRing = 8
+SoundOpt_SoundTest = 9
+SoundOpt_Back = 10
+SoundOpt_Rows = 11
+    else
+SoundOpt_TitleCard = 6
+SoundOpt_ReversedRing = 7
 SoundOpt_SoundTest = 8
 SoundOpt_Back = 9
 SoundOpt_Rows = 10
-    else
-SoundOpt_TitleCard = 6
-SoundOpt_SoundTest = 7
-SoundOpt_Back = 8
-SoundOpt_Rows = 9
     endif
 
 ; Each row is centered on the 40-column plane: start = (40 - width) / 2.
@@ -43,6 +45,9 @@ SoundOpt_PlaneWidth = 40
 	endif
 	if strlen("COMP TITLE CARD:")+1+3>SoundOpt_PlaneWidth
 		fatal "Comp Title Card does not fit the plane"
+	endif
+	if strlen("REVERSED RING SFX:")+1+3>SoundOpt_PlaneWidth
+		fatal "Reversed Ring SFX row does not fit the plane"
 	endif
 	if strlen("MUSIC TRACK: ")+strlen("LAVA REEF 2 * HPZ")>SoundOpt_PlaneWidth
 		fatal "Music Track row does not fit the plane"
@@ -469,6 +474,9 @@ SoundOptions_Adjust:
     endif
 		lea	(Comp_TitleCard).w,a1
 		cmpi.b	#SoundOpt_TitleCard,d0
+		beq.s	SoundOptions_Flip
+		lea	(Reversed_ring_sfx).w,a1
+		cmpi.b	#SoundOpt_ReversedRing,d0
 		beq.s	SoundOptions_Flip
 
 SoundOptions_AdjustDone:
@@ -1350,6 +1358,17 @@ SoundOptions_StampValues:
 		moveq	#3,d1
 		bsr.w	SoundOptions_PlaceRow
 		bsr.w	SoundOptions_Copy3
+		; Reversed Ring SFX (FM)
+		moveq	#0,d0
+		move.b	(Reversed_ring_sfx).w,d0
+		andi.b	#1,d0
+		bsr.w	SoundOptions_NameOff
+		lea	(OnOff_Names).l,a0
+		lea	(a0,d0.w),a0
+		moveq	#SoundOpt_ReversedRing,d0
+		moveq	#3,d1
+		bsr.w	SoundOptions_PlaceRow
+		bsr.w	SoundOptions_Copy3
 		; Sound Test *XX*
 		moveq	#SoundOpt_SoundTest,d0
 		moveq	#4,d1
@@ -1760,6 +1779,7 @@ SoundOptions_Text:
 		levselstr "Z80 DAC INTERRUPTS:"
     endif
 		levselstr "COMP TITLE CARD:"
+		levselstr "REVERSED RING SFX:"
 		levselstr "SOUND TEST"
 		levselstr "BACK"
 

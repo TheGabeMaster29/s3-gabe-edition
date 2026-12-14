@@ -459,6 +459,7 @@ SonicAndKnucklesStartup:
 		bsr.w	SoundDriverLoad
 		bsr.w	Init_Controllers
 		clr.b	(Comp_TitleCard).w		; default off. SRAM 0/unset keeps this; 1 is off, 2 is on
+		clr.b	(Reversed_ring_sfx).w		; default off. SRAM 0/unset keeps this
 		jsr	(SRAM_Load).l
 	if AudioMapper
 		jsr	(Init_AudioMapper).l
@@ -14790,8 +14791,15 @@ DriverOptions_Load:
 		movep.w	0(a0),d0
 		subq.b	#1,d0
 		cmpi.b	#1,d0
-		bhi.s	.kits
+		bhi.s	.reversedring
 		move.b	d0,(Comp_TitleCard).w
+
+.reversedring:
+		lea	(SRAM_driver_reversedring).l,a0
+		movep.w	0(a0),d0
+		cmpi.b	#1,d0
+		bhi.s	.kits
+		move.b	d0,(Reversed_ring_sfx).w
 
 .kits:
 		lea	(SRAM_driver_kits).l,a0
@@ -15021,6 +15029,10 @@ DriverOptions_Save:
 		move.b	(Comp_TitleCard).w,d0
 		addq.b	#1,d0				; RAM 0/1 becomes SRAM 1/2 at $2003F9
 		lea	(SRAM_driver_titlecard).l,a0
+		movep.w	d0,0(a0)
+		moveq	#0,d0
+		move.b	(Reversed_ring_sfx).w,d0
+		lea	(SRAM_driver_reversedring).l,a0
 		movep.w	d0,0(a0)
 		lea	(SRAM_driver_kits).l,a0
 		lea	(Song_Kit_Table).w,a1
