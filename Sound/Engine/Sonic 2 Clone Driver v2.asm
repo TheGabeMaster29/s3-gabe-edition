@@ -3782,6 +3782,16 @@ S3D_Apply:
 	movea.l	#AudioPtr(Snd_S3_Miniboss_Header),a4
 	bra.w	.yes
 .s3dboss:
+	cmpi.b	#5,d1
+	bne.s	.miniNotS2
+	movea.l	#AudioPtr(S2_Boss_Boss_Header),a4
+	bra.w	.yes
+.miniNotS2:
+	cmpi.b	#6,d1
+	bne.s	.miniNotSW
+	movea.l	#AudioPtr(SW_Boss_Mus_Boss_Music),a4
+	bra.w	.yes
+.miniNotSW:
 	subq.b	#2,d1
 	cmpi.b	#3,d1
 	bhs.w	.no
