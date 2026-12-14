@@ -90,13 +90,11 @@ DACKit_ListS3K:
 DACKit_ListS12:
 	kit	dKickS3,		dKick_S1			; Kick
 	kit	dKick,			dKick_S1			; Kick (S1/S2 id)
-	kit	dLooseKick,		dKick_S1			; Loose kick
 	kit	dModLooseKick,		dKick_S1			; Mod loose kick
 	kit	dHipHopHitKick,		dKick_S1			; Hip hop hit kick
 	kit	dHipHopHitPowerKick,	dKick_S1			; Hip hop power kick
 	kit	dDanceStyleKick,	dKick_S1			; Dance-style kick
 	kit	dHipHopHitKick2,	dKick_S1			; Hip hop hit kick 2
-	kit	dPowerKick2,		dKick_S1			; Power kick 2
 	kit	dPowerKickHit,		dKick_S1			; Power kick hit
 	kit	dLowPowerKickHit,	dKick_S1			; Low power kick hit
 	kit	dLowerPowerKickHit,	dKick_S1			; Lower power kick hit
@@ -107,7 +105,6 @@ DACKit_ListS12:
 	kit	dMuffledSnare,		dSnare_S1			; Muffled snare
 	kit	dMidpitchSnare,		dSnare_S1P			; Mid-pitch snare (S1 prototype snare, 16433 Hz)
 	kit	dQuickLooseSnare,	dSnare_S1			; Quick loose snare
-	kit	dDanceSnare,		dSnare_S1			; Dance snare
 	kit	dSnareGo,		dGoSnare_S2			; Snare + "Go!" (Launch Base)
 	kit	dBassHeySnare,		dBassHeySnare_S2		; Bass Hey + S2 snare
 	kit	dQuickHit,		dClap_S2			; Quick hit
@@ -132,7 +129,6 @@ DACKit_ListS12:
 	kit	dPowerTom,		dMidTom_S2			; Power tom
 
 	kit	dClapS3,		dClap_S2			; Clap
-	kit	dLowerEchoedClapHit,	dClap_S2			; Lower echoed clap hit
 	kit	dEchoedClapHit_S3,	dClap_S2			; Echoed clap hit (S3)
 	kit	dLowerEchoedClapHit_S3,	dClap_S2			; Lower echoed clap hit (S3)
 
@@ -155,13 +151,11 @@ DACKit_ListS12:
 DACKit_ListS1P:
 	kit	dKickS3,		dKick_S1P			; Kick
 	kit	dKick,			dKick_S1P			; Kick (S1/S2 id)
-	kit	dLooseKick,		dKick_S1P			; Loose kick
 	kit	dModLooseKick,		dKick_S1P			; Mod loose kick
 	kit	dHipHopHitKick,		dKick_S1P			; Hip hop hit kick
 	kit	dHipHopHitPowerKick,	dKick_S1P			; Hip hop power kick
 	kit	dDanceStyleKick,	dKick_S1P			; Dance-style kick
 	kit	dHipHopHitKick2,	dKick_S1P			; Hip hop hit kick 2
-	kit	dPowerKick2,		dKick_S1P			; Power kick 2
 	kit	dPowerKickHit,		dKick_S1P			; Power kick hit
 	kit	dLowPowerKickHit,	dKick_S1P			; Low power kick hit
 	kit	dLowerPowerKickHit,	dKick_S1P			; Lower power kick hit
@@ -171,7 +165,6 @@ DACKit_ListS1P:
 	kit	dSnare,			dSnare_S1P			; Snare (S1/S2 id)
 	kit	dMuffledSnare,		dSnare_S1P			; Muffled snare
 	kit	dQuickLooseSnare,	dSnare_S1P			; Quick loose snare
-	kit	dDanceSnare,		dSnare_S1P			; Dance snare
 	kit	dSnareGo,		dGoSnare_S1P			; Snare + "Go!" (Launch Base, proto snare)
 	kit	dBassHeySnare,		dBassHeySnare_S1P		; Bass Hey + prototype snare
 
@@ -197,7 +190,6 @@ DACKit_ListS1P:
 	kit	dElectricFloorTom,	dFloorTom_S2P			; Electric floor tom
 	kit	dPowerTom,		dMidTom_S2P			; Power tom
 	kit	dClapS3,		dClap_S2P			; Clap
-	kit	dLowerEchoedClapHit,	dClap_S2P			; Lower echoed clap hit
 	kit	dEchoedClapHit_S3,	dClap_S2P			; Echoed clap hit (S3)
 	kit	dLowerEchoedClapHit_S3,	dClap_S2P			; Lower echoed clap hit (S3)
 	kit	dScratchS3,		dScratch_S2P			; Scratch
@@ -216,13 +208,11 @@ DACKit_ListS1P:
 DACKit_ListS2P:
 	kit	dKickS3,		dKick_S2
 	kit	dKick,			dKick_S2
-	kit	dLooseKick,		dKick_S2
 	kit	dModLooseKick,		dKick_S2
 	kit	dHipHopHitKick,		dKick_S2
 	kit	dHipHopHitPowerKick,	dKick_S2
 	kit	dDanceStyleKick,	dKick_S2
 	kit	dHipHopHitKick2,	dKick_S2
-	kit	dPowerKick2,		dKick_S2
 	kit	dPowerKickHit,		dKick_S2
 	kit	dLowPowerKickHit,	dKick_S2
 	kit	dLowerPowerKickHit,	dKick_S2
@@ -233,7 +223,6 @@ DACKit_ListS2P:
 	kit	dMuffledSnare,		dSnare_S2
 	kit	dMidpitchSnare,		dSnare_S1P
 	kit	dQuickLooseSnare,	dSnare_S2
-	kit	dDanceSnare,		dSnare_S2
 	kit	dSnareGo,		dGoSnare_S2
 	kit	dBassHeySnare,		dBassHeySnare_S2
 	kit	dQuickHit,		dClap_S2P
@@ -253,7 +242,6 @@ DACKit_ListS2P:
 	kit	dPowerTom,		dMidTom_S2P
 
 	kit	dClapS3,		dClap_S2P
-	kit	dLowerEchoedClapHit,	dClap_S2P
 	kit	dEchoedClapHit_S3,	dClap_S2P
 	kit	dLowerEchoedClapHit_S3,	dClap_S2P
 
@@ -272,13 +260,11 @@ DACKit_ListS2P:
 DACKit_ListHQ2:
 	kit	dKickS3,		dKick_HQ2
 	kit	dKick,			dKick_HQ2
-	kit	dLooseKick,		dKick_HQ2
 	kit	dModLooseKick,		dKick_HQ2
 	kit	dHipHopHitKick,		dKick_HQ2
 	kit	dHipHopHitPowerKick,	dKick_HQ2
 	kit	dDanceStyleKick,	dKick_HQ2
 	kit	dHipHopHitKick2,	dKick_HQ2
-	kit	dPowerKick2,		dKick_HQ2
 	kit	dPowerKickHit,		dKick_HQ2
 	kit	dLowPowerKickHit,	dKick_HQ2
 	kit	dLowerPowerKickHit,	dKick_HQ2
@@ -289,7 +275,6 @@ DACKit_ListHQ2:
 	kit	dMuffledSnare,		dSnare_HQ2
 	kit	dMidpitchSnare,		dMidpitchSnare_HQ2
 	kit	dQuickLooseSnare,	dSnare_HQ2
-	kit	dDanceSnare,		dSnare_HQ2
 	kit	dSnareGo,		dGoSnare_HQ2
 	kit	dBassHeySnare,		dBassHeySnare_HQ2
 	kit	dQuickHit,		dClap_HQ2
@@ -318,7 +303,6 @@ DACKit_ListHQ2:
 	kit	dPowerTom,		dMidTom_HQ2
 
 	kit	dClapS3,		dClap_HQ2
-	kit	dLowerEchoedClapHit,	dClap_HQ2
 	kit	dEchoedClapHit_S3,	dClap_HQ2
 	kit	dLowerEchoedClapHit_S3,	dClap_HQ2
 
