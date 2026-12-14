@@ -595,18 +595,53 @@ SoundOptions_CycleVersion:
 		move.b	d0,(a1)
 		bra.w	SoundOptions_PlayIfC
 .multi:
+		; Stored 0 is Default. DEFAULT is shown after the first d4 Versions
+		; (the ones older than S3K), so convert to a display slot, step it,
+		; and convert back. d4 = 0 leaves the order as stored.
+		moveq	#0,d4
+		lea	(SoundOptions_DefaultSlot).l,a0
+		cmpi.b	#SoundOptions_DefaultSlot_End-SoundOptions_DefaultSlot,d2
+		bhs.s	.slotok
+		move.b	(a0,d2.w),d4
+.slotok:
+		moveq	#0,d0
+		move.b	(a1),d0
+		bne.s	.nonzero
+		move.b	d4,d0
+		bra.s	.step
+.nonzero:
+		cmp.b	d4,d0
+		bhi.s	.step
+		subq.b	#1,d0
+.step:
 		btst	#button_left,d1
 		beq.s	.up
-		subq.b	#1,(a1)
-		bpl.w	SoundOptions_PlayIfC
-		move.b	d3,(a1)
-		bra.w	SoundOptions_PlayIfC
+		subq.b	#1,d0
+		bpl.s	.store
+		move.b	d3,d0
+		bra.s	.store
 .up:
-		addq.b	#1,(a1)
-		cmp.b	(a1),d3
-		bhs.w	SoundOptions_PlayIfC	; keep while value <= max; past max wraps to 0
-		clr.b	(a1)
+		addq.b	#1,d0
+		cmp.b	d0,d3
+		bhs.s	.store
+		moveq	#0,d0
+.store:
+		cmp.b	d4,d0
+		blo.s	.below
+		bne.s	.above
+		moveq	#0,d0
+		bra.s	.write
+.below:
+		addq.b	#1,d0
+.above:
+.write:
+		move.b	d0,(a1)
 		bra.w	SoundOptions_PlayIfC
+
+SoundOptions_DefaultSlot:
+		dc.b	0, 0, 2, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 1, 3, 3, 1, 0, 2, 4, 2, 2
+SoundOptions_DefaultSlot_End:
+		even
 
 ; d2.b = -1 if this level has no alternate, 0 Flintstones, 1 Meta YDZ.
 ; a1 → that act's version byte when d2 is not -1.
