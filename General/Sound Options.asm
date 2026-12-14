@@ -977,6 +977,8 @@ SoundOptions_StampVersion:
 .mode14:
 		tst.b	d0
 		beq.w	.default
+		cmpi.b	#4,d0
+		beq.w	.s1name
 		cmpi.b	#2,d0
 		blo.w	.s3donly
 		beq.s	.s2name
@@ -1788,7 +1790,7 @@ SoundOptions_ExtraMode:
 		dc.b	14, 2, 6, 10, 6, 18, 14, 7
 SoundOptions_ExtraMax:
 		dc.b	3, 0, 0, 1, 2, 0, 5, 1, 1
-		dc.b	3, 5, 1, 2, 1, 4, 3, 6
+		dc.b	4, 5, 1, 2, 1, 4, 3, 6
 	if (SoundOptions_ExtraMax-SoundOptions_ExtraMode)<>PickerExtra
 		fatal "SoundOptions_ExtraMode size"
 	endif

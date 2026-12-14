@@ -3892,6 +3892,11 @@ S3D_Apply:
 	cmpi.b	#2,d1
 	blo.s	.s3dspecial
 	beq.s	.s2special
+	cmpi.b	#4,d1
+	bne.s	.swspecial
+	movea.l	#AudioPtr(S1_SpecStg_Mus89_Special_Stage_Header),a4
+	bra.w	.yes
+.swspecial:
 	movea.l	#AudioPtr(SW_SpecStg_Mus_SpecStg_Header),a4
 	bra.w	.yes
 .s2special:
