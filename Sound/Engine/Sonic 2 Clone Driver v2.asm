@@ -3840,6 +3840,9 @@ S3D_Apply:
 .ending:
 	driverPick	S3D_Ending,S12_EndingTable,3
 .oneup:
+    if SoundOptionsMenu_Enable
+	jsr	(JingleVer_LoadFromSRAM).l
+    endif
 	driverPick	Jingle_Ver_Table,S12_OneUpTable,3
 .actclear:
 	driverPick	Jingle_Ver_Table+1,S12_ClearTable,2
