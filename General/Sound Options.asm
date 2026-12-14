@@ -1838,6 +1838,9 @@ Slot_Name_Data:		levselstr "DATA SELECT"
 Slot_Name_Ending:	levselstr "ENDING"
 Slot_Name_Final:	levselstr "FINAL BOSS"
 Slot_Name_Mini:		levselstr "MINI BOSS"
+Bonus_Name_Slots:	levselstr "SLOTS"
+Bonus_Name_Gumball:	levselstr "GUMBALL"
+Bonus_Name_Glowing:	levselstr "GLOWING SPHERES"
 		even
 ; Block 1 alphabetical, then block 2 in that same order. Special Stage
 ; keeps Blue Sphere's place. Main Menu is not a row: it was the same song
@@ -1849,6 +1852,7 @@ SoundOptions_ExtraNames:
 		dc.l	Slot_Name_Sphere, Slot_Name_Boss, Slot_Name_Comp
 		dc.l	Slot_Name_Credits, Slot_Name_Data, Slot_Name_Ending
 		dc.l	Slot_Name_Final, Slot_Name_Mini
+		dc.l	Bonus_Name_Slots, Bonus_Name_Gumball, Bonus_Name_Glowing
 	if (*-SoundOptions_ExtraNames)/4<>PickerExtra
 		fatal "SoundOptions_ExtraNames size"
 	endif
@@ -1859,6 +1863,7 @@ SoundOptions_ExtraMusic:
 		dc.b	mus_SpecialStage, mus_EndBoss, mus_CompetitionMenu
 		dc.b	mus_CreditsK, mus_DataSelect, mus_Ending
 		dc.b	mus_FinalBoss, mus_MinibossK
+		dc.b	mus_Slots, mus_Gumball, mus_Pachinko
 	if (*-SoundOptions_ExtraMusic)<>PickerExtra
 		fatal "SoundOptions_ExtraMusic size"
 	endif
@@ -1871,6 +1876,7 @@ SoundOptions_ExtraPtr:
 		dc.l	S3D_Special, S3D_BossMain, S3D_Menu
 		dc.l	S3D_Credits, S3D_Menu, S3D_Ending
 		dc.l	S3D_Final, S3D_BossMini
+		dc.l	SoundOptions_NoVersion, SoundOptions_NoVersion, SoundOptions_NoVersion
 	if (*-SoundOptions_ExtraPtr)/4<>PickerExtra
 		fatal "SoundOptions_ExtraPtr size"
 	endif
@@ -1878,9 +1884,11 @@ SoundOptions_ExtraPtr:
 SoundOptions_ExtraMode:
 		dc.b	15, 20, $FF, 15, 16, 16, 19, 8, 8
 		dc.b	14, 2, 21, 10, 21, 18, 14, 7
+		dc.b	$FF, $FF, $FF
 SoundOptions_ExtraMax:
 		dc.b	3, 2, 0, 3, 1, 1, 5, 1, 1
 		dc.b	4, 5, 3, 2, 3, 3, 4, 6
+		dc.b	0, 0, 0
 	if (SoundOptions_ExtraMax-SoundOptions_ExtraMode)<>PickerExtra
 		fatal "SoundOptions_ExtraMode size"
 	endif
@@ -1895,6 +1903,7 @@ SoundOptions_ExtraKit:
 		dc.l	Slot_Kit_Table+3, Slot_Kit_Table+4, Slot_Kit_Table+5
 		dc.l	Slot_Kit_Table+6, Slot_Kit_Table+7, Slot_Kit_Table+8
 		dc.l	Slot_Kit_Table+9, Slot_Kit_Table+11
+		dc.l	Bonus_Kit_Table+0, Bonus_Kit_Table+1, Bonus_Kit_Table+2
 	if (*-SoundOptions_ExtraKit)/4<>PickerExtra
 		fatal "SoundOptions_ExtraKit size"
 	endif
@@ -2023,9 +2032,10 @@ SoundOptions_LevelZones:
 		dc.b	13,14,15,16,17
 		dc.b	18,19,20,21,22,23,24,25,26
 		dc.b	27,28,29,30,31,32,33,34
-		dc.b	35,36,37,38,39,40,41,42,43,44,45
-		dc.b	46,47,48,49,50,51,52,53,54,55,56
-		dc.b	57,57,58,58,59,59,60,60,61,61,62,62,63,63
+		dc.b	35,36,37
+		dc.b	38,39,40,41,42,43,44,45,46,47,48
+		dc.b	49,50,51,52,53,54,55,56,57,58,59
+		dc.b	60,60,61,61,62,62,63,63,64,64,65,65,66,66
 	if (*-SoundOptions_LevelZones)<>(GOLevel_Count+PickerExtra+S12_TrackCount+S3D_TrackCount)
 		fatal "SoundOptions_LevelZones size"
 	endif
@@ -2036,6 +2046,7 @@ SoundOptions_LevelActs:
 		dc.b	0,0,0,0,0
 		dc.b	0,0,0,0,0,0,0,0,0
 		dc.b	0,0,0,0,0,0,0,0
+		dc.b	0,0,0
 		dc.b	0,0,0,0,0,0,0,0,0,0,0
 		dc.b	0,0,0,0,0,0,0,0,0,0,0
 		dc.b	1,2,1,2,1,2,1,2,1,2,1,2,1,2
