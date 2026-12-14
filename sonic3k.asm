@@ -14876,7 +14876,7 @@ DriverOptions_Load:
 .s3dmax:
 		dc.b	4, 1, 5, 3, 1, 1, 4, 2, 3, 5, 6, S3D_TrackCount-1
 .jvermax:
-		dc.b	3, 0, 0, 2, 2, 0
+		dc.b	3, 3, 0, 2, 2, 0
 		even
 .slotkits:
 		lea	(SRAM_slot_kits).l,a0
@@ -15056,7 +15056,7 @@ DriverOptions_Save:
 .s3dmax:
 		dc.b	4, 1, 5, 3, 1, 1, 4, 2, 3, 5, 6, S3D_TrackCount-1
 .jvermax:
-		dc.b	3, 0, 0, 2, 2, 0
+		dc.b	3, 3, 0, 2, 2, 0
 		even
 .slotkits:
 		lea	(SRAM_slot_kits).l,a0

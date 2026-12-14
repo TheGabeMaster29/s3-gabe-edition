@@ -3711,7 +3711,7 @@ SongVersion_Retarget:
 ; Carry set if a4 was replaced. 0 in an option byte keeps the retail header.
 S3D_Apply:
 	cmpi.w	#$34,d0
-	beq.s	.track
+	beq.w	.track
 	cmpi.w	#mus_MinibossK,d0
 	beq.w	.mini
 	cmpi.w	#mus_EndBoss,d0
@@ -3742,6 +3742,8 @@ S3D_Apply:
 	beq.w	.drown
 	cmpi.w	#mus_GameOver,d0
 	beq.w	.gameover
+	cmpi.w	#mus_GotThroughAct,d0
+	beq.w	.actclear
 	bra.w	.no
 .track:
 	moveq	#0,d1
@@ -3877,6 +3879,20 @@ S3D_Apply:
 	bra.w	.yes
 .oneup3:
 	movea.l	#AudioPtr(Snd_S3_1UP_Header),a4
+	bra.w	.yes
+.actclear:
+	move.b	(Jingle_Ver_Table+1).w,d1
+	beq.w	.no
+	cmpi.b	#2,d1
+	blo.s	.clr1
+	beq.s	.clr2
+	movea.l	#AudioPtr(SW_Clr_Mus_ActClear_Header),a4
+	bra.w	.yes
+.clr1:
+	movea.l	#AudioPtr(S1_Clr_Mus8E_Sonic_Got_Through_Header),a4
+	bra.w	.yes
+.clr2:
+	movea.l	#AudioPtr(S2_Clr_End_of_level_Header),a4
 	bra.w	.yes
 .gameover:
 	move.b	(Jingle_Ver_Table+4).w,d1

@@ -311,6 +311,12 @@ S12_S1Continue:	include "Sound/Music/S1/Continue.asm"
 	even
 S12_S2Continue:	include "Sound/Music/S2/Continue.asm"
 	even
+S12_S1ActClear:	include "Sound/Music/S1/ActClear.asm"
+	even
+S12_S2ActClear:	include "Sound/Music/S2/ActClear.asm"
+	even
+S12W_ActClear:	include "Sound/Music/S2/Proto/ActClear.asm"
+	even
 ; Sonic 3 Alone songs that Complete does not already link. Miniboss and
 ; the S3 credits are already Music2E and Music26.
 S3_OneUpSong:	include "Sound/Music/1UP (Sonic 3).asm"
