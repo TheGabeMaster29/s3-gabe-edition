@@ -3,9 +3,9 @@
 ; master, not the short clip from the retail ROM. The retail bytes
 ; are a window inside that master. Inverted takes were flipped so
 ; that window matches the retail polarity.
-; Kick, snare, clap, and scratch are stored so 32 kHz playback is
-; the retail pitch. Timpani, tom, and bongo are stored at a pitched
-; rate and the table rows retune them.
+; Kick, clap, and scratch are stored so 32 kHz turbo is the retail
+; pitch. Snare uses TYPE_PCM rows on SnareHQ (turbo-encoded master).
+; Timpani, tom, and bongo use pitched TYPE_PCM rows on one file each.
 
 		incdac	KickHQ, "Sound/DAC/Sonic 2 HQ/Kick.pcm"
 		incdac	SnareHQ, "Sound/DAC/Sonic 2 HQ/Snare.pcm"
