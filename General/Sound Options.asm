@@ -66,7 +66,8 @@ GOTwop_Count = 5
 GOLevel_Count = GOCampaign_Count+GOTwop_Count	; 29
 ; 0–12 campaign, 13–17 2P, then one zone per jingle/slot row,
 ; then one zone per S3D act pair (Green Grove through Panic Puppet).
-GOZone_Last = 17+PickerExtra+S12_TrackCount+(S3D_TrackCount/2)
+S12_ZoneCount = S12_TrackCount-3	; EHZ, CNZ and MCZ share a zone with their 2P row
+GOZone_Last = 17+PickerExtra+S12_ZoneCount+(S3D_TrackCount/2)
 
 SoundOptions:
 		; Title_screen_option survives a soft reset. 1 PLAYER and
@@ -1771,15 +1772,15 @@ SoundOptions_LevSelAct:
 		dc.b	$11,$12,$11,$12,$11,$12,$11,0,0,$11,$12,0
 ; Zone ids follow the on-screen list.
 ; 0–12 campaign (SSZ=10, DEZ=11, DDZ=12), 13–17 = 2P one-act,
-; 18–34 = one zone per jingle/slot row, 35–56 = S1/S2 zone themes, 57–63 = S3D act pairs.
+; 18–34 = one zone per jingle/slot row, 35–53 = S1/S2 zone themes (EHZ/CNZ/MCZ 1P and 2P share a zone, acts 1/2), 54–60 = S3D act pairs.
 SoundOptions_LevelZones:
 		dc.b	0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,11,11,12
 		dc.b	13,14,15,16,17
 		dc.b	18,19,20,21,22,23,24,25,26
 		dc.b	27,28,29,30,31,32,33,34
-		dc.b	35,36,37,38,39,40,41,42,43,44,45
-		dc.b	46,47,48,49,50,51,52,53,54,55,56
-		dc.b	57,57,58,58,59,59,60,60,61,61,62,62,63,63
+		dc.b	35,36,37,38,39,40,41
+		dc.b	42,42,43,44,45,45,46,47,47,48,49,50,51,52,53
+		dc.b	54,54,55,55,56,56,57,57,58,58,59,59,60,60
 	if (*-SoundOptions_LevelZones)<>(GOLevel_Count+PickerExtra+S12_TrackCount+S3D_TrackCount)
 		fatal "SoundOptions_LevelZones size"
 	endif
@@ -1790,8 +1791,8 @@ SoundOptions_LevelActs:
 		dc.b	0,0,0,0,0
 		dc.b	0,0,0,0,0,0,0,0,0
 		dc.b	0,0,0,0,0,0,0,0
-		dc.b	0,0,0,0,0,0,0,0,0,0,0
-		dc.b	0,0,0,0,0,0,0,0,0,0,0
+		dc.b	0,0,0,0,0,0,0
+		dc.b	1,2,0,0,1,2,0,1,2,0,0,0,0,0,0
 		dc.b	1,2,1,2,1,2,1,2,1,2,1,2,1,2
 	if (*-SoundOptions_LevelActs)<>(GOLevel_Count+PickerExtra+S12_TrackCount+S3D_TrackCount)
 		fatal "SoundOptions_LevelActs size"
