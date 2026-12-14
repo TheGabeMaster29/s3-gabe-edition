@@ -14849,26 +14849,10 @@ DriverOptions_Load:
 		move.b	d0,(a1)+
 		addq.w	#2,a0
 		dbf	d1,.jkit
-		lea	(SRAM_jingle_ver).l,a0
-		lea	(Jingle_Ver_Table).w,a1
-		moveq	#0,d1
-.jver:
-		move.b	(a0),d0
-		cmp.b	.jvermax(pc,d1.w),d0
-		bls.s	.jverok
-		moveq	#0,d0
-.jverok:
-		move.b	d0,(a1)+
-		addq.w	#2,a0
-		addq.w	#1,d1
-		cmpi.w	#Jingle_Count,d1
-		blo.s	.jver
 		bra.s	.slotkits
 ; Indexed by d1 as it counts down. d1=11 is the $34 track, d1=0 is Special Stage.
 .s3dmax:
 		dc.b	4, 1, 5, 3, 1, 3, 3, 2, 4, 5, 6, S3D_TrackCount-1
-.jvermax:
-		dc.b	3, 2, 0, 1, 1, 0
 		even
 .slotkits:
 		lea	(SRAM_slot_kits).l,a0
@@ -14933,10 +14917,43 @@ DriverOptions_Load:
 	endif
 
 .close:
+	if Sonic3_Complete
+		bsr.w	JingleVer_LoadFromSRAM
+	endif
 		move.b	#0,(SRAM_access_flag).l
 		move.w	(sp)+,sr
 		rts
 ; End of function DriverOptions_Load
+
+
+; Copy SRAM_jingle_ver[] into Jingle_Ver_Table[] with per-row limits.
+; Called on every DriverOptions_Load exit and when a 1UP jingle starts.
+JingleVer_LoadFromSRAM:
+		movem.l	d0-d1/a0-a1,-(sp)
+		move.w	sr,-(sp)
+		ori.w	#$0700,sr
+		move.b	#1,(SRAM_access_flag).l
+		lea	(SRAM_jingle_ver).l,a0
+		lea	(Jingle_Ver_Table).w,a1
+		moveq	#0,d1
+.load:
+		move.b	(a0),d0
+		cmp.b	JingleVer_LoadMax(pc,d1.w),d0
+		bls.s	.ok
+		moveq	#0,d0
+.ok:
+		move.b	d0,(a1)+
+		addq.w	#2,a0
+		addq.w	#1,d1
+		cmpi.w	#Jingle_Count,d1
+		blo.s	.load
+		move.b	#0,(SRAM_access_flag).l
+		move.w	(sp)+,sr
+		movem.l	(sp)+,d0-d1/a0-a1
+		rts
+JingleVer_LoadMax:
+		dc.b	3, 2, 0, 1, 1, 0
+		even
 
 
 ; =============== S U B R O U T I N E =======================================
