@@ -3740,6 +3740,8 @@ S3D_Apply:
 	beq.w	.knuckles
 	cmpi.w	#mus_Drowning,d0
 	beq.w	.drown
+	cmpi.w	#mus_GameOver,d0
+	beq.w	.gameover
 	bra.w	.no
 .track:
 	moveq	#0,d1
@@ -3876,6 +3878,16 @@ S3D_Apply:
 .oneup3:
 	movea.l	#AudioPtr(Snd_S3_1UP_Header),a4
 	bra.w	.yes
+.gameover:
+	move.b	(Jingle_Ver_Table+4).w,d1
+	beq.w	.no
+	cmpi.b	#2,d1
+	beq.s	.go2
+	movea.l	#AudioPtr(S1_GO_Mus8F_Game_Over_Header),a4
+	bra.w	.yes
+.go2:
+	movea.l	#AudioPtr(S2_GO_GOver_Header),a4
+	bra.w	.yes
 .drown:
 	move.b	(Jingle_Ver_Table+3).w,d1
 	beq.w	.no
@@ -3918,8 +3930,17 @@ S3D_Apply:
 	movea.l	#AudioPtr(Snd_S3_Title_Header),a4
 	bra.w	.yes
 .continue:
-	tst.b	(S3_Continue).w
+	move.b	(S3_Continue).w,d1
 	beq.w	.no
+	cmpi.b	#2,d1
+	blo.s	.cont3
+	beq.s	.cont1
+	movea.l	#AudioPtr(S2_Cont_Continue_Header),a4
+	bra.w	.yes
+.cont1:
+	movea.l	#AudioPtr(S1_Cont_Mus90_Continue_Screen_Header),a4
+	bra.w	.yes
+.cont3:
 	movea.l	#AudioPtr(Snd_S3_Continue_Header),a4
 	bra.w	.yes
 .invinc:

@@ -14874,9 +14874,9 @@ DriverOptions_Load:
 		bra.s	.slotkits
 ; Indexed by d1 as it counts down. d1=11 is the $34 track, d1=0 is Special Stage.
 .s3dmax:
-		dc.b	4, 1, 5, 1, 1, 1, 4, 2, 3, 5, 6, S3D_TrackCount-1
+		dc.b	4, 1, 5, 3, 1, 1, 4, 2, 3, 5, 6, S3D_TrackCount-1
 .jvermax:
-		dc.b	3, 0, 0, 2, 0, 0
+		dc.b	3, 0, 0, 2, 2, 0
 		even
 .slotkits:
 		lea	(SRAM_slot_kits).l,a0
@@ -15054,9 +15054,9 @@ DriverOptions_Save:
 		blo.s	.jver
 		bra.s	.slotkits
 .s3dmax:
-		dc.b	4, 1, 5, 1, 1, 1, 4, 2, 3, 5, 6, S3D_TrackCount-1
+		dc.b	4, 1, 5, 3, 1, 1, 4, 2, 3, 5, 6, S3D_TrackCount-1
 .jvermax:
-		dc.b	3, 0, 0, 2, 0, 0
+		dc.b	3, 0, 0, 2, 2, 0
 		even
 .slotkits:
 		lea	(SRAM_slot_kits).l,a0

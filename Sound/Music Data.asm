@@ -303,6 +303,14 @@ S12_S2Invinc:	include "Sound/Music/S2/Invincible.asm"
 	even
 S12_S1SpecialStage:	include "Sound/Music/S1/SpecialStage.asm"
 	even
+S12_S1GameOver:	include "Sound/Music/S1/GameOver.asm"
+	even
+S12_S2GameOver:	include "Sound/Music/S2/GameOver.asm"
+	even
+S12_S1Continue:	include "Sound/Music/S1/Continue.asm"
+	even
+S12_S2Continue:	include "Sound/Music/S2/Continue.asm"
+	even
 ; Sonic 3 Alone songs that Complete does not already link. Miniboss and
 ; the S3 credits are already Music2E and Music26.
 S3_OneUpSong:	include "Sound/Music/1UP (Sonic 3).asm"

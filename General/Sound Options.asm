@@ -1776,7 +1776,7 @@ SoundOptions_ExtraMusic:
 ; Version byte, or the zero byte when the row stays Default.
 SoundOptions_ExtraPtr:
 		dc.l	Jingle_Ver_Table, SoundOptions_NoVersion, SoundOptions_NoVersion
-		dc.l	S3_Continue, Jingle_Ver_Table+3, SoundOptions_NoVersion
+		dc.l	S3_Continue, Jingle_Ver_Table+3, Jingle_Ver_Table+4
 		dc.l	S3_Invinc, S3_Knuckles, S3_Title
 		dc.l	S3D_Special, S3D_BossMain, S3D_Menu
 		dc.l	S3D_Credits, S3D_Menu, S3D_Ending
@@ -1786,10 +1786,10 @@ SoundOptions_ExtraPtr:
 	endif
 ; $FF = Default only. Otherwise the StampVersion mode.
 SoundOptions_ExtraMode:
-		dc.b	15, $FF, $FF, 8, 16, $FF, 19, 8, 8
+		dc.b	15, $FF, $FF, 15, 16, 16, 19, 8, 8
 		dc.b	14, 2, 6, 10, 6, 18, 14, 7
 SoundOptions_ExtraMax:
-		dc.b	3, 0, 0, 1, 2, 0, 5, 1, 1
+		dc.b	3, 0, 0, 3, 2, 2, 5, 1, 1
 		dc.b	4, 5, 1, 2, 1, 4, 3, 6
 	if (SoundOptions_ExtraMax-SoundOptions_ExtraMode)<>PickerExtra
 		fatal "SoundOptions_ExtraMode size"
