@@ -175,7 +175,7 @@ dacBassHeySnareS1P:	dcSample TYPE_PCM, BassHeySnareS1P, 16433
 dacS2PClap:		dcSample TYPE_PCM, ClapS2P, 8248		; $83 pitch $17
 dacS2PScratch:		dcSample TYPE_PCM, ScratchS2P, 19142	; $84 pitch $04
 dacS2PHiTom:		dcSample TYPE_PCM, TomS2P, 13508		; $86 pitch $0A
-dacS2PMidTom:		dcSample TYPE_PCM, TomS2P, 13508		; $8C pitch $0A
+			; Mid electric tom matches hi-tom (same take and pitch byte).
 dacS2PLowTom:		dcSample TYPE_PCM, TomS2P, 11292		; $8D pitch $0E
 dacS2PFloorTom:		dcSample TYPE_PCM, TomS2P, 9371		; $8E pitch $13
 	endif

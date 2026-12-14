@@ -168,7 +168,7 @@ dBassHeySnare_S1P =		dacBassHeySnareS1P.id
 dClap_S2P =			dacS2PClap.id
 dScratch_S2P =			dacS2PScratch.id
 dHiTom_S2P =			dacS2PHiTom.id
-dMidTom_S2P =			dacS2PMidTom.id
+dMidTom_S2P =			dacS2PHiTom.id
 dLowTom_S2P =			dacS2PLowTom.id
 dFloorTom_S2P =			dacS2PFloorTom.id
 	endif
