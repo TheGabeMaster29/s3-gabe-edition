@@ -14904,6 +14904,18 @@ DriverOptions_Load:
 		addq.w	#1,d1
 		cmpi.w	#S12_VerCount,d1
 		blo.s	.s12ver
+		lea	(SRAM_bonus_kits).l,a0
+		lea	(Bonus_Kit_Table).w,a1
+		moveq	#BonusBlock-1,d1
+.bonusload:
+		move.b	(a0),d0
+		cmpi.b	#DACKit__Last,d0
+		bls.s	.bonusloadok
+		moveq	#DACKit_S3K,d0
+.bonusloadok:
+		move.b	d0,(a1)+
+		addq.w	#2,a0
+		dbf	d1,.bonusload
 		lea	(SRAM_s12_kits).l,a0
 		lea	(S12_Kit_Table).w,a1
 		moveq	#S12_TrackCount-1,d1
@@ -15082,6 +15094,18 @@ DriverOptions_Save:
 		move.b	d0,(a0)
 		addq.w	#2,a0
 		dbf	d1,.s12versave
+		lea	(SRAM_bonus_kits).l,a0
+		lea	(Bonus_Kit_Table).w,a1
+		moveq	#BonusBlock-1,d1
+.bonussave:
+		move.b	(a1)+,d0
+		cmpi.b	#DACKit__Last,d0
+		bls.s	.bonussaveok
+		moveq	#DACKit_S3K,d0
+.bonussaveok:
+		move.b	d0,(a0)
+		addq.w	#2,a0
+		dbf	d1,.bonussave
 .s3ddone:
 	endif
 		move.b	#0,(SRAM_access_flag).l

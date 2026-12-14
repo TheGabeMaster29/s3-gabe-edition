@@ -323,7 +323,8 @@ Jingle_Count = 6		; kit/version tables: 1UP, Act Clear, Emerald, Drowning, Game 
 ; Kits for these rows live outside the $44 pad so Saved_data stays put.
 JingleBlock = 9
 SlotBlock = 8
-PickerExtra = JingleBlock+SlotBlock
+BonusBlock = 3			; Slots, Gumball, Glowing Spheres
+PickerExtra = JingleBlock+SlotBlock+BonusBlock
 SlotKit_Count = 12
 SlotKit_MainMenu = 10		; removed row; load and save store S3K
 SRAM_s3d_track		ds.w 1
@@ -350,6 +351,7 @@ SRAM_jingle_ver		ds.w Jingle_Count	; 1UP may be 1 (Sonic 3 Alone). The other fiv
 SRAM_slot_kits		ds.w SlotKit_Count	; appended; 0 = S3K. Old saves still line up.
 SRAM_s12_kits		ds.w S12_TrackCount	; appended; 0 = unset (S2 kit), else kit+1
 SRAM_s12_ver		ds.w S12_VerCount	; appended; 0 = retail song, else prototype Version
+SRAM_bonus_kits		ds.w BonusBlock	; appended; Slots, Gumball, Glowing Spheres kits (0 = S3K)
 	if SRAM_s3d_ending<>$20044F
 		fatal "Ending version must stay at $20044F"
 	endif
@@ -380,7 +382,7 @@ SRAM_end	=		*
 		fatal "SRAM_driver_kits must extend past the retail FeRAM window"
 	endif
 	if Sonic3_Complete
-	if SRAM_end<>($2004A9+((S12_TrackCount+S12_VerCount)*2))
+	if SRAM_end<>($2004A9+((S12_TrackCount+S12_VerCount+BonusBlock)*2))
 		fatal "SRAM_end must stay at $2004A9 plus the S1/S2 kit and Version bytes; the S3D kit hole is not compacted"
 	endif
 	endif
@@ -1060,7 +1062,8 @@ Slot_Kit_Table			ds.b SlotKit_Count
 ; refilled from SRAM every time Game Options opens.
 S12_Kit_Table			= Snd_driver_RAM+$3E0
 S12_Ver_Table			= S12_Kit_Table+S12_TrackCount
-	if S12_Ver_Table+S12_VerCount>SegaCD_Mode
+Bonus_Kit_Table			= S12_Ver_Table+S12_VerCount
+	if Bonus_Kit_Table+BonusBlock>SegaCD_Mode
 		fatal "S12 tables overlap SegaCD_Mode"
 	endif
 	endif
