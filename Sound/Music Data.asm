@@ -281,8 +281,6 @@ S12_S2FinalBoss:	include "Sound/Music/S2/FinalBoss.asm"
 S12_S2SpecialStage:	include "Sound/Music/S2/SpecialStage.asm"
 	even
 ; S1/S2/Simon Wai jingles, endings and bosses, offered as Versions.
-S12_S1_Drown:	include "Sound/Music/S1/Drowning.asm"
-	even
 S12_S1_1UP:	include "Sound/Music/S1/ExtraLife.asm"
 	even
 S12_S1_End:	include "Sound/Music/S1/Ending.asm"
@@ -290,8 +288,6 @@ S12_S1_End:	include "Sound/Music/S1/Ending.asm"
 S12_S2_Drown:	include "Sound/Music/S2/Drowning.asm"
 	even
 S12_S2_1UP:	include "Sound/Music/S2/ExtraLife.asm"
-	even
-S12_S2_End:	include "Sound/Music/S2/Ending.asm"
 	even
 S12_S2_Boss:	include "Sound/Music/S2/Boss.asm"
 	even
@@ -303,15 +299,11 @@ S12_S2Invinc:	include "Sound/Music/S2/Invincible.asm"
 	even
 S12_S1SpecialStage:	include "Sound/Music/S1/SpecialStage.asm"
 	even
-S12_S1GameOver:	include "Sound/Music/S1/GameOver.asm"
-	even
 S12_S2GameOver:	include "Sound/Music/S2/GameOver.asm"
 	even
 S12_S1Continue:	include "Sound/Music/S1/Continue.asm"
 	even
 S12_S2Continue:	include "Sound/Music/S2/Continue.asm"
-	even
-S12_S1ActClear:	include "Sound/Music/S1/ActClear.asm"
 	even
 S12_S2ActClear:	include "Sound/Music/S2/ActClear.asm"
 	even

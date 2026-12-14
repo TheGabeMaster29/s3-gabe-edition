@@ -894,8 +894,9 @@ SoundOptions_StampVersion:
 .miniboss:
 		tst.b	d0
 		beq.w	.default
-		cmpi.b	#1,d0
-		beq.s	.s3name
+		cmpi.b	#3,d0
+		beq.w	.s3name
+		blo.w	.boss
 		subq.b	#1,d0
 		bra.w	.boss
 .final:
@@ -921,94 +922,95 @@ SoundOptions_StampVersion:
 		tst.b	d0
 		beq.w	.default
 		cmpi.b	#1,d0
+		beq.w	.swname
+		cmpi.b	#2,d0
+		beq.w	.s2name
+		cmpi.b	#3,d0
 		bne.s	.boss2
 		lea	(SoundOptions_Boss1Name).l,a0
 		moveq	#10-1,d1
 		bra.w	.copy
 .boss2:
-		cmpi.b	#2,d0
+		cmpi.b	#4,d0
 		bne.s	.unused
 		lea	(SoundOptions_Boss2Name).l,a0
 		moveq	#10-1,d1
 		bra.w	.copy
 .unused:
-		cmpi.b	#4,d0
-		beq.w	.s2name
-		cmpi.b	#5,d0
-		beq.w	.swname
 		lea	(SoundOptions_UnusedName).l,a0
 		moveq	#6-1,d1
-.mode15:
-		tst.b	d0
-		beq.w	.default
-		cmpi.b	#1,d0
-		beq.w	.s3name
-		cmpi.b	#2,d0
-		beq.w	.s1name
-		bra.w	.s2name
-.mode16:
-		tst.b	d0
-		beq.w	.default
-		cmpi.b	#1,d0
-		beq.w	.s1name
-		bra.w	.s2name
-.mode21:
-		tst.b	d0
-		beq.w	.default
-		cmpi.b	#1,d0
-		beq.w	.s3donly
-		cmpi.b	#2,d0
-		beq.w	.s2name
-		bra.w	.swname
-.mode20:
-		tst.b	d0
-		beq.w	.default
-		cmpi.b	#1,d0
-		beq.w	.s1name
-		cmpi.b	#2,d0
-		beq.w	.s2name
-		bra.w	.swname
-.mode19:
-		tst.b	d0
-		beq.w	.default
-		cmpi.b	#1,d0
-		beq.w	.s3name
-		cmpi.b	#2,d0
-		beq.w	.s3donly
-		cmpi.b	#3,d0
-		beq.w	.swname
-		cmpi.b	#4,d0
-		beq.w	.s1name
-		bra.w	.s2name
-.mode18:
-		tst.b	d0
-		beq.w	.default
-		cmpi.b	#1,d0
-		beq.w	.s3name
-		cmpi.b	#2,d0
-		beq.w	.s3donly
-		cmpi.b	#3,d0
-		beq.w	.s1name
-		bra.w	.s2name
-.s1name:
-		lea	(SoundOptions_S1Name).l,a0
-		moveq	#2-1,d1
 		bra.w	.copy
 .mode14:
 		tst.b	d0
 		beq.w	.default
-		cmpi.b	#4,d0
+		cmpi.b	#1,d0
 		beq.w	.s1name
 		cmpi.b	#2,d0
-		blo.w	.s3donly
-		beq.s	.s2name
-.swname:
-		lea	(SoundOptions_SWName).l,a0
-		moveq	#9-1,d1
+		beq.w	.swname
+		cmpi.b	#3,d0
+		beq.w	.s2name
+		bra.w	.s3donly
+.mode15:
+		tst.b	d0
+		beq.w	.default
+		cmpi.b	#1,d0
+		beq.w	.s1name
+		cmpi.b	#2,d0
+		beq.w	.s2name
+		bra.w	.s3name
+.mode16:
+		tst.b	d0
+		beq.w	.default
+		bra.w	.s12name
+.mode18:
+		tst.b	d0
+		beq.w	.default
+		cmpi.b	#1,d0
+		beq.w	.s1name
+		cmpi.b	#2,d0
+		beq.w	.s3name
+		bra.w	.s3donly
+.mode19:
+		tst.b	d0
+		beq.w	.default
+		cmpi.b	#1,d0
+		beq.w	.s1name
+		cmpi.b	#2,d0
+		beq.w	.swname
+		cmpi.b	#3,d0
+		beq.w	.s2name
+		cmpi.b	#4,d0
+		beq.w	.s3name
+		bra.w	.s3donly
+.mode20:
+		tst.b	d0
+		beq.w	.default
+		cmpi.b	#1,d0
+		beq.w	.s12name
+		bra.w	.swname
+.mode21:
+		tst.b	d0
+		beq.w	.default
+		cmpi.b	#1,d0
+		beq.w	.swname
+		cmpi.b	#2,d0
+		beq.w	.s2name
+		bra.w	.s3donly
+.s1name:
+		lea	(SoundOptions_S1Name).l,a0
+		moveq	#2-1,d1
 		bra.w	.copy
 .s2name:
 		lea	(SoundOptions_S2Name).l,a0
 		moveq	#2-1,d1
+		bra.w	.copy
+.s12name:
+		lea	(SoundOptions_S12Name).l,a0
+		moveq	#7-1,d1
+		bra.w	.copy
+.swname:
+		lea	(SoundOptions_SWName).l,a0
+		moveq	#12-1,d1
 		bra.w	.copy
 .proto:
 		tst.b	d0
@@ -1730,7 +1732,9 @@ SoundOptions_S1Name:
 SoundOptions_S2Name:
 		dc.b	"S2"
 SoundOptions_SWName:
-		dc.b	"SIMON WAI"
+		dc.b	"S2 SIMON WAI"
+SoundOptions_S12Name:
+		dc.b	"S1 * S2"
 DrumKit_Names:
 		dc.b "S3K"
 		dc.b "S2 "
@@ -1809,8 +1813,8 @@ SoundOptions_ExtraMode:
 		dc.b	15, 20, $FF, 15, 16, 16, 19, 8, 8
 		dc.b	14, 2, 21, 10, 21, 18, 14, 7
 SoundOptions_ExtraMax:
-		dc.b	3, 3, 0, 3, 2, 2, 5, 1, 1
-		dc.b	4, 5, 3, 2, 3, 4, 3, 6
+		dc.b	3, 2, 0, 3, 1, 1, 5, 1, 1
+		dc.b	4, 5, 3, 2, 3, 3, 4, 6
 	if (SoundOptions_ExtraMax-SoundOptions_ExtraMode)<>PickerExtra
 		fatal "SoundOptions_ExtraMode size"
 	endif

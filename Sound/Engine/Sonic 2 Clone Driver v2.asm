@@ -3676,6 +3676,16 @@ SetVoice:
 ; d0.w = music id the game asked for. a4 = that id's header.
 ; A stored version replaces the header only. Current_music is not touched.
     if Sonic3_Complete
+driverPick macro var,tbl,cnt
+	move.b	(var).w,d1
+	beq.w	.no
+	subq.b	#1,d1
+	cmpi.b	#cnt,d1
+	bhs.w	.no
+	lea	tbl(pc),a1
+	bra.w	.load
+	endm
+
 SongVersion_Retarget:
 	bsr.w	S3D_Apply
 	bcs.s	.keep
@@ -3781,57 +3791,37 @@ S3D_Apply:
 .mini:
 	move.b	(S3D_BossMini).w,d1
 	beq.w	.no
-	cmpi.b	#1,d1
-	bne.s	.s3dboss
+	cmpi.b	#3,d1
+	bne.s	.mininot3
 	movea.l	#AudioPtr(Snd_S3_Miniboss_Header),a4
 	bra.w	.yes
-.s3dboss:
-	cmpi.b	#5,d1
-	bne.s	.miniNotS2
-	movea.l	#AudioPtr(S2_Boss_Boss_Header),a4
-	bra.w	.yes
-.miniNotS2:
-	cmpi.b	#6,d1
-	bne.s	.miniNotSW
-	movea.l	#AudioPtr(SW_Boss_Mus_Boss_Music),a4
-	bra.w	.yes
-.miniNotSW:
-	subq.b	#2,d1
+.mininot3:
+	blo.s	.miniold
+	subq.b	#4,d1
 	cmpi.b	#3,d1
 	bhs.w	.no
 	lea	S3D_BossTable(pc),a1
+	bra.w	.load
+.miniold:
+	subq.b	#1,d1
+	lea	S12_BossTable(pc),a1
 	bra.w	.load
 .main:
 	move.b	(S3D_BossMain).w,d1
-	cmpi.b	#4,d1
-	bne.s	.mainnotS2
-	movea.l	#AudioPtr(S2_Boss_Boss_Header),a4
-	bra.w	.yes
-.mainnotS2:
-	cmpi.b	#5,d1
-	bne.s	.mainnotSW
-	movea.l	#AudioPtr(SW_Boss_Mus_Boss_Music),a4
-	bra.w	.yes
-.mainnotSW:
-	subq.b	#1,d1
+	beq.w	.no
+	cmpi.b	#3,d1
+	blo.s	.mainold
+	subq.b	#3,d1
 	cmpi.b	#3,d1
 	bhs.w	.no
 	lea	S3D_BossTable(pc),a1
 	bra.w	.load
+.mainold:
+	subq.b	#1,d1
+	lea	S12_BossTable(pc),a1
+	bra.w	.load
 .final:
-	move.b	(S3D_Final).w,d1
-	beq.w	.no
-	cmpi.b	#2,d1
-	blo.s	.s3dfinal
-	beq.s	.s2final
-	movea.l	#AudioPtr(SW_FinalBoss_Mus_FinalBoss_Header),a4
-	bra.w	.yes
-.s2final:
-	movea.l	#AudioPtr(S2_FinalBoss_End_Boss_Header),a4
-	bra.w	.yes
-.s3dfinal:
-	movea.l	#AudioPtr(S3D_Snd_FinalFight_Header),a4
-	bra.w	.yes
+	driverPick	S3D_Final,S12_FinalTable,4
 .credits:
 	move.b	(S3D_Credits).w,d1
 	beq.w	.no
@@ -3848,149 +3838,28 @@ S3D_Apply:
 	movea.l	#AudioPtr(S3D_Snd_Credits_Header),a4
 	bra.w	.yes
 .ending:
-	move.b	(S3D_Ending).w,d1
-	beq.w	.no
-	cmpi.b	#1,d1
-	bne.s	.s3dending
-	movea.l	#AudioPtr(Snd_S3_PresSega_Header),a4
-	bra.w	.yes
-.s3dending:
-	cmpi.b	#3,d1
-	blo.s	.s3dending2
-	beq.s	.s1ending
-	movea.l	#AudioPtr(S2_End_Ending_Header),a4
-	bra.w	.yes
-.s1ending:
-	movea.l	#AudioPtr(S1_End_Mus8B_Ending_Header),a4
-	bra.w	.yes
-.s3dending2:
-	movea.l	#AudioPtr(S3D_Snd_Ending_Header),a4
-	bra.w	.yes
+	driverPick	S3D_Ending,S12_EndingTable,3
 .oneup:
-	move.b	(Jingle_Ver_Table).w,d1
-	beq.w	.no
-	cmpi.b	#2,d1
-	blo.s	.oneup3
-	beq.s	.oneup1
-	movea.l	#AudioPtr(S2_1UP_ExtraLife_Header),a4
-	bra.w	.yes
-.oneup1:
-	movea.l	#AudioPtr(S1_1UP_Mus88_Extra_Life_Header),a4
-	bra.w	.yes
-.oneup3:
-	movea.l	#AudioPtr(Snd_S3_1UP_Header),a4
-	bra.w	.yes
+	driverPick	Jingle_Ver_Table,S12_OneUpTable,3
 .actclear:
-	move.b	(Jingle_Ver_Table+1).w,d1
-	beq.w	.no
-	cmpi.b	#2,d1
-	blo.s	.clr1
-	beq.s	.clr2
-	movea.l	#AudioPtr(SW_Clr_Mus_ActClear_Header),a4
-	bra.w	.yes
-.clr1:
-	movea.l	#AudioPtr(S1_Clr_Mus8E_Sonic_Got_Through_Header),a4
-	bra.w	.yes
-.clr2:
-	movea.l	#AudioPtr(S2_Clr_End_of_level_Header),a4
-	bra.w	.yes
+	driverPick	Jingle_Ver_Table+1,S12_ClearTable,2
 .gameover:
-	move.b	(Jingle_Ver_Table+4).w,d1
-	beq.w	.no
-	cmpi.b	#2,d1
-	beq.s	.go2
-	movea.l	#AudioPtr(S1_GO_Mus8F_Game_Over_Header),a4
-	bra.w	.yes
-.go2:
-	movea.l	#AudioPtr(S2_GO_GOver_Header),a4
-	bra.w	.yes
+	driverPick	Jingle_Ver_Table+4,S12_GameOverTable,1
 .drown:
-	move.b	(Jingle_Ver_Table+3).w,d1
-	beq.w	.no
-	cmpi.b	#2,d1
-	beq.s	.drown2
-	movea.l	#AudioPtr(S1_Drown_Mus92_Drowning_Header),a4
-	bra.w	.yes
-.drown2:
-	movea.l	#AudioPtr(S2_Drown_Drowning_Header),a4
-	bra.w	.yes
+	driverPick	Jingle_Ver_Table+3,S12_DrownTable,1
 .special:
-	move.b	(S3D_Special).w,d1
-	beq.w	.no
-	cmpi.b	#2,d1
-	blo.s	.s3dspecial
-	beq.s	.s2special
-	cmpi.b	#4,d1
-	bne.s	.swspecial
-	movea.l	#AudioPtr(S1_SpecStg_Mus89_Special_Stage_Header),a4
-	bra.w	.yes
-.swspecial:
-	movea.l	#AudioPtr(SW_SpecStg_Mus_SpecStg_Header),a4
-	bra.w	.yes
-.s2special:
-	movea.l	#AudioPtr(S2_SpecStg_SpecStg_Header),a4
-	bra.w	.yes
-.s3dspecial:
-	movea.l	#AudioPtr(S3D_Snd_SpecialS_Header),a4
-	bra.w	.yes
+	driverPick	S3D_Special,S12_SpecialTable,4
 .menu:
-	move.b	(S3D_Menu).w,d1
-	beq.w	.no
-	cmpi.b	#2,d1
-	blo.s	.menu3d
-	beq.s	.menu2
-	movea.l	#AudioPtr(SW_LvlSel_Mus_LevelSel_Header),a4
-	bra.w	.yes
-.menu2:
-	movea.l	#AudioPtr(S2_Opt_Options_Header),a4
-	bra.w	.yes
-.menu3d:
-	moveq	#0,d1
-	lea	S3D_MenuTable(pc),a1
-	bra.w	.load
+	driverPick	S3D_Menu,S12_MenuTable,3
 .title:
 	tst.b	(S3_Title).w
 	beq.w	.no
 	movea.l	#AudioPtr(Snd_S3_Title_Header),a4
 	bra.w	.yes
 .continue:
-	move.b	(S3_Continue).w,d1
-	beq.w	.no
-	cmpi.b	#2,d1
-	blo.s	.cont3
-	beq.s	.cont1
-	movea.l	#AudioPtr(S2_Cont_Continue_Header),a4
-	bra.w	.yes
-.cont1:
-	movea.l	#AudioPtr(S1_Cont_Mus90_Continue_Screen_Header),a4
-	bra.w	.yes
-.cont3:
-	movea.l	#AudioPtr(Snd_S3_Continue_Header),a4
-	bra.w	.yes
+	driverPick	S3_Continue,S12_ContTable,3
 .invinc:
-	move.b	(S3_Invinc).w,d1
-	beq.w	.no
-	cmpi.b	#1,d1
-	bne.s	.s3dinv
-	movea.l	#AudioPtr(Snd_S3_Invic_Header),a4
-	bra.w	.yes
-.s3dinv:
-	cmpi.b	#3,d1
-	blo.s	.s3dinv2
-	beq.s	.swinv
-	cmpi.b	#4,d1
-	beq.s	.s1inv
-	movea.l	#AudioPtr(S2_Inv_Invincible_Header),a4
-	bra.w	.yes
-.s1inv:
-	movea.l	#AudioPtr(S1_Inv_Mus87_Invincibility_Header),a4
-	bra.w	.yes
-.swinv:
-	movea.l	#AudioPtr(SW_Super_Mus_Invinc_Header),a4
-	bra.w	.yes
-.s3dinv2:
-	movea.l	#AudioPtr(S3D_Snd_Invic_Header),a4
-	bra.w	.yes
+	driverPick	S3_Invinc,S12_InvincTable,5
 .knuckles:
 	tst.b	(S3_Knuckles).w
 	beq.w	.no
@@ -4074,6 +3943,48 @@ S12_AltTable:
 	dc.l	0
 	dc.l	AudioPtr(SW_DEZ_Mus_DEZ_Header)
 	dc.l	0
+S12_BossTable:
+	dc.l	AudioPtr(SW_Boss_Mus_Boss_Music)
+	dc.l	AudioPtr(S2_Boss_Boss_Header)
+S12_FinalTable:
+	dc.l	AudioPtr(S1_FZ_Mus8D_FZ_Header)
+	dc.l	AudioPtr(SW_FinalBoss_Mus_FinalBoss_Header)
+	dc.l	AudioPtr(S2_FinalBoss_End_Boss_Header)
+	dc.l	AudioPtr(S3D_Snd_FinalFight_Header)
+S12_EndingTable:
+	dc.l	AudioPtr(S1_End_Mus8B_Ending_Header)
+	dc.l	AudioPtr(Snd_S3_PresSega_Header)
+	dc.l	AudioPtr(S3D_Snd_Ending_Header)
+S12_OneUpTable:
+	dc.l	AudioPtr(S1_1UP_Mus88_Extra_Life_Header)
+	dc.l	AudioPtr(S2_1UP_ExtraLife_Header)
+	dc.l	AudioPtr(Snd_S3_1UP_Header)
+S12_ClearTable:
+	dc.l	AudioPtr(S2_Clr_End_of_level_Header)
+	dc.l	AudioPtr(SW_Clr_Mus_ActClear_Header)
+S12_GameOverTable:
+	dc.l	AudioPtr(S2_GO_GOver_Header)
+S12_DrownTable:
+	dc.l	AudioPtr(S2_Drown_Drowning_Header)
+S12_SpecialTable:
+	dc.l	AudioPtr(S1_SpecStg_Mus89_Special_Stage_Header)
+	dc.l	AudioPtr(SW_SpecStg_Mus_SpecStg_Header)
+	dc.l	AudioPtr(S2_SpecStg_SpecStg_Header)
+	dc.l	AudioPtr(S3D_Snd_SpecialS_Header)
+S12_MenuTable:
+	dc.l	AudioPtr(SW_LvlSel_Mus_LevelSel_Header)
+	dc.l	AudioPtr(S2_Opt_Options_Header)
+	dc.l	AudioPtr(S3D_Snd_Menu_Header)
+S12_ContTable:
+	dc.l	AudioPtr(S1_Cont_Mus90_Continue_Screen_Header)
+	dc.l	AudioPtr(S2_Cont_Continue_Header)
+	dc.l	AudioPtr(Snd_S3_Continue_Header)
+S12_InvincTable:
+	dc.l	AudioPtr(S1_Inv_Mus87_Invincibility_Header)
+	dc.l	AudioPtr(SW_Super_Mus_Invinc_Header)
+	dc.l	AudioPtr(S2_Inv_Invincible_Header)
+	dc.l	AudioPtr(Snd_S3_Invic_Header)
+	dc.l	AudioPtr(S3D_Snd_Invic_Header)
 S3D_BossTable:
 	dc.l	AudioPtr(S3D_Snd_Boss1_Header)
 	dc.l	AudioPtr(S3D_Snd_Boss2_Header)
