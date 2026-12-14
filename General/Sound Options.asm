@@ -53,6 +53,9 @@ SoundOpt_PlaneWidth = 40
 	if strlen("MUSIC VERSION:")+1+strlen("Flintstones")>SoundOpt_PlaneWidth
 		fatal "Version row does not fit the plane"
 	endif
+	if strlen("MUSIC VERSION:")+1+strlen("INSPECTOR GADGET")>SoundOpt_PlaneWidth
+		fatal "Inspector Gadget version name does not fit the plane"
+	endif
 	if strlen("MUSIC VERSION:")+1+strlen("S3D Boss 1")>SoundOpt_PlaneWidth
 		fatal "S3D Boss version name does not fit the plane"
 	endif
@@ -936,9 +939,15 @@ SoundOptions_StampVersion:
 		beq.w	.default
 		cmpi.b	#3,d0
 		beq.w	.s3name
+		cmpi.b	#7,d0
+		beq.s	.gadgetname
 		blo.w	.boss
 		subq.b	#1,d0
 		bra.w	.boss
+.gadgetname:
+		lea	(SoundOptions_GadgetName).l,a0
+		moveq	#16-1,d1
+		bra.w	.copy
 .final:
 		lea	(SoundOptions_S3DName).l,a0
 		moveq	#3-1,d1
@@ -1779,6 +1788,8 @@ SoundOptions_Boss1Name:
 		dc.b	"S3D Boss 1"
 SoundOptions_Boss2Name:
 		dc.b	"S3D Boss 2"
+SoundOptions_GadgetName:
+		dc.b	"INSPECTOR GADGET"
 SoundOptions_UnusedName:
 		dc.b	"S4 EP1"
 SoundOptions_CreditsName:
@@ -1887,7 +1898,7 @@ SoundOptions_ExtraMode:
 		dc.b	$FF, $FF, $FF
 SoundOptions_ExtraMax:
 		dc.b	3, 2, 0, 3, 1, 1, 5, 1, 1
-		dc.b	4, 5, 3, 2, 3, 3, 4, 6
+		dc.b	4, 5, 3, 2, 3, 3, 4, 7
 		dc.b	0, 0, 0
 	if (SoundOptions_ExtraMax-SoundOptions_ExtraMode)<>PickerExtra
 		fatal "SoundOptions_ExtraMode size"

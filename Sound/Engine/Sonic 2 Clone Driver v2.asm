@@ -250,6 +250,7 @@ DACUpdateSample:
 
 	; SavedDAC is the Mega PCM sample ID chosen for this drum in Sound/DAC_Remap.asm.
     if SoundOptionsMenu_Enable
+	bsr.w	DAC_GadgetAlias
 	; DAC_ApplyKit reads the menu's kit and may replace d2.
 	; It does not talk to the Z80, so a sample already streaming
 	; keeps playing until this new hit replaces it.
@@ -268,6 +269,31 @@ DACUpdateSample:
 locret_71CAA:
 	rts
 ; End of function DACUpdateSample
+
+    if SoundOptionsMenu_Enable
+; The INSPECTOR GADGET Mini Boss swaps its "Woo!" and "Come On!" hits for the
+; two Go Gadget samples. Only while this track's DAC data is playing, so any
+; other song (or a jingle over it) keeps the normal map.
+DAC_GadgetAlias:
+	move.l	d0,-(sp)
+	move.l	SMPS_Track.DataPointer(a5),d0
+	andi.l	#$FFFFFF,d0
+	cmpi.l	#AudioPtr(Snd_S3_InspectorGadget_DAC),d0
+	blo.s	.done
+	cmpi.l	#AudioPtr(Snd_S3_InspectorGadget_DAC_End),d0
+	bhs.s	.done
+	cmpi.b	#dWoo,d2
+	bne.s	.notwoo
+	move.b	#dGoGadget,d2
+	bra.s	.done
+.notwoo:
+	cmpi.b	#dComeOn,d2
+	bne.s	.done
+	move.b	#dGoGadgetTail,d2
+.done:
+	move.l	(sp)+,d0
+	rts
+    endif
 
 
     if SMPS_Z80DACInterrupts
@@ -3791,6 +3817,11 @@ S3D_Apply:
 .mini:
 	move.b	(S3D_BossMini).w,d1
 	beq.w	.no
+	cmpi.b	#7,d1
+	bne.s	.notgadget
+	movea.l	#AudioPtr(Snd_S3_InspectorGadget_Header),a4
+	bra.w	.yes
+.notgadget:
 	cmpi.b	#3,d1
 	bne.s	.mininot3
 	movea.l	#AudioPtr(Snd_S3_Miniboss_Header),a4

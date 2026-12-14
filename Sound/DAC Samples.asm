@@ -104,4 +104,13 @@
 		incdac	BassHeySnareS2, "Sound/DAC/BassHeySnare/S2.pcm"
 		incdac	BassHeySnareS1P, "Sound/DAC/BassHeySnare/S1P.pcm"
 	endif
+; "Go! Gadget!" for the INSPECTOR GADGET Mini Boss, 12279 Hz unsigned PCM.
+; Byte 3472 is the "-Gadget!" attack; the front is "Go-".
+		align 2
+GoGadget:	label *
+		binclude "Sound/DAC/Sonic 3 & K & 3D/GoGadget.pcm", 0, 3472
+GoGadget_End:	label *
+GoGadgetTail:	label *
+		binclude "Sound/DAC/Sonic 3 & K & 3D/GoGadget.pcm", 3472
+GoGadgetTail_End:	label *
 	even
