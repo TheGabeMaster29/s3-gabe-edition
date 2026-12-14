@@ -3877,7 +3877,7 @@ S3D_Apply:
     if SoundOptionsMenu_Enable
 	jsr	(JingleVer_LoadFromSRAM).l
     endif
-	driverPick	Jingle_Ver_Table,S12_OneUpTable,3
+	driverPick	Jingle_Ver_Table,S12_OneUpTable,2
 .actclear:
 	driverPick	Jingle_Ver_Table+1,S12_ClearTable,2
 .gameover:
@@ -3894,7 +3894,7 @@ S3D_Apply:
 	movea.l	#AudioPtr(Snd_S3_Title_Header),a4
 	bra.w	.yes
 .continue:
-	driverPick	S3_Continue,S12_ContTable,3
+	driverPick	S3_Continue,S12_ContTable,2
 .invinc:
 	driverPick	S3_Invinc,S12_InvincTable,5
 .knuckles:
@@ -3994,7 +3994,6 @@ S12_EndingTable:
 	dc.l	AudioPtr(S3D_Snd_Ending_Header)
 S12_OneUpTable:
 	dc.l	AudioPtr(S1_1UP_Mus88_Extra_Life_Header)
-	dc.l	AudioPtr(S2_1UP_ExtraLife_Header)
 	dc.l	AudioPtr(Snd_S3_1UP_Header)
 S12_ClearTable:
 	dc.l	AudioPtr(S2_Clr_End_of_level_Header)
@@ -4014,7 +4013,6 @@ S12_MenuTable:
 	dc.l	AudioPtr(S3D_Snd_Menu_Header)
 S12_ContTable:
 	dc.l	AudioPtr(S1_Cont_Mus90_Continue_Screen_Header)
-	dc.l	AudioPtr(S2_Cont_Continue_Header)
 	dc.l	AudioPtr(Snd_S3_Continue_Header)
 S12_InvincTable:
 	dc.l	AudioPtr(S1_Inv_Mus87_Invincibility_Header)
