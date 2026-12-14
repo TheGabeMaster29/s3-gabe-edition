@@ -283,7 +283,10 @@ DAC_GadgetAlias:
 	cmpi.l	#AudioPtr(Snd_S3_InspectorGadget_DAC_End),d0
 	bhs.s	.done
 	cmpi.b	#dWoo,d2
+	beq.s	.woo
+	cmpi.b	#dCrashingNoiseWoo,d2
 	bne.s	.notwoo
+.woo:
 	move.b	#dGoGadget,d2
 	bra.s	.done
 .notwoo:
