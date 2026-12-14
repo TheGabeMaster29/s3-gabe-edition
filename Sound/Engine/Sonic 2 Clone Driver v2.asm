@@ -3793,8 +3793,17 @@ S3D_Apply:
 	lea	S3D_BossTable(pc),a1
 	bra.w	.load
 .final:
-	tst.b	(S3D_Final).w
+	move.b	(S3D_Final).w,d1
 	beq.w	.no
+	cmpi.b	#2,d1
+	blo.s	.s3dfinal
+	beq.s	.s2final
+	movea.l	#AudioPtr(SW_FinalBoss_Mus_FinalBoss_Header),a4
+	bra.w	.yes
+.s2final:
+	movea.l	#AudioPtr(S2_FinalBoss_End_Boss_Header),a4
+	bra.w	.yes
+.s3dfinal:
 	movea.l	#AudioPtr(S3D_Snd_FinalFight_Header),a4
 	bra.w	.yes
 .credits:
@@ -3828,8 +3837,17 @@ S3D_Apply:
 	movea.l	#AudioPtr(Snd_S3_1UP_Header),a4
 	bra.w	.yes
 .special:
-	tst.b	(S3D_Special).w
+	move.b	(S3D_Special).w,d1
 	beq.w	.no
+	cmpi.b	#2,d1
+	blo.s	.s3dspecial
+	beq.s	.s2special
+	movea.l	#AudioPtr(SW_SpecStg_Mus_SpecStg_Header),a4
+	bra.w	.yes
+.s2special:
+	movea.l	#AudioPtr(S2_SpecStg_SpecStg_Header),a4
+	bra.w	.yes
+.s3dspecial:
 	movea.l	#AudioPtr(S3D_Snd_SpecialS_Header),a4
 	bra.w	.yes
 .menu:
@@ -3857,6 +3875,11 @@ S3D_Apply:
 	movea.l	#AudioPtr(Snd_S3_Invic_Header),a4
 	bra.w	.yes
 .s3dinv:
+	cmpi.b	#3,d1
+	blo.s	.s3dinv2
+	movea.l	#AudioPtr(SW_Super_Mus_Invinc_Header),a4
+	bra.w	.yes
+.s3dinv2:
 	movea.l	#AudioPtr(S3D_Snd_Invic_Header),a4
 	bra.w	.yes
 .knuckles:

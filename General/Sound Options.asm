@@ -829,6 +829,8 @@ SoundOptions_StampVersion:
 		move.b	(a0),d0
 		cmpi.b	#13,d2
 		beq.w	.proto
+		cmpi.b	#14,d2
+		beq.w	.mode14
 		cmpi.b	#10,d2
 		beq.s	.s3dinv
 		cmpi.b	#9,d2
@@ -865,6 +867,8 @@ SoundOptions_StampVersion:
 		beq.w	.default
 		cmpi.b	#1,d0
 		beq.s	.s3name
+		cmpi.b	#3,d0
+		beq.w	.swname
 		lea	(SoundOptions_S3DName).l,a0
 		moveq	#3-1,d1
 		bra.w	.copy
@@ -918,6 +922,20 @@ SoundOptions_StampVersion:
 .unused:
 		lea	(SoundOptions_UnusedName).l,a0
 		moveq	#6-1,d1
+.mode14:
+		tst.b	d0
+		beq.w	.default
+		cmpi.b	#2,d0
+		blo.w	.s3donly
+		beq.s	.s2name
+.swname:
+		lea	(SoundOptions_SWName).l,a0
+		moveq	#9-1,d1
+		bra.w	.copy
+.s2name:
+		lea	(SoundOptions_S2Name).l,a0
+		moveq	#2-1,d1
+		bra.w	.copy
 .proto:
 		tst.b	d0
 		beq.w	.default
@@ -1633,6 +1651,10 @@ SoundOptions_S3Name:
 		dc.b	"S3"
 SoundOptions_S3DName:
 		dc.b	"S3D"
+SoundOptions_S2Name:
+		dc.b	"S2"
+SoundOptions_SWName:
+		dc.b	"SIMON WAI"
 DrumKit_Names:
 		dc.b "S3K"
 		dc.b "S2 "
@@ -1662,7 +1684,7 @@ Jingle_Name_GameOver:	levselstr "GAME OVER"
 Jingle_Name_Invinc:	levselstr "INVINCIBILITY"
 Jingle_Name_Knux:	levselstr "KNUCKLES"
 Jingle_Name_Title:	levselstr "TITLE SCREEN"
-Slot_Name_Sphere:	levselstr "SPECIAL STAGE"
+Slot_Name_Sphere:	levselstr "BLUE SPHERE"
 Slot_Name_Boss:		levselstr "BOSS"
 Slot_Name_Comp:		levselstr "COMPETITION MENU"
 Slot_Name_Credits:	levselstr "CREDITS"
@@ -1709,10 +1731,10 @@ SoundOptions_ExtraPtr:
 ; $FF = Default only. Otherwise the StampVersion mode.
 SoundOptions_ExtraMode:
 		dc.b	8, $FF, $FF, 8, $FF, $FF, 10, 8, 8
-		dc.b	12, 2, 6, 10, 6, 10, 3, 7
+		dc.b	14, 2, 6, 10, 6, 10, 14, 7
 SoundOptions_ExtraMax:
-		dc.b	1, 0, 0, 1, 0, 0, 2, 1, 1
-		dc.b	1, 3, 1, 2, 1, 2, 1, 4
+		dc.b	1, 0, 0, 1, 0, 0, 3, 1, 1
+		dc.b	3, 3, 1, 2, 1, 2, 3, 4
 	if (SoundOptions_ExtraMax-SoundOptions_ExtraMode)<>PickerExtra
 		fatal "SoundOptions_ExtraMode size"
 	endif
@@ -1780,20 +1802,20 @@ SoundOptions_S12Names:
 	endif
 	save
 	codepage LEVELSELECT
-S12_VerName_0_0:	dc.b	13,"SIMON WAI GHZ"
-S12_VerName_1_0:	dc.b	13,"SIMON WAI BOZ"
-S12_VerName_2_0:	dc.b	13,"SIMON WAI CPZ"
-S12_VerName_3_0:	dc.b	14,"SIMON WAI NGHZ"
-S12_VerName_4_0:	dc.b	13,"SIMON WAI CNZ"
+S12_VerName_0_0:	dc.b	9,"SIMON WAI"
+S12_VerName_1_0:	dc.b	9,"SIMON WAI"
+S12_VerName_2_0:	dc.b	9,"SIMON WAI"
+S12_VerName_3_0:	dc.b	9,"SIMON WAI"
+S12_VerName_4_0:	dc.b	9,"SIMON WAI"
 S12_VerName_5_0:	dc.b	13,"SIMON WAI OOZ"
-S12_VerName_6_0:	dc.b	13,"SIMON WAI HTZ"
-S12_VerName_7_0:	dc.b	13,"SIMON WAI DHZ"
-S12_VerName_8_0:	dc.b	13,"SIMON WAI HPZ"
+S12_VerName_6_0:	dc.b	9,"SIMON WAI"
+S12_VerName_7_0:	dc.b	9,"SIMON WAI"
+S12_VerName_8_0:	dc.b	9,"SIMON WAI"
 S12_VerName_9_0:	dc.b	13,"SIMON WAI SSZ"
-S12_VerName_10_0:	dc.b	13,"SIMON WAI MTZ"
-S12_VerName_11_0:	dc.b	13,"SIMON WAI RWZ"
-S12_VerName_12_0:	dc.b	18,"SIMON WAI UNUSED 1"
-S12_VerName_13_0:	dc.b	13,"SIMON WAI DEZ"
+S12_VerName_10_0:	dc.b	9,"SIMON WAI"
+S12_VerName_11_0:	dc.b	9,"SIMON WAI"
+S12_VerName_12_0:	dc.b	9,"SIMON WAI"
+S12_VerName_13_0:	dc.b	9,"SIMON WAI"
 	restore
 	even
 SoundOptions_S12VerNames:

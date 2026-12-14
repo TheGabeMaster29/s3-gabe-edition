@@ -318,7 +318,7 @@ SW_BOZ_Mus_BOZ_PSG1:
 	smpsPSGvoice        fTone_08
 	smpsAlterVol        $04
 	dc.b	nG6, $03, nF6, nE6, nD6, nF6, nE6, nD6, nC6, nE6, nD6, nC6
-	dc.b	nB5, nC6, nB5, nA5, nG5, $01
+	dc.b	nB5, nC6, nB5, nMaxPSG, nG5, $01
 	smpsAlterVol        $FC
 	smpsAlterPitch      $04
 	smpsJump            SW_BOZ_Mus_BOZ_Loop06

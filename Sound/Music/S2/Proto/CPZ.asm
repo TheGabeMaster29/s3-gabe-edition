@@ -34,11 +34,11 @@ SW_CPZ_Mus_CPZ_Call06:
 
 SW_CPZ_Mus_CPZ_Call05:
 	smpsSetvoice        $05
-	dc.b	nA5, $05, nRst, $13, nA5, $12, nA5, $05, nRst, $0D
+	dc.b	nMaxPSG, $05, nRst, $13, nMaxPSG, $12, nMaxPSG, $05, nRst, $0D
 	smpsCall            SW_CPZ_Mus_CPZ_Call0A
 	smpsSetvoice        $05
-	dc.b	nA5, nA5, nRst, $0C, nA5, $06, nA5, $05, nRst, $0D, nA5, $06
-	dc.b	nB5, $30, smpsNoAttack, $06, nA5, $05, nRst, $13, nA5, $12, nA5, $05
+	dc.b	nMaxPSG, nMaxPSG, nRst, $0C, nMaxPSG, $06, nMaxPSG, $05, nRst, $0D, nMaxPSG, $06
+	dc.b	nB5, $30, smpsNoAttack, $06, nMaxPSG, $05, nRst, $13, nMaxPSG, $12, nMaxPSG, $05
 	dc.b	nRst, $0D
 	smpsCall            SW_CPZ_Mus_CPZ_Call0A
 	dc.b	nRst, $0C
@@ -79,9 +79,9 @@ SW_CPZ_Mus_CPZ_Call02:
 	smpsReturn
 
 SW_CPZ_Mus_CPZ_Call04:
-	dc.b	nA5, $05, nRst, $13, nA5, $12, nA5, $05, nRst, $25, nA5, $06
-	dc.b	nA5, nRst, $0C, nA5, $06, nA5, $05, nRst, $0D, nA5, $06, nB5
-	dc.b	$30, smpsNoAttack, $06, nA5, $05, nRst, $13, nA5, $12, nA5, $05, nRst
+	dc.b	nMaxPSG, $05, nRst, $13, nMaxPSG, $12, nMaxPSG, $05, nRst, $25, nMaxPSG, $06
+	dc.b	nMaxPSG, nRst, $0C, nMaxPSG, $06, nMaxPSG, $05, nRst, $0D, nMaxPSG, $06, nB5
+	dc.b	$30, smpsNoAttack, $06, nMaxPSG, $05, nRst, $13, nMaxPSG, $12, nMaxPSG, $05, nRst
 	dc.b	$30, nRst, $01, nRst, $30, nRst
 	smpsReturn
 
@@ -380,9 +380,9 @@ SW_CPZ_Mus_CPZ_PSG3:
 	smpsPSGform         $E7
 
 SW_CPZ_Mus_CPZ_Jump02:
-	dc.b	nA5, $0C, $06, nA5, nA5, $0C, $06, nA5, nA5, $0C, $06, nA5
-	dc.b	nA5, $0C, $06, nA5, nA5, $0C, $06, nA5, nA5, $0C, $06, nA5
-	dc.b	nA5, $0C, $06, nA5, nA5, nA5, nA5, nA5
+	dc.b	nMaxPSG, $0C, $06, nMaxPSG, nMaxPSG, $0C, $06, nMaxPSG, nMaxPSG, $0C, $06, nMaxPSG
+	dc.b	nMaxPSG, $0C, $06, nMaxPSG, nMaxPSG, $0C, $06, nMaxPSG, nMaxPSG, $0C, $06, nMaxPSG
+	dc.b	nMaxPSG, $0C, $06, nMaxPSG, nMaxPSG, nMaxPSG, nMaxPSG, nMaxPSG
 	smpsJump            SW_CPZ_Mus_CPZ_Jump02
 
 SW_CPZ_Mus_CPZ_Voices:

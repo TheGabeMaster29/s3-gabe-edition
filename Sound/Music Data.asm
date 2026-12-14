@@ -270,6 +270,16 @@ S12W_Unused1:	include "Sound/Music/S2/Proto/Unused1.asm"
 	even
 S12W_DEZ:	include "Sound/Music/S2/Proto/DEZ.asm"
 	even
+S12W_FinalBoss:	include "Sound/Music/S2/Proto/FinalBoss.asm"
+	even
+S12W_SpecialStage:	include "Sound/Music/S2/Proto/SpecialStage.asm"
+	even
+S12W_SuperSonic:	include "Sound/Music/S2/Proto/SuperSonic.asm"
+	even
+S12_S2FinalBoss:	include "Sound/Music/S2/FinalBoss.asm"
+	even
+S12_S2SpecialStage:	include "Sound/Music/S2/SpecialStage.asm"
+	even
 ; Sonic 3 Alone songs that Complete does not already link. Miniboss and
 ; the S3 credits are already Music2E and Music26.
 S3_OneUpSong:	include "Sound/Music/1UP (Sonic 3).asm"

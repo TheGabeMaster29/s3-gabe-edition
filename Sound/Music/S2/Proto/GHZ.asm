@@ -232,7 +232,7 @@ SW_GHZ_Mus_GHZ_Jump05:
 	smpsPSGAlterVol     $02
 
 SW_GHZ_Mus_GHZ_Loop0B:
-	dc.b	nG5, $30, smpsNoAttack, $30, nA5, smpsNoAttack, $30, nF5, smpsNoAttack, $30, nE5, smpsNoAttack
+	dc.b	nG5, $30, smpsNoAttack, $30, nMaxPSG, smpsNoAttack, $30, nF5, smpsNoAttack, $30, nE5, smpsNoAttack
 	dc.b	$30
 	smpsLoop            $00, $04, SW_GHZ_Mus_GHZ_Loop0B
 	dc.b	nRst, $30, nRst
@@ -248,7 +248,7 @@ SW_GHZ_Mus_GHZ_Loop0B:
 	smpsPSGAlterVol     $FA
 	smpsPSGvoice        fTone_08
 	smpsAlterPitch      $F4
-	dc.b	nRst, $30, nRst, nC6, $06, nRst, nC6, $18, nA5, $0C, nRst, $30
+	dc.b	nRst, $30, nRst, nC6, $06, nRst, nC6, $18, nMaxPSG, $0C, nRst, $30
 	dc.b	nRst, nRst
 	smpsAlterPitch      $0C
 	smpsPSGAlterVol     $01
@@ -309,50 +309,50 @@ SW_GHZ_Mus_GHZ_Loop0A:
 SW_GHZ_Mus_GHZ_PSG3:
 	smpsPSGform         $E7
 	smpsPSGvoice        fTone_02
-	dc.b	nRst, $0C, nA5, $18, nA5, nA5, nA5, $0C, nRst, $30, nRst
+	dc.b	nRst, $0C, nMaxPSG, $18, nMaxPSG, nMaxPSG, nMaxPSG, $0C, nRst, $30, nRst
 
 SW_GHZ_Mus_GHZ_Loop07:
-	dc.b	nA5, $0C, $06, nA5, nA5, $0C, $06, nA5, nA5, $0C, $06, nA5
-	dc.b	nA5, $0C, $06, nA5
+	dc.b	nMaxPSG, $0C, $06, nMaxPSG, nMaxPSG, $0C, $06, nMaxPSG, nMaxPSG, $0C, $06, nMaxPSG
+	dc.b	nMaxPSG, $0C, $06, nMaxPSG
 	smpsLoop            $00, $07, SW_GHZ_Mus_GHZ_Loop07
-	dc.b	nA5, $0C, $06, nA5, nA5, $0C, $06, nA5, nA5, $0C, $06, nA5
-	dc.b	nA5, $0C
+	dc.b	nMaxPSG, $0C, $06, nMaxPSG, nMaxPSG, $0C, $06, nMaxPSG, nMaxPSG, $0C, $06, nMaxPSG
+	dc.b	nMaxPSG, $0C
 	smpsPSGvoice        fTone_03
-	dc.b	nA5
+	dc.b	nMaxPSG
 	smpsPSGvoice        fTone_02
 
 SW_GHZ_Mus_GHZ_Loop08:
-	dc.b	nA5, $0C, $06, nA5, nA5, $0C, $06, nA5, nA5, $0C, $06, nA5
-	dc.b	nA5, $0C, $06, nA5
+	dc.b	nMaxPSG, $0C, $06, nMaxPSG, nMaxPSG, $0C, $06, nMaxPSG, nMaxPSG, $0C, $06, nMaxPSG
+	dc.b	nMaxPSG, $0C, $06, nMaxPSG
 	smpsLoop            $00, $07, SW_GHZ_Mus_GHZ_Loop08
-	dc.b	nA5, $0C, $06, nA5, nA5, $0C, $06, nA5, nA5, $0C, $06, nA5
+	dc.b	nMaxPSG, $0C, $06, nMaxPSG, nMaxPSG, $0C, $06, nMaxPSG, nMaxPSG, $0C, $06, nMaxPSG
 	smpsPSGvoice        fTone_03
-	dc.b	nA5, $0C
+	dc.b	nMaxPSG, $0C
 	smpsPSGvoice        fTone_02
-	dc.b	nA5, $06, nA5
+	dc.b	nMaxPSG, $06, nMaxPSG
 
 SW_GHZ_Mus_GHZ_Loop09:
-	dc.b	nA5, $0C, $06, nA5, nA5, $0C, $06, nA5, nA5, $0C, $06, nA5
-	dc.b	nA5, $0C, nA5, $06, nA5
+	dc.b	nMaxPSG, $0C, $06, nMaxPSG, nMaxPSG, $0C, $06, nMaxPSG, nMaxPSG, $0C, $06, nMaxPSG
+	dc.b	nMaxPSG, $0C, nMaxPSG, $06, nMaxPSG
 	smpsLoop            $00, $03, SW_GHZ_Mus_GHZ_Loop09
-	dc.b	nA5, $0C, $06, nA5, nA5, $0C, $06, nA5, nA5, $0C, $06, nA5
+	dc.b	nMaxPSG, $0C, $06, nMaxPSG, nMaxPSG, $0C, $06, nMaxPSG, nMaxPSG, $0C, $06, nMaxPSG
 	smpsPSGvoice        fTone_03
-	dc.b	nA5, $0C
+	dc.b	nMaxPSG, $0C
 	smpsPSGvoice        fTone_02
-	dc.b	nA5, $06, nA5, nA5, $0C, $06, nA5, nA5, $0C, $06, nA5, nA5
-	dc.b	$0C, $06, nA5, nA5, $0C, $06, nA5, nA5, $0C, $06, nA5, nA5
-	dc.b	$0C, $06, nA5, nA5, $0C, $06, nA5
+	dc.b	nMaxPSG, $06, nMaxPSG, nMaxPSG, $0C, $06, nMaxPSG, nMaxPSG, $0C, $06, nMaxPSG, nMaxPSG
+	dc.b	$0C, $06, nMaxPSG, nMaxPSG, $0C, $06, nMaxPSG, nMaxPSG, $0C, $06, nMaxPSG, nMaxPSG
+	dc.b	$0C, $06, nMaxPSG, nMaxPSG, $0C, $06, nMaxPSG
 	smpsPSGvoice        fTone_03
-	dc.b	nA5, $0C
+	dc.b	nMaxPSG, $0C
 	smpsPSGvoice        fTone_02
-	dc.b	nA5, $06, nA5, nA5, $0C, $06, nA5, nA5, $0C, $06, nA5, nA5
-	dc.b	$0C, $06, nA5
+	dc.b	nMaxPSG, $06, nMaxPSG, nMaxPSG, $0C, $06, nMaxPSG, nMaxPSG, $0C, $06, nMaxPSG, nMaxPSG
+	dc.b	$0C, $06, nMaxPSG
 	smpsPSGvoice        fTone_03
-	dc.b	nA5, $0C
+	dc.b	nMaxPSG, $0C
 	smpsPSGvoice        fTone_02
-	dc.b	nA5, $06, nA5
+	dc.b	nMaxPSG, $06, nMaxPSG
 	smpsPSGvoice        fTone_01
-	dc.b	nA5, $18, nA5, nA5, nA5
+	dc.b	nMaxPSG, $18, nMaxPSG, nMaxPSG, nMaxPSG
 	smpsPSGvoice        fTone_02
 	smpsJump            SW_GHZ_Mus_GHZ_Loop07
 
