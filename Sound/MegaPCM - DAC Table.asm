@@ -23,7 +23,6 @@ dac8B:	dcSample	TYPE_PCM, Timpani, 6957				; $8B	- Very Low-Timpani
 dac83:	dcSample	TYPE_PCM, Clap, 17127				; $83	- Clap
 dac84:	dcSample	TYPE_PCM, Scratch, 15232			; $84	- Scratch
 dac86:	dcSample	TYPE_PCM, Tom, 13714				; $86	- Hi-Tom
-dac87:	dcSample	TYPE_PCM, Bongo, 7426				; $87	- Very Low-Bongo
 dac8C:	dcSample	TYPE_PCM, Tom, 22799				; $8C	- Mid-Tom
 dac8D:	dcSample	TYPE_PCM, Tom, 18262				; $8D	- Low-Tom
 dac8E:	dcSample	TYPE_PCM, Tom, 15232				; $8E	- Floor-Tom
@@ -50,7 +49,6 @@ dac96:	dcSample	TYPE_PCM, TomS3, 6490				; $96	- Floor-Tom (S3)
 dac97:	dcSample	TYPE_PCM, KickS3, 19090				; $97	- Kick (S3)
 dac98:	dcSample	TYPE_PCM, MuffledSnare, 19090			; $98	- Muffled Snare
 dac99:	dcSample	TYPE_PCM, CrashCymbal, 16766			; $99	- Crash Cymbal
-dac9A:	dcSample	TYPE_PCM, RideCymbal, 13482			; $9A	- Ride Cymbal
 dac9B:	dcSample	TYPE_PCM, MetalHit, 9050			; $9B	- Low-Metal Hit
 dac9C:	dcSample	TYPE_PCM, MetalHit, 7357			; $9C	- Metal Hit
 dac9D:	dcSample	TYPE_PCM, MetalHit2, 14945			; $9D	- High-Metal Hit
@@ -83,8 +81,6 @@ dacB3:	dcSample	TYPE_PCM, QuietGlassCrash, 13482		; $B3	- Quiet Glass Crash
 dacB4:	dcSample	TYPE_PCM, SnareKick, 7998			; $B4	- Snare + Kick
 dacB5:	dcSample	TYPE_PCM, KickBass, 7998			; $B5	- Bassy Kick
 dacB6:	dcSample	TYPE_PCM, ComeOn, 12279				; $B6	- "Come On!"
-dacB7:	dcSample	TYPE_PCM, DanceSnare, 14176			; $B7	- Dance Snare
-dacB8:	dcSample	TYPE_PCM, LooseKick, 7998			; $B8	- Loose Kick
 dacB9:	dcSample	TYPE_PCM, LooseKick2, 7998			; $B9	- Mod Loose Kick
 dacBA:	dcSample	TYPE_PCM, Woo, 12279				; $BA	- "Woo!"
 dacBB:	dcSample	TYPE_PCM, Go, 13482				; $BB	- "Go!"
@@ -96,7 +92,6 @@ dacC0:	dcSample	TYPE_PCM, HitDrum, 14176			; $C0	- Hi-Hit Drum
 dacC1:	dcSample	TYPE_PCM, HitDrum, 9687				; $C1	- Low-Hit Drum
 dacC2:	dcSample	TYPE_PCM, MetalCrashHit, 7998			; $C2	- Metal Crash Hit
 dacC3:	dcSample	TYPE_PCM, EchoedClapHit, 8492			; $C3	- Echoed Clap Hit
-dacC4:	dcSample	TYPE_PCM, EchoedClapHit, 6520			; $C4	- Lower Echoed Clap Hit
 dacC5:	dcSample	TYPE_PCM, HipHopHitKick, 12279			; $C5	- HipHop Hit Kick
 dacC6:	dcSample	TYPE_PCM, HipHopPowerKick, 12279		; $C6	- HipHop Hit Power Kick
 dacC7:	dcSample	TYPE_PCM, BassHey, 12279			; $C7	- Bass + "Hey!"
@@ -105,7 +100,6 @@ dacC9:	dcSample	TYPE_PCM, HipHopHitKick2, 12279			; $C9	- HipHop Hit Kick 2
 dacCA:	dcSample	TYPE_PCM, RevFadingWind, 7998			; $CA	- Reverse Fading Wind
 dacCB:	dcSample	TYPE_PCM, ScratchS3, 7998			; $CB	- Scratch (S3)
 dacCC:	dcSample	TYPE_PCM, LooseSnareNoise, 7998			; $CC	- Loose-Snare Noise
-dacCD:	dcSample	TYPE_PCM, PowerKick2, 12279			; $CD	- Power Kick 2
 dacCE:	dcSample	TYPE_PCM, CrashNoiseWoo, 12279			; $CE	- Crash Noise + "Woo!"
 dacCF:	dcSample	TYPE_PCM, QuickHit, 7166			; $CF	- Quick Hit
 dacD0:	dcSample	TYPE_PCM, KickHey, 12852			; $D0	- Kick (S3) + "Hey!"
@@ -209,6 +203,7 @@ dacHQFloorTom:		dcSample TYPE_PCM, TomHQ, 16740		; retail 15232
 dacHQClap:		dcSample TYPE_PCM_TURBO, ClapHQ, 32000
 dacHQScratch:		dcSample TYPE_PCM_TURBO, ScratchHQ, 32000
 dacHQHighBongo:		dcSample TYPE_PCM, BongoHQ, 25012	; retail 15232
+dacHQMidBongo:		dcSample TYPE_PCM, BongoHQ, 21467	; retail 13064
 dacHQLowBongo:		dcSample TYPE_PCM, BongoHQ, 16051	; retail 9806
 			; Voice from S3 Go / Bass Hey at dGo and dBassHey rates,
 			; HQ snare at S2 pitch. Both at gain 1.0, overflow limited.
@@ -216,8 +211,7 @@ dacHQLowBongo:		dcSample TYPE_PCM, BongoHQ, 16051	; retail 9806
 dacHQGoSnare:		dcSample TYPE_PCM, GoSnareHQ, 23784
 dacHQBassHeySnare:	dcSample TYPE_PCM, BassHeySnareHQ, 23784
 	endif
-			; Unreferenced HQ2 mid and very-low bongo rows were removed to make room
-			; for these two. Wood blocks only use the hi and low bongo rows.
+			; HQ very-low bongo was removed for Go Gadget. Mid HQ bongo stays for the kit.
 dacGoGadget:	dcSample	TYPE_PCM, GoGadget, 12279			; "Go! Gadget!"
 dacGoGadgetTail:	dcSample	TYPE_PCM, GoGadgetTail, 12279		; "-Gadget!"
 			dc.w -1						; end marker

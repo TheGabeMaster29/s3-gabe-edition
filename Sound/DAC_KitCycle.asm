@@ -326,6 +326,8 @@ DACKit_ListHQ2:
 
 	kit	dHiWoodBlock,		dHighBongo_HQ2
 	kit	dLowWoodBlock,		dLowBongo_HQ2
+	kit	dMidClap,		dMidBongo_HQ2
+	kit	dMidBongo,		dMidBongo_HQ2
 	dc.b	0
 	even
 
