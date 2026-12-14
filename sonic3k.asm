@@ -14729,6 +14729,11 @@ DriverOptions_Load:
 .s12def:
 		move.b	#DACKit_S12,(a1)+
 		dbf	d1,.s12def
+		lea	(S12_Ver_Table).w,a1
+		moveq	#S12_VerCount-1,d1
+.s12vdef:
+		clr.b	(a1)+
+		dbf	d1,.s12vdef
 	endif
 		lea	(SRAM_driver_magic).l,a0
 		movep.w	0(a0),d0
@@ -14892,6 +14897,21 @@ DriverOptions_Load:
 		move.b	d0,(a1)+
 		addq.w	#2,a0
 		dbf	d1,.slotkit
+		lea	(SRAM_s12_ver).l,a0
+		lea	(S12_Ver_Table).w,a1
+		lea	(SoundOptions_S12VerMax).l,a2
+		moveq	#0,d1
+.s12ver:
+		move.b	(a0),d0
+		cmp.b	(a2,d1.w),d0
+		bls.s	.s12verok
+		moveq	#0,d0
+.s12verok:
+		move.b	d0,(a1)+
+		addq.w	#2,a0
+		addq.w	#1,d1
+		cmpi.w	#S12_VerCount,d1
+		blo.s	.s12ver
 		lea	(SRAM_s12_kits).l,a0
 		lea	(S12_Kit_Table).w,a1
 		moveq	#S12_TrackCount-1,d1
@@ -15068,6 +15088,18 @@ DriverOptions_Save:
 		move.b	d0,(a0)
 		addq.w	#2,a0
 		dbf	d1,.s12save
+		lea	(SRAM_s12_ver).l,a0
+		lea	(S12_Ver_Table).w,a1
+		moveq	#S12_VerCount-1,d1
+.s12versave:
+		move.b	(a1)+,d0
+		cmpi.b	#2,d0
+		bls.s	.s12vsok
+		moveq	#0,d0
+.s12vsok:
+		move.b	d0,(a0)
+		addq.w	#2,a0
+		dbf	d1,.s12versave
 .s3ddone:
 	endif
 		move.b	#0,(SRAM_access_flag).l

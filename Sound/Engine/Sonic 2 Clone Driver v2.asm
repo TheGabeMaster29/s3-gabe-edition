@@ -3746,6 +3746,30 @@ S3D_Apply:
 	blo.s	.tr
 	moveq	#0,d1
 .tr:
+	cmpi.w	#S3D_TrackCount,d1
+	blo.s	.std
+	movem.l	d2-d3/a2,-(sp)
+	subi.w	#S3D_TrackCount,d1
+	lea	(SoundOptions_S12VerSlot).l,a2
+	moveq	#0,d3
+	move.b	(a2,d1.w),d3
+	cmpi.b	#$FF,d3
+	beq.s	.nover
+	lea	(S12_Ver_Table).w,a2
+	moveq	#0,d2
+	move.b	(a2,d3.w),d2
+	beq.s	.nover
+	add.w	d3,d3
+	add.w	d2,d3
+	subq.w	#1,d3
+	move.w	d3,d1
+	movem.l	(sp)+,d2-d3/a2
+	lea	S12_AltTable(pc),a1
+	bra.w	.load
+.nover:
+	movem.l	(sp)+,d2-d3/a2
+	addi.w	#S3D_TrackCount,d1
+.std:
 	lea	S3D_TrackTable(pc),a1
 	bra.w	.load
 .mini:
@@ -3889,6 +3913,33 @@ S3D_TrackTable:
 	dc.l	AudioPtr(S2_SCZ_SCZ_Header)
 	dc.l	AudioPtr(S2_WFZ_WFZ_Header)
 	dc.l	AudioPtr(S2_DEZ_DEZ_Header)
+S12_AltTable:
+	dc.l	AudioPtr(SW_GHZ_Mus_GHZ_Header)
+	dc.l	AudioPtr(SW_NGHZ_Mus_NGHZ_Header)
+	dc.l	AudioPtr(SW_BOZ_Mus_BOZ_Header)
+	dc.l	0
+	dc.l	AudioPtr(SW_CPZ_Mus_CPZ_Header)
+	dc.l	0
+	dc.l	AudioPtr(SW_CNZ_Mus_CNZ_Header)
+	dc.l	0
+	dc.l	AudioPtr(SW_OOZ_Mus_OOZ_Header)
+	dc.l	0
+	dc.l	AudioPtr(SW_HTZ_Mus_HTZ_Header)
+	dc.l	0
+	dc.l	AudioPtr(SW_DHZ_Mus_DHZ_Header)
+	dc.l	0
+	dc.l	AudioPtr(SW_HPZ_Mus_HPZ_Header)
+	dc.l	0
+	dc.l	AudioPtr(SW_SSZ_Mus_SSZ_Header)
+	dc.l	0
+	dc.l	AudioPtr(SW_MTZ_Mus_MTZ_Header)
+	dc.l	0
+	dc.l	AudioPtr(SW_RWZ_Mus_RWZ_Header)
+	dc.l	0
+	dc.l	AudioPtr(SW_Unused1_Mus_Unused1_Header)
+	dc.l	0
+	dc.l	AudioPtr(SW_DEZ_Mus_DEZ_Header)
+	dc.l	0
 S3D_BossTable:
 	dc.l	AudioPtr(S3D_Snd_Boss1_Header)
 	dc.l	AudioPtr(S3D_Snd_Boss2_Header)

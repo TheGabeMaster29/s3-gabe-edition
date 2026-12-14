@@ -626,11 +626,11 @@ SoundOptions_VersionInfo:
 		beq.w	.soz1
 		cmpi.b	#17,d0
 		beq.w	.soz2
-		bra.s	.soundid
+		bra.w	.soundid
 .pastzones:
 		subi.b	#GOLevel_Count,d0
 		cmpi.b	#PickerExtra,d0
-		bhs.w	.none
+		bhs.w	.s12ver
 		move.w	d0,d1
 		lea	(SoundOptions_ExtraMode).l,a0
 		move.b	(a0,d0.w),d2
@@ -640,6 +640,21 @@ SoundOptions_VersionInfo:
 		lsl.w	#2,d1
 		lea	(SoundOptions_ExtraPtr).l,a0
 		movea.l	(a0,d1.w),a1
+		rts
+.s12ver:
+		subi.b	#PickerExtra,d0
+		cmpi.b	#S12_TrackCount,d0
+		bhs.w	.none
+		lea	(SoundOptions_S12VerSlot).l,a0
+		moveq	#0,d1
+		move.b	(a0,d0.w),d1
+		cmpi.b	#$FF,d1
+		beq.w	.none
+		lea	(SoundOptions_S12VerMax).l,a0
+		move.b	(a0,d1.w),d3
+		lea	(S12_Ver_Table).w,a1
+		adda.w	d1,a1
+		moveq	#13,d2
 		rts
 .icz1:
 		lea	(Song_Ver_ICZ1).w,a1
@@ -812,6 +827,8 @@ SoundOptions_StampVersion:
 		bra.w	.copy
 .s3d:
 		move.b	(a0),d0
+		cmpi.b	#13,d2
+		beq.w	.proto
 		cmpi.b	#10,d2
 		beq.s	.s3dinv
 		cmpi.b	#9,d2
@@ -901,6 +918,26 @@ SoundOptions_StampVersion:
 .unused:
 		lea	(SoundOptions_UnusedName).l,a0
 		moveq	#6-1,d1
+.proto:
+		tst.b	d0
+		beq.w	.default
+		; Slot = zone's version slot; name = slot*2 + variant - 1.
+		moveq	#0,d1
+		move.b	(Game_options_level_index).w,d1
+		subi.b	#GOLevel_Count+PickerExtra,d1
+		lea	(SoundOptions_S12VerSlot).l,a0
+		moveq	#0,d2
+		move.b	(a0,d1.w),d2
+		add.w	d2,d2
+		andi.w	#$FF,d0
+		add.w	d0,d2
+		subq.w	#1,d2
+		lsl.w	#2,d2
+		lea	(SoundOptions_S12VerNames).l,a0
+		movea.l	(a0,d2.w),a0
+		moveq	#0,d1
+		move.b	(a0)+,d1
+		subq.w	#1,d1
 .copy:
 		addq.w	#1,d1			; PlaceRow wants the character count
 		moveq	#SoundOpt_Version,d0
@@ -1741,6 +1778,55 @@ SoundOptions_S12Names:
 	if (*-SoundOptions_S12Names)/4<>S12_TrackCount
 		fatal "SoundOptions_S12Names size"
 	endif
+S12_VerName_0_0:	dc.b	9,"Proto GHZ"
+S12_VerName_0_1:	dc.b	10,"Proto NGHZ"
+S12_VerName_1_0:	dc.b	9,"Proto BOZ"
+S12_VerName_2_0:	dc.b	9,"Proto CPZ"
+S12_VerName_3_0:	dc.b	9,"Proto CNZ"
+S12_VerName_4_0:	dc.b	9,"Proto OOZ"
+S12_VerName_5_0:	dc.b	9,"Proto HTZ"
+S12_VerName_6_0:	dc.b	9,"Proto DHZ"
+S12_VerName_7_0:	dc.b	9,"Proto HPZ"
+S12_VerName_8_0:	dc.b	9,"Proto SSZ"
+S12_VerName_9_0:	dc.b	9,"Proto MTZ"
+S12_VerName_10_0:	dc.b	9,"Proto RWZ"
+S12_VerName_11_0:	dc.b	14,"Proto Unused 1"
+S12_VerName_12_0:	dc.b	9,"Proto DEZ"
+SoundOptions_S12VerNames:
+		dc.l	S12_VerName_0_0
+		dc.l	S12_VerName_0_1
+		dc.l	S12_VerName_1_0
+		dc.l	SoundOptions_NoVersion
+		dc.l	S12_VerName_2_0
+		dc.l	SoundOptions_NoVersion
+		dc.l	S12_VerName_3_0
+		dc.l	SoundOptions_NoVersion
+		dc.l	S12_VerName_4_0
+		dc.l	SoundOptions_NoVersion
+		dc.l	S12_VerName_5_0
+		dc.l	SoundOptions_NoVersion
+		dc.l	S12_VerName_6_0
+		dc.l	SoundOptions_NoVersion
+		dc.l	S12_VerName_7_0
+		dc.l	SoundOptions_NoVersion
+		dc.l	S12_VerName_8_0
+		dc.l	SoundOptions_NoVersion
+		dc.l	S12_VerName_9_0
+		dc.l	SoundOptions_NoVersion
+		dc.l	S12_VerName_10_0
+		dc.l	SoundOptions_NoVersion
+		dc.l	S12_VerName_11_0
+		dc.l	SoundOptions_NoVersion
+		dc.l	S12_VerName_12_0
+		dc.l	SoundOptions_NoVersion
+	if (*-SoundOptions_S12VerNames)/4<>S12_VerCount*2
+		fatal "SoundOptions_S12VerNames size"
+	endif
+SoundOptions_S12VerSlot:
+		dc.b	255,255,255,255,255,255,255,0,1,2,255,3,4,5,6,7,255,8,9,10,11,12
+SoundOptions_S12VerMax:
+		dc.b	2,1,1,1,1,1,1,1,1,1,1,1,1
+		even
 S3D_Name_GG1:	levselstr "GREEN GROVE 1"
 S3D_Name_GG2:	levselstr "GREEN GROVE 2"
 S3D_Name_RR1:	levselstr "RUSTY RUIN 1"

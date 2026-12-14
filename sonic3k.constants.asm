@@ -312,6 +312,7 @@ S3D_OptCount = 12
 ; Sonic 1 / Sonic 2 zone themes: S3D_Track values S3D_TrackCount and up,
 ; listed in the picker just before the S3D rows.
 S12_TrackCount = 22
+S12_VerCount = 13		; S1/S2 rows that have Simon Wai prototype Versions
 Jingle_Count = 6		; kit/version tables: 1UP, Act Clear, Emerald, Drowning, Game Over, Invincibility
 ; On-screen rows after the 29 zones and before the S3D themes.
 ; Block 1 is the common jingles, alphabetical, including Continue, Knuckles, Title.
@@ -342,6 +343,7 @@ SRAM_jingle_kits	ds.w Jingle_Count
 SRAM_jingle_ver		ds.w Jingle_Count	; 1UP may be 1 (Sonic 3 Alone). The other five stay 0.
 SRAM_slot_kits		ds.w SlotKit_Count	; appended; 0 = S3K. Old saves still line up.
 SRAM_s12_kits		ds.w S12_TrackCount	; appended; 0 = unset (S2 kit), else kit+1
+SRAM_s12_ver		ds.w S12_VerCount	; appended; 0 = retail song, else prototype Version
 	endif
 SRAM_end	=		*
 	if SRAM_driver_titlecard<>$2003F9
@@ -417,7 +419,7 @@ Object_RAM_end2 =		*
 
 ; sound variables
 Snd_driver_RAM			ds.b $40C		; start of RAM for the sound driver data
-SegaCD_Mode			= Snd_driver_RAM+$400
+SegaCD_Mode			= Snd_driver_RAM+$40B
 Snd_driver_RAM_end		= *
 
 Kos_decomp_buffer		ds.b $1000		; each module in a KosM archive is decompressed here and then DMAed to VRAM
@@ -1031,8 +1033,9 @@ Slot_Kit_Table			ds.b SlotKit_Count
 ; S1/S2 row kits sit in the unused tail of the sound driver RAM. They are
 ; refilled from SRAM every time Game Options opens.
 S12_Kit_Table			= Snd_driver_RAM+$3E0
-	if S12_Kit_Table+S12_TrackCount>SegaCD_Mode
-		fatal "S12_Kit_Table overlaps SegaCD_Mode"
+S12_Ver_Table			= S12_Kit_Table+S12_TrackCount
+	if S12_Ver_Table+S12_VerCount>SegaCD_Mode
+		fatal "S12 tables overlap SegaCD_Mode"
 	endif
 	endif
 ; Which picker row is actually playing ($FF = none). Sound_kit_hold tells

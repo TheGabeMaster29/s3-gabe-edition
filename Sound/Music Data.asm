@@ -241,6 +241,35 @@ S12_S2_HPZ:	include "Sound/Music/S2/HPZ.asm"
 	even
 S12_S2_DEZ:	include "Sound/Music/S2/DEZ.asm"
 	even
+; Sonic 2 Simon Wai prototype songs, offered as Versions of the retail S2 entries.
+S12W_GHZ:	include "Sound/Music/S2/Proto/GHZ.asm"
+	even
+S12W_NGHZ:	include "Sound/Music/S2/Proto/NGHZ.asm"
+	even
+S12W_BOZ:	include "Sound/Music/S2/Proto/BOZ.asm"
+	even
+S12W_CPZ:	include "Sound/Music/S2/Proto/CPZ.asm"
+	even
+S12W_CNZ:	include "Sound/Music/S2/Proto/CNZ.asm"
+	even
+S12W_OOZ:	include "Sound/Music/S2/Proto/OOZ.asm"
+	even
+S12W_HTZ:	include "Sound/Music/S2/Proto/HTZ.asm"
+	even
+S12W_DHZ:	include "Sound/Music/S2/Proto/DHZ.asm"
+	even
+S12W_HPZ:	include "Sound/Music/S2/Proto/HPZ.asm"
+	even
+S12W_SSZ:	include "Sound/Music/S2/Proto/SSZ.asm"
+	even
+S12W_MTZ:	include "Sound/Music/S2/Proto/MTZ.asm"
+	even
+S12W_RWZ:	include "Sound/Music/S2/Proto/RWZ.asm"
+	even
+S12W_Unused1:	include "Sound/Music/S2/Proto/Unused1.asm"
+	even
+S12W_DEZ:	include "Sound/Music/S2/Proto/DEZ.asm"
+	even
 ; Sonic 3 Alone songs that Complete does not already link. Miniboss and
 ; the S3 credits are already Music2E and Music26.
 S3_OneUpSong:	include "Sound/Music/1UP (Sonic 3).asm"
