@@ -205,6 +205,11 @@ dacHQHighBongo:		dcSample TYPE_PCM, BongoHQ, 25012	; retail 15232
 dacHQMidBongo:		dcSample TYPE_PCM, BongoHQ, 21467	; retail 13064
 dacHQLowBongo:		dcSample TYPE_PCM, BongoHQ, 16051	; retail 9806
 dacHQVLowBongo:		dcSample TYPE_PCM, BongoHQ, 12211	; retail 7426
+			; Voice from S3 Go / Bass Hey at dGo and dBassHey rates,
+			; HQ snare at S2 pitch. Both at gain 1.0, overflow limited.
+			; Go resampled 13482 -> 23784; Bass Hey 12279 -> 23784.
+dacHQGoSnare:		dcSample TYPE_PCM, GoSnareHQ, 23784
+dacHQBassHeySnare:	dcSample TYPE_PCM, BassHeySnareHQ, 23784
 	endif
 			dc.w -1						; end marker
 

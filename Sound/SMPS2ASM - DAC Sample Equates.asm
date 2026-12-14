@@ -192,6 +192,8 @@ dHighBongo_HQ2 =		dacHQHighBongo.id
 dMidBongo_HQ2 =			dacHQMidBongo.id
 dLowBongo_HQ2 =			dacHQLowBongo.id
 dVLowBongo_HQ2 =		dacHQVLowBongo.id
+dGoSnare_HQ2 =			dacHQGoSnare.id
+dBassHeySnare_HQ2 =		dacHQBassHeySnare.id
 	endif
 
 dSega =				dacE0.id

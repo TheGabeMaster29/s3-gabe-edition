@@ -287,8 +287,8 @@ DACKit_ListHQ2:
 	kit	dMidpitchSnare,		dSnare_S1P
 	kit	dQuickLooseSnare,	dSnare_HQ2
 	kit	dDanceSnare,		dSnare_HQ2
-	kit	dSnareGo,		dGoSnare_S2
-	kit	dBassHeySnare,		dBassHeySnare_S2
+	kit	dSnareGo,		dGoSnare_HQ2
+	kit	dBassHeySnare,		dBassHeySnare_HQ2
 	kit	dQuickHit,		dClap_HQ2
 
 	kit	dTimpani,		dTimpani_HQ2
