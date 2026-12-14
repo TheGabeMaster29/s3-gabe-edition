@@ -250,6 +250,7 @@ DACUpdateSample:
 
 	; SavedDAC is the Mega PCM sample ID chosen for this drum in Sound/DAC_Remap.asm.
     if SoundOptionsMenu_Enable
+	bsr.w	DAC_GadgetAlias
 	; DAC_ApplyKit reads the menu's kit and may replace d2.
 	; It does not talk to the Z80, so a sample already streaming
 	; keeps playing until this new hit replaces it.
@@ -268,6 +269,34 @@ DACUpdateSample:
 locret_71CAA:
 	rts
 ; End of function DACUpdateSample
+
+    if SoundOptionsMenu_Enable
+; The INSPECTOR GADGET Mini Boss swaps its "Woo!" and "Come On!" hits for the
+; two Go Gadget samples. Only while this track's DAC data is playing, so any
+; other song (or a jingle over it) keeps the normal map.
+DAC_GadgetAlias:
+	move.l	d0,-(sp)
+	move.l	SMPS_Track.DataPointer(a5),d0
+	andi.l	#$FFFFFF,d0
+	cmpi.l	#AudioPtr(Snd_S3_InspectorGadget_DAC),d0
+	blo.s	.done
+	cmpi.l	#AudioPtr(Snd_S3_InspectorGadget_DAC_End),d0
+	bhs.s	.done
+	cmpi.b	#dWoo,d2
+	beq.s	.woo
+	cmpi.b	#dCrashingNoiseWoo,d2
+	bne.s	.notwoo
+.woo:
+	move.b	#dGoGadget,d2
+	bra.s	.done
+.notwoo:
+	cmpi.b	#dComeOn,d2
+	bne.s	.done
+	move.b	#dGoGadgetTail,d2
+.done:
+	move.l	(sp)+,d0
+	rts
+    endif
 
 
     if SMPS_Z80DACInterrupts
@@ -3791,6 +3820,11 @@ S3D_Apply:
 .mini:
 	move.b	(S3D_BossMini).w,d1
 	beq.w	.no
+	cmpi.b	#7,d1
+	bne.s	.notgadget
+	movea.l	#AudioPtr(Snd_S3_InspectorGadget_Header),a4
+	bra.w	.yes
+.notgadget:
 	cmpi.b	#3,d1
 	bne.s	.mininot3
 	movea.l	#AudioPtr(Snd_S3_Miniboss_Header),a4
@@ -3843,7 +3877,7 @@ S3D_Apply:
     if SoundOptionsMenu_Enable
 	jsr	(JingleVer_LoadFromSRAM).l
     endif
-	driverPick	Jingle_Ver_Table,S12_OneUpTable,3
+	driverPick	Jingle_Ver_Table,S12_OneUpTable,2
 .actclear:
 	driverPick	Jingle_Ver_Table+1,S12_ClearTable,2
 .gameover:
@@ -3860,7 +3894,7 @@ S3D_Apply:
 	movea.l	#AudioPtr(Snd_S3_Title_Header),a4
 	bra.w	.yes
 .continue:
-	driverPick	S3_Continue,S12_ContTable,3
+	driverPick	S3_Continue,S12_ContTable,2
 .invinc:
 	driverPick	S3_Invinc,S12_InvincTable,5
 .knuckles:
@@ -3960,7 +3994,6 @@ S12_EndingTable:
 	dc.l	AudioPtr(S3D_Snd_Ending_Header)
 S12_OneUpTable:
 	dc.l	AudioPtr(S1_1UP_Mus88_Extra_Life_Header)
-	dc.l	AudioPtr(S2_1UP_ExtraLife_Header)
 	dc.l	AudioPtr(Snd_S3_1UP_Header)
 S12_ClearTable:
 	dc.l	AudioPtr(S2_Clr_End_of_level_Header)
@@ -3980,7 +4013,6 @@ S12_MenuTable:
 	dc.l	AudioPtr(S3D_Snd_Menu_Header)
 S12_ContTable:
 	dc.l	AudioPtr(S1_Cont_Mus90_Continue_Screen_Header)
-	dc.l	AudioPtr(S2_Cont_Continue_Header)
 	dc.l	AudioPtr(Snd_S3_Continue_Header)
 S12_InvincTable:
 	dc.l	AudioPtr(S1_Inv_Mus87_Invincibility_Header)
