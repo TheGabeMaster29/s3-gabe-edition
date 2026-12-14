@@ -837,6 +837,8 @@ SoundOptions_StampVersion:
 		beq.w	.mode16
 		cmpi.b	#18,d2
 		beq.w	.mode18
+		cmpi.b	#19,d2
+		beq.w	.mode19
 		cmpi.b	#10,d2
 		beq.s	.s3dinv
 		cmpi.b	#9,d2
@@ -945,6 +947,18 @@ SoundOptions_StampVersion:
 		beq.w	.default
 		cmpi.b	#1,d0
 		beq.s	.s1name
+		bra.w	.s2name
+.mode19:
+		tst.b	d0
+		beq.w	.default
+		cmpi.b	#1,d0
+		beq.w	.s3name
+		cmpi.b	#2,d0
+		beq.w	.s3donly
+		cmpi.b	#3,d0
+		beq.w	.swname
+		cmpi.b	#4,d0
+		beq.w	.s1name
 		bra.w	.s2name
 .mode18:
 		tst.b	d0
@@ -1770,10 +1784,10 @@ SoundOptions_ExtraPtr:
 	endif
 ; $FF = Default only. Otherwise the StampVersion mode.
 SoundOptions_ExtraMode:
-		dc.b	15, $FF, $FF, 8, 16, $FF, 10, 8, 8
+		dc.b	15, $FF, $FF, 8, 16, $FF, 19, 8, 8
 		dc.b	14, 2, 6, 10, 6, 18, 14, 7
 SoundOptions_ExtraMax:
-		dc.b	3, 0, 0, 1, 2, 0, 3, 1, 1
+		dc.b	3, 0, 0, 1, 2, 0, 5, 1, 1
 		dc.b	3, 5, 1, 2, 1, 4, 3, 4
 	if (SoundOptions_ExtraMax-SoundOptions_ExtraMode)<>PickerExtra
 		fatal "SoundOptions_ExtraMode size"

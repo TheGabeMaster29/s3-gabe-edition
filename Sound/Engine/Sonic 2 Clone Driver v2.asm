@@ -3917,6 +3917,15 @@ S3D_Apply:
 .s3dinv:
 	cmpi.b	#3,d1
 	blo.s	.s3dinv2
+	beq.s	.swinv
+	cmpi.b	#4,d1
+	beq.s	.s1inv
+	movea.l	#AudioPtr(S2_Inv_Invincible_Header),a4
+	bra.w	.yes
+.s1inv:
+	movea.l	#AudioPtr(S1_Inv_Mus87_Invincibility_Header),a4
+	bra.w	.yes
+.swinv:
 	movea.l	#AudioPtr(SW_Super_Mus_Invinc_Header),a4
 	bra.w	.yes
 .s3dinv2:
