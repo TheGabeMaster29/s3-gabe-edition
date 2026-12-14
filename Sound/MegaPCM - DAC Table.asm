@@ -181,29 +181,30 @@ dacS2PFloorTom:		dcSample TYPE_PCM, TomS2P, 9371		; $8E pitch $13
 	endif
 
 	if HQ_S2_Kit
-; HQ Sonic 2. One file per drum. The Hz values are the retail pitches
-; scaled so the fastest one lands on 25100 Hz and the slower ones keep
-; the same ratios. Pitch still works; 32 kHz turbo would not.
-; Kick stored at 25402 Hz. Snare 16911. Timpani 23901. Clap 24840.
-; Scratch 27065. Tom 12082 (full wet take). Bongo 18126 (full
-; 3.0s Conga Wet, not the gated edit).
-dacHQKick:		dcSample TYPE_PCM, KickHQ, 25099
-dacHQSnare:		dcSample TYPE_PCM, SnareHQ, 25099
-dacHQTimpani:		dcSample TYPE_PCM, TimpaniHQ, 19090	; retail 7328
-dacHQHiTimpani:		dcSample TYPE_PCM, TimpaniHQ, 25099	; retail 9635
-dacHQMidTimpani:	dcSample TYPE_PCM, TimpaniHQ, 22716	; retail 8720
-dacHQLowTimpani:	dcSample TYPE_PCM, TimpaniHQ, 18595	; retail 7138
-dacHQVLowTimpani:	dcSample TYPE_PCM, TimpaniHQ, 18123	; retail 6957
-dacHQHiTom:		dcSample TYPE_PCM, TomHQ, 15097		; retail 13714
-dacHQMidTom:		dcSample TYPE_PCM, TomHQ, 25099		; retail 22799
-dacHQLowTom:		dcSample TYPE_PCM, TomHQ, 20104		; retail 18262
-dacHQFloorTom:		dcSample TYPE_PCM, TomHQ, 16768		; retail 15232
-dacHQClap:		dcSample TYPE_PCM, ClapHQ, 25099
-dacHQScratch:		dcSample TYPE_PCM, ScratchHQ, 25099
-dacHQHighBongo:		dcSample TYPE_PCM, BongoHQ, 25100	; retail 15232
-dacHQMidBongo:		dcSample TYPE_PCM, BongoHQ, 21527	; retail 13064
-dacHQLowBongo:		dcSample TYPE_PCM, BongoHQ, 16159	; retail 9806
-dacHQVLowBongo:		dcSample TYPE_PCM, BongoHQ, 12237	; retail 7426
+; HQ Sonic 2. Kick, snare, clap, and scratch are one pitch, so they
+; are 32 kHz turbo. The file is denser or sparser than 32 kHz so that
+; clocking it at 32 kHz lands on the retail pitch. Timpani, tom, and
+; bongo keep TYPE_PCM so the rows can still pitch. Those Hz values are
+; the pitch step closest to the retail row.
+; Stored Hz: kick 32498, snare 21609, clap 31840, scratch 34661,
+; timpani 23901, tom 12082, bongo 18126.
+dacHQKick:		dcSample TYPE_PCM_TURBO, KickHQ, 32000
+dacHQSnare:		dcSample TYPE_PCM_TURBO, SnareHQ, 32000
+dacHQTimpani:		dcSample TYPE_PCM, TimpaniHQ, 19005	; retail 7328
+dacHQHiTimpani:		dcSample TYPE_PCM, TimpaniHQ, 24913	; retail 9635
+dacHQMidTimpani:	dcSample TYPE_PCM, TimpaniHQ, 22550	; retail 8720
+dacHQLowTimpani:	dcSample TYPE_PCM, TimpaniHQ, 18513	; retail 7138
+dacHQVLowTimpani:	dcSample TYPE_PCM, TimpaniHQ, 17922	; retail 6957
+dacHQHiTom:		dcSample TYPE_PCM, TomHQ, 15066		; retail 13714
+dacHQMidTom:		dcSample TYPE_PCM, TomHQ, 25012		; retail 22799
+dacHQLowTom:		dcSample TYPE_PCM, TomHQ, 20088		; retail 18262
+dacHQFloorTom:		dcSample TYPE_PCM, TomHQ, 16740		; retail 15232
+dacHQClap:		dcSample TYPE_PCM_TURBO, ClapHQ, 32000
+dacHQScratch:		dcSample TYPE_PCM_TURBO, ScratchHQ, 32000
+dacHQHighBongo:		dcSample TYPE_PCM, BongoHQ, 25012	; retail 15232
+dacHQMidBongo:		dcSample TYPE_PCM, BongoHQ, 21467	; retail 13064
+dacHQLowBongo:		dcSample TYPE_PCM, BongoHQ, 16051	; retail 9806
+dacHQVLowBongo:		dcSample TYPE_PCM, BongoHQ, 12211	; retail 7426
 	endif
 			dc.w -1						; end marker
 

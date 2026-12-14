@@ -3,9 +3,9 @@
 ; master, not the short clip from the retail ROM. The retail bytes
 ; are a window inside that master. Inverted takes were flipped so
 ; that window matches the retail polarity.
-; Storage rate is the rate at which this file is the master's own
-; pitch. The DAC table plays slower or faster so the retail pitches
-; still fit under 25100 Hz.
+; Kick, snare, clap, and scratch are stored so 32 kHz playback is
+; the retail pitch. Timpani, tom, and bongo are stored at a pitched
+; rate and the table rows retune them.
 
 		incdac	KickHQ, "Sound/DAC/Sonic 2 HQ/Kick.pcm"
 		incdac	SnareHQ, "Sound/DAC/Sonic 2 HQ/Snare.pcm"
