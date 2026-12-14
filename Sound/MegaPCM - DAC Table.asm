@@ -175,9 +175,48 @@ dacBassHeySnareS1P:	dcSample TYPE_PCM, BassHeySnareS1P, 16433
 dacS2PClap:		dcSample TYPE_PCM, ClapS2P, 8248		; $83 pitch $17
 dacS2PScratch:		dcSample TYPE_PCM, ScratchS2P, 19142	; $84 pitch $04
 dacS2PHiTom:		dcSample TYPE_PCM, TomS2P, 13508		; $86 pitch $0A
-dacS2PMidTom:		dcSample TYPE_PCM, TomS2P, 13508		; $8C pitch $0A
+			; Mid electric tom matches hi-tom (same take and pitch byte).
 dacS2PLowTom:		dcSample TYPE_PCM, TomS2P, 11292		; $8D pitch $0E
 dacS2PFloorTom:		dcSample TYPE_PCM, TomS2P, 9371		; $8E pitch $13
+	endif
+
+	if HQ_S2_Kit
+; HQ Sonic 2. Kick, snare, clap, and scratch are one pitch, so they
+; are 32 kHz turbo. The file is denser or sparser than 32 kHz so that
+; clocking it at 32 kHz lands on the retail pitch. Timpani, tom, and
+; bongo keep TYPE_PCM so the rows can still pitch. Those Hz values are
+; the pitch step closest to the retail row.
+; Stored Hz: kick 32498, snare 21609, clap 31840, scratch 34661,
+; timpani 23901, tom 12082, bongo 18126.
+; Snare is TYPE_PCM so pitch rows can share SnareHQ. SnareHQ was
+; re-encoded for the base row (declared 25012, pitch $FE, ~25011 Hz
+; effective) so that clocking matches retail S2 snare pitch. Mid-pitch
+; is 17233 Hz (~17232 Hz), the 16433/23784 ratio vs base, about -5
+; cents from the retail S1P snare step. Go and Bass Hey mixes were
+; rebuilt from this snare at 23784 Hz playback.
+dacHQKick:		dcSample TYPE_PCM_TURBO, KickHQ, 32000
+dacHQSnare:		dcSample TYPE_PCM, SnareHQ, 25012
+dacHQMidpitchSnare:	dcSample TYPE_PCM, SnareHQ, 17233
+dacHQTimpani:		dcSample TYPE_PCM, TimpaniHQ, 19005	; retail 7328
+dacHQHiTimpani:		dcSample TYPE_PCM, TimpaniHQ, 24913	; retail 9635
+dacHQMidTimpani:	dcSample TYPE_PCM, TimpaniHQ, 22550	; retail 8720
+dacHQLowTimpani:	dcSample TYPE_PCM, TimpaniHQ, 18513	; retail 7138
+dacHQVLowTimpani:	dcSample TYPE_PCM, TimpaniHQ, 17922	; retail 6957
+dacHQHiTom:		dcSample TYPE_PCM, TomHQ, 15066		; retail 13714
+dacHQMidTom:		dcSample TYPE_PCM, TomHQ, 25012		; retail 22799
+dacHQLowTom:		dcSample TYPE_PCM, TomHQ, 20088		; retail 18262
+dacHQFloorTom:		dcSample TYPE_PCM, TomHQ, 16740		; retail 15232
+dacHQClap:		dcSample TYPE_PCM_TURBO, ClapHQ, 32000
+dacHQScratch:		dcSample TYPE_PCM_TURBO, ScratchHQ, 32000
+dacHQHighBongo:		dcSample TYPE_PCM, BongoHQ, 25012	; retail 15232
+dacHQMidBongo:		dcSample TYPE_PCM, BongoHQ, 21467	; retail 13064
+dacHQLowBongo:		dcSample TYPE_PCM, BongoHQ, 16051	; retail 9806
+dacHQVLowBongo:		dcSample TYPE_PCM, BongoHQ, 12211	; retail 7426
+			; Voice from S3 Go / Bass Hey at dGo and dBassHey rates,
+			; HQ snare at S2 pitch. Both at gain 1.0, overflow limited.
+			; Go resampled 13482 -> 23784; Bass Hey 12279 -> 23784.
+dacHQGoSnare:		dcSample TYPE_PCM, GoSnareHQ, 23784
+dacHQBassHeySnare:	dcSample TYPE_PCM, BassHeySnareHQ, 23784
 	endif
 			dc.w -1						; end marker
 
