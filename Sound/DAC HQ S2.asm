@@ -14,3 +14,8 @@
 		incdac	ScratchHQ, "Sound/DAC/Sonic 2 HQ/Scratch.pcm"
 		incdac	TomHQ, "Sound/DAC/Sonic 2 HQ/Tom.pcm"
 		incdac	BongoHQ, "Sound/DAC/Sonic 2 HQ/Bongo.pcm"
+		; Go and Bass Hey are the S3 voice samples. HQ snare is resampled
+		; from the turbo file to 23784 Hz, then mixed at full level with
+		; clipping like the retail GoSnare and BassHeySnare rows.
+		incdac	GoSnareHQ, "Sound/DAC/Sonic 2 HQ/GoSnare.pcm"
+		incdac	BassHeySnareHQ, "Sound/DAC/Sonic 2 HQ/BassHeySnare.pcm"
