@@ -327,4 +327,7 @@ S3_KnucklesSong:	include "Sound/Music/Knuckles (Sonic 3).asm"
 	even
 S3_Ending:	include "Sound/Music/Game Complete (Sonic 3).asm"
 	even
+; Mini Boss version INSPECTOR GADGET: full copy of the Sonic 3 Mini Boss.
+S3_InspectorGadget:	include "Sound/Music/Inspector Gadget.asm"
+	even
 	endif
