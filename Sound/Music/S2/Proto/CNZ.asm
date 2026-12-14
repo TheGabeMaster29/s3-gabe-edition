@@ -1,8 +1,8 @@
 SW_CNZ_Mus_CNZ_Header:
-	smpsHeaderStartSong 2
+	smpsHeaderStartSong 1
 	smpsHeaderVoice     SW_CNZ_Mus_CNZ_Voices
 	smpsHeaderChan      $06, $03
-	smpsHeaderTempo     $01, $FF	; prototype tempo 0 (256 frames per delay); S3K cannot store 0
+	smpsHeaderTempo     $01, $00
 
 	smpsHeaderDAC       SW_CNZ_Mus_CNZ_DAC
 	smpsHeaderFM        SW_CNZ_Mus_CNZ_FM1,	$0C, $10

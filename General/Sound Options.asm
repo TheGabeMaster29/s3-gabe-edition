@@ -1778,54 +1778,46 @@ SoundOptions_S12Names:
 	if (*-SoundOptions_S12Names)/4<>S12_TrackCount
 		fatal "SoundOptions_S12Names size"
 	endif
-S12_VerName_0_0:	dc.b	9,"Proto GHZ"
-S12_VerName_0_1:	dc.b	10,"Proto NGHZ"
-S12_VerName_1_0:	dc.b	9,"Proto BOZ"
-S12_VerName_2_0:	dc.b	9,"Proto CPZ"
-S12_VerName_3_0:	dc.b	9,"Proto CNZ"
-S12_VerName_4_0:	dc.b	9,"Proto OOZ"
-S12_VerName_5_0:	dc.b	9,"Proto HTZ"
-S12_VerName_6_0:	dc.b	9,"Proto DHZ"
-S12_VerName_7_0:	dc.b	9,"Proto HPZ"
-S12_VerName_8_0:	dc.b	9,"Proto SSZ"
-S12_VerName_9_0:	dc.b	9,"Proto MTZ"
-S12_VerName_10_0:	dc.b	9,"Proto RWZ"
-S12_VerName_11_0:	dc.b	14,"Proto Unused 1"
-S12_VerName_12_0:	dc.b	9,"Proto DEZ"
+	save
+	codepage LEVELSELECT
+S12_VerName_0_0:	dc.b	13,"SIMON WAI GHZ"
+S12_VerName_1_0:	dc.b	13,"SIMON WAI BOZ"
+S12_VerName_2_0:	dc.b	13,"SIMON WAI CPZ"
+S12_VerName_3_0:	dc.b	14,"SIMON WAI NGHZ"
+S12_VerName_4_0:	dc.b	13,"SIMON WAI CNZ"
+S12_VerName_5_0:	dc.b	13,"SIMON WAI OOZ"
+S12_VerName_6_0:	dc.b	13,"SIMON WAI HTZ"
+S12_VerName_7_0:	dc.b	13,"SIMON WAI DHZ"
+S12_VerName_8_0:	dc.b	13,"SIMON WAI HPZ"
+S12_VerName_9_0:	dc.b	13,"SIMON WAI SSZ"
+S12_VerName_10_0:	dc.b	13,"SIMON WAI MTZ"
+S12_VerName_11_0:	dc.b	13,"SIMON WAI RWZ"
+S12_VerName_12_0:	dc.b	18,"SIMON WAI UNUSED 1"
+S12_VerName_13_0:	dc.b	13,"SIMON WAI DEZ"
+	restore
+	even
 SoundOptions_S12VerNames:
-		dc.l	S12_VerName_0_0
-		dc.l	S12_VerName_0_1
-		dc.l	S12_VerName_1_0
-		dc.l	SoundOptions_NoVersion
-		dc.l	S12_VerName_2_0
-		dc.l	SoundOptions_NoVersion
-		dc.l	S12_VerName_3_0
-		dc.l	SoundOptions_NoVersion
-		dc.l	S12_VerName_4_0
-		dc.l	SoundOptions_NoVersion
-		dc.l	S12_VerName_5_0
-		dc.l	SoundOptions_NoVersion
-		dc.l	S12_VerName_6_0
-		dc.l	SoundOptions_NoVersion
-		dc.l	S12_VerName_7_0
-		dc.l	SoundOptions_NoVersion
-		dc.l	S12_VerName_8_0
-		dc.l	SoundOptions_NoVersion
-		dc.l	S12_VerName_9_0
-		dc.l	SoundOptions_NoVersion
-		dc.l	S12_VerName_10_0
-		dc.l	SoundOptions_NoVersion
-		dc.l	S12_VerName_11_0
-		dc.l	SoundOptions_NoVersion
-		dc.l	S12_VerName_12_0
-		dc.l	SoundOptions_NoVersion
+		dc.l	S12_VerName_0_0, SoundOptions_NoVersion
+		dc.l	S12_VerName_1_0, SoundOptions_NoVersion
+		dc.l	S12_VerName_2_0, SoundOptions_NoVersion
+		dc.l	S12_VerName_3_0, SoundOptions_NoVersion
+		dc.l	S12_VerName_4_0, SoundOptions_NoVersion
+		dc.l	S12_VerName_5_0, SoundOptions_NoVersion
+		dc.l	S12_VerName_6_0, SoundOptions_NoVersion
+		dc.l	S12_VerName_7_0, SoundOptions_NoVersion
+		dc.l	S12_VerName_8_0, SoundOptions_NoVersion
+		dc.l	S12_VerName_9_0, SoundOptions_NoVersion
+		dc.l	S12_VerName_10_0, SoundOptions_NoVersion
+		dc.l	S12_VerName_11_0, SoundOptions_NoVersion
+		dc.l	S12_VerName_12_0, SoundOptions_NoVersion
+		dc.l	S12_VerName_13_0, SoundOptions_NoVersion
 	if (*-SoundOptions_S12VerNames)/4<>S12_VerCount*2
 		fatal "SoundOptions_S12VerNames size"
 	endif
 SoundOptions_S12VerSlot:
-		dc.b	255,255,255,255,255,255,255,0,1,2,255,3,4,5,6,7,255,8,9,10,11,12
+		dc.b	255,255,255,255,255,255,255,0,1,2,3,4,5,6,7,8,255,9,10,11,12,13
 SoundOptions_S12VerMax:
-		dc.b	2,1,1,1,1,1,1,1,1,1,1,1,1
+		dc.b	1,1,1,1,1,1,1,1,1,1,1,1,1,1
 		even
 S3D_Name_GG1:	levselstr "GREEN GROVE 1"
 S3D_Name_GG2:	levselstr "GREEN GROVE 2"

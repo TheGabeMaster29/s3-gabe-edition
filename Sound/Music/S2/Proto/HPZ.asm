@@ -1,5 +1,5 @@
 SW_HPZ_Mus_HPZ_Header:
-	smpsHeaderStartSong 2, 1
+	smpsHeaderStartSong 1
 	smpsHeaderVoice     SW_HPZ_Mus_HPZ_Voices
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $0C

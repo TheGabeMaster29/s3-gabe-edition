@@ -1,5 +1,5 @@
 SW_RWZ_Mus_RWZ_Header:
-	smpsHeaderStartSong 2
+	smpsHeaderStartSong 1
 	smpsHeaderVoice     SW_RWZ_Mus_RWZ_Voices
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $02, $03

@@ -3915,10 +3915,12 @@ S3D_TrackTable:
 	dc.l	AudioPtr(S2_DEZ_DEZ_Header)
 S12_AltTable:
 	dc.l	AudioPtr(SW_GHZ_Mus_GHZ_Header)
-	dc.l	AudioPtr(SW_NGHZ_Mus_NGHZ_Header)
+	dc.l	0
 	dc.l	AudioPtr(SW_BOZ_Mus_BOZ_Header)
 	dc.l	0
 	dc.l	AudioPtr(SW_CPZ_Mus_CPZ_Header)
+	dc.l	0
+	dc.l	AudioPtr(SW_NGHZ_Mus_NGHZ_Header)
 	dc.l	0
 	dc.l	AudioPtr(SW_CNZ_Mus_CNZ_Header)
 	dc.l	0

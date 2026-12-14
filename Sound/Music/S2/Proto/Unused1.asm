@@ -1,5 +1,5 @@
 SW_Unused1_Mus_Unused1_Header:
-	smpsHeaderStartSong 2
+	smpsHeaderStartSong 1
 	smpsHeaderVoice     SW_Unused1_Mus_Unused1_Voices
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $02
