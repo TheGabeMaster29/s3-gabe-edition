@@ -457,7 +457,6 @@ Wave_Splash			ds.b object_size	; Obj_HCZWaveSplash is loaded here
 Object_RAM_end =		*
 			ds.b $14			; unused
 Conveyor_belt_load_array	ds.b $E			; each subtype of hcz conveyor belt uses a different byte to check if it's already loaded. Since they're so wide, the object loader may try loading them multiple times
-			ds.b 4				; unused (trimmed $8 for S3K + revfreq Options RAM)
 Object_RAM_end2 =		*
 
 ; sound variables
