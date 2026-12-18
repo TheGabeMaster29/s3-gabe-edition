@@ -4098,6 +4098,8 @@ ResolveUniVoiceBank:
 	move.b	(UVB_Setting).w,d0
 	cmpi.b	#UVB_Opt_Default,d0
 	bhs.s	.use_header			; Default or invalid: song header bank
+	cmpi.w	#UVB_Bank_Retail,d2
+	bne.s	.use_header			; Header pins 1103/Origins (proto rows)
 	move.b	.opt_to_bank(pc,d0.w),d2
 
 .use_header:

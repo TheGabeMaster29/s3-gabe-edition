@@ -18,16 +18,16 @@ Snd_DDZ_Proto_Header:
 	smpsHeaderStartSong 3
 	smpsHeaderVoice     Snd_DDZ_Voices
 	smpsHeaderChan      $06, $03
-	smpsHeaderTempo     $01, $0A
+	smpsHeaderTempo     $01, $08
 	smpsHeaderDAC       Snd_DDZ_DAC
-	smpsHeaderFM        Snd_DDZ_FM1,	$00, $11
-	smpsHeaderFM        Snd_DDZ_FM2,	$00, $0D
-	smpsHeaderFM        Snd_DDZ_FM3,	$00, $07
-	smpsHeaderFM        Snd_DDZ_FM4,	$00, $07
-	smpsHeaderFM        Snd_DDZ_FM5,	$00, $18
-	smpsHeaderPSG       Snd_DDZ_PSG1,	$E8, $04, $00, $00
-	smpsHeaderPSG       Snd_DDZ_PSG2,	$E8, $04, $00, $00
-	smpsHeaderPSG       Snd_DDZ_PSG3,	$E8, $02, $00, $00
+	smpsHeaderFM        Snd_DDZ_FM1,	$00, $10
+	smpsHeaderFM        Snd_DDZ_FM2,	$00, $10
+	smpsHeaderFM        Snd_DDZ_FM3,	$00, $10
+	smpsHeaderFM        Snd_DDZ_FM4,	$00, $10
+	smpsHeaderFM        Snd_DDZ_FM5,	$00, $10
+	smpsHeaderPSG       Snd_DDZ_PSG1,	$00, $02, $00, $00
+	smpsHeaderPSG       Snd_DDZ_PSG2,	$00, $02, $00, $00
+	smpsHeaderPSG       Snd_DDZ_PSG3,	$00, $02, $00, $00
 
 ; FM1 Data
 Snd_DDZ_FM1:
