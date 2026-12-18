@@ -106,6 +106,12 @@ TRACKS = [
     ("Sound/Music/FBZ2.asm", "10.asm", "Snd_FBZ2", "s3p10"),
     # DDZ = prototype Doomsday (`26.asm`). `28.asm` is Special Stage / Blue Sphere — not DDZ.
     ("Sound/Music/DDZ.asm", "26.asm", "Snd_DDZ", "s3p26"),
+    ("Sound/Music/CNZ1.asm", "7.asm", "Snd_CNZ1", "s3p7"),
+    ("Sound/Music/CNZ2.asm", "8.asm", "Snd_CNZ2", "s3p8"),
+    ("Sound/Music/ICZ1.asm", "11.asm", "Snd_ICZ1", "s3p11"),
+    ("Sound/Music/ICZ2.asm", "12.asm", "Snd_ICZ2", "s3p12"),
+    ("Sound/Music/LBZ1.asm", "13.asm", "Snd_LBZ1", "s3p13"),
+    ("Sound/Music/LBZ2.asm", "14.asm", "Snd_LBZ2", "s3p14"),
     ("Sound/Music/HCZ2.asm", "4.asm", "Snd_HCZ2", "s3p4"),
     ("Sound/Music/LRZ1.asm", "19.asm", "Snd_LRZ1", "s3p19"),
     ("Sound/Music/LRZ2.asm", "20.asm", "Snd_LRZ2", "s3p20"),

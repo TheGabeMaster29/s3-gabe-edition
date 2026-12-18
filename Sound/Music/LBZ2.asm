@@ -14,6 +14,34 @@ Snd_LBZ2_Header:
 	smpsHeaderPSG       Snd_LBZ2_PSG2,	$F4, $04, $00, $00
 	smpsHeaderPSG       Snd_LBZ_PSG3,	$00, $02, $00, $00
 
+_Proto_Header:
+	smpsHeaderStartSong 3
+	smpsHeaderVoiceUVB1103
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $01, $25
+	smpsHeaderDAC       Snd_LBZ2_Proto_DAC
+	smpsHeaderFM        Snd_LBZ2_Proto_FM1,	$0C, $1F
+	smpsHeaderFM        Snd_LBZ2_Proto_FM2,	$0C, $1F
+	smpsHeaderFM        Snd_LBZ2_Proto_FM3,	$18, $16
+	smpsHeaderFM        Snd_LBZ2_Proto_FM4,	$18, $0E
+	smpsHeaderFM        Snd_LBZ2_Proto_FM5,	$0C, $1A
+	smpsHeaderPSG       Snd_LBZ2_Proto_PSG1,	$F4, $04, $00, sTone_0C
+	smpsHeaderPSG       Snd_LBZ2_Proto_PSG2,	$F4, $04, $00, sTone_0C
+	smpsHeaderPSG       Snd_LBZ2_Proto_PSG3,	$00, $04, $00, sTone_0C
+
+
+
+	smpsHeaderDAC       Snd_LBZ2_DAC
+	smpsHeaderFM        Snd_LBZ2_FM1,	$00, $0C
+	smpsHeaderFM        Snd_LBZ2_FM2,	$0C, $08
+	smpsHeaderFM        Snd_LBZ2_FM3,	$00, $0C
+	smpsHeaderFM        Snd_LBZ2_FM4,	$00, $0C
+	smpsHeaderFM        Snd_LBZ2_FM5,	$0C, $0C
+	smpsHeaderPSG       Snd_LBZ2_PSG1,	$F4, $02, $00, $00
+
+	smpsHeaderPSG       Snd_LBZ2_PSG2,	$F4, $04, $00, $00
+	smpsHeaderPSG       Snd_LBZ_PSG3,	$00, $02, $00, $00
+
 ; FM1 Data
 Snd_LBZ2_FM1:
 	smpsSetvoice        $02
@@ -430,3 +458,4 @@ Snd_LBZ_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $82, $17, $28, $18
 
+	include "Sound/Music/Proto/Clownacy/LBZ2-Proto-cherry.asm"

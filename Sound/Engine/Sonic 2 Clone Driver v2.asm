@@ -4024,6 +4024,8 @@ SongVersion_Retarget:
 	bcs.s	.keep
 	bsr.w	S3K_ApplyProto
 	bcs.s	.keep
+	bsr.w	S3K_ApplySTProto
+	bcs.s	.keep
 	cmpi.w	#mus_ICZ1,d0
 	bne.s	.not_icz1
 	cmpi.b	#1,(Song_Ver_ICZ1).w
@@ -4074,6 +4076,37 @@ S3K_ApplyProto:
 	ori	#1,ccr
 	rts
 .pno:
+	move.w	(sp)+,d0
+	andi	#$FE,ccr
+	rts
+
+; Sound test $35–$38: version 0 = retail MJ song, 1 = Clownacy proto (Music35–38).
+S3K_ApplySTProto:
+	move.w	d0,-(sp)
+	cmpi.w	#$35,d0
+	blo.s	.stno
+	cmpi.w	#$39,d0
+	bhs.s	.stno
+	subi.w	#$35,d0
+	addi.w	#14,d0
+	move.w	d0,d2
+	lea	(S3K_Ver_Table).w,a1
+	move.b	(a1,d2.w),d1
+	beq.s	.stretail
+	lea	(S3K_AltTable).l,a1
+	lsl.w	#2,d2
+	movea.l	(a1,d2.w),a4
+	move.w	(sp)+,d0
+	ori	#1,ccr
+	rts
+.stretail:
+	lea	(S3K_ST_RetailTable).l,a1
+	lsl.w	#2,d0
+	movea.l	(a1,d0.w),a4
+	move.w	(sp)+,d0
+	ori	#1,ccr
+	rts
+.stno:
 	move.w	(sp)+,d0
 	andi	#$FE,ccr
 	rts
@@ -4296,8 +4329,8 @@ S3D_TrackTable:
 	dc.l	AudioPtr(S2_DEZ_DEZ_Header)
 S3K_VerMusSlot:
 	dc.b	$FF,$FF,$FF,0
-	dc.b	$FF,$FF,$FF,$FF
-	dc.b	3,4,$FF,$FF,$FF,$FF
+	dc.b	$FF,$FF,8,9
+	dc.b	3,4,10,11,12,13
 	dc.b	1,2,$FF,$FF
 	dc.b	5,6,$FF
 	dc.b	$FF,$FF,$FF,$FF,7
@@ -4316,6 +4349,21 @@ S3K_AltTable:
 	dc.l	AudioPtr(Snd_LRZ1_Proto_Header)
 	dc.l	AudioPtr(Snd_LRZ2_Proto_Header)
 	dc.l	AudioPtr(Snd_DDZ_Proto_Header)
+	dc.l	AudioPtr(Snd_CNZ1_Proto_Header)
+	dc.l	AudioPtr(Snd_CNZ2_Proto_Header)
+	dc.l	AudioPtr(Snd_ICZ1_Proto_Header)
+	dc.l	AudioPtr(Snd_ICZ2_Proto_Header)
+	dc.l	AudioPtr(Snd_LBZ1_Proto_Header)
+	dc.l	AudioPtr(Snd_LBZ2_Proto_Header)
+	dc.l	AudioPtr(Snd_S3PST35_Header)
+	dc.l	AudioPtr(Snd_S3PST36_Header)
+	dc.l	AudioPtr(Snd_S3PST37_Header)
+	dc.l	AudioPtr(Snd_S3PST38_Header)
+S3K_ST_RetailTable:
+	dc.l	AudioPtr(Snd_S3Credits_Header)
+	dc.l	AudioPtr(Snd_S3_PresSega_Header)
+	dc.l	AudioPtr(Snd_2PMenu_Header)
+	dc.l	AudioPtr(Snd_S3_Knux_Header)
 S12_AltTable:
 	dc.l	AudioPtr(SW_GHZ_Mus_GHZ_Header)
 	dc.l	0

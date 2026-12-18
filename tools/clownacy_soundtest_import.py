@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Import Clownacy Sonic 3 prototype music/*.asm into Sound Test slots $35-$3E."""
+"""Import Clownacy Sonic 3 prototype music/*.asm into Sound Test slots."""
 from __future__ import annotations
 
 import re
@@ -13,14 +13,25 @@ CLOWNACY_MUSIC = Path(
 )
 OUT_DIR = ROOT / "Sound/Music/Proto/SoundTest"
 
-# MJ-replaced proto songs ($35–$38). $39–$3E stay empty.
-# No-import: 47/33 (data select/S&K credits), 42/44 (1UP/invinc), 48/49 (final boss/drowning dupes).
-SLOTS: list[tuple[int, str, str]] = [
+# MJ-replaced protos ($35–$38): version row toggles retail vs these headers.
+MJ_SLOTS: list[tuple[int, str, str]] = [
     (0x35, "32.asm", "Proto Credits (pre-MJ)"),
     (0x36, "46.asm", "Proto Ending"),
     (0x37, "31.asm", "Proto Competition Menu"),
     (0x38, "40.asm", "Proto Knuckles theme"),
 ]
+
+# CNZ1–LBZ2 audition on unused $39–$3E (same Clownacy bodies as campaign proto).
+ZONE_SLOTS: list[tuple[int, str, str]] = [
+    (0x39, "7.asm", "Proto CNZ1"),
+    (0x3A, "8.asm", "Proto CNZ2"),
+    (0x3B, "11.asm", "Proto ICZ1"),
+    (0x3C, "12.asm", "Proto ICZ2"),
+    (0x3D, "13.asm", "Proto LBZ1"),
+    (0x3E, "14.asm", "Proto LBZ2"),
+]
+
+SLOTS = MJ_SLOTS + ZONE_SLOTS
 
 
 def clownacy_prefix(clownacy_text: str) -> str:
@@ -52,8 +63,6 @@ def import_slot(sound_id: int, clownacy_file: str, label: str) -> Path:
     out_name = f"ST{sound_id:02X}-{clownacy_file.replace('.asm', '')}.asm"
     out_path = OUT_DIR / out_name
     out_path.write_text(header + body)
-    if not out_path.read_text().startswith("; Sound Test"):
-        raise RuntimeError(out_path)
     return out_path
 
 
@@ -61,10 +70,9 @@ def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for old in OUT_DIR.glob("ST*.asm"):
         old.unlink()
-    written: list[Path] = []
     for sid, cf, lab in SLOTS:
-        written.append(import_slot(sid, cf, lab))
-    print(f"Wrote {len(written)} files under {OUT_DIR.relative_to(ROOT)}")
+        import_slot(sid, cf, lab)
+    print(f"Wrote {len(SLOTS)} files under {OUT_DIR.relative_to(ROOT)}")
     return 0
 
 

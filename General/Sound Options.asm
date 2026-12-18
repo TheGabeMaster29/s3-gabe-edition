@@ -742,7 +742,19 @@ SoundOptions_S3KVerInfo:
 		move.b	d0,d1
 		moveq	#-1,d2
 		cmpi.b	#3,d1
-		beq.s	.s3kv
+		beq.s	.s3kv0
+		cmpi.b	#6,d1
+		beq.s	.s3kv8
+		cmpi.b	#7,d1
+		beq.s	.s3kv9
+		cmpi.b	#8,d1
+		beq.s	.s3kv10
+		cmpi.b	#9,d1
+		beq.s	.s3kv11
+		cmpi.b	#10,d1
+		beq.s	.s3kv12
+		cmpi.b	#11,d1
+		beq.s	.s3kv13
 		cmpi.b	#12,d1
 		beq.s	.s3kv1
 		cmpi.b	#13,d1
@@ -759,7 +771,7 @@ SoundOptions_S3KVerInfo:
 		beq.s	.s3kv7
 		moveq	#-1,d0
 		rts
-.s3kv:
+.s3kv0:
 		moveq	#0,d2
 		bra.s	.s3kptr
 .s3kv1:
@@ -782,6 +794,36 @@ SoundOptions_S3KVerInfo:
 		bra.s	.s3kptr
 .s3kv7:
 		moveq	#7,d2
+		bra.s	.s3kptr
+.s3kv8:
+		moveq	#8,d2
+		bra.s	.s3kptr
+.s3kv9:
+		moveq	#9,d2
+		bra.s	.s3kptr
+.s3kv10:
+		moveq	#10,d2
+		bra.s	.s3kptr
+.s3kv11:
+		moveq	#11,d2
+		bra.s	.s3kptr
+.s3kv12:
+		moveq	#12,d2
+		bra.s	.s3kptr
+.s3kv13:
+		moveq	#13,d2
+		bra.s	.s3kptr
+.s3kv14:
+		moveq	#14,d2
+		bra.s	.s3kptr
+.s3kv15:
+		moveq	#15,d2
+		bra.s	.s3kptr
+.s3kv16:
+		moveq	#16,d2
+		bra.s	.s3kptr
+.s3kv17:
+		moveq	#17,d2
 .s3kptr:
 		lea	(S3K_Ver_Table).w,a1
 		adda.w	d2,a1
@@ -797,10 +839,6 @@ SoundOptions_VersionInfo:
 		move.b	(Game_options_level_index).w,d0
 		cmpi.b	#GOLevel_Count,d0
 		bhs.s	.pastzones
-		cmpi.b	#8,d0
-		beq.w	.icz1
-		cmpi.b	#9,d0
-		beq.w	.icz2
 		cmpi.b	#16,d0
 		beq.w	.soz1
 		cmpi.b	#17,d0
@@ -880,7 +918,35 @@ SoundOptions_VersionInfo:
 		beq.s	.binv
 		cmpi.b	#$1F,d0
 		beq.s	.bknux
+		cmpi.b	#$35,d0
+		beq.s	.stproto14
+		cmpi.b	#$36,d0
+		beq.s	.stproto15
+		cmpi.b	#$37,d0
+		beq.s	.stproto16
+		cmpi.b	#$38,d0
+		beq.s	.stproto17
 		bra.w	.blevel
+.stproto14:
+		lea	(S3K_Ver_Table+14).w,a1
+		moveq	#17,d2
+		moveq	#0,d0
+		rts
+.stproto15:
+		lea	(S3K_Ver_Table+15).w,a1
+		moveq	#17,d2
+		moveq	#0,d0
+		rts
+.stproto16:
+		lea	(S3K_Ver_Table+16).w,a1
+		moveq	#17,d2
+		moveq	#0,d0
+		rts
+.stproto17:
+		lea	(S3K_Ver_Table+17).w,a1
+		moveq	#17,d2
+		moveq	#0,d0
+		rts
 .bmini:
 		lea	(S3D_BossMini).w,a1
 		moveq	#7,d2
@@ -956,18 +1022,9 @@ SoundOptions_VersionInfo:
 		moveq	#0,d3
 		rts
 .levelver:
-		cmpi.b	#8,d0
-		bne.s	.not_icz1
-		lea	(Song_Ver_ICZ1).w,a1
-		moveq	#0,d2
-		rts
-.not_icz1:
-		cmpi.b	#9,d0
-		bne.s	.not_icz2
-		lea	(Song_Ver_ICZ2).w,a1
-		moveq	#0,d2
-		rts
-.not_icz2:
+		bsr.w	SoundOptions_S3KVerInfo
+		tst.w	d0
+		bpl.s	.s3kverok
 		cmpi.b	#16,d0
 		bne.s	.not_soz1
 		lea	(Song_Ver_SOZ1).w,a1
@@ -978,6 +1035,8 @@ SoundOptions_VersionInfo:
 		bne.s	.none
 		lea	(Song_Ver_SOZ2).w,a1
 		moveq	#1,d2
+		rts
+.s3kverok:
 		rts
 .none:
 		; a1 must be a real byte. StampVersion treats d2 < 0 as Default,
