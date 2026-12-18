@@ -380,8 +380,11 @@ SRAM_revfreq_music	ds.w RevFreq_PickerCount
 	if SRAM_jingle_kits<>SRAM_s3d_kits+S3D_TrackCount*2
 		fatal "jingle kits must follow S3D kit hole"
 	endif
-	if SRAM_slot_kits<>SRAM_jingle_kits+Jingle_Count*2
-		fatal "slot kits must follow jingle kits"
+	if SRAM_jingle_ver<>SRAM_jingle_kits+Jingle_Count*2
+		fatal "jingle versions must follow jingle kits"
+	endif
+	if SRAM_slot_kits<>SRAM_jingle_ver+Jingle_Count*2
+		fatal "slot kits must follow jingle versions"
 	endif
 	endif
 SRAM_end	=		*
