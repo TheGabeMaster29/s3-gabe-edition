@@ -1892,7 +1892,7 @@ DrumKit_Names:
 		dc.b "S1P  "
 		dc.b "S2P  "
 		dc.b "S2 HQ"
-		dc.b "NA  "
+		dc.b "NA   "
 	if (*-DrumKit_Names)<>(DACKit__Last+1)*5
 		fatal "DrumKit_Names size"
 	endif
