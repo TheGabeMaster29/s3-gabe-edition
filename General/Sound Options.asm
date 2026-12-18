@@ -80,7 +80,6 @@ SoundOpt_PlaneWidth = 40
 	endif
 SoundOpt_DefaultNameLen = 7
 SoundOpt_S3ProtoNameLen = 8
-SoundOpt_S3ProtoVoxNameLen = 9
 GO_DDZ_PickerIndex = 23	; Game_options_level_index for Doomsday (S3K_Ver_Table+7)
 
 GOCampaign_Count = 24
@@ -680,19 +679,6 @@ SoundOptions_CycleVersion:
 		bra.w	SoundOptions_PlayIfC
 
 .s3ktoggle:
-		moveq	#0,d5
-		move.b	(Game_options_level_index).w,d5
-		cmpi.b	#GO_DDZ_PickerIndex,d5
-		bne.s	.s3kbin
-		move.b	(a1),d0
-		addq.b	#1,d0
-		cmpi.b	#3,d0
-		blo.w	.ddzver
-		moveq	#0,d0
-.ddzver:
-		move.b	d0,(a1)
-		bra.w	SoundOptions_PlayIfC
-.s3kbin:
 		move.b	(a1),d0
 		cmpi.b	#1,d0
 		bls.w	.toggle
@@ -1029,22 +1015,10 @@ SoundOptions_StampVersion:
 		moveq	#SoundOpt_S3ProtoNameLen-1,d1
 		bra.w	.copy
 .s3proto:
-		moveq	#0,d5
-		move.b	(Game_options_level_index).w,d5
-		cmpi.b	#GO_DDZ_PickerIndex,d5
-		bne.s	.s3proto12
-		move.b	(a0),d0
-		cmpi.b	#2,d0
-		beq.w	.s3provoxdisp
-.s3proto12:
 		move.b	(a0),d0
 		cmpi.b	#1,d0
 		bne.s	.default
 		bra.w	.s3protodisp
-.s3provoxdisp:
-		lea	(SoundOptions_S3ProtoVoxName).l,a0
-		moveq	#SoundOpt_S3ProtoVoxNameLen-1,d1
-		bra.w	.copy
 .default:
 		lea	(SoundOptions_DefaultName).l,a0
 		moveq	#SoundOpt_DefaultNameLen-1,d1
@@ -2113,8 +2087,6 @@ SoundOptions_YdzName:
 		dc.b	"Meta YDZ"
 SoundOptions_S3ProtoName:
 		dc.b	"S3 PROTO"
-SoundOptions_S3ProtoVoxName:
-		dc.b	"PROTO VOX"
 SoundOptions_Boss1Name:
 		dc.b	"S3D Boss 1"
 SoundOptions_Boss2Name:

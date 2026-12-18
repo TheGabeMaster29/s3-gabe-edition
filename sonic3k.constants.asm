@@ -356,7 +356,7 @@ SRAM_jingle_ver		ds.w Jingle_Count	; 1UP: 0 S&K, 1 S1, 2 proto, 3 S3; Act Clear:
 SRAM_slot_kits		ds.w SlotKit_Count	; appended; 0 = S3K. Old saves still line up.
 SRAM_s12_kits		ds.w S12_TrackCount	; appended; 0 = unset (S2 kit), else kit+1
 SRAM_s12_ver		ds.w S12_VerCount	; appended; 0 = retail song, else prototype Version
-SRAM_s3k_ver		ds.w S3K_VerCount	; S3K rows: 0=retail, 1=proto; DDZ only also 2=proto voices + retail FM1
+SRAM_s3k_ver		ds.w S3K_VerCount	; S3K rows: 0=retail, 1=proto (S3 Nov '93)
 SRAM_bonus_kits		ds.w BonusBlock	; appended; Slots, Gumball, Glowing Spheres kits (0 = S3K)
 ; Reversed frequency, appended. Earlier fields stay put, including magic $534B.
 ; $2004F7 is the global SFX toggle. $2004F9-$2005A1 are one odd byte per
