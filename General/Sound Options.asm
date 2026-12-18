@@ -712,7 +712,7 @@ SoundOptions_CycleVersion:
 		bra.w	SoundOptions_PlayIfC
 
 SoundOptions_DefaultSlot:
-		dc.b	0, 0, 3, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 3, 2, 1, 0, 2, 4, 2, 2
+		dc.b	0, 0, 3, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 3, 2, 1, 0, 2, 3, 2, 2
 		dc.b	3				; mode 22 (1UP): DEFAULT after 1/2/3
 SoundOptions_DefaultSlot_End:
 		even
@@ -1180,6 +1180,8 @@ SoundOptions_StampVersion:
 		beq.w	.default
 		cmpi.b	#1,d0
 		beq.w	.s12name
+		cmpi.b	#2,d0
+		beq.w	.s3protodisp
 		bra.w	.swname
 .mode22:
 		tst.b	d0
@@ -2077,7 +2079,7 @@ SoundOptions_ExtraMode:
 		dc.b	14, 2, 21, 10, 21, 18, 14, 7
 		dc.b	$FF, $FF, $FF
 SoundOptions_ExtraMax:
-		dc.b	3, 2, 0, 2, 1, 1, 5, 1, 1
+		dc.b	3, 3, 0, 2, 1, 1, 5, 1, 1
 		dc.b	5, 6, 3, 2, 3, 3, 4, 8
 		dc.b	0, 0, 0
 	if (SoundOptions_ExtraMax-SoundOptions_ExtraMode)<>PickerExtra

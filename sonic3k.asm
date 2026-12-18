@@ -15050,7 +15050,7 @@ JingleVer_LoadFromSRAM:
 		movem.l	(sp)+,d0-d1/a0-a1
 		rts
 JingleVer_LoadMax:
-		dc.b	3, 2, 0, 1, 1, 0
+		dc.b	3, 3, 0, 1, 1, 0
 		even
 
 
@@ -15177,7 +15177,7 @@ DriverOptions_Save:
 .s3dmax:
 		dc.b	3, 5, 1, 5, 2, 2, 3, 3, 2, 4, 6, 8, S3D_TrackCount-1
 .jvermax:
-		dc.b	3, 2, 0, 1, 1, 0
+		dc.b	3, 3, 0, 1, 1, 0
 		even
 .slotkits:
 		lea	(SRAM_slot_kits).l,a0

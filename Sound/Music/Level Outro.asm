@@ -14,6 +14,21 @@ Snd_Results_Header:
 	smpsHeaderPSG       Snd_Results_PSG2,	$00, $03, $00, sTone_0C
 	smpsHeaderPSG       Snd_Results_PSG3,	$00, $05, $00, sTone_0C
 
+Snd_Results_Proto_Header:
+	smpsHeaderStartSong 3
+	smpsHeaderVoiceUVB1103
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $01, $25
+	smpsHeaderDAC       Snd_Results_DAC
+	smpsHeaderFM        Snd_Results_FM1,	$0C, $12
+	smpsHeaderFM        Snd_Results_FM2,	$0C, $12
+	smpsHeaderFM        Snd_Results_FM3,	$0C, $12
+	smpsHeaderFM        Snd_Results_FM4,	$0C, $12
+	smpsHeaderFM        Snd_Results_FM5,	$0C, $22
+	smpsHeaderPSG       Snd_Results_PSG1,	$00, $06, $00, sTone_0C
+	smpsHeaderPSG       Snd_Results_PSG2,	$00, $06, $00, sTone_0C
+	smpsHeaderPSG       Snd_Results_PSG3,	$05, $05, $00, sTone_0C
+
 ; DAC Data
 Snd_Results_DAC:
 	dc.b	dSnareS3, $06, dKickS3, dKickS3, dSnareS3, dKickS3, dKickS3, dSnareS3, dKickS3, dSnareS3, dKickS3, dKickS3
