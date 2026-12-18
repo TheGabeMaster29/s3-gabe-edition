@@ -143,6 +143,26 @@ Music32:	include "Sound/Music/Game Complete (Sonic & Knuckles).asm"
 Music33:	include "Sound/Music/Credits (Sonic & Knuckles).asm"
 	even
 	if Sonic3_Complete
+Music35:	include "Sound/Music/Proto/SoundTest/ST35-32.asm"
+	even
+Music36:	include "Sound/Music/Proto/SoundTest/ST36-46.asm"
+	even
+Music37:	include "Sound/Music/Proto/SoundTest/ST37-47.asm"
+	even
+Music38:	include "Sound/Music/Proto/SoundTest/ST38-31.asm"
+	even
+Music39:	include "Sound/Music/Proto/SoundTest/ST39-33.asm"
+	even
+Music3A:	include "Sound/Music/Proto/SoundTest/ST3A-40.asm"
+	even
+Music3B:	include "Sound/Music/Proto/SoundTest/ST3B-44.asm"
+	even
+Music3C:	include "Sound/Music/Proto/SoundTest/ST3C-42.asm"
+	even
+Music3D:	include "Sound/Music/Proto/SoundTest/ST3D-48.asm"
+	even
+Music3E:	include "Sound/Music/Proto/SoundTest/ST3E-49.asm"
+	even
 Music3F:	include "Sound/Music/Yellow Desert.asm"
 	even
 ; Sonic 3D Blast (Clownacy improved). Game Over, Act Clear, 1-up,

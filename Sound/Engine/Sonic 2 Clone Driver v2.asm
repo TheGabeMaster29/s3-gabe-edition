@@ -1429,14 +1429,13 @@ PlaySoundID:	; For the love of god, don't rearrange the order of the groups, it 
 	cmpi.w	#MusID__End,d7				; Is this music ($01 up to the last slot)?
 	bhs.s	.notmusic
     if Sonic3_Complete
-	; $34 is the S3D level picker. $35-$3E stay empty.
-	; $3F is Yellow Desert. $40 remains the first SFX (MusID__End).
+	; $34 is the S3D level picker. $35-$3E = proto sound-test songs. $3F = Yellow Desert.
 	cmpi.w	#$34,d7
 	beq.s	.playmusic
 	cmpi.w	#$35,d7
 	blo.s	.playmusic
 	cmpi.w	#mus_YellowDesert,d7
-	blo.w	CycleSoundQueue.locret
+	bhi.w	CycleSoundQueue.locret
     endif
 .playmusic:
 	if MSUMode

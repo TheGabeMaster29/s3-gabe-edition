@@ -440,10 +440,8 @@ SoundOptions_ArmHeldKit:
 		move.w	d0,d1
 		cmpi.w	#MusID__First,d1
 		blo.s	.no
-		cmpi.w	#$35,d1
-		blo.s	.music
 		cmpi.w	#mus_YellowDesert,d1
-		bne.s	.no
+		bhi.s	.no
 .music:
 		movem.l	d0-d3/a0-a1,-(sp)
 		bsr.w	SoundOptions_ResolveKit

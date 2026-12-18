@@ -47,11 +47,12 @@ Snd_LRZ1_Proto_DAC:
 
 ; Proto FM1 — retail `FM4` notes; UVB1103 detune + movement-3 voice $0C / FMAlterVol $F6.
 Snd_LRZ1_Proto_FM1:
+	smpsJump            Snd_LRZ1_Proto_FM1_Loop
+
+Snd_LRZ1_Proto_FM1_Loop:
 	smpsSetvoice        $06
 	smpsDetune          $01
 	smpsModSet          $0A, $01, $03, $06
-
-Snd_LRZ1_Proto_FM1_Loop:
 	smpsCall            Snd_LRZ1_Call_FM4_Arpeggio
 	smpsSetvoice        $06
 	smpsDetune          $03
@@ -70,8 +71,12 @@ Snd_LRZ1_Proto_FM2:
 	smpsSetvoice        $0B
 	smpsDetune          $FF
 	smpsModSet          $0A, $01, $03, $06
+	smpsJump            Snd_LRZ1_Proto_FM2_Loop
 
 Snd_LRZ1_Proto_FM2_Loop:
+	smpsSetvoice        $0B
+	smpsDetune          $FF
+	smpsModSet          $0A, $01, $03, $06
 	smpsCall            Snd_LRZ1_Call_FM5_Arpeggio
 	smpsSetvoice        $06
 	smpsDetune          $FD
@@ -84,6 +89,48 @@ Snd_LRZ1_Proto_FM2_Loop:
 	smpsCall            Snd_LRZ1_Call_FM5_PadMain
 	smpsFMAlterVol      $0A
 	smpsJump            Snd_LRZ1_Proto_FM2_Loop
+
+; Proto backing (header FM4/5): same streams as retail FM2/FM3, re-apply voice on loop.
+Snd_LRZ1_Proto_BackFM4:
+	smpsPan             panLeft, $00
+	smpsSetvoice        $0C
+	smpsAlterNote       $FE
+	smpsModSet          $0F, $01, $06, $06
+	smpsJump            Snd_LRZ1_Proto_BackFM4_Loop
+
+Snd_LRZ1_Proto_BackFM4_Loop:
+	smpsCall            Snd_LRZ1_Call03
+	smpsSetvoice        $0C
+	smpsAlterNote       $FE
+	smpsModSet          $0F, $01, $06, $06
+	smpsCall            Snd_LRZ1_Call04
+	smpsSetvoice        $0C
+	smpsAlterNote       $FE
+	smpsModSet          $0F, $01, $06, $06
+	smpsCall            Snd_LRZ1_Call05
+	smpsJump            Snd_LRZ1_Proto_BackFM4_Loop
+
+Snd_LRZ1_Proto_BackFM5:
+	dc.b	nRst, $02
+	smpsSetvoice        $0C
+	smpsAlterNote       $02
+	smpsModSet          $0F, $01, $06, $06
+	smpsPan             panRight, $00
+	smpsJump            Snd_LRZ1_Proto_BackFM5_Loop
+
+Snd_LRZ1_Proto_BackFM5_Loop:
+	smpsCall            Snd_LRZ1_Call03
+	smpsSetvoice        $0C
+	smpsAlterNote       $02
+	smpsModSet          $0F, $01, $06, $06
+	smpsPan             panRight, $00
+	smpsCall            Snd_LRZ1_Call04
+	smpsSetvoice        $0C
+	smpsAlterNote       $02
+	smpsModSet          $0F, $01, $06, $06
+	smpsPan             panRight, $00
+	smpsCall            Snd_LRZ1_Call05
+	smpsJump            Snd_LRZ1_Proto_BackFM5_Loop
 
 ; FM3 — UVB1103 bass voice $15, then retail drone (`Jump02`).
 Snd_LRZ1_Proto_FM3:
