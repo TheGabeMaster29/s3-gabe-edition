@@ -14,8 +14,7 @@ Snd_DDZ_Header:
 	smpsHeaderPSG       Snd_DDZ_PSG2,	$E8, $04, $00, $00
 	smpsHeaderPSG       Snd_DDZ_PSG3,	$E8, $02, $00, $00
 
-; Proto YES: retail channel data + `Snd_DDZ_Proto_Voices`. Driver remaps FM $02→$00
-; (retail twinkle index → proto loud-synth patch). No separate channel cherry.
+; Proto YES: retail channels + `Snd_DDZ_Proto_Voices`; driver maps smpsSetvoice $02→$00.
 Snd_DDZ_Proto_Header:
 	smpsHeaderStartSong 3
 	smpsHeaderVoice     Snd_DDZ_Proto_Voices

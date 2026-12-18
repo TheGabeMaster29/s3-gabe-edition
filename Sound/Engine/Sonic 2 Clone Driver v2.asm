@@ -4071,17 +4071,11 @@ S3K_ApplyProto:
 	lea	(S3K_Ver_Table).w,a1
 	move.b	(a1,d2.w),d1
 	beq.s	.pno
-	cmp.b	#7,d2
-	bne.s	.altpick
-	; DDZ row: never load AltTable through a bad longword (sounded like BPZ).
-	movea.l	#AudioPtr(Snd_DDZ_Proto_Header),a4
-	bra.s	.proto_done
 .altpick:
 	; d2 is the S3K_Ver_Table / S3K_AltTable row (HCZ2=0 .. DDZ=7), not (version-1).
 	lea	(S3K_AltTable).l,a1
 	lsl.w	#2,d2
 	movea.l	(a1,d2.w),a4
-.proto_done:
 	move.w	(sp)+,d0
 	ori	#1,ccr
 	rts
@@ -4317,7 +4311,7 @@ S3K_VerMusSlot:
 		fatal "S3K_VerMusSlot must cover mus_AIZ1..mus_DDZ"
 	endif
 	; VerMusSlot is 26 bytes (mus_AIZ1..mus_DDZ). `even` is word-only; longwords
-	; need mod-4 or AltTable pointers misread (DDZ proto sounded like BPZ).
+	; need mod-4 alignment before S3K_AltTable.
 	cnop 0,4
 S3K_AltTable:
 	dc.l	AudioPtr(Snd_HCZ2_Proto_Header)
