@@ -857,4 +857,66 @@ common.assemble_file = assemble_file
 common.assemble_file_and_handle_failure = assemble_file_and_handle_failure
 common.build_rom = build_rom
 common.build_rom_and_handle_failure = build_rom_and_handle_failure
+
+-- Git branch for post-build steps (ConvSym on non-master). Do not use Unix
+-- `2>/dev/null` here: Windows cmd prints "The system cannot find the path
+-- specified." when it tries to open that path as a redirect target.
+function common.current_git_branch()
+	local handle = io.popen("git rev-parse --abbrev-ref HEAD")
+
+	if handle == nil then
+		return ""
+	end
+
+	local branch = handle:read("*l") or ""
+	handle:close()
+	return branch
+end
+
+function common.append_convsym_symbols(lst_path, bin_path)
+	if common.current_git_branch() == "master" then
+		return
+	end
+
+	local extra_tools = find_tools(
+		"debug symbol generator",
+		"https://github.com/vladikcomper/md-modules",
+		"https://github.com/sonicretro/skdisasm",
+		"convsym"
+	)
+
+	if extra_tools == nil or extra_tools.convsym == nil then
+		return
+	end
+
+	local convsym = extra_tools.convsym
+	local filter = "z[A-Z].+"
+	local tail = "-input as_lst -range 0 FFFFFF -exclude -filter "
+		.. filter
+		.. " -a"
+	local cmd
+
+	if is_windows() then
+		-- cmd.exe: one pair of quotes around the exe only; nested `"z..."` after a
+		-- quoted exe leaves `path.exe"` as the command name. Use CMD's ""exe"" form.
+		cmd = string.format(
+			'cmd /c ""%s" %s %s %s"',
+			convsym,
+			lst_path,
+			bin_path,
+			tail
+		)
+	else
+		cmd = string.format(
+			'"%s" %s %s %s',
+			convsym,
+			lst_path,
+			bin_path,
+			tail
+		)
+	end
+
+	os.execute(cmd)
+end
+
 return common
