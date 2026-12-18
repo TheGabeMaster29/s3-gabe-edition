@@ -14,6 +14,21 @@ Snd_LRZ1_Header:
 	smpsHeaderPSG       Snd_LRZ1_PSG2,	$F4, $04, $00, sTone_0C
 	smpsHeaderPSG       Snd_LRZ1_PSG3,	$F4, $01, $00, sTone_0C
 
+Snd_LRZ1_Proto_Header:
+	smpsHeaderStartSong 3
+	smpsHeaderVoiceUVB
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $01, $26
+	smpsHeaderDAC       Snd_LRZ1_DAC
+	smpsHeaderFM        Snd_LRZ1_FM1,	$0C, $1C
+	smpsHeaderFM        Snd_LRZ1_FM2,	$0C, $18
+	smpsHeaderFM        Snd_LRZ1_FM3,	$0C, $0F
+	smpsHeaderFM        Snd_LRZ1_FM4,	$0C, $0C
+	smpsHeaderFM        Snd_LRZ1_FM5,	$0C, $0C
+	smpsHeaderPSG       Snd_LRZ1_PSG1,	$F4, $05, $00, sTone_0C
+	smpsHeaderPSG       Snd_LRZ1_PSG2,	$F4, $05, $00, sTone_0C
+	smpsHeaderPSG       Snd_LRZ1_PSG3,	$F4, $01, $00, sTone_0C
+
 Snd_LRZ1_Call00:
 	dc.b	dKickS3, $0C, dElectricFloorTom, $06, dElectricFloorTom, dSnareS3, $30, dSnareS3, $18, dKickS3, $0C, dElectricFloorTom
 	dc.b	$06, dElectricFloorTom, dSnareS3, $30, dSnareS3, $06, dElectricFloorTom, $06, dMidpitchSnare, $0C

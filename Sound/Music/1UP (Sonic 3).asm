@@ -14,6 +14,21 @@ Snd_S3_1UP_Header:
 	smpsHeaderPSG       Snd_S3_1UP_PSG2,	$00, $01, $00, $00
 	smpsHeaderPSG       Snd_S3_1UP_PSG3,	$00, $00, $00, $00
 
+Snd_S3_1UP_Proto_Header:
+	smpsHeaderStartSong 3
+	smpsHeaderVoice     Snd_S3_1UP_Voices
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $01, $77
+	smpsHeaderDAC       Snd_S3_1UP_DAC
+	smpsHeaderFM        Snd_S3_1UP_FM1,	$0C, $07
+	smpsHeaderFM        Snd_S3_1UP_FM2,	$0C, $15
+	smpsHeaderFM        Snd_S3_1UP_FM3,	$00, $07
+	smpsHeaderFM        Snd_S3_1UP_FM4,	$18, $15
+	smpsHeaderFM        Snd_S3_1UP_FM5,	$0C, $0C
+	smpsHeaderPSG       Snd_S3_1UP_PSG1,	$00, $02, $00, $00
+	smpsHeaderPSG       Snd_S3_1UP_PSG2,	$00, $02, $00, $00
+	smpsHeaderPSG       Snd_S3_1UP_PSG3,	$00, $00, $00, $00
+
 ; FM1 Data
 Snd_S3_1UP_FM1:
 	smpsSetvoice        $01

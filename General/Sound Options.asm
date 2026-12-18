@@ -69,6 +69,7 @@ SoundOpt_PlaneWidth = 40
 		fatal "NOT AVAILABLE drum kit label does not fit the plane"
 	endif
 SoundOpt_DefaultNameLen = 7
+SoundOpt_S3ProtoNameLen = 8
 
 GOCampaign_Count = 24
 GOTwop_Count = 5
@@ -645,6 +646,8 @@ SoundOptions_CycleVersion:
 		move.b	d1,d0
 		andi.b	#button_left_mask|button_right_mask,d0
 		beq.w	SoundOptions_PlayIfC
+		cmpi.b	#17,d2
+		beq.s	.s3ktoggle
 		cmpi.b	#2,d2
 		bhs.s	.multi
 		move.b	(a1),d0
@@ -655,6 +658,12 @@ SoundOptions_CycleVersion:
 		eori.b	#1,d0
 		move.b	d0,(a1)
 		bra.w	SoundOptions_PlayIfC
+.s3ktoggle:
+		move.b	(a1),d0
+		cmpi.b	#1,d0
+		bls.s	.toggle
+		moveq	#0,d0
+		bra.s	.toggle
 .multi:
 		; Stored 0 is Default. DEFAULT is shown after the first d4 Versions
 		; (the ones older than S3K), so convert to a display slot, step it,
@@ -707,7 +716,60 @@ SoundOptions_DefaultSlot_End:
 		even
 
 ; d2.b = -1 if this level has no alternate, 0 Flintstones, 1 Meta YDZ.
+; d2.b = 17 S3 proto campaign row. 13 = S1/S2 Simon Wai picker.
 ; a1 → that act's version byte when d2 is not -1.
+SoundOptions_S3KVerInfo:
+		moveq	#0,d1
+		move.b	d0,d1
+		moveq	#-1,d2
+		cmpi.b	#3,d1
+		beq.s	.s3kv
+		cmpi.b	#12,d1
+		beq.s	.s3kv1
+		cmpi.b	#13,d1
+		beq.s	.s3kv2
+		cmpi.b	#14,d1
+		beq.s	.s3kv3
+		cmpi.b	#15,d1
+		beq.s	.s3kv4
+		cmpi.b	#18,d1
+		beq.s	.s3kv5
+		cmpi.b	#19,d1
+		beq.s	.s3kv6
+		cmpi.b	#23,d1
+		beq.s	.s3kv7
+		moveq	#-1,d0
+		rts
+.s3kv:
+		moveq	#0,d2
+		bra.s	.s3kptr
+.s3kv1:
+		moveq	#1,d2
+		bra.s	.s3kptr
+.s3kv2:
+		moveq	#2,d2
+		bra.s	.s3kptr
+.s3kv3:
+		moveq	#3,d2
+		bra.s	.s3kptr
+.s3kv4:
+		moveq	#4,d2
+		bra.s	.s3kptr
+.s3kv5:
+		moveq	#5,d2
+		bra.s	.s3kptr
+.s3kv6:
+		moveq	#6,d2
+		bra.s	.s3kptr
+.s3kv7:
+		moveq	#7,d2
+.s3kptr:
+		lea	(S3K_Ver_Table).w,a1
+		adda.w	d2,a1
+		moveq	#17,d2
+		moveq	#0,d0
+		rts
+
 SoundOptions_VersionInfo:
 	if Sonic3_Complete
 		; Picker rows own the Version line. S3D zones have no version,
@@ -724,7 +786,10 @@ SoundOptions_VersionInfo:
 		beq.w	.soz1
 		cmpi.b	#17,d0
 		beq.w	.soz2
-		bra.w	.soundid
+		bsr.w	SoundOptions_S3KVerInfo
+		tst.w	d0
+		bmi.w	.soundid
+		rts
 .pastzones:
 		subi.b	#GOLevel_Count,d0
 		cmpi.b	#PickerExtra,d0
@@ -919,12 +984,21 @@ SoundOptions_StampVersion:
 		lea	(SoundOptions_YdzName).l,a0
 		moveq	#8-1,d1
 		bra.w	.copy
+.s3proto:
+		move.b	(a0),d0
+		cmpi.b	#1,d0
+		bne.s	.default
+		lea	(SoundOptions_S3ProtoName).l,a0
+		moveq	#SoundOpt_S3ProtoNameLen-1,d1
+		bra.w	.copy
 .default:
 		lea	(SoundOptions_DefaultName).l,a0
 		moveq	#SoundOpt_DefaultNameLen-1,d1
 		bra.w	.copy
 .s3d:
 		move.b	(a0),d0
+		cmpi.b	#17,d2
+		beq.s	.s3proto
 		cmpi.b	#13,d2
 		beq.w	.proto
 		cmpi.b	#14,d2
@@ -1051,16 +1125,18 @@ SoundOptions_StampVersion:
 .mode14:
 		tst.b	d0
 		beq.w	.default
+		cmpi.b	#3,d0
+		beq.w	.s3proto
 		cmpi.b	#1,d0
 		beq.w	.s1name
 		cmpi.b	#2,d0
 		beq.w	.swname
-		cmpi.b	#3,d0
-		beq.w	.s2name
 		bra.w	.s3donly
 .mode15:
 		tst.b	d0
 		beq.w	.default
+		cmpi.b	#2,d0
+		beq.w	.s3proto
 		cmpi.b	#1,d0
 		beq.w	.s12name
 		bra.w	.s3name
@@ -1862,6 +1938,8 @@ SoundOptions_FlintName:
 		dc.b	"Flintstones"
 SoundOptions_YdzName:
 		dc.b	"Meta YDZ"
+SoundOptions_S3ProtoName:
+		dc.b	"S3 PROTO"
 SoundOptions_Boss1Name:
 		dc.b	"S3D Boss 1"
 SoundOptions_Boss2Name:
@@ -1978,7 +2056,7 @@ SoundOptions_ExtraMode:
 		dc.b	14, 2, 21, 10, 21, 18, 14, 7
 		dc.b	$FF, $FF, $FF
 SoundOptions_ExtraMax:
-		dc.b	2, 2, 0, 2, 1, 1, 5, 1, 1
+		dc.b	3, 2, 0, 2, 1, 1, 5, 1, 1
 		dc.b	6, 6, 3, 2, 3, 3, 4, 8
 		dc.b	0, 0, 0
 	if (SoundOptions_ExtraMax-SoundOptions_ExtraMode)<>PickerExtra
@@ -2063,6 +2141,7 @@ S12_VerName_10_0:	dc.b	9,"SIMON WAI"
 S12_VerName_11_0:	dc.b	9,"SIMON WAI"
 S12_VerName_12_0:	dc.b	9,"SIMON WAI"
 S12_VerName_13_0:	dc.b	9,"SIMON WAI"
+S12_VerName_14_0:	dc.b	SoundOpt_S3ProtoNameLen,"S3 PROTO"
 	restore
 	even
 SoundOptions_S12VerNames:
@@ -2080,13 +2159,14 @@ SoundOptions_S12VerNames:
 		dc.l	S12_VerName_11_0, SoundOptions_NoVersion
 		dc.l	S12_VerName_12_0, SoundOptions_NoVersion
 		dc.l	S12_VerName_13_0, SoundOptions_NoVersion
+		dc.l	S12_VerName_14_0, SoundOptions_NoVersion
 	if (*-SoundOptions_S12VerNames)/4<>S12_VerCount*2
 		fatal "SoundOptions_S12VerNames size"
 	endif
 SoundOptions_S12VerSlot:
-		dc.b	255,255,255,255,255,255,255,0,1,2,3,4,5,6,7,8,255,9,10,11,12,13
+		dc.b	255,255,14,255,255,255,255,0,1,2,3,4,5,6,7,8,255,9,10,11,12,13
 SoundOptions_S12VerMax:
-		dc.b	1,1,1,1,1,1,1,1,1,1,1,1,1,1
+		dc.b	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 		even
 S3D_Name_GG1:	levselstr "GREEN GROVE 1"
 S3D_Name_GG2:	levselstr "GREEN GROVE 2"

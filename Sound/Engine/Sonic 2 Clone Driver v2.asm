@@ -3718,6 +3718,8 @@ driverPick macro var,tbl,cnt
 SongVersion_Retarget:
 	bsr.w	S3D_Apply
 	bcs.s	.keep
+	bsr.w	S3K_ApplyProto
+	bcs.s	.keep
 	cmpi.w	#mus_ICZ1,d0
 	bne.s	.not_icz1
 	cmpi.b	#1,(Song_Ver_ICZ1).w
@@ -3745,6 +3747,30 @@ SongVersion_Retarget:
 	bne.s	.keep
 	movea.l	#AudioPtr(YellowDesert_Header),a4
 .keep:
+	rts
+
+S3K_ApplyProto:
+	move.w	d0,-(sp)
+	lea	S3K_VerMusSlot(pc),a1
+	subi.w	#mus_AIZ1,d0
+	cmp.w	#(mus_DDZ-mus_AIZ1),d0
+	bhi.s	.pno
+	moveq	#0,d2
+	move.b	(a1,d0.w),d2
+	bmi.s	.pno
+	lea	(S3K_Ver_Table).w,a1
+	move.b	(a1,d2.w),d1
+	beq.s	.pno
+	subq.b	#1,d1
+	lea	S3K_AltTable(pc),a1
+	lsl.w	#2,d1
+	movea.l	(a1,d1.w),a4
+	move.w	(sp)+,d0
+	ori	#1,ccr
+	rts
+.pno:
+	move.w	(sp)+,d0
+	andi	#$FE,ccr
 	rts
 
 ; Carry set if a4 was replaced. 0 in an option byte keeps the retail header.
@@ -3881,7 +3907,7 @@ S3D_Apply:
 	jsr	(JingleVer_LoadFromSRAM).l
 .oneuplive:
     endif
-	driverPick	Jingle_Ver_Table,S12_OneUpTable,2
+	driverPick	Jingle_Ver_Table,S12_OneUpTable,3
 .actclear:
 	driverPick	Jingle_Ver_Table+1,S12_ClearTable,2
 .gameover:
@@ -3889,6 +3915,13 @@ S3D_Apply:
 .drown:
 	driverPick	Jingle_Ver_Table+3,S12_DrownTable,1
 .special:
+	move.b	(S3D_Special).w,d1
+	cmpi.b	#3,d1
+	bne.s	.specialpick
+	move.b	#1,(Special_ProtoSnare).w
+	bra.w	.no
+.specialpick:
+	clr.b	(Special_ProtoSnare).w
 	driverPick	S3D_Special,S12_SpecialTable,4
 .menu:
 	driverPick	S3D_Menu,S12_MenuTable,3
@@ -3955,6 +3988,23 @@ S3D_TrackTable:
 	dc.l	AudioPtr(S2_SCZ_SCZ_Header)
 	dc.l	AudioPtr(S2_WFZ_WFZ_Header)
 	dc.l	AudioPtr(S2_DEZ_DEZ_Header)
+S3K_VerMusSlot:
+	dc.b	$FF,$FF,$FF,0
+	dc.b	$FF,$FF,$FF,$FF
+	dc.b	3,4,$FF,$FF,$FF,$FF
+	dc.b	1,2,$FF,$FF
+	dc.b	5,6,$FF
+	dc.b	$FF,$FF,$FF,$FF
+	dc.b	7
+S3K_AltTable:
+	dc.l	AudioPtr(Snd_HCZ2_Proto_Header)
+	dc.l	AudioPtr(Snd_MHZ1_Proto_Header)
+	dc.l	AudioPtr(Snd_MHZ2_Proto_Header)
+	dc.l	AudioPtr(Snd_FBZ1_Proto_Header)
+	dc.l	AudioPtr(Snd_FBZ2_Proto_Header)
+	dc.l	AudioPtr(Snd_LRZ1_Proto_Header)
+	dc.l	AudioPtr(Snd_LRZ2_Proto_Header)
+	dc.l	AudioPtr(Snd_DDZ_Proto_Header)
 S12_AltTable:
 	dc.l	AudioPtr(SW_GHZ_Mus_GHZ_Header)
 	dc.l	0
@@ -3984,6 +4034,8 @@ S12_AltTable:
 	dc.l	0
 	dc.l	AudioPtr(SW_DEZ_Mus_DEZ_Header)
 	dc.l	0
+	dc.l	AudioPtr(S1_SYZ_Mus85_SYZ_Proto_Header)
+	dc.l	0
 S12_BossTable:
 	dc.l	AudioPtr(S1_Boss_Mus8C_Boss_Header)
 	dc.l	AudioPtr(SW_Boss_Mus_Boss_Music)
@@ -4000,6 +4052,7 @@ S12_EndingTable:
 S12_OneUpTable:
 	dc.l	AudioPtr(S1_1UP_Mus88_Extra_Life_Header)
 	dc.l	AudioPtr(Snd_S3_1UP_Header)
+	dc.l	AudioPtr(Snd_S3_1UP_Proto_Header)
 S12_ClearTable:
 	dc.l	AudioPtr(S2_Clr_End_of_level_Header)
 	dc.l	AudioPtr(SW_Clr_Mus_ActClear_Header)

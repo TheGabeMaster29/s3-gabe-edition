@@ -14,6 +14,21 @@ Snd_HCZ2_Header:
 	smpsHeaderPSG       Snd_HCZ2_PSG2,	$F4, $04, $00, sTone_0C
 	smpsHeaderPSG       Snd_HCZ2_PSG3,	$00, $03, $00, sTone_0C
 
+Snd_HCZ2_Proto_Header:
+	smpsHeaderStartSong 3
+	smpsHeaderVoiceUVB
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $01, $25
+	smpsHeaderDAC       Snd_HCZ2_DAC
+	smpsHeaderFM        Snd_HCZ2_FM1,	$0C, $12
+	smpsHeaderFM        Snd_HCZ2_FM2,	$0C, $12
+	smpsHeaderFM        Snd_HCZ2_FM3,	$18, $18
+	smpsHeaderFM        Snd_HCZ2_FM4,	$18, $0D
+	smpsHeaderFM        Snd_HCZ2_FM5,	$18, $18
+	smpsHeaderPSG       Snd_HCZ2_PSG1,	$F4, $05, $00, sTone_0C
+	smpsHeaderPSG       Snd_HCZ2_PSG2,	$F4, $05, $00, sTone_0C
+	smpsHeaderPSG       Snd_HCZ2_PSG3,	$00, $03, $00, sTone_0C
+
 ; DAC Data
 Snd_HCZ2_DAC:
 	dc.b	dKickS3, $06

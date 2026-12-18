@@ -14773,6 +14773,11 @@ DriverOptions_Load:
 .s12vdef:
 		clr.b	(a1)+
 		dbf	d1,.s12vdef
+		lea	(S3K_Ver_Table).w,a1
+		moveq	#S3K_VerCount-1,d1
+.s3kvdef:
+		clr.b	(a1)+
+		dbf	d1,.s3kvdef
 	endif
 		lea	(SRAM_driver_magic).l,a0
 		movep.w	0(a0),d0
@@ -14960,6 +14965,18 @@ DriverOptions_Load:
 		addq.w	#1,d1
 		cmpi.w	#S12_VerCount,d1
 		blo.s	.s12ver
+		lea	(SRAM_s3k_ver).l,a0
+		lea	(S3K_Ver_Table).w,a1
+		moveq	#S3K_VerCount-1,d1
+.s3kver:
+		move.b	(a0),d0
+		cmpi.b	#1,d0
+		bls.s	.s3kverok
+		moveq	#0,d0
+.s3kverok:
+		move.b	d0,(a1)+
+		addq.w	#2,a0
+		dbf	d1,.s3kver
 		lea	(SRAM_bonus_kits).l,a0
 		lea	(Bonus_Kit_Table).w,a1
 		moveq	#BonusBlock-1,d1
@@ -15039,7 +15056,7 @@ JingleVer_LoadFromSRAM:
 		movem.l	(sp)+,d0-d1/a0-a1
 		rts
 JingleVer_LoadMax:
-		dc.b	2, 2, 0, 1, 1, 0
+		dc.b	3, 2, 0, 1, 1, 0
 		even
 
 
@@ -15206,6 +15223,18 @@ DriverOptions_Save:
 		move.b	d0,(a0)
 		addq.w	#2,a0
 		dbf	d1,.s12versave
+		lea	(SRAM_s3k_ver).l,a0
+		lea	(S3K_Ver_Table).w,a1
+		moveq	#S3K_VerCount-1,d1
+.s3kversave:
+		move.b	(a1)+,d0
+		cmpi.b	#1,d0
+		bls.s	.s3kvsok
+		moveq	#0,d0
+.s3kvsok:
+		move.b	d0,(a0)
+		addq.w	#2,a0
+		dbf	d1,.s3kversave
 		lea	(SRAM_bonus_kits).l,a0
 		lea	(Bonus_Kit_Table).w,a1
 		moveq	#BonusBlock-1,d1

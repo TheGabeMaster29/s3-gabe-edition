@@ -14,6 +14,21 @@ Snd_FBZ2_Header:
 	smpsHeaderPSG       Snd_FBZ2_PSG2,	$E8, $02, $00, $00
 	smpsHeaderPSG       Snd_FBZ2_PSG3,	$E8, $02, $00, $00
 
+Snd_FBZ2_Proto_Header:
+	smpsHeaderStartSong 3
+	smpsHeaderVoice     Snd_FBZ2_Voices
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $01, $00
+	smpsHeaderDAC       Snd_FBZ2_DAC
+	smpsHeaderFM        Snd_FBZ2_FM1,	$00, $0C
+	smpsHeaderFM        Snd_FBZ2_FM2,	$00, $0C
+	smpsHeaderFM        Snd_FBZ2_FM3,	$00, $0E
+	smpsHeaderFM        Snd_FBZ2_FM4,	$00, $0E
+	smpsHeaderFM        Snd_FBZ2_FM5,	$00, $15
+	smpsHeaderPSG       Snd_FBZ2_PSG1,	$E8, $02, $00, $00
+	smpsHeaderPSG       Snd_FBZ2_PSG2,	$E8, $02, $00, $00
+	smpsHeaderPSG       Snd_FBZ2_PSG3,	$E8, $02, $00, $00
+
 ; FM1 Data
 Snd_FBZ2_FM1:
 	smpsModSet          $0D, $01, $02, $06

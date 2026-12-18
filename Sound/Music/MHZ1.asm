@@ -14,6 +14,21 @@ Snd_MHZ1_Header:
 	smpsHeaderPSG       Snd_MHZ1_PSG2,	$E8, $02, $00, $00
 	smpsHeaderPSG       Snd_MHZ1_PSG3,	$E8, $02, $00, $00
 
+Snd_MHZ1_Proto_Header:
+	smpsHeaderStartSong 3
+	smpsHeaderVoiceUVB1103
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $01, $39
+	smpsHeaderDAC       Snd_MHZ1_DAC
+	smpsHeaderFM        Snd_MHZ1_FM1,	$00, $0F
+	smpsHeaderFM        Snd_MHZ1_FM2,	$00, $0C
+	smpsHeaderFM        Snd_MHZ1_FM3,	$00, $0E
+	smpsHeaderFM        Snd_MHZ1_FM4,	$00, $0F
+	smpsHeaderFM        Snd_MHZ1_FM5,	$00, $1A
+	smpsHeaderPSG       Snd_MHZ1_PSG1,	$E8, $02, $00, $00
+	smpsHeaderPSG       Snd_MHZ1_PSG2,	$E8, $02, $00, $00
+	smpsHeaderPSG       Snd_MHZ1_PSG3,	$E8, $02, $00, $00
+
 ; FM1 Data
 Snd_MHZ1_FM1:
 	dc.b	nRst, $60, nRst, $30

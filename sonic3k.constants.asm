@@ -313,7 +313,8 @@ S3D_OptCount = 12
 ; listed in the picker just before the S3D rows.
 S12_TrackCount = 22
 S12_HPTrack = 16		; S2 Hidden Palace — session kit only (no SRAM row)
-S12_VerCount = 14		; S1/S2 rows that have Simon Wai prototype Versions
+S12_VerCount = 15		; S1/S2 rows; slot 14 = S1 SYZ proto bass tail
+S3K_VerCount = 8		; campaign rows with S3 Nov '93 proto patches
 Jingle_Count = 6		; kit/version tables: 1UP, Act Clear, Emerald, Drowning, Game Over, Invincibility
 ; On-screen rows after the 29 zones and before the S3D themes.
 ; Block 1 is the common jingles, alphabetical, including Continue, Knuckles, Title.
@@ -352,6 +353,7 @@ SRAM_jingle_ver		ds.w Jingle_Count	; 1UP may be 1 (Sonic 3 Alone). The other fiv
 SRAM_slot_kits		ds.w SlotKit_Count	; appended; 0 = S3K. Old saves still line up.
 SRAM_s12_kits		ds.w S12_TrackCount	; appended; 0 = unset (S2 kit), else kit+1
 SRAM_s12_ver		ds.w S12_VerCount	; appended; 0 = retail song, else prototype Version
+SRAM_s3k_ver		ds.w S3K_VerCount	; HCZ2, MHZ1/2, FBZ1/2, LRZ1/2, DDZ: 0 retail, 1 S3 proto
 SRAM_bonus_kits		ds.w BonusBlock	; appended; Slots, Gumball, Glowing Spheres kits (0 = S3K)
 	if SRAM_s3d_ending<>$20044F
 		fatal "Ending version must stay at $20044F"
@@ -383,8 +385,8 @@ SRAM_end	=		*
 		fatal "SRAM_driver_kits must extend past the retail FeRAM window"
 	endif
 	if Sonic3_Complete
-	if SRAM_end<>($2004A9+((S12_TrackCount+S12_VerCount+BonusBlock)*2))
-		fatal "SRAM_end must stay at $2004A9 plus the S1/S2 kit and Version bytes; the S3D kit hole is not compacted"
+	if SRAM_end<>($2004A9+((S12_TrackCount+S12_VerCount+S3K_VerCount+BonusBlock)*2))
+		fatal "SRAM_end must stay at $2004A9 plus the S1/S2 kit, Version, and S3K proto bytes; the S3D kit hole is not compacted"
 	endif
 	endif
 	dephase
@@ -1076,7 +1078,9 @@ Sound_kit_hold			ds.b 1
 Sound_kit_backup		ds.b 1
 Sound_event_backup		ds.b 1
 	if Sonic3_Complete
-			ds.b $23-Jingle_Count-SlotKit_Count-4
+S3K_Ver_Table			ds.b S3K_VerCount	; campaign S3 proto Versions (SRAM shadow)
+Special_ProtoSnare		ds.b 1	; Blue Sphere proto snare remap while retail SMPS plays
+			ds.b $23-Jingle_Count-SlotKit_Count-4-S3K_VerCount-1
 	else
 			ds.b $23-4			; unused
 	endif

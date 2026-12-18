@@ -14,6 +14,21 @@ S1_SYZ_Mus85_SYZ_Header:
 	smpsHeaderPSG       S1_SYZ_Mus85_SYZ_PSG2,	$E8, $07, $00, $00
 	smpsHeaderPSG       S1_SYZ_Mus85_SYZ_PSG3,	$00, $05, $00, fTone_04
 
+S1_SYZ_Mus85_SYZ_Proto_Header:
+	smpsHeaderStartSong 1
+	smpsHeaderVoice     S1_SYZ_Mus85_SYZ_Voices
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $02, $03
+	smpsHeaderDAC       S1_SYZ_Mus85_SYZ_DAC
+	smpsHeaderFM        S1_SYZ_Mus85_SYZ_FM1,	$F4, $11
+	smpsHeaderFM        S1_SYZ_Mus85_SYZ_FM2,	$E8, $0B
+	smpsHeaderFM        S1_SYZ_Mus85_SYZ_FM3,	$F4, $14
+	smpsHeaderFM        S1_SYZ_Mus85_SYZ_FM4,	$F4, $18
+	smpsHeaderFM        S1_SYZ_Mus85_SYZ_FM5,	$F4, $18
+	smpsHeaderPSG       S1_SYZ_Mus85_SYZ_PSG1,	$D0, $06, $00, fTone_06
+	smpsHeaderPSG       S1_SYZ_Mus85_SYZ_PSG2,	$E8, $07, $00, $00
+	smpsHeaderPSG       S1_SYZ_Mus85_SYZ_PSG3,	$00, $05, $00, fTone_04
+
 ; FM1 Data
 S1_SYZ_Mus85_SYZ_FM1:
 	dc.b	nRst, $2A
