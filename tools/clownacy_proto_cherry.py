@@ -32,11 +32,12 @@ ENTRY_OVERRIDES: dict[str, dict[str, str]] = {
         "PSG2": "Snd_DDZ_PSG2",
         "PSG3": "Snd_DDZ_PSG3",
     },
-    # LRZ2 proto swaps FM roles vs retail layout; byte-matched bodies use retail labels.
+    # LRZ2 proto swaps FM roles vs retail layout; PSG3 matches retail (packed asm only).
     "Snd_LRZ2": {
         "DAC": "Snd_LRZ2_DAC",
         "PSG1": "Snd_LRZ2_PSG1",
         "PSG2": "Snd_LRZ2_PSG2",
+        "PSG3": "Snd_LRZ2_PSG3",
         "FM1": "Snd_LRZ2_FM4",
         "FM2": "Snd_LRZ2_FM5",
         "FM3": "Snd_LRZ2_FM1",

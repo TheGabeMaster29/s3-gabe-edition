@@ -27,7 +27,7 @@ Snd_LRZ2_Proto_Header:
 	smpsHeaderFM        Snd_LRZ2_FM3,	$00, $19
 	smpsHeaderPSG       Snd_LRZ2_PSG1,	$F4, $05, $00, sTone_0C
 	smpsHeaderPSG       Snd_LRZ2_PSG2,	$F4, $04, $00, sTone_0C
-	smpsHeaderPSG       Snd_LRZ2_Proto_PSG3,	$00, $02, $00, sTone_0C
+	smpsHeaderPSG       Snd_LRZ2_PSG3,	$00, $02, $00, sTone_0C
 
 
 
@@ -636,5 +636,3 @@ Snd_LRZ2_Jump06:
 	smpsPSGvoice        sTone_08
 	dc.b	nMaxPSG1, $0C
 	smpsJump            Snd_LRZ2_Jump06
-
-	include "Sound/Music/Proto/Clownacy/LRZ2-Proto-cherry.asm"
