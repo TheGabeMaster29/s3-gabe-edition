@@ -3919,7 +3919,7 @@ SetVoice:
 	movea.l	SMPS_Track.VoicePtr(a5),a1		; SFX track voice pointer
 
     if Sonic3_Complete
-	bsr.s	DDZProto_FixVoicePtr
+	bsr.w	DDZProto_FixVoicePtr
     endif
 
     if SMPS_EnableUniversalVoiceBank
@@ -4473,7 +4473,7 @@ SendVoiceTL:
 	move.b	SMPS_Track.VoiceIndex(a5),d0		; Current voice
 	movea.l	SMPS_Track.VoicePtr(a5),a1
     if Sonic3_Complete
-	bsr.s	DDZProto_FixVoicePtr
+	bsr.w	DDZProto_FixVoicePtr
     endif
     if SMPS_EnableUniversalVoiceBank
 	cmpa.l	#UniVoicePtrs_Retail,a1
