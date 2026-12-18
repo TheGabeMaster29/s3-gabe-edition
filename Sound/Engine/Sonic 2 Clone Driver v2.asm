@@ -2384,7 +2384,6 @@ StopSFX:
 	bclr	#2,SMPS_Track.PlaybackControl(a5)	; Clear 'SFX is overriding' bit
 	beq.s	.nooverride				; If it was already clear, branch and do nothing
 	bset	#1,SMPS_Track.PlaybackControl(a5)	; Set 'track at rest' bit
-	bsr.w	FMSilenceChannel			; Drop SFX operators before reloading music patch
 	bsr.w	SetVoice
 .nooverride:
 	movea.l	a3,a5
@@ -2438,7 +2437,6 @@ StopSpecSFX:
 	bset	#1,SMPS_Track.PlaybackControl(a5)		; Set 'track at rest' bit
 	tst.b	SMPS_Track.PlaybackControl(a5)			; Is track playing?
 	bpl.s	.fadedfm					; Branch if not
-	bsr.w	FMSilenceChannel				; Drop SFX operators before reloading music patch
 	bsr.w	SetVoice
 ; loc_724AE:
 .fadedfm:
@@ -3891,7 +3889,6 @@ cfStopSpecialFM4:
 	lea	SMPS_RAM.v_music_fm4_track(a6),a5
 	bclr	#2,SMPS_Track.PlaybackControl(a5)	; Clear 'SFX is overriding' bit
 	bset	#1,SMPS_Track.PlaybackControl(a5)	; Set 'track at rest' bit
-	bsr.w	FMSilenceChannel			; Drop SFX operators before reloading music patch
 	bsr.s	SetVoice
 	movea.l	a3,a5
 ; loc_72C22:
@@ -4615,7 +4612,6 @@ cfStopTrack:
 .gotpointer:
 	bclr	#2,SMPS_Track.PlaybackControl(a5)	; Clear 'SFX overriding' bit
 	bset	#1,SMPS_Track.PlaybackControl(a5)	; Set 'track at rest' bit
-	bsr.w	FMSilenceChannel			; Drop SFX operators before reloading music patch
 	bsr.w	SetVoice
 ; loc_72DC8:
 .novoiceupd:
