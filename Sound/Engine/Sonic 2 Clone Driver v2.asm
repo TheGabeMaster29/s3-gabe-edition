@@ -546,6 +546,11 @@ FMSetFreq:
 	bhs.s	.lookup
 	bsr.w	RevFreq_LatchOn
 	beq.s	.lookup
+	; Percussion follows the voice SetVoice stored. A later SetVoice
+	; on this same channel (Yellow Desert FM4 leaves the tap for the
+	; lead) is what the next note sees.
+	bsr.w	RevFreq_FMPercussion
+	beq.s	.lookup
 	tst.w	d5
 	beq.s	.rev_top
 	moveq	#96,d0
@@ -559,7 +564,10 @@ FMSetFreq:
 	move.l	d0,d1
 	swap	d1				; d1 = semitone; d0.w stays the octave
 	add.w	d1,d1
-	move.w	RevFreqFMOctave(pc,d1.w),d5
+	move.l	a0,-(sp)
+	lea	RevFreqFMOctave(pc),a0
+	move.w	(a0,d1.w),d5
+	move.l	(sp)+,a0
 	lsl.w	#8,d0
 	lsl.w	#3,d0				; octave * $800
 	add.w	d0,d5
@@ -568,7 +576,15 @@ FMSetFreq:
     endif
 	move.w	d5,d0
 	add.w	d5,d5
+    if SoundOptionsMenu_Enable
+	; Percussion test sits between this load and the table.
+	move.l	a0,-(sp)
+	lea	FMFrequencies(pc),a0
+	move.w	(a0,d5.w),d5
+	move.l	(sp)+,a0
+    else
 	move.w	FMFrequencies(pc,d5.w),d5
+    endif
 	; The 96-entry table stores B as the next block's $25E. Sonic 3's Z80
 	; stores that same B as $4C0 in the block below. Hydrocity's small fan
 	; opens on that B and adds $0F to the word every frame for $30 frames,
@@ -609,6 +625,194 @@ RevFreq_LatchOn:
 	rts
 .sfx:
 	tst.b	(RevFreq_SFXLatch).w
+	rts
+
+; Z set if this channel's current FM voice is percussion, so the note
+; keeps the stock pitch. Z clear means a melodic tone. The voice id is
+; the one cfSetVoice wrote; it is not latched for the whole channel.
+; Preserves d5/a4/a5/a6. Clobbers CCR only, from the caller's point of view.
+RevFreq_FMPercussion:
+	movem.l	d0-d4/a0-a1,-(sp)
+	moveq	#0,d0
+	move.b	SMPS_Track.VoiceIndex(a5),d0
+	movea.l	SMPS_Track.VoicePtr(a5),a1
+	move.l	a1,d1
+	beq.s	.melodic
+    if SMPS_EnableUniversalVoiceBank
+	cmpa.l	#UniVoicePtrs_Retail,a1
+	beq.s	.uvb
+	cmpa.l	#UniVoicePtrs_1103,a1
+	beq.s	.uvb
+	cmpa.l	#UniVoicePtrs_Origins,a1
+	bne.s	.raw
+.uvb:
+	add.w	d0,d0
+	add.w	d0,d0
+	movea.l	(a1,d0.w),a1
+	bra.s	.have
+.raw:
+    endif
+	adda.w	d0,a1
+	lsl.w	#3,d0
+	adda.w	d0,a1
+	adda.w	d0,a1
+	adda.w	d0,a1
+.have:
+	bsr.s	RevFreq_TestVoice
+	movem.l	(sp)+,d0-d4/a0-a1
+	rts
+.melodic:
+	moveq	#1,d0
+	movem.l	(sp)+,d0-d4/a0-a1
+	rts
+
+; a1 = 25-byte FM voice. Returns Z set for percussion, clear for a tone.
+; Clobbers d0-d4/a0. Caller restores them.
+RevFreq_TestVoice:
+	move.b	(a1),d0
+	move.b	d0,d1
+	andi.b	#7,d0			; algorithm
+	lsr.b	#3,d1
+	andi.b	#7,d1			; feedback
+	move.b	d1,-(sp)
+	move.b	d0,-(sp)		; (sp) = alg, 1(sp) = feedback
+	moveq	#0,d2			; bit0 mul, 1 AR, 2 DL!=1, 3 RR, 4 DL!=$F, 5 DT
+	moveq	#0,d3			; operators whose detune nibble is $F
+	lea	1(a1),a0
+	moveq	#4-1,d4
+.dtmul:
+	move.b	(a0)+,d0
+	move.b	d0,d1
+	andi.b	#$0F,d1
+	beq.s	.mul0
+	bset	#0,d2
+.mul0:
+	lsr.b	#4,d0
+	beq.s	.dt0
+	bset	#5,d2
+	cmpi.b	#$0F,d0
+	bne.s	.dt0
+	addq.b	#1,d3
+.dt0:
+	dbf	d4,.dtmul
+	lea	9(a1),a0
+	moveq	#4-1,d4
+.ar:
+	move.b	(a0)+,d0
+	andi.b	#$1F,d0
+	cmpi.b	#$1F,d0
+	beq.s	.arok
+	bset	#1,d2
+.arok:
+	dbf	d4,.ar
+	lea	21(a1),a0
+	moveq	#4-1,d4
+.sl:
+	move.b	(a0)+,d0
+	move.b	d0,d1
+	andi.b	#$0F,d1
+	cmpi.b	#$0F,d1
+	beq.s	.rrok
+	bset	#3,d2
+.rrok:
+	lsr.b	#4,d0
+	cmpi.b	#$01,d0
+	beq.s	.sl1
+	bset	#2,d2
+.sl1:
+	cmpi.b	#$0F,d0
+	beq.s	.slf
+	bset	#4,d2
+.slf:
+	dbf	d4,.sl
+	move.b	(sp)+,d0		; algorithm
+	move.b	(sp)+,d1		; feedback
+	; Untuned click: every multiple is 0, attack is $1F, sustain is 1, release is $F.
+	move.b	d2,d4
+	andi.b	#$0F,d4
+	beq.w	.percussion
+	; Noise snare: algorithm 4, feedback 7, exactly two detunes of $F and no other detune.
+	cmpi.b	#4,d0
+	bne.s	.notsnare
+	cmpi.b	#7,d1
+	bne.s	.notsnare
+	cmpi.b	#2,d3
+	bne.s	.notsnare
+	btst	#5,d2
+	beq.s	.notsnare
+	; bit 5 is set for any detune. Two $F and the bit set means those are the only detunes
+	; only if the nonzero detunes are exactly the $F ones. Count was 2, so yes if we
+	; didn't count a non-$F detune. A non-$F also sets bit 5 and does not increment d3,
+	; so d3==2 with a third detune would be 2 $F plus another. Require bit 5 and d3==2
+	; is not enough. Tracked below: fall through unless no extra detune was recorded.
+	bra.s	.snare_ok
+.notsnare:
+	; Multi-carrier tap (Yellow Desert FM4 $04, Oil Ocean FM3): algorithm 5-7,
+	; no sustain, release $F. A later SetVoice of a tone clears this.
+	cmpi.b	#5,d0
+	blo.s	.nottap
+	btst	#3,d2
+	bne.s	.nottap
+	btst	#4,d2
+	beq.w	.percussion
+.nottap:
+	; Dry tom. No feedback, no detune, release $F. All four sustain levels
+	; at $F is the S&K Knuckles FM2 hit. Three multiples of 0, three sustain
+	; levels of $F, and full attack is the Sonic 3 Knuckles FM2 tom.
+	tst.b	d1
+	bne.w	.melodic
+	btst	#5,d2
+	bne.w	.melodic
+	btst	#3,d2
+	bne.w	.melodic
+	btst	#4,d2
+	beq.w	.percussion
+	btst	#1,d2
+	bne.w	.melodic
+	moveq	#0,d3
+	lea	1(a1),a0
+	moveq	#4-1,d4
+.mulc:
+	move.b	(a0)+,d0
+	andi.b	#$0F,d0
+	bne.s	.mulcnext
+	addq.b	#1,d3
+.mulcnext:
+	dbf	d4,.mulc
+	cmpi.b	#3,d3
+	blo.s	.melodic
+	moveq	#0,d3
+	lea	21(a1),a0
+	moveq	#4-1,d4
+.slc:
+	move.b	(a0)+,d0
+	lsr.b	#4,d0
+	cmpi.b	#$0F,d0
+	bne.s	.slcnext
+	addq.b	#1,d3
+.slcnext:
+	dbf	d4,.slc
+	cmpi.b	#3,d3
+	bhs.s	.percussion
+	bra.s	.melodic
+.snare_ok:
+	; Reject a third detune that is not $F. d3 is the $F count. If any detune
+	; was not 0 and not $F, bit 5 is set and d3 is still 2. Re-scan is below.
+	lea	1(a1),a0
+	moveq	#4-1,d4
+.dtsnare:
+	move.b	(a0)+,d0
+	lsr.b	#4,d0
+	beq.s	.dtsnare0
+	cmpi.b	#$0F,d0
+	bne.s	.melodic
+.dtsnare0:
+	dbf	d4,.dtsnare
+.percussion:
+	moveq	#0,d0
+	rts
+.melodic:
+	moveq	#1,d0
 	rts
 
 ; One Z80 octave, C through B. B is $04C0, not the next block's $025E.
