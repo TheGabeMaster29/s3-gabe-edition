@@ -65,6 +65,9 @@ SoundOpt_PlaneWidth = 40
 	if strlen("DRUM KIT:")+1+5>SoundOpt_PlaneWidth
 		fatal "Drum Kit row does not fit the plane"
 	endif
+	if strlen("DRUM KIT:")+1+strlen("N/A  ")>SoundOpt_PlaneWidth
+		fatal "N/A drum kit label does not fit the plane"
+	endif
 SoundOpt_DefaultNameLen = 7
 
 GOCampaign_Count = 24
@@ -256,12 +259,17 @@ SoundOptions_InitSongKits:
 .next:
 		addq.w	#1,a1
 		dbf	d1,.fill
+		move.b	#DACKit_NA,(Jingle_Kit_Table+2).w
 		rts
 
 ; Copy Song_Kit_Table[level] → DAC_DrumKit for audition / C-play only.
 SoundOptions_SyncLiveKit:
 		bsr.w	SoundOptions_KitPtr
-		move.b	(a1),(DAC_DrumKit).w
+		move.b	(a1),d0
+		cmpi.b	#DACKit_NA,d0
+		beq.s	.done
+		move.b	d0,(DAC_DrumKit).w
+.done:
 		rts
 
 ; =============== S U B R O U T I N E =======================================
@@ -281,6 +289,8 @@ Apply_LevelSongKit:
 		bra.s	.done
 .resolve:
 		bsr.w	SoundOptions_ResolveKit
+		cmpi.b	#DACKit_NA,d2
+		beq.s	.done
 		move.b	d2,(DAC_DrumKit).w
 .done:
 		movem.l	(sp)+,d0-d3/a0-a1
@@ -790,12 +800,12 @@ SoundOptions_VersionInfo:
 .bmini:
 		lea	(S3D_BossMini).w,a1
 		moveq	#7,d2
-		moveq	#4,d3
+		moveq	#8,d3
 		rts
 .bmain:
 		lea	(S3D_BossMain).w,a1
 		moveq	#2,d2
-		moveq	#3,d3
+		moveq	#6,d3
 		rts
 .bfinal:
 		lea	(S3D_Final).w,a1
@@ -982,9 +992,11 @@ SoundOptions_StampVersion:
 .miniboss:
 		tst.b	d0
 		beq.w	.default
-		cmpi.b	#7,d0
+		cmpi.b	#1,d0
+		beq.w	.s1name
+		cmpi.b	#8,d0
 		beq.s	.gadgetname
-		cmpi.b	#3,d0
+		cmpi.b	#4,d0
 		beq.w	.s3name
 		blo.w	.boss
 		subq.b	#1,d0
@@ -1016,16 +1028,18 @@ SoundOptions_StampVersion:
 		tst.b	d0
 		beq.w	.default
 		cmpi.b	#1,d0
-		beq.w	.swname
+		beq.w	.s1name
 		cmpi.b	#2,d0
-		beq.w	.s2name
+		beq.w	.swname
 		cmpi.b	#3,d0
+		beq.w	.s2name
+		cmpi.b	#4,d0
 		bne.s	.boss2
 		lea	(SoundOptions_Boss1Name).l,a0
 		moveq	#10-1,d1
 		bra.w	.copy
 .boss2:
-		cmpi.b	#4,d0
+		cmpi.b	#5,d0
 		bne.s	.unused
 		lea	(SoundOptions_Boss2Name).l,a0
 		moveq	#10-1,d1
@@ -1146,6 +1160,8 @@ SoundOptions_CycleKit:
 		bls.s	.known
 		moveq	#DACKit_S3K,d0
 .known:
+		cmpi.b	#DACKit_NA,d0
+		beq.w	SoundOptions_PlayIfC
 		move.b	(Ctrl_1_pressed).w,d1
 		move.b	d1,d2
 		andi.b	#button_left_mask|button_right_mask,d2
@@ -1181,6 +1197,7 @@ SoundOptions_KitNext:
 		dc.b	DACKit_S2P	; S1P → S2P
 		dc.b	DACKit_S12	; S2P → S2
 		dc.b	DACKit_S3K	; S2 HQ → S3K
+		dc.b	DACKit_NA	; N/A → N/A
 	if (*-SoundOptions_KitNext)<>(DACKit__Last+1)
 		fatal "SoundOptions_KitNext size"
 	endif
@@ -1191,6 +1208,7 @@ SoundOptions_KitPrev:
 		dc.b	DACKit_S3K	; S1P → S3K
 		dc.b	DACKit_S1P	; S2P → S1P
 		dc.b	DACKit_S12	; S2 HQ → S2
+		dc.b	DACKit_NA	; N/A → N/A
 	if (*-SoundOptions_KitPrev)<>(DACKit__Last+1)
 		fatal "SoundOptions_KitPrev size"
 	endif
@@ -1854,6 +1872,7 @@ DrumKit_Names:
 		dc.b "S1P  "
 		dc.b "S2P  "
 		dc.b "S2 HQ"
+		dc.b "N/A  "
 	if (*-DrumKit_Names)<>(DACKit__Last+1)*5
 		fatal "DrumKit_Names size"
 	endif
@@ -1938,7 +1957,7 @@ SoundOptions_ExtraMode:
 		dc.b	$FF, $FF, $FF
 SoundOptions_ExtraMax:
 		dc.b	2, 2, 0, 2, 1, 1, 5, 1, 1
-		dc.b	4, 5, 3, 2, 3, 3, 4, 7
+		dc.b	6, 8, 3, 2, 3, 3, 4, 7
 		dc.b	0, 0, 0
 	if (SoundOptions_ExtraMax-SoundOptions_ExtraMode)<>PickerExtra
 		fatal "SoundOptions_ExtraMode size"

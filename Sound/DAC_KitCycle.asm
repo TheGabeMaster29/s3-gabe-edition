@@ -51,6 +51,7 @@ DACKit_Lists:
 	dc.l	DACKit_ListS1P
 	dc.l	DACKit_ListS2P
 	dc.l	DACKit_ListHQ2
+	dc.l	DACKit_ListNA
 	if (*-DACKit_Lists)/4<>(DACKit__Last+1)
 		fatal "DACKit_Lists size"
 	endif
@@ -315,6 +316,9 @@ DACKit_ListHQ2:
 	dc.b	0
 	even
 
+DACKit_ListNA:
+	dc.b	0
+
 ; ---------------------------------------------------------------------------
 ; Substitute d2.b from the current kit's list. On S1P, a miss
 ; continues in the S2 list. No list entry means leave d2 alone.
@@ -323,6 +327,8 @@ DACKit_ListHQ2:
 DAC_ApplyKit:
 	moveq	#0,d0
 	move.b	(DAC_DrumKit).w,d0
+	cmpi.b	#DACKit_NA,d0
+	beq.s	.keep
 	cmpi.b	#DACKit__Last,d0
 	bhi.s	.keep
 	movem.l	d0-d1/a0,-(sp)

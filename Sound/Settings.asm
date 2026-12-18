@@ -108,7 +108,8 @@ DACKit_S12			= 1
 DACKit_S1P			= 2
 DACKit_S2P			= 3
 DACKit_HQ2			= 4
-DACKit__Last			= 4
+DACKit_NA			= 5	; not a playable kit (Chaos Emerald jingle, etc.)
+DACKit__Last			= 5
 
 ; Sound Options "UVB" row. Default uses each song's smpsHeaderVoiceUVB* bank.
 UVB_Opt_Origins			= 0

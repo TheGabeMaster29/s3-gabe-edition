@@ -3820,18 +3820,18 @@ S3D_Apply:
 .mini:
 	move.b	(S3D_BossMini).w,d1
 	beq.w	.no
-	cmpi.b	#7,d1
+	cmpi.b	#8,d1
 	bne.s	.notgadget
 	movea.l	#AudioPtr(Snd_S3_InspectorGadget_Header),a4
 	bra.w	.yes
 .notgadget:
-	cmpi.b	#3,d1
+	cmpi.b	#4,d1
 	bne.s	.mininot3
 	movea.l	#AudioPtr(Snd_S3_Miniboss_Header),a4
 	bra.w	.yes
 .mininot3:
 	blo.s	.miniold
-	subq.b	#4,d1
+	subq.b	#5,d1
 	cmpi.b	#3,d1
 	bhs.w	.no
 	lea	S3D_BossTable(pc),a1
@@ -3843,9 +3843,9 @@ S3D_Apply:
 .main:
 	move.b	(S3D_BossMain).w,d1
 	beq.w	.no
-	cmpi.b	#3,d1
+	cmpi.b	#4,d1
 	blo.s	.mainold
-	subq.b	#3,d1
+	subq.b	#4,d1
 	cmpi.b	#3,d1
 	bhs.w	.no
 	lea	S3D_BossTable(pc),a1
@@ -3985,6 +3985,7 @@ S12_AltTable:
 	dc.l	AudioPtr(SW_DEZ_Mus_DEZ_Header)
 	dc.l	0
 S12_BossTable:
+	dc.l	AudioPtr(S1_Boss_Mus8C_Boss_Header)
 	dc.l	AudioPtr(SW_Boss_Mus_Boss_Music)
 	dc.l	AudioPtr(S2_Boss_Boss_Header)
 S12_FinalTable:
