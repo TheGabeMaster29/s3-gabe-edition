@@ -14,23 +14,21 @@ Snd_DDZ_Header:
 	smpsHeaderPSG       Snd_DDZ_PSG2,	$E8, $04, $00, $00
 	smpsHeaderPSG       Snd_DDZ_PSG3,	$E8, $02, $00, $00
 
-; Proto YES: full Clownacy Sonic 3 prototype `28.asm` (dual header + DDZ-Proto-cherry.asm).
+; Proto YES: Clownacy `26.asm` Doomsday (NOT `28.asm` Blue Sphere). Cherry: FM1 intro + proto vols/voices.
 Snd_DDZ_Proto_Header:
 	smpsHeaderStartSong 3
 	smpsHeaderVoice     Snd_DDZ_Proto_Voices
 	smpsHeaderChan      $06, $03
-	smpsHeaderTempo     $01, $25
-	smpsHeaderDAC       Snd_DDZ_Proto_DAC
-	smpsHeaderFM        Snd_DDZ_Proto_FM1,	$00, $1A
-	smpsHeaderFM        Snd_DDZ_Proto_FM2,	$00, $12
-	smpsHeaderFM        Snd_DDZ_Proto_FM3,	$00, $1A
-	smpsHeaderFM        Snd_DDZ_Proto_FM4,	$00, $1A
-	smpsHeaderFM        Snd_DDZ_Proto_FM5,	$00, $22
-	smpsHeaderPSG       Snd_DDZ_Proto_PSG1,	$0C, $06, $00, sTone_0C
-	smpsHeaderPSG       Snd_DDZ_Proto_PSG2,	$0C, $06, $00, sTone_0C
-	smpsHeaderPSG       Snd_DDZ_Proto_PSG3,	$00, $05, $00, sTone_02
-
-
+	smpsHeaderTempo     $01, $0A
+	smpsHeaderDAC       Snd_DDZ_DAC
+	smpsHeaderFM        Snd_DDZ_Proto_FM1,	$00, $11
+	smpsHeaderFM        Snd_DDZ_FM2,	$00, $0D
+	smpsHeaderFM        Snd_DDZ_FM3,	$00, $07
+	smpsHeaderFM        Snd_DDZ_FM4,	$00, $07
+	smpsHeaderFM        Snd_DDZ_FM5,	$00, $18
+	smpsHeaderPSG       Snd_DDZ_PSG1,	$E8, $04, $00, $00
+	smpsHeaderPSG       Snd_DDZ_PSG2,	$E8, $04, $00, $00
+	smpsHeaderPSG       Snd_DDZ_PSG3,	$E8, $02, $00, $00
 
 	include "Sound/Music/Proto/Clownacy/DDZ-Proto-voices.asm"
 
