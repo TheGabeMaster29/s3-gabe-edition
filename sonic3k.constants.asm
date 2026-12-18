@@ -353,6 +353,24 @@ SRAM_slot_kits		ds.w SlotKit_Count	; appended; 0 = S3K. Old saves still line up.
 SRAM_s12_kits		ds.w S12_TrackCount	; appended; 0 = unset (S2 kit), else kit+1
 SRAM_s12_ver		ds.w S12_VerCount	; appended; 0 = retail song, else prototype Version
 SRAM_bonus_kits		ds.w BonusBlock	; appended; Slots, Gumball, Glowing Spheres kits (0 = S3K)
+; Reversed frequency, appended. Earlier fields stay put, including magic $534B.
+; $2004F7 is the global SFX toggle. $2004F9-$2005A1 are one odd byte per
+; picker index. 0 is off, 1 is on. A blank $FF loads as off.
+RevFreq_PickerCount = 29+PickerExtra+S12_TrackCount+S3D_TrackCount
+SRAM_revfreq_sfx	ds.w 1
+SRAM_revfreq_music	ds.w RevFreq_PickerCount
+	if SRAM_revfreq_sfx<>($2004A9+((S12_TrackCount+S12_VerCount+BonusBlock)*2))
+		fatal "SFX rev freq must stay at the old SRAM tail"
+	endif
+	if SRAM_revfreq_sfx<>$2004F7
+		fatal "SFX rev freq must stay at $2004F7"
+	endif
+	if SRAM_revfreq_music<>$2004F9
+		fatal "music rev freq must start at $2004F9"
+	endif
+	if SRAM_revfreq_music+((RevFreq_PickerCount-1)*2)<>$2005A1
+		fatal "music rev freq must end at $2005A1"
+	endif
 	if SRAM_s3d_ending<>$20044F
 		fatal "Ending version must stay at $20044F"
 	endif
@@ -383,8 +401,11 @@ SRAM_end	=		*
 		fatal "SRAM_driver_kits must extend past the retail FeRAM window"
 	endif
 	if Sonic3_Complete
-	if SRAM_end<>($2004A9+((S12_TrackCount+S12_VerCount+BonusBlock)*2))
-		fatal "SRAM_end must stay at $2004A9 plus the S1/S2 kit and Version bytes; the S3D kit hole is not compacted"
+	if SRAM_end<>($2004A9+((S12_TrackCount+S12_VerCount+BonusBlock)*2)+((1+RevFreq_PickerCount)*2))
+		fatal "SRAM_end must include the reversed-frequency bytes after the S1/S2 tail; the S3D kit hole is not compacted"
+	endif
+	if SRAM_end<>$2005A3
+		fatal "SRAM_end must stay at $2005A3"
 	endif
 	endif
 	dephase
@@ -1067,6 +1088,18 @@ Bonus_Kit_Table			= S12_Ver_Table+S12_VerCount
 	if Bonus_Kit_Table+BonusBlock>SegaCD_Mode
 		fatal "S12 tables overlap SegaCD_Mode"
 	endif
+; Latches live in the four free bytes after the S12 tables ($407–$40A).
+; $40A stays unused. SegaCD_Mode stays at $40B. The 85-bit working copy
+; does not fit here; it sits in front of Results_screen_2P.
+RevFreq_MusicLatch		= Snd_driver_RAM+$407
+RevFreq_SFXLatch		= Snd_driver_RAM+$408
+RevFreq_MusicLatchBak		= Snd_driver_RAM+$409
+	if Bonus_Kit_Table+BonusBlock<>RevFreq_MusicLatch
+		fatal "rev freq latches must start where the S12 tables end"
+	endif
+	if RevFreq_MusicLatchBak+2<>SegaCD_Mode
+		fatal "rev freq latches must leave $40A free and stop before SegaCD_Mode"
+	endif
 	endif
 ; Which picker row is actually playing ($FF = none). Sound_kit_hold tells
 ; the next BGM start to keep the kit the menu just chose. The backup pair
@@ -1076,11 +1109,24 @@ Sound_kit_hold			ds.b 1
 Sound_kit_backup		ds.b 1
 Sound_event_backup		ds.b 1
 	if Sonic3_Complete
-			ds.b $23-Jingle_Count-SlotKit_Count-4
+; 85 music bits plus the SFX working copy. 11 bytes hold 88 bits; the
+; last three bits stay clear. One byte of this pad stays unused so
+; Results_screen_2P does not move.
+	if ($23-Jingle_Count-SlotKit_Count-4)<12
+		fatal "rev freq working copy does not fit in front of Results_screen_2P"
+	endif
+RevFreq_MusicBits		ds.b 11
+RevFreq_SFX			ds.b 1
+			ds.b ($23-Jingle_Count-SlotKit_Count-4-12)
 	else
 			ds.b $23-4			; unused
 	endif
 Results_screen_2P		ds.w 1			; left over from Sonic 2
+	if Sonic3_Complete
+	if RevFreq_MusicBits+13<>Results_screen_2P
+		fatal "rev freq pad moved Results_screen_2P"
+	endif
+	endif
 Perfect_rings_left		ds.w 1			; left over from Sonic 2
 Perfect_rings_flag		ds.w 1			; unknown
 Player_mode			ds.w 1			; 0 = Sonic and Tails, 1 = Sonic alone, 2 = Tails alone, 3 = Knuckles alone
