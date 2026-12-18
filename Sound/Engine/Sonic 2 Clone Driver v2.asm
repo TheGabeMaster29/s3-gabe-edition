@@ -535,6 +535,19 @@ FMSetFreq:
 .legal:
     endif
 	andi.w	#$7F,d5				; Clear high byte and sign bit
+    if SoundOptionsMenu_Enable
+	; Reversed frequency is latched when the song or SFX started.
+	; Index 95 is the top of the 96-word table. A note already in
+	; Freq is left alone. Out-of-range indexes stay as written.
+	cmpi.b	#12*8,d5
+	bhs.s	.revfreq_done
+	bsr.w	RevFreq_LatchOn
+	beq.s	.revfreq_done
+	moveq	#12*8-1,d0
+	sub.w	d5,d0
+	move.w	d0,d5
+.revfreq_done:
+    endif
 	move.w	d5,d0
 	add.w	d5,d5
 	move.w	FMFrequencies(pc,d5.w),d5
@@ -563,6 +576,34 @@ FMSetFreq:
 	move.w	d5,SMPS_Track.Freq(a5)
 	rts
 ; End of function FMSetFreq
+
+    if SoundOptionsMenu_Enable
+; Z set when this channel's pool was started at normal frequency.
+; Music track RAM uses the music latch. SFX and special SFX share one.
+; Clobbers d0. A later SFX start replaces that latch; an older effect's
+; later notes follow the latch from the newer start.
+RevFreq_LatchOn:
+	move.l	a5,d0
+	sub.l	a6,d0
+	cmpi.w	#SMPS_RAM.v_music_track_ram_end,d0
+	bhs.s	.sfx
+	tst.b	(RevFreq_MusicLatch).w
+	rts
+.sfx:
+	tst.b	(RevFreq_SFXLatch).w
+	rts
+
+; Negate d6 when that latch is on and the channel is not PSG noise.
+; Clobbers d0. Stored ModulationDelta is not touched.
+RevFreq_NegateBend:
+	cmpi.b	#$E0,SMPS_Track.VoiceControl(a5)
+	beq.s	.keep
+	bsr.s	RevFreq_LatchOn
+	beq.s	.keep
+	neg.w	d6
+.keep:
+	rts
+    endif
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -789,7 +830,14 @@ DoModulationEnvelope:
 	; Obtain pointer to modulation envelope
 	add.w	d0,d0
 	add.w	d0,d0
+    if SoundOptionsMenu_Enable
+	; The bend flip sits between this load and the table, past the
+	; 8-bit PC displacement. The index is still id*4, base-4.
+	lea	ModEnvPointers-4(pc),a0
+	movea.l	(a0,d0.w),a0
+    else
 	movea.l	ModEnvPointers-4(pc,d0.w),a0
+    endif
 
 	; Get the track's current index into the envelope
 	moveq	#0,d3
@@ -828,7 +876,12 @@ DoModulationEnvelope:
 
 .apply_frequency:
     endif
-	; Add detune
+	; Add detune. A reversed-frequency latch flips the envelope
+	; contribution first. Detune itself stays a fixed offset, and
+	; Freq was already placed by the table invert.
+    if SoundOptionsMenu_Enable
+	bsr.w	RevFreq_NegateBend
+    endif
 	move.b	SMPS_Track.Detune(a5),d0
 	ext.w	d0
 	add.w	d0,d6
@@ -844,7 +897,16 @@ DoModulationEnvelope:
 	btst	#3,SMPS_Track.PlaybackControl(a5)
 	beq.s	.no_modulation
     endif
+    if SoundOptionsMenu_Enable
+	; Flip the bend being added. The stored ModulationVal and
+	; ModulationDelta stay as the envelope wrote them.
+	move.w	d6,-(sp)
+	move.w	SMPS_Track.ModulationVal(a5),d6
+	bsr.w	RevFreq_NegateBend
+	add.w	(sp)+,d6
+    else
 	add.w	SMPS_Track.ModulationVal(a5),d6
+    endif
 
 .no_modulation:
 	; d6 is returned by this subroutine, holding the final frequency value
@@ -854,17 +916,29 @@ DoModulationEnvelope:
 .reset_index:
 	; Go back to the beginning of the envelope
 	clr.b	d3
+    if SoundOptionsMenu_Enable
+	bra.w	.process_next_byte
+    else
 	bra.s	.process_next_byte
+    endif
 
 .hold_note:
 	; Go back to the previous byte (if the previous byte isn't a frequency modifier then we're in huge trouble)
 	subq.b	#1,d3
+    if SoundOptionsMenu_Enable
+	bra.w	.process_next_byte
+    else
 	bra.s	.process_next_byte
+    endif
 
 .set_index:
 	; Go to an arbitrary location in the envelope
 	move.b	1(a0,d3.w),d3
+    if SoundOptionsMenu_Enable
+	bra.w	.process_next_byte
+    else
 	bra.s	.process_next_byte
+    endif
 
 .stop_note:
 	; Set track at rest
@@ -880,7 +954,11 @@ DoModulationEnvelope:
 	move.b	1(a0,d3.w),d0
 	add.b	d0,SMPS_Track.ModEnvSens(a5)
 	addq.b	#2,d3	; Advance past $84 and its data byte
+    if SoundOptionsMenu_Enable
+	bra.w	.process_next_byte
+    else
 	bra.s	.process_next_byte
+    endif
 
 ModEnvPointers:
 	dc.l	ModEnv_00
@@ -1333,6 +1411,7 @@ Sound_PlayBGM:
 	; back when smpsFade restores it.
 	move.b	(DAC_DrumKit).w,(Sound_kit_backup).w
 	move.b	(Sound_playing_event).w,(Sound_event_backup).w
+	move.b	(RevFreq_MusicLatch).w,(RevFreq_MusicLatchBak).w
     endif
 	bra.s	.bgm_loadMusic
 ; ===========================================================================
@@ -1360,6 +1439,7 @@ Sound_PlayBGM:
     if SoundOptionsMenu_Enable
 	move.w	d7,d0
 	jsr	(Apply_LevelSongKit).l
+	jsr	(RevFreq_LatchMusic).l
     endif
     if SMPS_EnableContSFX
 	; InitMusicPlayback clears the continuous SFX id and channel count.
@@ -1736,6 +1816,13 @@ Sound_PlaySFX:
 .sfx_notcont:
     endif
 
+    if SoundOptionsMenu_Enable
+	; One latch for every SFX start. Re-queueing the same continuous
+	; effect returns above and does not sample the menu byte again.
+	move.b	(RevFreq_SFX).w,d0
+	andi.b	#1,d0
+	move.b	d0,(RevFreq_SFXLatch).w
+    endif
 	subi.w	#SndID__First,d7	; Make it 0-based
 	add.w	d7,d7			; Convert sfx ID into index
 	add.w	d7,d7
@@ -1957,6 +2044,11 @@ SFX_SFXChannelRAM:
 Sound_PlaySpecial:
 	btst	#f_1up_playing,SMPS_RAM.variables.bitfield2(a6)	; Is 1-up playing?
 	bne.w	.locret						; Return if so
+    if SoundOptionsMenu_Enable
+	move.b	(RevFreq_SFX).w,d0
+	andi.b	#1,d0
+	move.b	d0,(RevFreq_SFXLatch).w
+    endif
 ;	tst.b	SMPS_RAM.variables.v_fadeout_counter(a6)	; Is music being faded out?	; Clownacy | S2's driver didn't bother with this in Sound_PlaySFX
 ;	bne.w	.locret						; Exit if it is
 	lea	(SpecSoundIndex).l,a0
@@ -2922,6 +3014,20 @@ PSGSetFreq:
 .legal:
     endif
 	andi.w	#$7F,d5				; Clear high byte and sign bit
+    if SoundOptionsMenu_Enable
+	; Legal PSG tones are 0-83. Inverting inside that range stays on
+	; a real period. Noise ($E0) keeps the period the song wrote.
+	cmpi.b	#$E0,SMPS_Track.VoiceControl(a5)
+	beq.s	.revfreq_done
+	cmpi.b	#12*7,d5
+	bhs.s	.revfreq_done
+	bsr.w	RevFreq_LatchOn
+	beq.s	.revfreq_done
+	moveq	#12*7-1,d0
+	sub.w	d5,d0
+	move.w	d0,d5
+.revfreq_done:
+    endif
 	add.w	d5,d5
 	move.w	PSGFrequencies(pc,d5.w),SMPS_Track.Freq(a5)	; Set new frequency
 	; Clownacy | Sonic 2's driver doesn't continue to FinishTrackUpdate
@@ -3479,6 +3585,7 @@ cfFadeInToPrevious:
     if SoundOptionsMenu_Enable
 	move.b	(Sound_kit_backup).w,(DAC_DrumKit).w
 	move.b	(Sound_event_backup).w,(Sound_playing_event).w
+	move.b	(RevFreq_MusicLatchBak).w,(RevFreq_MusicLatch).w
     endif
 	adda.w	#4*3,sp				; Tamper return value so we don't return to caller
 	rts
