@@ -33,17 +33,27 @@ ENTRY_OVERRIDES: dict[str, dict[str, str]] = {
         "PSG3": "Snd_DDZ_PSG3",
     },
     # LRZ2 proto swaps FM roles vs retail layout; PSG3 matches retail (packed asm only).
-    # FBZ2 proto: retail bell riffs + proto voice $00 + header vols (TCRF bell/sustain/vol).
+    # FBZ2 proto: proto FM1/FM5 bell timing + voice $00 + header vols (TCRF).
     "Snd_FBZ2": {
         "DAC": "Snd_FBZ2_DAC",
-        "FM1": "Snd_FBZ2_FM1",
         "FM2": "Snd_FBZ2_FM2",
         "FM3": "Snd_FBZ2_FM3",
         "FM4": "Snd_FBZ2_FM4",
-        "FM5": "Snd_FBZ2_FM5",
         "PSG1": "Snd_FBZ2_PSG1",
         "PSG2": "Snd_FBZ2_PSG2",
         "PSG3": "Snd_FBZ2_PSG3",
+    },
+    # FBZ1 proto: retail sequences + intro synth voice $05 + header vols.
+    "Snd_FBZ1": {
+        "DAC": "Snd_FBZ1_DAC",
+        "FM1": "Snd_FBZ1_FM1",
+        "FM2": "Snd_FBZ1_FM2",
+        "FM3": "Snd_FBZ1_FM3",
+        "FM4": "Snd_FBZ1_FM4",
+        "FM5": "Snd_FBZ1_FM5",
+        "PSG1": "Snd_FBZ1_PSG1",
+        "PSG2": "Snd_FBZ1_PSG2",
+        "PSG3": "Snd_FBZ1_PSG3",
     },
     "Snd_LRZ2": {
         "DAC": "Snd_LRZ2_DAC",
@@ -60,7 +70,7 @@ ENTRY_OVERRIDES: dict[str, dict[str, str]] = {
 
 # Clownacy tracks with per-song FM patches (not UVB1103); use embedded proto voice ROM.
 EMBEDDED_PROTO_VOICES: dict[str, str] = {
-    "Snd_FBZ1": "Snd_FBZ1_Proto_Voices",
+    "Snd_FBZ1": "Snd_FBZ1_Proto_VoicePtrs",
     "Snd_FBZ2": "Snd_FBZ2_Proto_VoicePtrs",
     "Snd_MHZ1": "Snd_MHZ1_Proto_Voices",
     "Snd_MHZ2": "Snd_MHZ2_Proto_Voices",

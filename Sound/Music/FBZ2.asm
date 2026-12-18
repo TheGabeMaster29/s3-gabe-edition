@@ -20,11 +20,11 @@ Snd_FBZ2_Proto_Header:
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $00
 	smpsHeaderDAC       Snd_FBZ2_DAC
-	smpsHeaderFM        Snd_FBZ2_FM1,	$00, $0C
+	smpsHeaderFM        Snd_FBZ2_Proto_FM1,	$00, $0C
 	smpsHeaderFM        Snd_FBZ2_FM2,	$00, $0C
 	smpsHeaderFM        Snd_FBZ2_FM3,	$00, $0E
 	smpsHeaderFM        Snd_FBZ2_FM4,	$00, $0E
-	smpsHeaderFM        Snd_FBZ2_FM5,	$00, $15
+	smpsHeaderFM        Snd_FBZ2_Proto_FM5,	$00, $15
 	smpsHeaderPSG       Snd_FBZ2_PSG1,	$E8, $02, $00, $00
 	smpsHeaderPSG       Snd_FBZ2_PSG2,	$E8, $02, $00, $00
 	smpsHeaderPSG       Snd_FBZ2_PSG3,	$E8, $02, $00, $00
@@ -362,4 +362,5 @@ Snd_FBZ2_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $07, $2D, $06, $2D
 
+	include "Sound/Music/Proto/Clownacy/FBZ2-Proto-cherry.asm"
 	include "Sound/Music/Proto/Clownacy/10-Proto-voices.asm"

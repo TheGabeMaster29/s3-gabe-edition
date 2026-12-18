@@ -16,7 +16,7 @@ Snd_FBZ1_Header:
 
 Snd_FBZ1_Proto_Header:
 	smpsHeaderStartSong 3
-	smpsHeaderVoice     Snd_FBZ1_Proto_Voices
+	smpsHeaderVoice     Snd_FBZ1_Proto_VoicePtrs
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $00
 	smpsHeaderDAC       Snd_FBZ1_DAC
