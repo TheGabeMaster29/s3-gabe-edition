@@ -91,7 +91,7 @@ UVB_ORIGINS_SONGS: frozenset[str] = frozenset({"Snd_Results"})
 
 # Clownacy tracks with per-song FM patches (not UVB1103); use embedded proto voice ROM.
 EMBEDDED_PROTO_VOICES: dict[str, str] = {
-    "Snd_DDZ": "Snd_DDZ_Proto_Voices",
+    "Snd_DDZ": "Snd_DDZ_Proto_VoicePtrs",
     "Snd_FBZ1": "Snd_FBZ1_Proto_VoicePtrs",
     "Snd_FBZ2": "Snd_FBZ2_Proto_VoicePtrs",
     "Snd_MHZ1": "Snd_MHZ1_Proto_VoicePtrs",
