@@ -18,6 +18,9 @@ SMPS_LoadDACDriver:
 	endif
 
 .SampleTableOk
+    if SoundOptionsMenu_Enable
+	jsr	(DAC_PatchKitClassSlots).l
+    endif
 
 	; detect PAL region consoles
 	btst	#6,(Graphics_flags).w

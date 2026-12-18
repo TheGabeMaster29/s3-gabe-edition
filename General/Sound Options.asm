@@ -282,6 +282,7 @@ Apply_LevelSongKit:
 .resolve:
 		bsr.w	SoundOptions_ResolveKit
 		move.b	d2,(DAC_DrumKit).w
+		jsr	(DAC_PatchKitClassSlots).l
 .done:
 		movem.l	(sp)+,d0-d3/a0-a1
 		rts
@@ -1163,6 +1164,7 @@ SoundOptions_CycleKit:
 		cmp.b	(Sound_playing_event).w,d1
 		bne.s	SoundOptions_PlayIfC
 		move.b	d0,(DAC_DrumKit).w
+		jsr	(DAC_PatchKitClassSlots).l
 SoundOptions_PlayIfC:
 		move.b	(Ctrl_1_pressed).w,d1
 		btst	#button_C,d1
