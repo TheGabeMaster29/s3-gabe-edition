@@ -25,9 +25,11 @@ Snd_HCZ2_Proto_Header:
 	smpsHeaderFM        Snd_HCZ2_Proto_FM3,	$18, $18
 	smpsHeaderFM        Snd_HCZ2_Proto_FM4,	$18, $0D
 	smpsHeaderFM        Snd_HCZ2_Proto_FM5,	$18, $18
-	smpsHeaderPSG       Snd_HCZ2_Proto_PSG1,	$F4, $05, $00, sTone_0C
+	smpsHeaderPSG       Snd_HCZ2_PSG1,	$F4, $05, $00, sTone_0C
 	smpsHeaderPSG       Snd_HCZ2_Proto_PSG2,	$F4, $05, $00, sTone_0C
 	smpsHeaderPSG       Snd_HCZ2_Proto_PSG3,	$00, $03, $00, sTone_0C
+
+
 
 ; DAC Data
 Snd_HCZ2_DAC:
@@ -653,5 +655,4 @@ Snd_HCZ2_Loop06:
 	dc.b	nMaxPSG1, $06, smpsNoAttack, $18, smpsNoAttack, $18, smpsNoAttack, $18, smpsNoAttack, $18
 	smpsJump            Snd_HCZ2_Jump01
 
-
-	include "Sound/Music/Proto/Awuwunya/HCZ2-Proto-body.asm"
+	include "Sound/Music/Proto/Clownacy/HCZ2-Proto-cherry.asm"

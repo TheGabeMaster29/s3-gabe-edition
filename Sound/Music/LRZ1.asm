@@ -29,6 +29,8 @@ Snd_LRZ1_Proto_Header:
 	smpsHeaderPSG       Snd_LRZ1_Proto_PSG2,	$F4, $05, $00, sTone_0C
 	smpsHeaderPSG       Snd_LRZ1_Proto_PSG3,	$F4, $01, $00, sTone_0C
 
+
+
 Snd_LRZ1_Call00:
 	dc.b	dKickS3, $0C, dElectricFloorTom, $06, dElectricFloorTom, dSnareS3, $30, dSnareS3, $18, dKickS3, $0C, dElectricFloorTom
 	dc.b	$06, dElectricFloorTom, dSnareS3, $30, dSnareS3, $06, dElectricFloorTom, $06, dMidpitchSnare, $0C
@@ -399,5 +401,4 @@ Snd_LRZ1_Jump03:
 	dc.b	nBb6, $60, $0C
 	smpsJump            Snd_LRZ1_Jump03
 
-
-	include "Sound/Music/Proto/Awuwunya/LRZ1-Proto-body.asm"
+	include "Sound/Music/Proto/Clownacy/LRZ1-Proto-cherry.asm"

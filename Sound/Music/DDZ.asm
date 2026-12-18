@@ -27,7 +27,9 @@ Snd_DDZ_Proto_Header:
 	smpsHeaderFM        Snd_DDZ_Proto_FM5,	$00, $10
 	smpsHeaderPSG       Snd_DDZ_Proto_PSG1,	$00, $02, $00, $00
 	smpsHeaderPSG       Snd_DDZ_Proto_PSG2,	$00, $02, $00, $00
-	smpsHeaderPSG       Snd_DDZ_Proto_PSG3,	$00, $02, $00, $00
+	smpsHeaderPSG       Snd_DDZ_PSG3,	$00, $02, $00, $00
+
+
 
 ; FM1 Data
 Snd_DDZ_FM1:
@@ -418,5 +420,4 @@ Snd_DDZ_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $05, $07, $0A, $10
 
-
-	include "Sound/Music/Proto/Awuwunya/DDZ-Proto-body.asm"
+	include "Sound/Music/Proto/Clownacy/DDZ-Proto-cherry.asm"

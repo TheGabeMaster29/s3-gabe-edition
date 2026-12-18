@@ -20,14 +20,16 @@ Snd_SpecialS_Proto_Header:
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $25
 	smpsHeaderDAC       Snd_SpecialS_Proto_DAC
-	smpsHeaderFM        Snd_SpecialS_Proto_FM1,	$00, $1A
-	smpsHeaderFM        Snd_SpecialS_Proto_FM2,	$00, $12
-	smpsHeaderFM        Snd_SpecialS_Proto_FM3,	$00, $1A
-	smpsHeaderFM        Snd_SpecialS_Proto_FM4,	$00, $1A
+	smpsHeaderFM        Snd_SpecialS_FM1,	$00, $1A
+	smpsHeaderFM        Snd_SpecialS_FM2,	$00, $12
+	smpsHeaderFM        Snd_SpecialS_FM3,	$00, $1A
+	smpsHeaderFM        Snd_SpecialS_FM4,	$00, $1A
 	smpsHeaderFM        Snd_SpecialS_Proto_FM5,	$00, $22
-	smpsHeaderPSG       Snd_SpecialS_Proto_PSG1,	$0C, $06, $00, sTone_0C
+	smpsHeaderPSG       Snd_SpecialS_PSG1,	$0C, $06, $00, sTone_0C
 	smpsHeaderPSG       Snd_SpecialS_Proto_PSG2,	$0C, $06, $00, sTone_0C
-	smpsHeaderPSG       Snd_SpecialS_Proto_PSG3,	$00, $05, $00, sTone_02
+	smpsHeaderPSG       Snd_SpecialS_PSG3,	$00, $05, $00, sTone_02
+
+
 
 ; FM1 Data
 Snd_SpecialS_FM1:
@@ -593,5 +595,4 @@ Snd_SpecialS_Voices:
 	smpsVcReleaseRate   $0A, $0A, $0A, $05
 	smpsVcTotalLevel    $00, $00, $00, $1B
 
-
-	include "Sound/Music/Proto/Awuwunya/SpecialS-Proto-body.asm"
+	include "Sound/Music/Proto/Clownacy/SpecialS-Proto-cherry.asm"

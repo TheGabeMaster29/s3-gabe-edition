@@ -19,15 +19,17 @@ Snd_FBZ1_Proto_Header:
 	smpsHeaderVoiceUVB1103
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $00
-	smpsHeaderDAC       Snd_FBZ1_Proto_DAC
-	smpsHeaderFM        Snd_FBZ1_Proto_FM1,	$00, $10
-	smpsHeaderFM        Snd_FBZ1_Proto_FM2,	$00, $0D
-	smpsHeaderFM        Snd_FBZ1_Proto_FM3,	$00, $10
-	smpsHeaderFM        Snd_FBZ1_Proto_FM4,	$00, $10
-	smpsHeaderFM        Snd_FBZ1_Proto_FM5,	$00, $16
-	smpsHeaderPSG       Snd_FBZ1_Proto_PSG1,	$E8, $02, $00, $00
-	smpsHeaderPSG       Snd_FBZ1_Proto_PSG2,	$E8, $02, $00, $00
-	smpsHeaderPSG       Snd_FBZ1_Proto_PSG3,	$E8, $02, $00, $00
+	smpsHeaderDAC       Snd_FBZ1_DAC
+	smpsHeaderFM        Snd_FBZ1_FM1,	$00, $10
+	smpsHeaderFM        Snd_FBZ1_FM2,	$00, $0D
+	smpsHeaderFM        Snd_FBZ1_FM3,	$00, $10
+	smpsHeaderFM        Snd_FBZ1_FM4,	$00, $10
+	smpsHeaderFM        Snd_FBZ1_FM5,	$00, $16
+	smpsHeaderPSG       Snd_FBZ1_PSG1,	$E8, $02, $00, $00
+	smpsHeaderPSG       Snd_FBZ1_PSG2,	$E8, $02, $00, $00
+	smpsHeaderPSG       Snd_FBZ1_PSG3,	$E8, $02, $00, $00
+
+
 
 ; FM1 Data
 Snd_FBZ1_FM1:
@@ -334,5 +336,3 @@ Snd_FBZ1_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $05, $21, $38, $36
 
-
-	include "Sound/Music/Proto/Awuwunya/FBZ1-Proto-body.asm"
