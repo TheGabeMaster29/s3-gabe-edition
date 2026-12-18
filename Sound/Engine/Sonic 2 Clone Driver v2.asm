@@ -2384,6 +2384,7 @@ StopSFX:
 	bclr	#2,SMPS_Track.PlaybackControl(a5)	; Clear 'SFX is overriding' bit
 	beq.s	.nooverride				; If it was already clear, branch and do nothing
 	bset	#1,SMPS_Track.PlaybackControl(a5)	; Set 'track at rest' bit
+	bsr.w	FMSilenceChannel			; Drop SFX operators before reloading music patch
 	bsr.w	SetVoice
 .nooverride:
 	movea.l	a3,a5
@@ -2437,6 +2438,7 @@ StopSpecSFX:
 	bset	#1,SMPS_Track.PlaybackControl(a5)		; Set 'track at rest' bit
 	tst.b	SMPS_Track.PlaybackControl(a5)			; Is track playing?
 	bpl.s	.fadedfm					; Branch if not
+	bsr.w	FMSilenceChannel				; Drop SFX operators before reloading music patch
 	bsr.w	SetVoice
 ; loc_724AE:
 .fadedfm:
@@ -3889,6 +3891,7 @@ cfStopSpecialFM4:
 	lea	SMPS_RAM.v_music_fm4_track(a6),a5
 	bclr	#2,SMPS_Track.PlaybackControl(a5)	; Clear 'SFX is overriding' bit
 	bset	#1,SMPS_Track.PlaybackControl(a5)	; Set 'track at rest' bit
+	bsr.w	FMSilenceChannel			; Drop SFX operators before reloading music patch
 	bsr.s	SetVoice
 	movea.l	a3,a5
 ; loc_72C22:
@@ -3911,24 +3914,6 @@ cfSetVoice:
 	; the giant-ring sound while FM5 kept going.
 	bsr.w	SetMaxRelRate
 	; Fall through into SetVoice. A routine here returns before FM is programmed.
-
-; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
-
-; Carry set when a1 is a SongVoicePtrTableList entry (per-song proto voice tables).
-IsSongVoicePtrTable:
-	movea.l	a1,a2
-	lea	(SongVoicePtrTableList).l,a0
--	move.l	(a0)+,d1
-	beq.s	.isvp_not
-	cmp.l	d1,a2
-	beq.s	.isvp_yes
-	bra.s	-
-.isvp_not:
-	andi	#$FE,ccr
-	rts
-.isvp_yes:
-	ori	#1,ccr
-	rts
 
 ; sub_72C4E:
 SetVoice:
@@ -4426,6 +4411,22 @@ S3D_MenuTable:
 ; Not between cfSetVoice and SetVoice: cfSetVoice falls through into SetVoice.
 
     if SMPS_EnableUniversalVoiceBank
+; Carry set when a1 is a SongVoicePtrTableList entry (per-song proto voice tables).
+IsSongVoicePtrTable:
+	movea.l	a1,a2
+	lea	(SongVoicePtrTableList).l,a0
+-	move.l	(a0)+,d1
+	beq.s	.isvp_not
+	cmp.l	d1,a2
+	beq.s	.isvp_yes
+	bra.s	-
+.isvp_not:
+	andi	#$FE,ccr
+	rts
+.isvp_yes:
+	ori	#1,ccr
+	rts
+
 ResolveUniVoiceBank:
 	move.b	(UVB_Setting).w,d0
 	cmpi.b	#UVB_Opt_Default,d0
@@ -4614,6 +4615,7 @@ cfStopTrack:
 .gotpointer:
 	bclr	#2,SMPS_Track.PlaybackControl(a5)	; Clear 'SFX overriding' bit
 	bset	#1,SMPS_Track.PlaybackControl(a5)	; Set 'track at rest' bit
+	bsr.w	FMSilenceChannel			; Drop SFX operators before reloading music patch
 	bsr.w	SetVoice
 ; loc_72DC8:
 .novoiceupd:
