@@ -3788,9 +3788,9 @@ S3D_Apply:
 	cmpi.w	#mus_Ending,d0
 	beq.w	.ending
 	cmpi.w	#mus_DataSelect,d0
-	beq.w	.menu
+	beq.w	.datamenu
 	cmpi.w	#mus_CompetitionMenu,d0
-	beq.w	.menu
+	beq.w	.compmenu
 	cmpi.w	#mus_SpecialStage,d0
 	beq.w	.special
 	cmpi.w	#mus_TitleScreen,d0
@@ -3923,8 +3923,10 @@ S3D_Apply:
 .specialpick:
 	clr.b	(Special_ProtoSnare).w
 	driverPick	S3D_Special,S12_SpecialTable,4
-.menu:
+.datamenu:
 	driverPick	S3D_Menu,S12_MenuTable,3
+.compmenu:
+	driverPick	S3D_CompMenu,S12_MenuTable,3
 .title:
 	tst.b	(S3_Title).w
 	beq.w	.no

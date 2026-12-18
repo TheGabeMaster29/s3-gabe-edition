@@ -14868,8 +14868,16 @@ DriverOptions_Load:
 		lea	(S3D_Track).w,a1
 		moveq	#S3D_OptCount-1,d1
 .s3dopt:
+		cmpi.w	#0,d1
+		bne.s	.s3dfromsram
+		lea	(SRAM_s3d_comp_menu).l,a2
+		move.b	(a2),d0
+		bra.s	.s3dclip
+.s3dfromsram:
 		move.b	(a0),d0
-		cmpi.w	#3,d1
+		addq.w	#2,a0
+.s3dclip:
+		cmpi.w	#4,d1
 		bne.s	.noremapcont
 		tst.b	d0
 		beq.s	.noremapcont
@@ -14905,7 +14913,6 @@ DriverOptions_Load:
 		moveq	#0,d0
 .s3dok:
 		move.b	d0,(a1)+
-		addq.w	#2,a0
 		dbf	d1,.s3dopt
 		; SRAM_s3d_kits is a hole. S3D zone kits stay in S3D_Kit_Table
 		; for this session and are not loaded. Boot clears that table.
@@ -14927,9 +14934,9 @@ DriverOptions_Load:
 		addq.w	#2,a0
 		dbf	d1,.jkit
 		bra.s	.slotkits
-; Indexed by d1 as it counts down. d1=11 is the $34 track, d1=0 is Special Stage.
+; Indexed by d1 as it counts down. d1=12 is the $34 track, d1=0 is Comp. menu.
 .s3dmax:
-		dc.b	4, 1, 5, 2, 1, 3, 3, 2, 4, 6, 8, S3D_TrackCount-1
+		dc.b	3, 5, 1, 5, 2, 2, 3, 3, 2, 4, 6, 8, S3D_TrackCount-1
 		even
 .slotkits:
 		lea	(SRAM_slot_kits).l,a0
@@ -15123,10 +15130,17 @@ DriverOptions_Save:
 		bls.s	.s3dok
 		moveq	#0,d0
 .s3dok:
+		cmpi.w	#0,d1
+		bne.s	.s3dtosram
+		lea	(SRAM_s3d_comp_menu).l,a2
+		move.b	d0,(a2)
+		bra.s	.s3dcont
+.s3dtosram:
 		move.b	d0,(a0)
 		addq.w	#2,a0
+.s3dcont:
 		dbf	d1,.s3dopt
-		; Do not write SRAM_s3d_kits. A later save leaves whatever was
+		; Do not write SRAM_s3d_kits past comp byte. A later save leaves whatever was
 		; already there (old kit ids, or the empty fill).
 		lea	(SRAM_jingle_kits).l,a0
 		lea	(Jingle_Kit_Table).w,a1
@@ -15161,7 +15175,7 @@ DriverOptions_Save:
 		blo.s	.jver
 		bra.s	.slotkits
 .s3dmax:
-		dc.b	4, 1, 5, 2, 1, 3, 3, 2, 4, 6, 8, S3D_TrackCount-1
+		dc.b	3, 5, 1, 5, 2, 2, 3, 3, 2, 4, 6, 8, S3D_TrackCount-1
 .jvermax:
 		dc.b	3, 2, 0, 1, 1, 0
 		even

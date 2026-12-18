@@ -308,7 +308,7 @@ SRAM_driver_ver_soz2	ds.w 1
 ; The title-card word at $2003F9 shifts this whole tail by $10 from the
 ; layout that started kits at $2003F1. Relative order is unchanged.
 S3D_TrackCount = 14		; zone/act themes on dummy id $34
-S3D_OptCount = 12
+S3D_OptCount = 13
 ; Sonic 1 / Sonic 2 zone themes: S3D_Track values S3D_TrackCount and up,
 ; listed in the picker just before the S3D rows.
 S12_TrackCount = 22
@@ -335,7 +335,8 @@ SRAM_s3d_boss_main	ds.w 1	; 0 retail, 1 Boss 1, 2 Boss 2, 3 unused
 SRAM_s3d_final		ds.w 1
 SRAM_s3d_credits	ds.w 1	; 0 S&K, 1 S3 Alone, 2 S3D
 SRAM_s3d_ending		ds.w 1	; 0 S&K, 1 S3 Alone, 2 S3D
-SRAM_s3d_menu		ds.w 1	; 0 retail, 1 S3D menu. Level select (old 2) is not a choice.
+SRAM_s3d_menu		ds.w 1	; Data Select: 0 retail, 1–2 S12_MenuTable, 3 S3D menu
+SRAM_s3d_comp_menu	= SRAM_s3d_kits	; Comp. menu ver. lives in kit-hole byte 0
 SRAM_s3_title		ds.w 1
 SRAM_s3_continue	ds.w 1
 SRAM_s3_invinc		ds.w 1
@@ -486,12 +487,13 @@ S3D_BossMain			ds.b 1	; $19
 S3D_Final			ds.b 1	; $30
 S3D_Credits			ds.b 1	; $33
 S3D_Ending			ds.b 1	; $32
-S3D_Menu			ds.b 1	; $2F
+S3D_Menu			ds.b 1	; $2F Data Select
 S3_Title			ds.b 1	; $25
 S3_Continue			ds.b 1	; $28
 S3_Invinc			ds.b 1	; $2C: 0 retail, 1 Sonic 3, 2 S3D
 S3_Knuckles			ds.b 1	; $1F
 S3D_Special			ds.b 1	; $1C: 0 retail, 1–4 S12_SpecialTable, 5 proto snare on retail
+S3D_CompMenu			ds.b 1	; $2D Competition menu (SRAM in kit-hole byte 0)
 S3D_Kit_Table			ds.b S3D_TrackCount
 Jingle_Kit_Table		ds.b Jingle_Count
 			ds.b ($44-(2+SongKit_Count+4+S3D_OptCount+S3D_TrackCount+Jingle_Count))

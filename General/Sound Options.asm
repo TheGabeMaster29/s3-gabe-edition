@@ -647,15 +647,15 @@ SoundOptions_CycleVersion:
 		andi.b	#button_left_mask|button_right_mask,d0
 		beq.w	SoundOptions_PlayIfC
 		cmpi.b	#17,d2
-		beq.s	.s3ktoggle
+		beq.w	.s3ktoggle
 		cmpi.b	#14,d2
-		beq.s	.verordinal
+		beq.w	.spherecycle
 		cmpi.b	#15,d2
-		beq.s	.verordinal
+		beq.w	.verordinal
 		cmpi.b	#22,d2
-		beq.s	.oneupcycle
+		beq.w	.oneupcycle
 		cmpi.b	#2,d2
-		bhs.s	.multi
+		bhs.w	.multi
 		move.b	(a1),d0
 		cmpi.b	#1,d0
 		bls.s	.toggle
@@ -665,8 +665,34 @@ SoundOptions_CycleVersion:
 		move.b	d0,(a1)
 		bra.w	SoundOptions_PlayIfC
 
-; Blue Sphere and Continue: stored byte is the variant (0..d3), no
-; DefaultSlot remap. 1UP uses .oneupcycle instead.
+; Continue: stored byte is the variant (0..d3), no DefaultSlot remap.
+; Blue Sphere uses .spherecycle; 1UP uses .oneupcycle.
+.spherecycle:
+		moveq	#0,d4
+		move.b	(a1),d0
+.findsph:
+		cmp.b	SoundOptions_SphereOrd(pc,d4.w),d0
+		beq.s	.stepsph
+		addq.b	#1,d4
+		cmp.b	d4,d3
+		bls.s	.findsph
+		moveq	#0,d4
+.stepsph:
+		btst	#button_left,d1
+		beq.s	.sphright
+		subq.b	#1,d4
+		bpl.s	.sphwrite
+		move.b	d3,d4
+		bra.s	.sphwrite
+.sphright:
+		addq.b	#1,d4
+		cmp.b	d4,d3
+		bls.s	.sphwrite
+		moveq	#0,d4
+.sphwrite:
+		move.b	SoundOptions_SphereOrd(pc,d4.w),d0
+		move.b	d0,(a1)
+		bra.w	SoundOptions_PlayIfC
 .verordinal:
 		move.b	(a1),d0
 		btst	#button_left,d1
@@ -769,6 +795,8 @@ SoundOptions_DefaultSlot:
 SoundOptions_DefaultSlot_End:
 SoundOptions_1UPOrd:
 		dc.b	1, 3, 2, 0
+SoundOptions_SphereOrd:
+		dc.b	0, 1, 2, 3, 4, 5
 		even
 
 ; d2.b = -1 if this level has no alternate, 0 Flintstones, 1 Meta YDZ.
@@ -906,7 +934,7 @@ SoundOptions_VersionInfo:
 		cmpi.b	#$2F,d0
 		beq.s	.bmenu
 		cmpi.b	#$2D,d0
-		beq.s	.bmenu
+		beq.s	.bcompmenu
 		cmpi.b	#$1C,d0
 		beq.s	.bspecial
 		cmpi.b	#$25,d0
@@ -945,8 +973,13 @@ SoundOptions_VersionInfo:
 		rts
 .bmenu:
 		lea	(S3D_Menu).w,a1
-		moveq	#6,d2
-		moveq	#1,d3
+		moveq	#21,d2
+		moveq	#3,d3
+		rts
+.bcompmenu:
+		lea	(S3D_CompMenu).w,a1
+		moveq	#21,d2
+		moveq	#3,d3
 		rts
 .bspecial:
 		lea	(S3D_Special).w,a1
@@ -2115,7 +2148,7 @@ SoundOptions_ExtraPtr:
 		dc.l	Jingle_Ver_Table, Jingle_Ver_Table+1, SoundOptions_NoVersion
 		dc.l	S3_Continue, Jingle_Ver_Table+3, Jingle_Ver_Table+4
 		dc.l	S3_Invinc, S3_Knuckles, S3_Title
-		dc.l	S3D_Special, S3D_BossMain, S3D_Menu
+		dc.l	S3D_Special, S3D_BossMain, S3D_CompMenu
 		dc.l	S3D_Credits, S3D_Menu, S3D_Ending
 		dc.l	S3D_Final, S3D_BossMini
 		dc.l	SoundOptions_NoVersion, SoundOptions_NoVersion, SoundOptions_NoVersion
