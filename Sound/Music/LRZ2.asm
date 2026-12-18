@@ -20,14 +20,16 @@ Snd_LRZ2_Proto_Header:
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $33
 	smpsHeaderDAC       Snd_LRZ2_DAC
-	smpsHeaderFM        Snd_LRZ2_Proto_FM1,	$0C, $16
-	smpsHeaderFM        Snd_LRZ2_Proto_FM2,	$0C, $1B
-	smpsHeaderFM        Snd_LRZ2_Proto_FM3,	$00, $16
-	smpsHeaderFM        Snd_LRZ2_Proto_FM4,	$00, $14
-	smpsHeaderFM        Snd_LRZ2_Proto_FM5,	$00, $19
+	smpsHeaderFM        Snd_LRZ2_FM4,	$0C, $16
+	smpsHeaderFM        Snd_LRZ2_FM5,	$0C, $1B
+	smpsHeaderFM        Snd_LRZ2_FM1,	$00, $16
+	smpsHeaderFM        Snd_LRZ2_FM2,	$00, $14
+	smpsHeaderFM        Snd_LRZ2_FM3,	$00, $19
 	smpsHeaderPSG       Snd_LRZ2_PSG1,	$F4, $05, $00, sTone_0C
 	smpsHeaderPSG       Snd_LRZ2_PSG2,	$F4, $04, $00, sTone_0C
 	smpsHeaderPSG       Snd_LRZ2_Proto_PSG3,	$00, $02, $00, sTone_0C
+
+
 
 
 

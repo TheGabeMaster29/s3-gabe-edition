@@ -20,7 +20,29 @@ ENTRY_OVERRIDES: dict[str, dict[str, str]] = {
     "Snd_MHZ1": {"DAC": "Snd_MHZ1_Jump00", "FM2": "Snd_MHZ1_Jump04"},
     "Snd_MHZ2": {"FM1": "Snd_MHZ2_Jump05"},
     # Clownacy 28.asm PSG2 matches retail; proto uses header volume only.
-    "Snd_SpecialS": {"PSG2": "Snd_SpecialS_PSG2"},
+    "Snd_SpecialS": {"PSG2": "Snd_SpecialS_PSG2", "FM5": "Snd_SpecialS_FM5"},
+    # Proto DDZ: FM1 lead uses UVB1103 voice $00; other channels match retail sequence.
+    "Snd_DDZ": {
+        "DAC": "Snd_DDZ_DAC",
+        "FM2": "Snd_DDZ_FM2",
+        "FM3": "Snd_DDZ_FM3",
+        "FM4": "Snd_DDZ_FM4",
+        "FM5": "Snd_DDZ_FM5",
+        "PSG1": "Snd_DDZ_PSG1",
+        "PSG2": "Snd_DDZ_PSG2",
+        "PSG3": "Snd_DDZ_PSG3",
+    },
+    # LRZ2 proto swaps FM roles vs retail layout; byte-matched bodies use retail labels.
+    "Snd_LRZ2": {
+        "DAC": "Snd_LRZ2_DAC",
+        "PSG1": "Snd_LRZ2_PSG1",
+        "PSG2": "Snd_LRZ2_PSG2",
+        "FM1": "Snd_LRZ2_FM4",
+        "FM2": "Snd_LRZ2_FM5",
+        "FM3": "Snd_LRZ2_FM1",
+        "FM4": "Snd_LRZ2_FM2",
+        "FM5": "Snd_LRZ2_FM3",
+    },
 }
 
 # Clownacy tracks with per-song FM patches (not UVB1103); use embedded proto voice ROM.

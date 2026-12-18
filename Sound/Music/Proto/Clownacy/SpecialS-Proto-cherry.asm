@@ -42,14 +42,3 @@ Snd_SpecialS_Proto_Loop04:
 	dc.b	dKickS3, $06, dKickS3, dSnareS3, dKickS3, dKickS3, dSnareS3, $0C, dSnareS3, $06, dKickS3, dHighTom
 	dc.b	$03, dHighTom, dHighTom, $06, dHighTom, dMidTomS3, dMidTomS3, dLowTomS3, dLowTomS3
 	smpsJump            Snd_SpecialS_Proto_Loop00
-
-
-; FM5 proto fork → Snd_SpecialS_Jump00
-Snd_SpecialS_Proto_FM5:
-	smpsSetvoice        $02
-	dc.b	nA5, $06, nRst, $0C, nA4, $06, nE4, nRst, nA4, nRst, nB4, nRst
-	dc.b	nCs5, nRst, nE5, nRst, nG5, nRst, nA5, nA5, nRst, nA5, nA5, nRst
-	dc.b	nA5, nA5, nRst, nG5, nRst, nG5, nG5, $0C, nA5, nRst, $60
-	smpsDetune          $F8
-
-	smpsJump            Snd_SpecialS_Jump00
