@@ -658,7 +658,7 @@ SoundOptions_CycleVersion:
 		bhs.w	.multi
 		move.b	(a1),d0
 		cmpi.b	#1,d0
-		bls.s	.toggle
+		bls.w	.toggle
 		moveq	#0,d0
 .toggle:
 		eori.b	#1,d0
@@ -668,44 +668,45 @@ SoundOptions_CycleVersion:
 ; Continue: stored byte is the variant (0..d3), no DefaultSlot remap.
 ; Blue Sphere uses .spherecycle; 1UP uses .oneupcycle.
 .spherecycle:
+		lea	(SoundOptions_SphereOrd).l,a2
 		moveq	#0,d4
 		move.b	(a1),d0
 .findsph:
-		cmp.b	SoundOptions_SphereOrd(pc,d4.w),d0
-		beq.s	.stepsph
+		cmp.b	(a2,d4.w),d0
+		beq.w	.stepsph
 		addq.b	#1,d4
 		cmp.b	d4,d3
-		bls.s	.findsph
+		bls.w	.findsph
 		moveq	#0,d4
 .stepsph:
 		btst	#button_left,d1
-		beq.s	.sphright
+		beq.w	.sphright
 		subq.b	#1,d4
-		bpl.s	.sphwrite
+		bpl.w	.sphwrite
 		move.b	d3,d4
-		bra.s	.sphwrite
+		bra.w	.sphwrite
 .sphright:
 		addq.b	#1,d4
 		cmp.b	d4,d3
-		bls.s	.sphwrite
+		bls.w	.sphwrite
 		moveq	#0,d4
 .sphwrite:
-		move.b	SoundOptions_SphereOrd(pc,d4.w),d0
+		move.b	(a2,d4.w),d0
 		move.b	d0,(a1)
 		bra.w	SoundOptions_PlayIfC
 .verordinal:
 		move.b	(a1),d0
 		btst	#button_left,d1
-		beq.s	.verord_up
+		beq.w	.verord_up
 		subq.b	#1,d0
-		bmi.s	.verord_wrap
-		bra.s	.verord_write
+		bmi.w	.verord_wrap
+		bra.w	.verord_write
 .verord_up:
 		addq.b	#1,d0
 		cmp.b	d0,d3
-		bls.s	.verord_write
+		bls.w	.verord_write
 		moveq	#0,d0
-		bra.s	.verord_write
+		bra.w	.verord_write
 .verord_wrap:
 		move.b	d3,d0
 .verord_write:
@@ -713,37 +714,38 @@ SoundOptions_CycleVersion:
 		bra.w	SoundOptions_PlayIfC
 ; 1UP row: on-screen order is S1 * S2 → S3 PROTO → S3 → DEFAULT (stored 1,3,2,0).
 .oneupcycle:
+		lea	(SoundOptions_1UPOrd).l,a2
 		moveq	#0,d4
 		move.b	(a1),d0
 .find1up:
-		cmp.b	SoundOptions_1UPOrd(pc,d4.w),d0
-		beq.s	.step1up
+		cmp.b	(a2,d4.w),d0
+		beq.w	.step1up
 		addq.b	#1,d4
 		cmpi.b	#4,d4
-		blo.s	.find1up
+		blo.w	.find1up
 		moveq	#3,d4
 .step1up:
 		btst	#button_left,d1
-		beq.s	.1upright
+		beq.w	.1upright
 		subq.b	#1,d4
-		bpl.s	.1upwrite
+		bpl.w	.1upwrite
 		moveq	#3,d4
-		bra.s	.1upwrite
+		bra.w	.1upwrite
 .1upright:
 		addq.b	#1,d4
 		cmpi.b	#4,d4
-		blo.s	.1upwrite
+		blo.w	.1upwrite
 		moveq	#0,d4
 .1upwrite:
-		move.b	SoundOptions_1UPOrd(pc,d4.w),d0
+		move.b	(a2,d4.w),d0
 		move.b	d0,(a1)
 		bra.w	SoundOptions_PlayIfC
 .s3ktoggle:
 		move.b	(a1),d0
 		cmpi.b	#1,d0
-		bls.s	.toggle
+		bls.w	.toggle
 		moveq	#0,d0
-		bra.s	.toggle
+		bra.w	.toggle
 .multi:
 		; Stored 0 is Default. DEFAULT is shown after the first d4 Versions
 		; (the ones older than S3K), so convert to a display slot, step it,
@@ -753,36 +755,36 @@ SoundOptions_CycleVersion:
 		move.b	d2,d0			; d2's upper bits are stale, index with the byte only
 		lea	(SoundOptions_DefaultSlot).l,a0
 		cmpi.w	#SoundOptions_DefaultSlot_End-SoundOptions_DefaultSlot,d0
-		bhs.s	.slotok
+		bhs.w	.slotok
 		move.b	(a0,d0.w),d4
 .slotok:
 		moveq	#0,d0
 		move.b	(a1),d0
-		bne.s	.nonzero
+		bne.w	.nonzero
 		move.b	d4,d0
-		bra.s	.step
+		bra.w	.step
 .nonzero:
 		cmp.b	d4,d0
-		bhi.s	.step
+		bhi.w	.step
 		subq.b	#1,d0
 .step:
 		btst	#button_left,d1
-		beq.s	.up
+		beq.w	.up
 		subq.b	#1,d0
-		bpl.s	.store
+		bpl.w	.store
 		move.b	d3,d0
-		bra.s	.store
+		bra.w	.store
 .up:
 		addq.b	#1,d0
 		cmp.b	d0,d3
-		bhs.s	.store
+		bhs.w	.store
 		moveq	#0,d0
 .store:
 		cmp.b	d4,d0
-		blo.s	.below
-		bne.s	.above
+		blo.w	.below
+		bne.w	.above
 		moveq	#0,d0
-		bra.s	.write
+		bra.w	.write
 .below:
 		addq.b	#1,d0
 .above:
