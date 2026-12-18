@@ -17,8 +17,29 @@ CHANNELS = ["DAC", "FM1", "FM2", "FM3", "FM4", "FM5", "PSG1", "PSG2", "PSG3"]
 
 # Retail entry labels that skip campaign-only padding (proto header points here).
 ENTRY_OVERRIDES: dict[str, dict[str, str]] = {
-    "Snd_MHZ1": {"DAC": "Snd_MHZ1_Jump00", "FM2": "Snd_MHZ1_Jump04"},
-    "Snd_MHZ2": {"FM1": "Snd_MHZ2_Jump05"},
+    "Snd_MHZ1": {
+        "DAC": "Snd_MHZ1_Jump00",
+        "FM1": "Snd_MHZ1_Jump05",
+        "FM2": "Snd_MHZ1_Jump04",
+        "FM3": "Snd_MHZ1_Jump03",
+        "FM4": "Snd_MHZ1_Jump02",
+    },
+    "Snd_MHZ2": {
+        "DAC": "Snd_MHZ2_Jump00",
+        "FM1": "Snd_MHZ2_Jump05",
+        "FM2": "Snd_MHZ2_Jump04",
+        "FM3": "Snd_MHZ2_Jump03",
+        "FM4": "Snd_MHZ2_Jump02",
+    },
+    "Snd_LRZ1": {
+        "FM3": "Snd_LRZ1_Jump02",
+        "FM4": "Snd_LRZ1_FM2",
+        "FM5": "Snd_LRZ1_FM3",
+        "PSG1": "Snd_LRZ1_PSG1",
+        "PSG2": "Snd_LRZ1_PSG2",
+        "PSG3": "Snd_LRZ1_PSG3",
+    },
+    "Snd_HCZ2": {"PSG2": "Snd_HCZ2_PSG2"},
     # Proto DDZ: FM1 lead uses UVB1103 voice $00; other channels match retail sequence.
     "Snd_DDZ": {
         "DAC": "Snd_DDZ_DAC",
@@ -70,8 +91,8 @@ ENTRY_OVERRIDES: dict[str, dict[str, str]] = {
 EMBEDDED_PROTO_VOICES: dict[str, str] = {
     "Snd_FBZ1": "Snd_FBZ1_Proto_VoicePtrs",
     "Snd_FBZ2": "Snd_FBZ2_Proto_VoicePtrs",
-    "Snd_MHZ1": "Snd_MHZ1_Proto_Voices",
-    "Snd_MHZ2": "Snd_MHZ2_Proto_Voices",
+    "Snd_MHZ1": "Snd_MHZ1_Proto_VoicePtrs",
+    "Snd_MHZ2": "Snd_MHZ2_Proto_VoicePtrs",
 }
 
 TRACKS = [

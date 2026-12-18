@@ -1,7 +1,6 @@
-; Clownacy Sonic 3 prototype `16.asm` voice bank → `Snd_MHZ2_Proto_Voices`
-; Source: github.com/Clownacy/Sonic-2-Clone-Driver-v2/.../music/16.asm
+; Clownacy Sonic 3 prototype `16.asm` — FM voice deltas (slots $00–$06 vs retail).
 
-Snd_MHZ2_Proto_Voices:
+Snd_MHZ2_Proto_Voice00:
 ;	Voice $00
 ;	$38
 ;	$4C, $33, $74, $41, 	$1F, $1F, $1F, $1F, 	$11, $0F, $0D, $0D
@@ -20,6 +19,7 @@ Snd_MHZ2_Proto_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $81, $26, $16, $21
 
+Snd_MHZ2_Proto_Voice01:
 ;	Voice $01
 ;	$1C
 ;	$40, $41, $46, $41, 	$1F, $1F, $1F, $1F, 	$0C, $0C, $12, $09
@@ -38,6 +38,7 @@ Snd_MHZ2_Proto_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $81, $17, $81, $06
 
+Snd_MHZ2_Proto_Voice02:
 ;	Voice $02
 ;	$3B
 ;	$71, $12, $13, $71, 	$11, $10, $14, $1A, 	$0C, $09, $0A, $02
@@ -56,6 +57,7 @@ Snd_MHZ2_Proto_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $81, $24, $24, $1B
 
+Snd_MHZ2_Proto_Voice03:
 ;	Voice $03
 ;	$34
 ;	$61, $03, $00, $61, 	$1F, $1E, $51, $D0, 	$0C, $08, $01, $01
@@ -74,6 +76,7 @@ Snd_MHZ2_Proto_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $86, $19, $85, $11
 
+Snd_MHZ2_Proto_Voice04:
 ;	Voice $04
 ;	$1B
 ;	$63, $50, $21, $41, 	$15, $0F, $16, $13, 	$10, $01, $06, $05
@@ -92,6 +95,7 @@ Snd_MHZ2_Proto_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $81, $2A, $12, $21
 
+Snd_MHZ2_Proto_Voice05:
 ;	Voice $05
 ;	$34
 ;	$31, $30, $71, $31, 	$16, $1B, $13, $1F, 	$13, $06, $08, $08
@@ -110,6 +114,7 @@ Snd_MHZ2_Proto_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $83, $12, $8C, $0F
 
+Snd_MHZ2_Proto_Voice06:
 ;	Voice $06
 ;	$07
 ;	$14, $76, $72, $71, 	$9F, $9F, $1F, $1F, 	$0C, $0C, $0C, $0C
@@ -127,3 +132,14 @@ Snd_MHZ2_Proto_Voices:
 	smpsVcDecayLevel    $0D, $0D, $00, $00
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $81, $81, $81, $81
+
+Snd_MHZ2_Proto_VoicePtrs:
+	dc.l	Snd_MHZ2_Proto_Voice00
+	dc.l	Snd_MHZ2_Proto_Voice01
+	dc.l	Snd_MHZ2_Proto_Voice02
+	dc.l	Snd_MHZ2_Proto_Voice03
+	dc.l	Snd_MHZ2_Proto_Voice04
+	dc.l	Snd_MHZ2_Proto_Voice05
+	dc.l	Snd_MHZ2_Proto_Voice06
+
+Snd_MHZ2_Proto_Voices equ Snd_MHZ2_Proto_VoicePtrs

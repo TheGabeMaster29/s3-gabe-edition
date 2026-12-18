@@ -432,15 +432,6 @@ Snd_HCZ2_Proto_Jump00:
 	dc.b	$0A, nRst, $02, nB4, $04, nRst, $2C
 	smpsJump            Snd_HCZ2_Proto_Jump00
 
-; PSG1 Data
-
-; PSG2 full proto channel (no retail join found)
-Snd_HCZ2_Proto_PSG2:
-	smpsPSGvoice        sTone_08
-	dc.b	nRst, $01
-	smpsDetune          $01
-	smpsJump            Snd_HCZ2_Jump02
-
 ; PSG3 Data
 
 ; PSG3 full proto channel (no retail join found)
