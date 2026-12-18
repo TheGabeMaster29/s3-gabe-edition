@@ -890,19 +890,33 @@ function common.append_convsym_symbols(lst_path, bin_path)
 	end
 
 	local convsym = extra_tools.convsym
+	local filter = "z[A-Z].+"
+	local tail = "-input as_lst -range 0 FFFFFF -exclude -filter "
+		.. filter
+		.. " -a"
+	local cmd
 
 	if is_windows() then
-		convsym = '"' .. convsym .. '"'
+		-- cmd.exe: one pair of quotes around the exe only; nested `"z..."` after a
+		-- quoted exe leaves `path.exe"` as the command name. Use CMD's ""exe"" form.
+		cmd = string.format(
+			'cmd /c ""%s" %s %s %s"',
+			convsym,
+			lst_path,
+			bin_path,
+			tail
+		)
+	else
+		cmd = string.format(
+			'"%s" %s %s %s',
+			convsym,
+			lst_path,
+			bin_path,
+			tail
+		)
 	end
 
-	os.execute(
-		convsym
-			.. " "
-			.. lst_path
-			.. " "
-			.. bin_path
-			.. ' -input as_lst -range 0 FFFFFF -exclude -filter "z[A-Z].+" -a'
-	)
+	os.execute(cmd)
 end
 
 return common
