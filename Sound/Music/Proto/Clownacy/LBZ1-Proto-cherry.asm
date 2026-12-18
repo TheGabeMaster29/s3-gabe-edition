@@ -1,4 +1,5 @@
 ; Clownacy Sonic 3 prototype `13.asm` cherry-picks → `Snd_LBZ1_Proto_*`
+; Voice bank: UVB1103 (Sound Test $3D); setvoice indices per Clownacy 13.asm.
 ; Source: github.com/Clownacy/Sonic-2-Clone-Driver-v2/.../Sonic 3 (prototype)/music/13.asm
 
 ; DAC full proto channel (no retail join found)
@@ -31,11 +32,11 @@ Snd_LBZ1_Proto_FM1:
 	smpsSetvoice        $0A
 	smpsDetune          $FC
 	smpsModSet          $0F, $01, $06, $06
-	smpsCall            Snd_LBZ1_Call04
+	smpsCall            Snd_LBZ1_Proto_Call04
 
 Snd_LBZ1_Proto_Jump05:
 	smpsSetvoice        $00
-	smpsCall            Snd_LBZ1_Call05
+	smpsCall            Snd_LBZ1_Proto_Call05
 	smpsJump            Snd_LBZ1_Proto_Jump05
 
 Snd_LBZ1_Proto_Call04:
@@ -152,7 +153,7 @@ Snd_LBZ1_Proto_FM2:
 	smpsSetvoice        $0A
 	smpsDetune          $04
 	smpsModSet          $0F, $01, $06, $06
-	smpsCall            Snd_LBZ1_Call02
+	smpsCall            Snd_LBZ1_Proto_Call02
 	smpsSetvoice        $0A
 	smpsDetune          $04
 	smpsModSet          $0F, $01, $06, $06
@@ -161,7 +162,7 @@ Snd_LBZ1_Proto_Jump04:
 	smpsSetvoice        $0A
 	smpsDetune          $04
 	smpsModSet          $0F, $01, $06, $06
-	smpsCall            Snd_LBZ1_Call03
+	smpsCall            Snd_LBZ1_Proto_Call03
 	smpsJump            Snd_LBZ1_Proto_Jump04
 
 Snd_LBZ1_Proto_Call02:
@@ -231,14 +232,14 @@ Snd_LBZ1_Proto_FM3:
 	smpsSetvoice        $0A
 	smpsDetune          $FC
 	smpsModSet          $0F, $01, $06, $06
-	smpsCall            Snd_LBZ1_Call02
+	smpsCall            Snd_LBZ1_Proto_Call02
 	smpsFMAlterVol      $02
 	smpsSetvoice        $0A
 	smpsDetune          $FC
 	smpsModSet          $0F, $01, $06, $06
 
 Snd_LBZ1_Proto_Jump03:
-	smpsCall            Snd_LBZ1_Call03
+	smpsCall            Snd_LBZ1_Proto_Call03
 	smpsJump            Snd_LBZ1_Proto_Jump03
 
 ; FM4 Data
@@ -249,10 +250,10 @@ Snd_LBZ1_Proto_FM4:
 	smpsDetune          $03
 	smpsModSet          $03, $01, $FD, $05
 	smpsPan             panLeft, $00
-	smpsCall            Snd_LBZ1_Call00
+	smpsCall            Snd_LBZ1_Proto_Call00
 
 Snd_LBZ1_Proto_Jump02:
-	smpsCall            Snd_LBZ1_Call01
+	smpsCall            Snd_LBZ1_Proto_Call01
 	smpsJump            Snd_LBZ1_Proto_Jump02
 
 ; FM5 Data
@@ -263,10 +264,10 @@ Snd_LBZ1_Proto_FM5:
 	smpsDetune          $FD
 	smpsModSet          $03, $01, $03, $05
 	smpsPan             panRight, $00
-	smpsCall            Snd_LBZ1_Call00
+	smpsCall            Snd_LBZ1_Proto_Call00
 
 Snd_LBZ1_Proto_Jump01:
-	smpsCall            Snd_LBZ1_Call01
+	smpsCall            Snd_LBZ1_Proto_Call01
 	smpsJump            Snd_LBZ1_Proto_Jump01
 
 Snd_LBZ1_Proto_Call00:
@@ -326,7 +327,7 @@ Snd_LBZ1_Proto_PSG1:
 	smpsPSGvoice        sTone_0A
 	smpsDetune          $FF
 	smpsChangeTransposition $F4
-	smpsCall            Snd_LBZ1_Call06
+	smpsCall            Snd_LBZ1_Proto_Call06
 	smpsChangeTransposition $0C
 	smpsJump            Snd_LBZ1_Proto_Jump06
 
@@ -337,7 +338,7 @@ Snd_LBZ1_Proto_PSG2:
 	smpsPSGvoice        sTone_0A
 	smpsDetune          $00
 	smpsChangeTransposition $F4
-	smpsCall            Snd_LBZ1_Call06
+	smpsCall            Snd_LBZ1_Proto_Call06
 	smpsChangeTransposition $0C
 	smpsJump            Snd_LBZ1_Proto_Jump06
 

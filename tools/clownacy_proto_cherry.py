@@ -98,7 +98,6 @@ EMBEDDED_PROTO_VOICES: dict[str, str] = {
     "Snd_MHZ2": "Snd_MHZ2_Proto_VoicePtrs",
     "Snd_ICZ1": "Snd_ICZ1_Proto_Voices",
     "Snd_ICZ2": "Snd_ICZ2_Proto_Voices",
-    "Snd_LBZ1": "Snd_LBZ1_Proto_Voices",
 }
 
 TRACKS = [
@@ -237,6 +236,10 @@ def remap_retail_targets(lines: list[str], r_prefix: str, retail_text: str) -> l
         m = re.search(r"smpsCall\s+(\S+)", s)
         if m:
             target = m.group(1)
+            # Keep proto-local subs (Call* blocks emitted in the cherry file).
+            if target.startswith(f"{r_prefix}_Proto_Call"):
+                out.append(s)
+                continue
             if target.startswith(f"{r_prefix}_Proto_"):
                 suf = target.replace(f"{r_prefix}_Proto_", "")
                 r_lab = find_retail_label(retail_text, r_prefix, suf)
