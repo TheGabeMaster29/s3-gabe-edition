@@ -97,6 +97,9 @@ ENTRY_OVERRIDES: dict[str, dict[str, str]] = {
     },
 }
 
+# Dual headers that pin UVB Origins (proto act clear / level outro).
+UVB_ORIGINS_SONGS: frozenset[str] = frozenset({"Snd_Results"})
+
 # Clownacy tracks with per-song FM patches (not UVB1103); use embedded proto voice ROM.
 EMBEDDED_PROTO_VOICES: dict[str, str] = {
     "Snd_FBZ1": "Snd_FBZ1_Proto_VoicePtrs",
@@ -115,6 +118,7 @@ TRACKS = [
     ("Sound/Music/HCZ2.asm", "4.asm", "Snd_HCZ2", "s3p4"),
     ("Sound/Music/LRZ1.asm", "19.asm", "Snd_LRZ1", "s3p19"),
     ("Sound/Music/LRZ2.asm", "20.asm", "Snd_LRZ2", "s3p20"),
+    ("Sound/Music/Level Outro.asm", "41.asm", "Snd_Results", "s3p41"),
 ]
 
 
@@ -364,6 +368,8 @@ def build_header_block(r_prefix: str, meta: dict, channel_targets: dict[str, str
     t1, t2 = meta["tempo"]
     if r_prefix in EMBEDDED_PROTO_VOICES:
         voice_line = f"\tsmpsHeaderVoice     {EMBEDDED_PROTO_VOICES[r_prefix]}"
+    elif r_prefix in UVB_ORIGINS_SONGS:
+        voice_line = "\tsmpsHeaderVoiceUVBOrigins"
     else:
         voice_line = "\tsmpsHeaderVoiceUVB1103"
     lines = [

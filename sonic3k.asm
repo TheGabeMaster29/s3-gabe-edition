@@ -15050,7 +15050,7 @@ JingleVer_LoadFromSRAM:
 		movem.l	(sp)+,d0-d1/a0-a1
 		rts
 JingleVer_LoadMax:
-		dc.b	3, 3, 0, 1, 1, 0
+		dc.b	3, 4, 0, 1, 1, 0
 		even
 
 

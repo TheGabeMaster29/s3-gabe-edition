@@ -19,15 +19,17 @@ Snd_Results_Proto_Header:
 	smpsHeaderVoiceUVBOrigins
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $25
-	smpsHeaderDAC       Snd_Results_DAC
-	smpsHeaderFM        Snd_Results_FM1,	$0C, $12
-	smpsHeaderFM        Snd_Results_FM2,	$0C, $12
-	smpsHeaderFM        Snd_Results_FM3,	$0C, $12
-	smpsHeaderFM        Snd_Results_FM4,	$0C, $12
-	smpsHeaderFM        Snd_Results_FM5,	$0C, $22
-	smpsHeaderPSG       Snd_Results_PSG1,	$00, $06, $00, sTone_0C
-	smpsHeaderPSG       Snd_Results_PSG2,	$00, $06, $00, sTone_0C
-	smpsHeaderPSG       Snd_Results_PSG3,	$05, $05, $00, sTone_0C
+	smpsHeaderDAC       Snd_Results_Proto_DAC
+	smpsHeaderFM        Snd_Results_Proto_FM1,	$0C, $12
+	smpsHeaderFM        Snd_Results_Proto_FM2,	$0C, $12
+	smpsHeaderFM        Snd_Results_Proto_FM3,	$0C, $12
+	smpsHeaderFM        Snd_Results_Proto_FM4,	$0C, $12
+	smpsHeaderFM        Snd_Results_Proto_FM5,	$0C, $22
+	smpsHeaderPSG       Snd_Results_Proto_PSG1,	$00, $06, $00, sTone_0C
+	smpsHeaderPSG       Snd_Results_Proto_PSG2,	$00, $06, $00, sTone_0C
+	smpsHeaderPSG       Snd_Results_Proto_PSG3,	$05, $05, $00, sTone_0C
+
+
 
 ; DAC Data
 Snd_Results_DAC:
@@ -114,3 +116,4 @@ Snd_Results_PSG3:
 	dc.b	nMaxPSG2, $11, nRst, $01, nMaxPSG2, $5F, nRst, $01
 	smpsStop
 
+	include "Sound/Music/Proto/Clownacy/Results-Proto-cherry.asm"

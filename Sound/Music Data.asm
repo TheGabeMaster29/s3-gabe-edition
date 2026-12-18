@@ -303,6 +303,8 @@ S12_S2GameOver:	include "Sound/Music/S2/GameOver.asm"
 	even
 S12_S1Continue:	include "Sound/Music/S1/Continue.asm"
 	even
+S12_S1GotThrough:	include "Sound/Music/S1/GotThrough.asm"
+	even
 S12_S2ActClear:	include "Sound/Music/S2/ActClear.asm"
 	even
 S12W_ActClear:	include "Sound/Music/S2/Proto/ActClear.asm"
