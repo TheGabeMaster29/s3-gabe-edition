@@ -16,7 +16,7 @@ Snd_MHZ2_Header:
 
 Snd_MHZ2_Proto_Header:
 	smpsHeaderStartSong 3
-	smpsHeaderVoiceUVB1103
+	smpsHeaderVoice     Snd_MHZ2_Voices
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $30
 	smpsHeaderDAC       Snd_MHZ2_DAC
