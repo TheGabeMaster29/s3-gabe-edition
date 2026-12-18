@@ -39,7 +39,15 @@ ENTRY_OVERRIDES: dict[str, dict[str, str]] = {
         "PSG2": "Snd_LRZ1_PSG2",
         "PSG3": "Snd_LRZ1_PSG3",
     },
-    "Snd_HCZ2": {"PSG2": "Snd_HCZ2_PSG2"},
+    "Snd_HCZ2": {
+        "DAC": "Snd_HCZ2_DAC",
+        "FM1": "Snd_HCZ2_FM4",
+        "FM2": "Snd_HCZ2_FM5",
+        "FM4": "Snd_HCZ2_FM2",
+        "PSG1": "Snd_HCZ2_PSG1",
+        "PSG2": "Snd_HCZ2_PSG2",
+        "PSG3": "Snd_HCZ2_PSG3",
+    },
     # Proto DDZ: FM1 lead uses UVB1103 voice $00; other channels match retail sequence.
     "Snd_DDZ": {
         "DAC": "Snd_DDZ_DAC",
