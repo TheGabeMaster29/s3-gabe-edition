@@ -29,6 +29,21 @@ Snd_LBZ1_Proto_Header:
 	smpsHeaderPSG       Snd_LBZ1_Proto_PSG2,	$00, $05, $00, sTone_0C
 	smpsHeaderPSG       Snd_LBZ1_Proto_PSG3,	$00, $03, $00, sTone_0C
 
+Snd_LBZ1_Cursed_Header:
+	smpsHeaderStartSong 3
+	smpsHeaderVoiceUVB1103
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $01, $10
+	smpsHeaderDAC       Snd_LBZ1_Cursed_DAC
+	smpsHeaderFM        Snd_LBZ1_Cursed_FM1,	$18, $12
+	smpsHeaderFM        Snd_LBZ1_Cursed_FM2,	$00, $16
+	smpsHeaderFM        Snd_LBZ1_Cursed_FM3,	$00, $17
+	smpsHeaderFM        Snd_LBZ1_Cursed_FM4,	$00, $19
+	smpsHeaderFM        Snd_LBZ1_Cursed_FM5,	$00, $19
+	smpsHeaderPSG       Snd_LBZ1_Cursed_PSG1,	$00, $05, $00, sTone_0C
+	smpsHeaderPSG       Snd_LBZ1_Cursed_PSG2,	$00, $05, $00, sTone_0C
+	smpsHeaderPSG       Snd_LBZ1_Cursed_PSG3,	$00, $03, $00, sTone_0C
+
 ; FM1 Data
 Snd_LBZ1_FM1:
 	smpsSetvoice        $02
@@ -322,3 +337,4 @@ Snd_LBZ1_Call02:
 	smpsReturn
 
 	include "Sound/Music/Proto/Clownacy/LBZ1-Proto-cherry.asm"
+	include "Sound/Music/Proto/Clownacy/LBZ1-Cursed-cherry.asm"

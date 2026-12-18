@@ -303,6 +303,7 @@ SRAM_driver_ver_icz1	ds.w 1
 SRAM_driver_ver_icz2	ds.w 1
 SRAM_driver_ver_soz1	ds.w 1
 SRAM_driver_ver_soz2	ds.w 1
+SRAM_driver_ver_lbz1	ds.w 1
 	if Sonic3_Complete
 ; S3D options. 0 = the retail header. Appended after the version bytes.
 ; The title-card word at $2003F9 shifts this whole tail by $10 from the
@@ -488,6 +489,7 @@ Game_options_remembered_act	ds.b 1
 Song_Kit_Table			ds.b SongKit_Count
 Song_Ver_ICZ1			ds.b 1
 Song_Ver_ICZ2			ds.b 1
+Song_Ver_LBZ1			ds.b 1
 Song_Ver_SOZ1			ds.b 1
 Song_Ver_SOZ2			ds.b 1
 	if Sonic3_Complete

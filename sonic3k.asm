@@ -14852,12 +14852,19 @@ DriverOptions_Load:
 
 		lea	(SRAM_driver_ver_icz1).l,a0
 		lea	(Song_Ver_ICZ1).w,a1
-		moveq	#4-1,d1
+		moveq	#5-1,d1
 .verloop:
 		move.b	(a0),d0
+		cmpi.w	#4,d1
+		beq.s	.lbzclip
 		cmpi.w	#2,d1
 		blo.s	.sozclip
 		cmpi.b	#2,d0
+		bls.s	.verok
+		moveq	#0,d0
+		bra.s	.verok
+.lbzclip:
+		cmpi.b	#3,d0
 		bls.s	.verok
 		moveq	#0,d0
 		bra.s	.verok
@@ -15003,6 +15010,12 @@ DriverOptions_Load:
 		bne.s	.icz2mig
 		move.b	#2,(Song_Ver_ICZ2).w
 .icz2mig:
+		tst.b	(S3K_Ver_Table+12).w
+		beq.s	.lbz1mig
+		tst.b	(Song_Ver_LBZ1).w
+		bne.s	.lbz1mig
+		move.b	#2,(Song_Ver_LBZ1).w
+.lbz1mig:
 		bsr.w	DriverOptions_SyncICZS3KBoth
 		lea	(SRAM_bonus_kits).l,a0
 		lea	(Bonus_Kit_Table).w,a1
@@ -15066,6 +15079,19 @@ DriverOptions_SyncICZS3KBoth:
 		bne.s	.icz2s
 		moveq	#1,d2
 .icz2s:
+		move.b	d2,(a1)
+		lea	(Song_Ver_LBZ1).w,a0
+		lea	(S3K_Ver_Table+12).w,a1
+		moveq	#0,d0
+		move.b	(a0),d0
+		moveq	#0,d2
+		cmpi.b	#2,d0
+		beq.s	.lbz1p
+		cmpi.b	#3,d0
+		bne.s	.lbz1s
+.lbz1p:
+		moveq	#1,d2
+.lbz1s:
 		move.b	d2,(a1)
 		rts
 
@@ -15155,12 +15181,19 @@ DriverOptions_Save:
 		dbf	d1,.kitloop
 		lea	(SRAM_driver_ver_icz1).l,a0
 		lea	(Song_Ver_ICZ1).w,a1
-		moveq	#4-1,d1
+		moveq	#5-1,d1
 .verloop:
 		move.b	(a1)+,d0
+		cmpi.w	#4,d1
+		beq.s	.lbzclip
 		cmpi.w	#2,d1
 		blo.s	.sozclip
 		cmpi.b	#2,d0
+		bls.s	.verok
+		moveq	#0,d0
+		bra.s	.verok
+.lbzclip:
+		cmpi.b	#3,d0
 		bls.s	.verok
 		moveq	#0,d0
 		bra.s	.verok

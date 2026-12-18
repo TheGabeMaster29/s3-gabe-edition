@@ -57,6 +57,9 @@ SoundOpt_PlaneWidth = 40
 	if strlen("MUSIC VERSION:")+1+strlen("Flintstones")>SoundOpt_PlaneWidth
 		fatal "Version row does not fit the plane"
 	endif
+	if strlen("MUSIC VERSION:")+1+strlen("Cursed Proto")>SoundOpt_PlaneWidth
+		fatal "Cursed Proto version name does not fit the plane"
+	endif
 	if strlen("MUSIC VERSION:")+1+strlen("INSPECTOR GADGET")>SoundOpt_PlaneWidth
 		fatal "Inspector Gadget version name does not fit the plane"
 	endif
@@ -80,6 +83,7 @@ SoundOpt_PlaneWidth = 40
 	endif
 SoundOpt_DefaultNameLen = 7
 SoundOpt_S3ProtoNameLen = 8
+SoundOpt_CursedProtoNameLen = 12
 GO_DDZ_PickerIndex = 23	; Game_options_level_index for Doomsday (S3K_Ver_Table+7)
 
 GOCampaign_Count = 24
@@ -667,6 +671,8 @@ SoundOptions_CycleVersion:
 		beq.w	.s3ktoggle
 		cmpi.b	#23,d2
 		beq.w	.iczcycle
+		cmpi.b	#24,d2
+		beq.w	.lbzcycle
 		cmpi.b	#2,d2
 		bhs.w	.multi
 		move.b	(a1),d0
@@ -707,6 +713,39 @@ SoundOptions_CycleVersion:
 		moveq	#0,d0
 .iczpick:
 		lea	(SoundOptions_ICZVerOrder).l,a2
+		move.b	(a2,d0.w),d0
+		move.b	d0,(a1)
+		bsr.w	SoundOptions_SyncICZS3K
+		bra.w	SoundOptions_PlayIfC
+
+; LAUNCH BASE: S3 proto, Default, Cursed Proto (left → right).
+.lbzcycle:
+		move.b	(a1),d0
+		cmpi.b	#2,d0
+		beq.s	.lbzat0
+		cmpi.b	#3,d0
+		beq.s	.lbzat2
+		moveq	#1,d0
+		bra.s	.lbzstep
+.lbzat0:
+		moveq	#0,d0
+		bra.s	.lbzstep
+.lbzat2:
+		moveq	#2,d0
+.lbzstep:
+		btst	#button_left,d1
+		beq.s	.lbzup
+		subq.b	#1,d0
+		bpl.s	.lbzpick
+		moveq	#2,d0
+		bra.s	.lbzpick
+.lbzup:
+		addq.b	#1,d0
+		cmpi.b	#3,d0
+		blo.s	.lbzpick
+		moveq	#0,d0
+.lbzpick:
+		lea	(SoundOptions_LBZVerOrder).l,a2
 		move.b	(a2,d0.w),d0
 		move.b	d0,(a1)
 		bsr.w	SoundOptions_SyncICZS3K
@@ -768,31 +807,59 @@ SoundOptions_CycleVersion:
 SoundOptions_ICZVerOrder:
 		dc.b	2, 0, 1
 		even
+SoundOptions_LBZVerOrder:
+		dc.b	2, 0, 3
+		even
 
-; Song_Ver_ICZ* value 2 → S3K_Ver_Table row 10/11 proto bit for the driver.
+; Song_Ver_ICZ* value 2; Song_Ver_LBZ1 values 2 or 3 → S3K proto bit on alt rows.
 SoundOptions_SyncICZS3K:
+		bsr.w	SoundOptions_SyncICZRow
+		bsr.w	SoundOptions_SyncLBZ1Row
+		rts
+
+SoundOptions_SyncICZRow:
 		moveq	#0,d0
 		move.b	(Game_options_level_index).w,d0
 		cmpi.b	#8,d0
 		beq.s	.icz1
 		cmpi.b	#9,d0
-		bne.w	.rts
-		bra.s	.icz2
+		beq.s	.icz2
+		rts
 .icz1:
 		lea	(Song_Ver_ICZ1).w,a0
 		lea	(S3K_Ver_Table+10).w,a1
-		bra.s	.apply
+		bra.s	.iczapply
 .icz2:
 		lea	(Song_Ver_ICZ2).w,a0
 		lea	(S3K_Ver_Table+11).w,a1
-.apply:
+.iczapply:
 		moveq	#0,d0
 		move.b	(a0),d0
 		moveq	#0,d1
 		cmpi.b	#2,d0
-		bne.s	.store
+		bne.s	.iczstore
 		moveq	#1,d1
-.store:
+.iczstore:
+		move.b	d1,(a1)
+		rts
+
+SoundOptions_SyncLBZ1Row:
+		moveq	#0,d0
+		move.b	(Game_options_level_index).w,d0
+		cmpi.b	#10,d0
+		bne.s	.rts
+		lea	(Song_Ver_LBZ1).w,a0
+		lea	(S3K_Ver_Table+12).w,a1
+		moveq	#0,d0
+		move.b	(a0),d0
+		moveq	#0,d1
+		cmpi.b	#2,d0
+		beq.s	.lbzproto
+		cmpi.b	#3,d0
+		bne.s	.lbzstore
+.lbzproto:
+		moveq	#1,d1
+.lbzstore:
 		move.b	d1,(a1)
 .rts:
 		rts
@@ -801,6 +868,7 @@ SoundOptions_DefaultSlot:
 		dc.b	0, 0, 3, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 4, 2, 1, 0, 2, 4, 4, 2
 		dc.b	3				; mode 22 (1UP): DEFAULT after 1/2/3
 		dc.b	0				; mode 23 (ICZ): custom .iczcycle order
+		dc.b	0				; mode 24 (LBZ1): custom .lbzcycle order
 SoundOptions_DefaultSlot_End:
 		even
 
@@ -817,8 +885,6 @@ SoundOptions_S3KVerInfo:
 		beq.s	.s3kv8
 		cmpi.b	#7,d1
 		beq.s	.s3kv9
-		cmpi.b	#10,d1
-		beq.s	.s3kv12
 		cmpi.b	#11,d1
 		beq.s	.s3kv13
 		cmpi.b	#12,d1
@@ -907,6 +973,8 @@ SoundOptions_VersionInfo:
 		beq.w	.icz1tri
 		cmpi.b	#9,d0
 		beq.w	.icz2tri
+		cmpi.b	#10,d0
+		beq.w	.lbz1tri
 		bsr.w	SoundOptions_S3KVerInfo
 		tst.w	d0
 		bmi.w	.soundid
@@ -949,6 +1017,12 @@ SoundOptions_VersionInfo:
 .icz2tri:
 		lea	(Song_Ver_ICZ2).w,a1
 		moveq	#23,d2
+		moveq	#2,d3
+		moveq	#0,d0
+		rts
+.lbz1tri:
+		lea	(Song_Ver_LBZ1).w,a1
+		moveq	#24,d2
 		moveq	#2,d3
 		moveq	#0,d0
 		rts
@@ -1172,6 +1246,8 @@ SoundOptions_StampVersion:
 		beq.w	.mode22
 		cmpi.b	#23,d2
 		beq.w	.mode23
+		cmpi.b	#24,d2
+		beq.w	.mode24
 		cmpi.b	#10,d2
 		beq.s	.s3dinv
 		cmpi.b	#9,d2
@@ -1350,6 +1426,16 @@ SoundOptions_StampVersion:
 		bne.w	.s3protodisp
 		lea	(SoundOptions_FlintName).l,a0
 		moveq	#11-1,d1
+		bra.w	.copy
+.mode24:
+		tst.b	d0
+		beq.w	.default
+		cmpi.b	#3,d0
+		beq.w	.lbzcursed
+		bra.w	.s3protodisp
+.lbzcursed:
+		lea	(SoundOptions_CursedProtoName).l,a0
+		moveq	#SoundOpt_CursedProtoNameLen-1,d1
 		bra.w	.copy
 .mode21:
 		tst.b	d0
@@ -2216,6 +2302,9 @@ Name_LRZ2HP:	levselstr "LAVA REEF 2 * HPZ"
 ; Uppercase only — LEVELSELECT has no lowercase (old "Default" flickered).
 SoundOptions_DefaultName:
 		dc.b	"DEFAULT"
+SoundOptions_CursedProtoName:
+		dc.b	"Cursed Proto"
+		even
 SoundOptions_FlintName:
 		dc.b	"Flintstones"
 SoundOptions_YdzName:
