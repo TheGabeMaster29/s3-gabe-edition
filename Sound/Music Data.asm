@@ -287,6 +287,8 @@ S12_S1_End:	include "Sound/Music/S1/Ending.asm"
 	even
 S12_S2_Drown:	include "Sound/Music/S2/Drowning.asm"
 	even
+S12_S1_Boss:	include "Sound/Music/S1/Boss.asm"
+	even
 S12_S2_Boss:	include "Sound/Music/S2/Boss.asm"
 	even
 S12_SW_Boss:	include "Sound/Music/S2/Proto/Boss.asm"
