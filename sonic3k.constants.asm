@@ -1118,6 +1118,7 @@ Competition_settings =		*			; both items and game type
 Competition_items		ds.b 1			; 0 = Enabled, FF = Disabled.
 Competition_type		ds.b 1			; 0 = grand prix, 3 = match race, -1 = time attack
 _tempFF8C		ds.b 1				; this is used in Sonic 3 Alone, but unused in Sonic & Knuckles and Sonic 3 Complete
+Competition_music_id :=		_tempFF8C		; byte ; music id last queued by a Competition screen. 0 = none
 UVB_Setting			ds.b 1			; UVB option (UVB_Opt_*). Soft-reset + SRAM (no menu row)
 Total_bonus_countup		ds.w 1			; the total points to be added due to various bonuses this frame in the end of level results screen
 Current_music			ds.w 1

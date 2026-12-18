@@ -60,6 +60,12 @@ AlwaysEnableCheats = 0
 ; from either of the first two choices. Debug mode is available in a level
 ; (press B).
 
+S3ATitleScreen = 1
+; If 1, the S3 title leaves out "& Knuckles" and uses the Sonic 3 Alone
+; layout: no V-scroll raise, banner resting at $F0, TM at $108. S3K scrolls
+; the ring and banner up ($D4, V-scroll $10) to free a line under the emblem.
+; If 0, that retail "& Knuckles" title is built instead. Title music is unchanged.
+
 ;Size_of_Snd_driver_guess = $E00
 ;Size_of_Snd_driver2_guess = $690
 ; Approximate size of compressed sound driver. Change when appropriate
@@ -5396,6 +5402,7 @@ Title_Screen:
 	if SoundOptionsMenu_Enable
 		clr.b	(Sound_options_source).w	; a soft reset must not skip the level select music
 	endif
+		clr.b	(Competition_music_id).w	; title music is not the Competition track
 		moveq	#signextendB(mus_Stop),d0	; mus_FadeOut
 		bsr.w	Play_Music			; Fade music if any is playing
 
@@ -5605,16 +5612,20 @@ loc_4140:
 		move.l	#vdpComm(tiles_to_bytes(ArtTile_Title_Misc),VRAM,WRITE),(VDP_control_port).l		; to VRAM $8000
 		lea	(ArtNem_Title_SonicSprites).l,a0
 		bsr.w	Nem_Decomp
+	if S3ATitleScreen=0
 		move.l	#vdpComm(tiles_to_bytes(ArtTile_Title_ANDKnuckles),VRAM,WRITE),(VDP_control_port).l	; to VRAM $9800
 		lea	(ArtNem_Title_ANDKnuckles).l,a0
 		bsr.w	Nem_Decomp
+	endif
 		move.l	#Obj_TitleBanner,(Player_1).w
 		move.l	#Obj_TitleSelection,(Player_2).w
 		move.l	#Obj_TitleCopyright,(Dynamic_object_RAM).w
 		move.l	#Obj_TitleSonicFinger,(Dynamic_object_RAM+object_size).w
 		move.l	#Obj_TitleSonicWink,(Dynamic_object_RAM+(object_size*2)).w
 		move.l	#Obj_TitleTailsPlane,(Dynamic_object_RAM+(object_size*3)).w
-		move.l	#Obj_TitleANDKnuckles,(Dynamic_object_RAM+(object_size*4)).w		; Load all applicable title objects
+	if S3ATitleScreen=0
+		move.l	#Obj_TitleANDKnuckles,(Dynamic_object_RAM+(object_size*4)).w		; "& Knuckles" under the emblem
+	endif
 		move.b	#0,(Title_anim_delay).w
 
 loc_41D4:
@@ -6053,11 +6064,17 @@ loc_48B4:
 loc_48C2:
 		move.w	$30(a0),d0
 		neg.w	d0
+	if S3ATitleScreen
+		addi.w	#$F0,d0				; Sonic 3 Alone emblem height
+	else
 		addi.w	#$D4,d0
+	endif
 		move.w	d0,y_pos(a0)
+	if S3ATitleScreen=0
 		cmpi.w	#$10,(V_scroll_value).w		; Raise title screen Y position to make room for the &KNUCKLES
 		beq.s	Obj_TitleBanner_Display
 		addq.w	#1,(V_scroll_value).w
+	endif
 
 Obj_TitleBanner_Display:
 		subq.b	#1,anim_frame_timer(a0)
@@ -6081,7 +6098,11 @@ Obj_TitleTM:
 		move.l	#Map_S3TitleBanner,mappings(a0)		;S3DATA
 		move.w	#make_art_tile(ArtTile_Title_Banner,3,1),art_tile(a0)	; Start at $A000
 		move.w	#$188,x_pos(a0)
+	if S3ATitleScreen
+		move.w	#$108,y_pos(a0)			; Sonic 3 Alone TM, under the lower banner
+	else
 		move.w	#$EC,y_pos(a0)
+	endif
 		move.w	#$80,priority(a0)
 		move.b	#$C,width_pixels(a0)
 		move.b	#4,height_pixels(a0)
@@ -6448,6 +6469,7 @@ LevelMusic_Playlist:
 ; ---------------------------------------------------------------------------
 
 Level:
+		clr.b	(Competition_music_id).w	; the level track is not the Competition menu
 		bset	#7,(Game_mode).w		; Set bit 7 of F600 is indicate that we're loading the level
 		tst.w	(Demo_mode_flag).w		; Are we on an ending demo? (Sonic 1 leftover)
 		bmi.s	loc_5FC4			; If so, branch (Sonic 1 leftover)
@@ -12597,7 +12619,7 @@ loc_A988:
 		jsr	(Process_Sprites).l
 		jsr	(Render_Sprites).l
 		moveq	#signextendB(mus_CompetitionMenu),d0
-		jsr	(Play_Music).l
+		jsr	Competition_PlayMusic(pc)
 		move.b	#VInt_ID_1E,(V_int_routine).w
 		jsr	(Wait_VSync).l
 		move.w	(VDP_reg_1_command).w,d0
@@ -12909,7 +12931,7 @@ loc_AD8A:
 		addi.w	#make_art_tile(ArtTile_Competition_LevSel,2,1),art_tile(a0)
 		move.w	#$B0,x_pos(a0)
 		moveq	#signextendB(mus_CompetitionMenu),d0
-		jsr	(Play_Music).l
+		jsr	Competition_PlayMusic(pc)
 		move.b	#VInt_ID_1E,(V_int_routine).w
 		jsr	(Wait_VSync).l
 		move.w	(VDP_reg_1_command).w,d0
@@ -13487,7 +13509,7 @@ loc_B406:
 		jsr	(Process_Sprites).l
 		jsr	(Render_Sprites).l
 		moveq	#signextendB(mus_CompetitionMenu),d0
-		jsr	(Play_Music).l
+		jsr	Competition_PlayMusic(pc)
 		move.b	#VInt_ID_1E,(V_int_routine).w
 		jsr	(Wait_VSync).l
 		move.w	(VDP_reg_1_command).w,d0
@@ -13854,7 +13876,7 @@ loc_B8B4:
 		jsr	(Process_Sprites).l
 		jsr	(Render_Sprites).l
 		moveq	#signextendB(mus_Continue),d0
-		jsr	(Play_Music).l
+		jsr	Competition_PlayMusic(pc)
 		move.b	#VInt_ID_1E,(V_int_routine).w
 		jsr	(Wait_VSync).l
 		move.w	(VDP_reg_1_command).w,d0
@@ -14276,7 +14298,7 @@ loc_BDE8:
 		jsr	(Process_Sprites).l
 		jsr	(Render_Sprites).l
 		moveq	#signextendB(mus_Continue),d0
-		jsr	(Play_Music).l
+		jsr	Competition_PlayMusic(pc)
 		move.b	#VInt_ID_1E,(V_int_routine).w
 		jsr	(Wait_VSync).l
 		move.w	(VDP_reg_1_command).w,d0
@@ -14431,6 +14453,17 @@ CompTimeAttack_LevelNameMaps:
 
 ; =============== S U B R O U T I N E =======================================
 
+
+; d0 = sign-extended music id. A Competition screen that is already
+; on this track does not queue it again, so the song does not restart.
+Competition_PlayMusic:
+		cmp.b	(Competition_music_id).w,d0
+		beq.s	Competition_PlayMusic_Keep
+		move.b	d0,(Competition_music_id).w
+		jsr	(Play_Music).l
+
+Competition_PlayMusic_Keep:
+		rts
 
 KosArt_To_VDP:
 		movea.l	a1,a3		; a1 will be changed by Kos_Decomp, so we're backing it up to a3
