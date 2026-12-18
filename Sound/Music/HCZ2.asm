@@ -16,7 +16,7 @@ Snd_HCZ2_Header:
 
 Snd_HCZ2_Proto_Header:
 	smpsHeaderStartSong 3
-	smpsHeaderVoice     Snd_HCZ2_Proto_Voices
+	smpsHeaderVoiceUVB
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $25
 	smpsHeaderDAC       Snd_HCZ2_DAC
@@ -28,8 +28,6 @@ Snd_HCZ2_Proto_Header:
 	smpsHeaderPSG       Snd_HCZ2_PSG1,	$F4, $05, $00, sTone_0C
 	smpsHeaderPSG       Snd_HCZ2_PSG2,	$F4, $05, $00, sTone_0C
 	smpsHeaderPSG       Snd_HCZ2_PSG3,	$00, $03, $00, sTone_0C
-
-	include "Sound/Music/HCZ2 Proto Voices.asm"
 
 ; DAC Data
 Snd_HCZ2_DAC:

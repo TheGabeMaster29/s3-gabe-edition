@@ -1011,13 +1011,15 @@ SoundOptions_StampVersion:
 		lea	(SoundOptions_YdzName).l,a0
 		moveq	#8-1,d1
 		bra.w	.copy
+.s3protodisp:
+		lea	(SoundOptions_S3ProtoName).l,a0
+		moveq	#SoundOpt_S3ProtoNameLen-1,d1
+		bra.w	.copy
 .s3proto:
 		move.b	(a0),d0
 		cmpi.b	#1,d0
 		bne.s	.default
-		lea	(SoundOptions_S3ProtoName).l,a0
-		moveq	#SoundOpt_S3ProtoNameLen-1,d1
-		bra.w	.copy
+		bra.w	.s3protodisp
 .default:
 		lea	(SoundOptions_DefaultName).l,a0
 		moveq	#SoundOpt_DefaultNameLen-1,d1
@@ -1163,8 +1165,8 @@ SoundOptions_StampVersion:
 		cmpi.b	#4,d0
 		beq.w	.s3donly
 		cmpi.b	#5,d0
-		beq.w	.s3proto
-		bra.w	.default
+		beq.w	.s3protodisp
+		bra.w	.unused
 .mode15:
 		tst.b	d0
 		beq.w	.default
@@ -1174,13 +1176,13 @@ SoundOptions_StampVersion:
 .mode22:
 		tst.b	d0
 		beq.w	.default
-		cmpi.b	#3,d0
-		beq.w	.s3proto
+		cmpi.b	#1,d0
+		beq.w	.s12name
 		cmpi.b	#2,d0
 		beq.w	.s3name
-		cmpi.b	#1,d0
-		beq.w	.s1name
-		bra.w	.default
+		cmpi.b	#3,d0
+		beq.w	.s3protodisp
+		bra.w	.unused
 .mode16:
 		tst.b	d0
 		beq.w	.default
@@ -2098,7 +2100,7 @@ SoundOptions_ExtraMode:
 		dc.b	$FF, $FF, $FF
 SoundOptions_ExtraMax:
 		dc.b	3, 2, 0, 2, 1, 1, 5, 1, 1
-		dc.b	6, 6, 3, 2, 3, 3, 4, 8
+		dc.b	5, 6, 3, 2, 3, 3, 4, 8
 		dc.b	0, 0, 0
 	if (SoundOptions_ExtraMax-SoundOptions_ExtraMode)<>PickerExtra
 		fatal "SoundOptions_ExtraMode size"
