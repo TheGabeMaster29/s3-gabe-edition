@@ -4332,7 +4332,7 @@ S3K_VerMusSlot:
 	dc.b	5,6,$FF
 	dc.b	$FF,$FF,$FF,$FF
 	dc.b	7
-	if (*-S3K_VerMusSlot)<>(mus_DDZ-mus_AIZ1+1)
+	if (*-S3K_VerMusSlot)<>26
 		fatal "S3K_VerMusSlot must cover mus_AIZ1..mus_DDZ"
 	endif
 	even

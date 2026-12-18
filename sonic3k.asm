@@ -15230,7 +15230,7 @@ DriverOptions_Save:
 		moveq	#S3K_VerCount-1,d1
 .s3kversave:
 		move.b	(a1)+,d0
-		cmpi.b	#1,d0
+		cmpi.b	#2,d0
 		bls.s	.s3kvsok
 		moveq	#0,d0
 .s3kvsok:

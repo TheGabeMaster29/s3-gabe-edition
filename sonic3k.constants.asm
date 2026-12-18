@@ -315,7 +315,7 @@ S12_TrackCount = 22
 S12_HPTrack = 16		; S2 Hidden Palace — session kit only (no SRAM row)
 S12_VerCount = 15		; S1/S2 rows; slot 14 = S1 SYZ proto bass tail
 S3K_VerCount = 8		; campaign rows with S3 Nov '93 proto patches
-Driver_PreResults_Budget = $2B	; bytes before Results_screen_2P ($23 + S3K scratch)
+Driver_PreResults_Budget = $2B	; bytes before Results_screen_2P ($23 + S3K proto shadow)
 S3K_DriverScratchBytes = S3K_VerCount+1+12	; S3K_Ver_Table + Special_ProtoSnare + revfreq bits
 Jingle_Count = 6		; kit/version tables: 1UP, Act Clear, Emerald, Drowning, Game Over, Invincibility
 ; On-screen rows after the 29 zones and before the S3D themes.
@@ -457,7 +457,7 @@ Wave_Splash			ds.b object_size	; Obj_HCZWaveSplash is loaded here
 Object_RAM_end =		*
 			ds.b $14			; unused
 Conveyor_belt_load_array	ds.b $E			; each subtype of hcz conveyor belt uses a different byte to check if it's already loaded. Since they're so wide, the object loader may try loading them multiple times
-			ds.b $12			; unused
+			ds.b 4				; unused (trimmed $8 for S3K + revfreq Options RAM)
 Object_RAM_end2 =		*
 
 ; sound variables
@@ -1082,17 +1082,16 @@ Bonus_Kit_Table			= S12_Ver_Table+S12_VerCount
 	if Bonus_Kit_Table+BonusBlock>SegaCD_Mode
 		fatal "S12 tables overlap SegaCD_Mode"
 	endif
-; Latches live in the four free bytes after the S12 tables ($407–$40A).
-; $40A stays unused. SegaCD_Mode stays at $40B. The 85-bit working copy
-; does not fit here; it sits in front of Results_screen_2P.
-RevFreq_MusicLatch		= Snd_driver_RAM+$407
-RevFreq_SFXLatch		= Snd_driver_RAM+$408
-RevFreq_MusicLatchBak		= Snd_driver_RAM+$409
-	if Bonus_Kit_Table+BonusBlock<>RevFreq_MusicLatch
-		fatal "rev freq latches must start where the S12 tables end"
+; Three latch bytes immediately after Bonus_Kit_Table; SegaCD_Mode at $40B.
+; The 85-bit RevFreq working copy lives before Results_screen_2P.
+RevFreq_MusicLatch		= Bonus_Kit_Table+BonusBlock
+RevFreq_SFXLatch		= RevFreq_MusicLatch+1
+RevFreq_MusicLatchBak		= RevFreq_SFXLatch+1
+	if RevFreq_MusicLatch<>Snd_driver_RAM+$408
+		fatal "rev freq latches must follow Bonus_Kit_Table at $408"
 	endif
-	if RevFreq_MusicLatchBak+2<>SegaCD_Mode
-		fatal "rev freq latches must leave $40A free and stop before SegaCD_Mode"
+	if RevFreq_MusicLatchBak+1<>SegaCD_Mode
+		fatal "rev freq latches must end immediately before SegaCD_Mode"
 	endif
 	endif
 ; Which picker row is actually playing ($FF = none). Sound_kit_hold tells
