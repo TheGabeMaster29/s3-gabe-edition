@@ -71,6 +71,9 @@ Snd_LRZ1_FM1:
 	smpsModSet          $0F, $01, $03, $06
 
 Snd_LRZ1_Jump02:
+	smpsSetvoice        $22
+	smpsAlterNote       $00
+	smpsModSet          $0F, $01, $03, $06
 	dc.b	nA1, $04, nRst, $08, nG1, $02, nRst, $04, nA1, $44, nRst, $0A
 	dc.b	nF1, $04, nRst, $08, nF1, $02, nRst, $04, nF1, $04, nRst, $08
 	dc.b	nF1, $04, nRst, $08, nG1, $2E, nRst, $08, nA1, $04, nRst, $08
@@ -113,6 +116,10 @@ Snd_LRZ1_FM2:
 	smpsModSet          $0F, $01, $06, $06
 
 Snd_LRZ1_Jump01:
+	smpsPan             panLeft, $00
+	smpsSetvoice        $0C
+	smpsAlterNote       $FE
+	smpsModSet          $0F, $01, $06, $06
 	smpsCall            Snd_LRZ1_Call03
 	smpsSetvoice        $0C
 	smpsAlterNote       $FE
@@ -164,6 +171,10 @@ Snd_LRZ1_FM3:
 	smpsPan             panRight, $00
 
 Snd_LRZ1_Jump00:
+	smpsSetvoice        $0C
+	smpsAlterNote       $02
+	smpsModSet          $0F, $01, $06, $06
+	smpsPan             panRight, $00
 	smpsCall            Snd_LRZ1_Call03
 	smpsSetvoice        $0C
 	smpsAlterNote       $02
@@ -238,6 +249,9 @@ Snd_LRZ1_FM4:
 	smpsModSet          $0A, $01, $03, $06
 
 Snd_LRZ1_FM4_Loop:
+	smpsSetvoice        $06
+	smpsAlterNote       $01
+	smpsModSet          $0A, $01, $03, $06
 	smpsCall            Snd_LRZ1_Call_FM4_Arpeggio
 	smpsSetvoice        $06
 	smpsAlterNote       $03
@@ -310,6 +324,9 @@ Snd_LRZ1_FM5:
 	smpsModSet          $0A, $01, $03, $06
 
 Snd_LRZ1_FM5_Loop:
+	smpsSetvoice        $0B
+	smpsAlterNote       $FF
+	smpsModSet          $0A, $01, $03, $06
 	smpsCall            Snd_LRZ1_Call_FM5_Arpeggio
 	smpsSetvoice        $06
 	smpsAlterNote       $FD
@@ -330,6 +347,8 @@ Snd_LRZ1_PSG1:
 	smpsAlterNote       $FF
 
 Snd_LRZ1_Jump05:
+	smpsPSGvoice        sTone_04
+	smpsAlterNote       $FF
 	smpsCall            Snd_LRZ1_Call06
 	dc.b	nA3, nA3, nA3, nA3, $12, nC4, $06, nC4, nC4, nC4, $12, nD4
 	dc.b	$06, nD4, nC4, $0C, nB3, nB3, $06, nB3, $0C, nB3, $06, nC4
@@ -369,6 +388,7 @@ Snd_LRZ1_PSG2:
 	smpsPSGvoice        sTone_04
 
 Snd_LRZ1_Jump04:
+	smpsPSGvoice        sTone_04
 	smpsCall            Snd_LRZ1_Call06
 	dc.b	nC4, $0C, nC4, $06, nC5, $0C, nC4, $06, nE4, nE5, $0C, nE4
 	dc.b	$06, nE4, nE5, nD5, nD5, nC5, $0C, nB3, nB3, $06, nB4, $0C
@@ -384,6 +404,8 @@ Snd_LRZ1_PSG3:
 	smpsPSGform         $E7
 
 Snd_LRZ1_Jump03:
+	smpsPSGvoice        sTone_02
+	smpsPSGform         $E7
 	dc.b	nRst, $0C
 	smpsPSGvoice        sTone_01
 	dc.b	nBb6, $06, nBb6, $5A, nBb6, $06, nBb6, $3C, nBb6, $06
