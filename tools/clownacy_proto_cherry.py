@@ -23,6 +23,14 @@ ENTRY_OVERRIDES: dict[str, dict[str, str]] = {
     "Snd_SpecialS": {"PSG2": "Snd_SpecialS_PSG2"},
 }
 
+# Clownacy tracks with per-song FM patches (not UVB1103); use embedded proto voice ROM.
+EMBEDDED_PROTO_VOICES: dict[str, str] = {
+    "Snd_FBZ1": "Snd_FBZ1_Proto_Voices",
+    "Snd_FBZ2": "Snd_FBZ2_Proto_Voices",
+    "Snd_MHZ1": "Snd_MHZ1_Proto_Voices",
+    "Snd_MHZ2": "Snd_MHZ2_Proto_Voices",
+}
+
 TRACKS = [
     ("Sound/Music/MHZ1.asm", "15.asm", "Snd_MHZ1", "s3p15"),
     ("Sound/Music/MHZ2.asm", "16.asm", "Snd_MHZ2", "s3p16"),
@@ -288,10 +296,14 @@ def plan_channel(
 
 def build_header_block(r_prefix: str, meta: dict, channel_targets: dict[str, str]) -> str:
     t1, t2 = meta["tempo"]
+    if r_prefix in EMBEDDED_PROTO_VOICES:
+        voice_line = f"\tsmpsHeaderVoice     {EMBEDDED_PROTO_VOICES[r_prefix]}"
+    else:
+        voice_line = "\tsmpsHeaderVoiceUVB1103"
     lines = [
         f"{r_prefix}_Proto_Header:",
         "\tsmpsHeaderStartSong 3",
-        "\tsmpsHeaderVoiceUVB1103",
+        voice_line,
         "\tsmpsHeaderChan      $06, $03",
         f"\tsmpsHeaderTempo     {t1}, {t2}",
         f"\tsmpsHeaderDAC       {channel_targets['DAC']}",

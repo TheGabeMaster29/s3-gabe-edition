@@ -16,7 +16,7 @@ Snd_MHZ1_Header:
 
 Snd_MHZ1_Proto_Header:
 	smpsHeaderStartSong 3
-	smpsHeaderVoiceUVB1103
+	smpsHeaderVoice     Snd_MHZ1_Proto_Voices
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $39
 	smpsHeaderDAC       Snd_MHZ1_Jump00
@@ -323,4 +323,5 @@ Snd_MHZ1_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $06, $19, $05, $11
 
+	include "Sound/Music/Proto/Clownacy/15-Proto-voices.asm"
 	include "Sound/Music/Proto/Clownacy/MHZ1-Proto-cherry.asm"

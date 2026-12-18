@@ -16,7 +16,7 @@ Snd_FBZ1_Header:
 
 Snd_FBZ1_Proto_Header:
 	smpsHeaderStartSong 3
-	smpsHeaderVoiceUVB1103
+	smpsHeaderVoice     Snd_FBZ1_Proto_Voices
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $00
 	smpsHeaderDAC       Snd_FBZ1_DAC
@@ -335,4 +335,6 @@ Snd_FBZ1_Voices:
 	smpsVcDecayLevel    $08, $0D, $0E, $0F
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $05, $21, $38, $36
+
+	include "Sound/Music/Proto/Clownacy/9-Proto-voices.asm"
 
