@@ -350,7 +350,7 @@ SRAM_s3d_special	ds.w 1	; 0 retail special stage, 1 S3D
 ; Old saves may still have kit ids here. Load and save ignore them.
 SRAM_s3d_kits		ds.w S3D_TrackCount	; unused hole, 14 odd bytes
 SRAM_jingle_kits	ds.w Jingle_Count
-SRAM_jingle_ver		ds.w Jingle_Count	; 1UP: 0 S&K, 1 S1, 2 proto, 3 S3; Act Clear: 1 S12, 2 proto, 3 SW
+SRAM_jingle_ver		ds.w Jingle_Count	; 1UP: 0 S&K, 1 S1, 2 proto, 3 S3; Act Clear: 1 S12, 2 SW, 3 proto
 SRAM_slot_kits		ds.w SlotKit_Count	; appended; 0 = S3K. Old saves still line up.
 SRAM_s12_kits		ds.w S12_TrackCount	; appended; 0 = unset (S2 kit), else kit+1
 SRAM_s12_ver		ds.w S12_VerCount	; appended; 0 = retail song, else prototype Version

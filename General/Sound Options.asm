@@ -1181,8 +1181,10 @@ SoundOptions_StampVersion:
 		cmpi.b	#1,d0
 		beq.w	.s12name
 		cmpi.b	#2,d0
+		beq.w	.swname
+		cmpi.b	#3,d0
 		beq.w	.s3protodisp
-		bra.w	.swname
+		bra.w	.default
 .mode22:
 		tst.b	d0
 		beq.w	.default

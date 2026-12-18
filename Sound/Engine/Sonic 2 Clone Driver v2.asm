@@ -4057,8 +4057,8 @@ S12_OneUpTable:
 	dc.l	AudioPtr(Snd_S3_1UP_Header)
 S12_ClearTable:
 	dc.l	AudioPtr(S2_Clr_End_of_level_Header)
-	dc.l	AudioPtr(Snd_Results_Proto_Header)
 	dc.l	AudioPtr(SW_Clr_Mus_ActClear_Header)
+	dc.l	AudioPtr(Snd_Results_Proto_Header)
 S12_GameOverTable:
 	dc.l	AudioPtr(S2_GO_GOver_Header)
 S12_DrownTable:
