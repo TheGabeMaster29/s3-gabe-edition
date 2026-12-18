@@ -13,18 +13,13 @@ CLOWNACY_MUSIC = Path(
 )
 OUT_DIR = ROOT / "Sound/Music/Proto/SoundTest"
 
-# sound-test id, Clownacy file, menu label (MJ-replaced / unique proto jingles first)
+# MJ-replaced proto songs ($35–$38). $39–$3E stay empty.
+# No-import: 47/33 (data select/S&K credits), 42/44 (1UP/invinc), 48/49 (final boss/drowning dupes).
 SLOTS: list[tuple[int, str, str]] = [
     (0x35, "32.asm", "Proto Credits (pre-MJ)"),
     (0x36, "46.asm", "Proto Ending"),
-    (0x37, "47.asm", "Proto Data Select"),
-    (0x38, "31.asm", "Proto Competition Menu"),
-    (0x39, "33.asm", "Proto S&K Credits"),
-    (0x3A, "40.asm", "Proto Knuckles theme"),
-    (0x3B, "44.asm", "Proto Invincibility"),
-    (0x3C, "42.asm", "Proto 1UP"),
-    (0x3D, "48.asm", "Proto jingle $48"),
-    (0x3E, "49.asm", "Proto jingle $49"),
+    (0x37, "31.asm", "Proto Competition Menu"),
+    (0x38, "40.asm", "Proto Knuckles theme"),
 ]
 
 
