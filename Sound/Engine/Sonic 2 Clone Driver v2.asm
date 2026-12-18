@@ -4028,9 +4028,14 @@ SongVersion_Retarget:
 	bcs.s	.keep
 	cmpi.w	#mus_ICZ1,d0
 	bne.s	.not_icz1
+	cmpi.b	#4,(Song_Ver_ICZ1).w
+	beq.s	.icz1_origins
 	cmpi.b	#1,(Song_Ver_ICZ1).w
 	bne.s	.keep
 	movea.l	#AudioPtr(Snd_ICZ1_FlintHeader),a4
+	rts
+.icz1_origins:
+	movea.l	#AudioPtr(Snd_ICZ1_Origins_Header),a4
 	rts
 .not_icz1:
 	cmpi.w	#mus_ICZ2,d0

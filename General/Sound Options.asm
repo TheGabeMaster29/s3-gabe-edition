@@ -689,34 +689,75 @@ SoundOptions_CycleVersion:
 		bsr.w	SoundOptions_SyncICZS3K
 		bra.w	SoundOptions_PlayIfC
 
-; ICECAP: S3 proto, Default, Flintstones (left → right).
+; ICECAP 1: Origins, S3 proto, Default, Flintstones. ICECAP 2: proto, Default, Flint.
 .iczcycle:
+		moveq	#0,d4
+		move.b	(Game_options_level_index).w,d4
+		cmpi.b	#8,d4
+		beq.w	.icz1cycle
 		move.b	(a1),d0
 		cmpi.b	#2,d0
-		beq.s	.iczat0
+		beq.s	.icz2at0
 		cmpi.b	#1,d0
-		beq.s	.iczat2
+		beq.s	.icz2at2
 		moveq	#1,d0
-		bra.s	.iczstep
-.iczat0:
+		bra.s	.icz2step
+.icz2at0:
 		moveq	#0,d0
-		bra.s	.iczstep
-.iczat2:
+		bra.s	.icz2step
+.icz2at2:
 		moveq	#2,d0
-.iczstep:
+.icz2step:
 		btst	#button_left,d1
-		beq.s	.iczup
+		beq.s	.icz2up
 		subq.b	#1,d0
-		bpl.s	.iczpick
+		bpl.s	.icz2pick
 		moveq	#2,d0
-		bra.s	.iczpick
-.iczup:
+		bra.s	.icz2pick
+.icz2up:
 		addq.b	#1,d0
 		cmpi.b	#3,d0
-		blo.s	.iczpick
+		blo.s	.icz2pick
 		moveq	#0,d0
-.iczpick:
-		lea	(SoundOptions_ICZVerOrder).l,a2
+.icz2pick:
+		lea	(SoundOptions_ICZ2VerOrder).l,a2
+		move.b	(a2,d0.w),d0
+		move.b	d0,(a1)
+		bsr.w	SoundOptions_SyncICZS3K
+		bra.w	SoundOptions_PlayIfC
+
+.icz1cycle:
+		move.b	(a1),d0
+		cmpi.b	#4,d0
+		beq.s	.icz1at0
+		cmpi.b	#2,d0
+		beq.s	.icz1at1
+		cmpi.b	#1,d0
+		beq.s	.icz1at3
+		moveq	#2,d0
+		bra.s	.icz1step
+.icz1at0:
+		moveq	#0,d0
+		bra.s	.icz1step
+.icz1at1:
+		moveq	#1,d0
+		bra.s	.icz1step
+.icz1at3:
+		moveq	#3,d0
+.icz1step:
+		btst	#button_left,d1
+		beq.s	.icz1up
+		subq.b	#1,d0
+		bpl.s	.icz1pick
+		moveq	#3,d0
+		bra.s	.icz1pick
+.icz1up:
+		addq.b	#1,d0
+		cmpi.b	#4,d0
+		blo.s	.icz1pick
+		moveq	#0,d0
+.icz1pick:
+		lea	(SoundOptions_ICZ1VerOrder).l,a2
 		move.b	(a2,d0.w),d0
 		move.b	d0,(a1)
 		bsr.w	SoundOptions_SyncICZS3K
@@ -813,7 +854,10 @@ SoundOptions_CycleVersion:
 		bsr.w	SoundOptions_SyncICZS3K
 		bra.w	SoundOptions_PlayIfC
 
-SoundOptions_ICZVerOrder:
+SoundOptions_ICZ1VerOrder:
+		dc.b	4, 2, 0, 1
+		even
+SoundOptions_ICZ2VerOrder:
 		dc.b	2, 0, 1
 		even
 SoundOptions_LBZVerOrder:
@@ -1020,7 +1064,7 @@ SoundOptions_VersionInfo:
 .icz1tri:
 		lea	(Song_Ver_ICZ1).w,a1
 		moveq	#23,d2
-		moveq	#2,d3
+		moveq	#3,d3
 		moveq	#0,d0
 		rts
 .icz2tri:
@@ -1431,6 +1475,8 @@ SoundOptions_StampVersion:
 .mode23:
 		tst.b	d0
 		beq.w	.default
+		cmpi.b	#4,d0
+		beq.w	.lbzorigins
 		cmpi.b	#1,d0
 		bne.w	.s3protodisp
 		lea	(SoundOptions_FlintName).l,a0
