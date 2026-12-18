@@ -439,6 +439,10 @@ def patch_retail_file(
     )
     if not pat.search(retail_text):
         raise SystemExit(f"no proto header in {rel}")
+    if re.search(r"(?m)^_Proto_Header:", retail_text):
+        raise SystemExit(
+            f"{rel} has unprefixed _Proto_Header; rename to {r_prefix}_Proto_Header first"
+        )
     text = pat.sub(block + "\n\n", retail_text, count=1)
 
     include_line = f'\tinclude "{cherry_out.relative_to(ROOT).as_posix()}"'
