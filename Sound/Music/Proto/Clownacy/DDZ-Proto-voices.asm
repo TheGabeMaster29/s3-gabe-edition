@@ -1,5 +1,7 @@
-; Clownacy Sonic 3 prototype `33.asm` — per-song FM patches (not UVB).
-; Proto header: `smpsHeaderVoice Snd_DDZ_Proto_Voices`. Slot $05 retained for retail FM5/Jump00.
+; S3 Nov '93 prototype Doomsday (sound test $1C / Clownacy `28.asm`) FM patches.
+; Proto header: `smpsHeaderVoice Snd_DDZ_Proto_Voices`.
+; Voice $00 = loud synth (proto FM1); retail sequences still call `smpsSetvoice $02`
+; and the driver remaps $02→$00 for this bank. Slot $05 = retail FM5/Jump00.
 
 Snd_DDZ_Proto_Voices:
 ;	Voice $00
@@ -92,7 +94,7 @@ Snd_DDZ_Proto_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $16, $1E, $16, $1A
 
-;	Voice $05 — retail patch (proto `33.asm` has no $05; retail FM5/Jump00 still use it)
+;	Voice $05 — retail (FM5/Jump00)
 ;	$05
 ;	$71, $41, $40, $72, 	$12, $17, $16, $1A, 	$00, $00, $00, $00
 ;	$0C, $13, $0C, $0B, 	$FF, $FF, $FF, $FF, 	$10, $8A, $87, $85
@@ -109,5 +111,3 @@ Snd_DDZ_Proto_Voices:
 	smpsVcDecayLevel    $0F, $0F, $0F, $0F
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $05, $07, $0A, $10
-
-

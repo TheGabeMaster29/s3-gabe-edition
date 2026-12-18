@@ -3917,6 +3917,9 @@ SetVoice:
 	moveq	#0,d0
 	move.b	SMPS_Track.VoiceIndex(a5),d0		; Get new voice ID again
 	movea.l	SMPS_Track.VoicePtr(a5),a1		; SFX track voice pointer
+    if Sonic3_Complete
+	bsr.w	DDZProto_RemapVoiceIndex
+    endif
 
     if SMPS_EnableUniversalVoiceBank
 	; UVB tracks store a pointer-table base (not UniVoiceBank). Index*4 then
@@ -4068,11 +4071,17 @@ S3K_ApplyProto:
 	lea	(S3K_Ver_Table).w,a1
 	move.b	(a1,d2.w),d1
 	beq.s	.pno
+	cmp.b	#7,d2
+	bne.s	.altpick
+	; DDZ row: never load AltTable through a bad longword (sounded like BPZ).
+	movea.l	#AudioPtr(Snd_DDZ_Proto_Header),a4
+	bra.s	.proto_done
 .altpick:
 	; d2 is the S3K_Ver_Table / S3K_AltTable row (HCZ2=0 .. DDZ=7), not (version-1).
 	lea	(S3K_AltTable).l,a1
 	lsl.w	#2,d2
 	movea.l	(a1,d2.w),a4
+.proto_done:
 	move.w	(sp)+,d0
 	ori	#1,ccr
 	rts
@@ -4404,10 +4413,22 @@ S3D_MenuTable:
     endif
 
 ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
+; Not between cfSetVoice and SetVoice: cfSetVoice falls through into SetVoice.
+    if Sonic3_Complete
+; a1 = song voice base, d0.w = smpsSetvoice index. DDZ proto keeps retail $02 ops
+; but voice $00 is the Nov '93 loud synth.
+DDZProto_RemapVoiceIndex:
+	cmp.b	#$02,d0
+	bne.s	.ddzpv_rt
+	cmpa.l	#Snd_DDZ_Proto_Voices,a1
+	bne.s	.ddzpv_rt
+	moveq	#$00,d0
+.ddzpv_rt:
+	rts
+    endif
+
 ; d2.w = song header UVB bank (0 Retail / 1 1103 / 2 Origins)
 ; Returns d2.l = UniVoicePtrs_* table for that bank, after applying UVB_Setting.
-; Not between cfSetVoice and SetVoice: cfSetVoice falls through into SetVoice.
-
     if SMPS_EnableUniversalVoiceBank
 ; Carry set when a1 is a SongVoicePtrTableList entry (per-song proto voice tables).
 IsSongVoicePtrTable:
@@ -4458,6 +4479,9 @@ SendVoiceTL:
 	moveq	#0,d0
 	move.b	SMPS_Track.VoiceIndex(a5),d0		; Current voice
 	movea.l	SMPS_Track.VoicePtr(a5),a1
+    if Sonic3_Complete
+	bsr.w	DDZProto_RemapVoiceIndex
+    endif
     if SMPS_EnableUniversalVoiceBank
 	cmpa.l	#UniVoicePtrs_Retail,a1
 	beq.s	.uvb_ptr

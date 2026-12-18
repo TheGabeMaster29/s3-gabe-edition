@@ -14,20 +14,22 @@ Snd_DDZ_Header:
 	smpsHeaderPSG       Snd_DDZ_PSG2,	$E8, $04, $00, $00
 	smpsHeaderPSG       Snd_DDZ_PSG3,	$E8, $02, $00, $00
 
+; Proto YES: retail channel data + `Snd_DDZ_Proto_Voices`. Driver remaps FM $02→$00
+; (retail twinkle index → proto loud-synth patch). No separate channel cherry.
 Snd_DDZ_Proto_Header:
 	smpsHeaderStartSong 3
 	smpsHeaderVoice     Snd_DDZ_Proto_Voices
 	smpsHeaderChan      $06, $03
-	smpsHeaderTempo     $01, $08
-	smpsHeaderDAC       Snd_DDZ_Proto_DAC
-	smpsHeaderFM        Snd_DDZ_Proto_FM1,	$00, $10
-	smpsHeaderFM        Snd_DDZ_Proto_FM2,	$00, $10
-	smpsHeaderFM        Snd_DDZ_Proto_FM3,	$00, $10
-	smpsHeaderFM        Snd_DDZ_Proto_FM4,	$00, $10
-	smpsHeaderFM        Snd_DDZ_Proto_FM5,	$00, $10
-	smpsHeaderPSG       Snd_DDZ_Proto_PSG1,	$00, $02, $00, $00
-	smpsHeaderPSG       Snd_DDZ_Proto_PSG2,	$00, $02, $00, $00
-	smpsHeaderPSG       Snd_DDZ_PSG3,	$00, $02, $00, $00
+	smpsHeaderTempo     $01, $0A
+	smpsHeaderDAC       Snd_DDZ_DAC
+	smpsHeaderFM        Snd_DDZ_FM1,	$00, $0E
+	smpsHeaderFM        Snd_DDZ_FM2,	$00, $0A
+	smpsHeaderFM        Snd_DDZ_FM3,	$00, $04
+	smpsHeaderFM        Snd_DDZ_FM4,	$00, $04
+	smpsHeaderFM        Snd_DDZ_FM5,	$00, $15
+	smpsHeaderPSG       Snd_DDZ_PSG1,	$E8, $04, $00, $00
+	smpsHeaderPSG       Snd_DDZ_PSG2,	$E8, $04, $00, $00
+	smpsHeaderPSG       Snd_DDZ_PSG3,	$E8, $02, $00, $00
 
 ; FM1 Data
 Snd_DDZ_FM1:
@@ -420,5 +422,4 @@ Snd_DDZ_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $05, $07, $0A, $10
 
-	include "Sound/Music/Proto/Clownacy/33-Proto-voices.asm"
-	include "Sound/Music/Proto/Clownacy/DDZ-Proto-cherry.asm"
+	include "Sound/Music/Proto/Clownacy/DDZ-Proto-voices.asm"
