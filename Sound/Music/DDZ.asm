@@ -56,6 +56,8 @@ Snd_DDZ_Proto_VoxOnly_Header:
 ; FM1 Data
 Snd_DDZ_FM1:
 	smpsSetvoice        $02
+
+Snd_DDZ_FM1_AfterVoice:
 	smpsModSet          $0D, $01, $02, $06
 	dc.b	nRst, $3C, nCs5, $04, nD5, nEb5, nE5, nF5, nFs5, nG5, nAb5, nA5
 	dc.b	nBb5, nB5, nC6, nCs6, nD6, nEb6, nE6, nEb6, nD6, nCs6, nC6, nB5
