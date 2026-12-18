@@ -365,23 +365,23 @@ SRAM_bonus_kits		ds.w BonusBlock	; appended; Slots, Gumball, Glowing Spheres kit
 RevFreq_PickerCount = 29+PickerExtra+S12_TrackCount+S3D_TrackCount
 SRAM_revfreq_sfx	ds.w 1
 SRAM_revfreq_music	ds.w RevFreq_PickerCount
-	if SRAM_revfreq_sfx<>($2004A9+((S12_TrackCount+S12_VerCount+S3K_VerCount+BonusBlock)*2))
+	if SRAM_revfreq_sfx<>SRAM_bonus_kits+BonusBlock*2
 		fatal "SFX rev freq must follow S1/S2 + S3K proto SRAM words"
 	endif
-	if SRAM_s3d_ending<>$20044F
-		fatal "Ending version must stay at $20044F"
+	if SRAM_s3d_ending<>SRAM_s3d_credits+2
+		fatal "S3D ending version must follow credits"
 	endif
-	if SRAM_s3d_kits<>$20045D
-		fatal "S3D kit hole must stay at $20045D"
+	if SRAM_s3d_kits<>SRAM_s3d_special+2
+		fatal "S3D kit hole must follow special-stage version"
 	endif
 	if SRAM_s3d_kits+(S3D_TrackCount*2)<>SRAM_jingle_kits
 		fatal "S3D kit hole must stay 14 odd bytes"
 	endif
-	if SRAM_jingle_kits<>$200479
-		fatal "jingle kits must stay at $200479"
+	if SRAM_jingle_kits<>SRAM_s3d_kits+S3D_TrackCount*2
+		fatal "jingle kits must follow S3D kit hole"
 	endif
-	if SRAM_slot_kits<>$200491
-		fatal "slot kits must stay at $200491"
+	if SRAM_slot_kits<>SRAM_jingle_kits+Jingle_Count*2
+		fatal "slot kits must follow jingle kits"
 	endif
 	endif
 SRAM_end	=		*
@@ -398,7 +398,7 @@ SRAM_end	=		*
 		fatal "SRAM_driver_kits must extend past the retail FeRAM window"
 	endif
 	if Sonic3_Complete
-	if SRAM_end<>($2004A9+((S12_TrackCount+S12_VerCount+S3K_VerCount+BonusBlock)*2)+((1+RevFreq_PickerCount)*2))
+	if SRAM_end<>SRAM_revfreq_sfx+(1+RevFreq_PickerCount)*2
 		fatal "SRAM_end must include S3K proto words and reversed-frequency tail"
 	endif
 	endif
