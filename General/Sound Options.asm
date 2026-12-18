@@ -706,7 +706,8 @@ SoundOptions_CycleVersion:
 		blo.s	.iczpick
 		moveq	#0,d0
 .iczpick:
-		move.b	SoundOptions_ICZVerOrder(pc,d0.w),d0
+		lea	(SoundOptions_ICZVerOrder).l,a2
+		move.b	(a2,d0.w),d0
 		move.b	d0,(a1)
 		bsr.w	SoundOptions_SyncICZS3K
 		bra.w	SoundOptions_PlayIfC
