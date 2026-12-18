@@ -162,7 +162,8 @@ dacBassHeySnareS3:	dcSample TYPE_PCM, BassHeySnareS3, 19090
 dacBassHeySnareS2:	dcSample TYPE_PCM, BassHeySnareS2, 23784
 			; Same snare at the prototype rate. 152 of 3808 limited.
 dacBassHeySnareS1P:	dcSample TYPE_PCM, BassHeySnareS1P, 16433
-			; S2P class rows; placeholders keep appended IDs stable.
+			; S2P Simon Wai PCM is patched into class rows (19142 Hz
+			; scratch per #84); placeholders keep appended IDs stable.
 dacS2PClap:		dcSample TYPE_NONE
 dacS2PScratch:		dcSample TYPE_NONE
 dacS2PHiTom:		dcSample TYPE_NONE

@@ -54,6 +54,7 @@ DACKit_Lists:
 	dc.l	DACKit_ListS1P
 	dc.l	DACKit_ListS2P
 	dc.l	DACKit_ListHQ2
+	dc.l	DACKit_ListNA
 	if (*-DACKit_Lists)/4<>(DACKit__Last+1)
 		fatal "DACKit_Lists size"
 	endif
@@ -172,6 +173,7 @@ DACKit_ListS1P:
 
 	; Simon Wai clap, toms, and scratch. Listed before the S2
 	; fallthrough so these win over retail S2. Bongos are not here.
+	; Class rows ($83/$84/$86…); S1P patch supplies Simon Wai PCM.
 	kit	dQuickHit,		dClap_S2			; Quick hit
 	kit	dHighTom,		dHiTom_S2			; Hi-tom
 	kit	dMidTomS3,		dMidTom_S2			; Mid-tom (same take and pitch as hi-tom)
@@ -185,6 +187,7 @@ DACKit_ListS1P:
 	kit	dClapS3,		dClap_S2			; Clap
 	kit	dEchoedClapHit_S3,	dClap_S2			; Echoed clap hit (S3)
 	kit	dLowerEchoedClapHit_S3,	dClap_S2			; Lower echoed clap hit (S3)
+	kit	dScratch,		dScratch_S2			; Scratch (S1/S2 id $84, proto MTZ)
 	kit	dScratchS3,		dScratch_S2			; Scratch
 	dc.b	0
 	even
@@ -238,6 +241,7 @@ DACKit_ListS2P:
 	kit	dEchoedClapHit_S3,	dClap_S2
 	kit	dLowerEchoedClapHit_S3,	dClap_S2
 
+	kit	dScratch,		dScratch_S2			; Scratch (S1/S2 id $84, proto MTZ)
 	kit	dScratchS3,		dScratch_S2
 
 	kit	dHiWoodBlock,		dHighBongo_S2
@@ -308,6 +312,10 @@ DACKit_ListHQ2:
 	dc.b	0
 	even
 
+DACKit_ListNA:
+	dc.b	0
+	even
+
 ; ---------------------------------------------------------------------------
 ; Substitute d2.b from the current kit's list. On S1P, a miss
 ; continues in the S2 list. No list entry means leave d2 alone.
@@ -316,6 +324,8 @@ DACKit_ListHQ2:
 DAC_ApplyKit:
 	moveq	#0,d0
 	move.b	(DAC_DrumKit).w,d0
+	cmpi.b	#DACKit_NA,d0
+	beq.s	.keep
 	cmpi.b	#DACKit__Last,d0
 	bhi.s	.keep
 	movem.l	d0-d1/a0,-(sp)

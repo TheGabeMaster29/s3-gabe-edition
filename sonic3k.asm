@@ -14877,6 +14877,23 @@ DriverOptions_Load:
 .remapcont12:
 		moveq	#1,d0
 .noremapcont:
+		cmpi.w	#10,d1
+		bne.s	.noremapmini
+		tst.b	d0
+		beq.s	.noremapmini
+		cmpi.b	#7,d0
+		bhi.s	.noremapmini
+		addq.b	#1,d0
+		bra.s	.noremapmain
+.noremapmini:
+		cmpi.w	#9,d1
+		bne.s	.noremapmain
+		tst.b	d0
+		beq.s	.noremapmain
+		cmpi.b	#4,d0
+		bhi.s	.noremapmain
+		addq.b	#1,d0
+.noremapmain:
 		move.b	.s3dmax(pc,d1.w),d2
 		cmp.b	d2,d0
 		bls.s	.s3dok
@@ -14892,6 +14909,11 @@ DriverOptions_Load:
 		moveq	#Jingle_Count-1,d1
 .jkit:
 		move.b	(a0),d0
+		cmpi.w	#3,d1
+		bne.s	.jkitnorm
+		move.b	#DACKit_NA,d0
+		bra.s	.jkitok
+.jkitnorm:
 		cmpi.b	#DACKit__Last,d0
 		bls.s	.jkitok
 		move.b	#DACKit_S3K,d0
@@ -14902,7 +14924,7 @@ DriverOptions_Load:
 		bra.s	.slotkits
 ; Indexed by d1 as it counts down. d1=11 is the $34 track, d1=0 is Special Stage.
 .s3dmax:
-		dc.b	4, 1, 5, 2, 1, 3, 3, 2, 4, 5, 6, S3D_TrackCount-1
+		dc.b	4, 1, 5, 2, 1, 3, 3, 2, 4, 6, 8, S3D_TrackCount-1
 		even
 .slotkits:
 		lea	(SRAM_slot_kits).l,a0
@@ -15107,9 +15129,14 @@ DriverOptions_Save:
 		moveq	#Jingle_Count-1,d1
 .jkit:
 		move.b	(a1)+,d0
+		cmpi.w	#3,d1
+		beq.s	.jkitemerald
 		cmpi.b	#DACKit__Last,d0
 		bls.s	.jkitok
 		move.b	#DACKit_S3K,d0
+		bra.s	.jkitok
+.jkitemerald:
+		move.b	#DACKit_NA,d0
 .jkitok:
 		move.b	d0,(a0)
 		addq.w	#2,a0
@@ -15130,7 +15157,7 @@ DriverOptions_Save:
 		blo.s	.jver
 		bra.s	.slotkits
 .s3dmax:
-		dc.b	4, 1, 5, 2, 1, 3, 3, 2, 4, 5, 6, S3D_TrackCount-1
+		dc.b	4, 1, 5, 2, 1, 3, 3, 2, 4, 6, 8, S3D_TrackCount-1
 .jvermax:
 		dc.b	2, 2, 0, 1, 1, 0
 		even
