@@ -43,7 +43,7 @@ Snd_LRZ1_Proto_DAC:
 	dc.b	dSnareS3, $06, dKickS3, $02, nRst, $04, dKickS3, nRst, $02, dSnareS3, nRst, $16
 	dc.b	dKickS3, $04, nRst, $02, dKickS3, $04, nRst, $02, dSnareS3, $04, nRst, $02
 	dc.b	dSnareS3, $06, dSnareS3, $02, nRst, $04, dSnareS3, $06
-	smpsJump            Snd_LRZ1_DAC
+	smpsJump            Snd_LRZ1_Proto_DAC
 
 ; FM1 Data
 
@@ -104,7 +104,7 @@ Snd_LRZ1_Proto_FM1:
 	dc.b	nB2, $06, nRst, $06, nB2, $04, nRst, $02, nD3, $06, nRst, $06
 	dc.b	nB2, $04, nRst, $02, nC3, $3C
 	smpsFMAlterVol      $0A
-	smpsJump            Snd_LRZ1_FM1
+	smpsJump            Snd_LRZ1_Proto_FM1
 
 ; FM2 Data
 
@@ -163,7 +163,7 @@ Snd_LRZ1_Proto_FM2:
 	dc.b	nG3, $06, nRst, $06, nG3, $04, nRst, $02, nB3, $06, nRst, $06
 	dc.b	nG3, $04, nRst, $02, nA3, $3C
 	smpsFMAlterVol      $0A
-	smpsJump            Snd_LRZ1_FM2
+	smpsJump            Snd_LRZ1_Proto_FM2
 
 ; FM3 Data
 
@@ -206,7 +206,7 @@ Snd_LRZ1_Proto_Jump02:
 	dc.b	nRst, $0C, nC2, $06, nRst, $06, nC2, $04, nRst, $02, nC2, $04
 	dc.b	nRst, $0E, nD2, $02, nRst, $04, nC2, $06, nA1, $04, nRst, $08
 	dc.b	nG1, $06, nRst, $0C, nG1, $06, nRst, $0C, nA1, $36, nRst, $06
-	smpsJump            Snd_LRZ1_Jump02
+	smpsJump            Snd_LRZ1_Proto_Jump02
 
 ; FM4 Data
 
@@ -246,7 +246,7 @@ Snd_LRZ1_Proto_Jump01:
 	dc.b	nRst, $02, nC5, $14, nRst, $04, nB4, $06, nRst, $06, nB4, $04
 	dc.b	nRst, $02, nD5, $06, nRst, $06, nB4, $04, nRst, $02, nC5, $26
 	dc.b	nRst, $16
-	smpsJump            Snd_LRZ1_Jump01
+	smpsJump            Snd_LRZ1_Proto_Jump01
 
 ; FM5 Data
 
@@ -289,7 +289,7 @@ Snd_LRZ1_Proto_Jump00:
 	dc.b	nRst, $02, nC5, $14, nRst, $04, nB4, $06, nRst, $06, nB4, $04
 	dc.b	nRst, $02, nD5, $06, nRst, $06, nB4, $04, nRst, $02, nC5, $26
 	dc.b	nRst, $16
-	smpsJump            Snd_LRZ1_Jump00
+	smpsJump            Snd_LRZ1_Proto_Jump00
 
 ; PSG1 Data
 
@@ -361,7 +361,7 @@ Snd_LRZ1_Proto_Jump05:
 	dc.b	nRst, $0E, nD4, $04, nRst, $02, nC4, $04, nRst, $02, nB3, $04
 	dc.b	nRst, $08, nG3, $04, nRst, $0E, nG3, $04, nRst, $0E, nA3, $26
 	dc.b	nRst, $16
-	smpsJump            Snd_LRZ1_Jump05
+	smpsJump            Snd_LRZ1_Proto_Jump05
 
 ; PSG2 Data
 
@@ -432,7 +432,7 @@ Snd_LRZ1_Proto_Jump04:
 	dc.b	nRst, $08, nB3, $04, nRst, $02, nB4, $04, nRst, $08, nB3, $04
 	dc.b	nRst, $02, nE4, $04, nRst, $02, nE5, $04, nRst, $08, nE4, $04
 	dc.b	nRst, $02, nE4, $04, nRst, $02, nE4, $04, nRst, $1A
-	smpsJump            Snd_LRZ1_Jump04
+	smpsJump            Snd_LRZ1_Proto_Jump04
 
 ; PSG3 Data
 
@@ -541,4 +541,4 @@ Snd_LRZ1_Proto_Jump03:
 	dc.b	nBb6, $06
 	smpsPSGvoice        sTone_08
 	dc.b	nBb6, $60, $0C
-	smpsJump            Snd_LRZ1_Jump03
+	smpsJump            Snd_LRZ1_Proto_Jump03

@@ -157,19 +157,16 @@ def remap_retail_targets(lines: list[str], r_prefix: str, retail_text: str) -> l
     out: list[str] = []
     for line in lines:
         s = line
-        for macro in ("smpsCall", "smpsJump"):
-            m = re.search(rf"{macro}\s+(\S+)", s)
-            if not m:
-                continue
+        m = re.search(r"smpsCall\s+(\S+)", s)
+        if m:
             target = m.group(1)
-            if macro == "smpsJump" and target.startswith(f"{r_prefix}_Proto_"):
-                # In-channel loop jumps must stay on proto labels (retail JumpXX is different music).
-                continue
             if target.startswith(f"{r_prefix}_Proto_"):
                 suf = target.replace(f"{r_prefix}_Proto_", "")
                 r_lab = find_retail_label(retail_text, r_prefix, suf)
                 if r_lab:
-                    s = re.sub(rf"{macro}\s+\S+", f"{macro}            {r_lab}", s)
+                    s = re.sub(r"smpsCall\s+\S+", f"smpsCall            {r_lab}", s)
+        # smpsJump targets are never remapped: loop points use proto channel labels (FM1/DAC/Jump*)
+        # that differ from retail; intro cherry-picks already emit retail labels directly.
         m = re.search(r"smpsLoop\s+([^,]+),\s*([^,]+),\s*(\S+)", s)
         if m:
             target = m.group(3)
