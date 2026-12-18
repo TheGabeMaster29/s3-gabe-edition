@@ -177,11 +177,8 @@ Snd_LRZ1_Jump00:
 	smpsCall            Snd_LRZ1_Call05
 	smpsJump            Snd_LRZ1_Jump00
 
-; FM4 Data
-Snd_LRZ1_FM4:
-	smpsSetvoice        $06
-	smpsAlterNote       $01
-	smpsModSet          $0A, $01, $03, $06
+; FM4 / proto-FM1 shared note calls
+Snd_LRZ1_Call_FM4_Arpeggio:
 	dc.b	nA2, $0A, nRst, $02, nC3, $04, nRst, $02, nA2, $0A, nRst, $02
 	dc.b	nB2, $0A, nRst, $02, nG2, $0C, nA2, $0A, nRst, $02, nG2, $06
 	dc.b	nF2, $08, nRst, $04, nE2, $04, nRst, $08, nA2, $0C, nC3, $04
@@ -212,9 +209,9 @@ Snd_LRZ1_FM4:
 	dc.b	nRst, $08, nA2, $0C, nC3, $04, nRst, $02, nA2, $0C, nB2, $0A
 	dc.b	nRst, $02, nG2, $0A, nRst, $02, nA2, $0A, nRst, $02, nD2, $06
 	dc.b	nG2, $0C, nE2, $04, nRst, $08
-	smpsSetvoice        $06
-	smpsAlterNote       $03
-	smpsModSet          $00, $01, $03, $06
+	smpsReturn
+
+Snd_LRZ1_Call_FM4_PadBridge:
 	dc.b	nF3, $04, nRst, $02, nF3, $04, nRst, $02, nF3, $04, nRst, $02
 	dc.b	nF3, $04, nRst, $1A, nA3, $02, nB3, $02, nC4, $0E, nC4, $12
 	dc.b	nE4, $06, nRst, $06, nG3, $04, nRst, $02, nG3, $04, nRst, $02
@@ -223,24 +220,39 @@ Snd_LRZ1_FM4:
 	dc.b	nRst, $08, nC4, $10, nRst, $02, nB3, $04, nRst, $0C, nA3, $06
 	dc.b	nRst, $08, nB3, $10, nRst, $02, nC4, $04, nRst, $0E, nD4, $04
 	dc.b	nRst, $08, nE4, $16, nRst, $02, nB3, $16, nRst, $02
-	smpsSetvoice        $0D
-	smpsAlterNote       $01
-	smpsModSet          $0F, $01, $06, $04
-	smpsFMAlterVol      $04
+	smpsReturn
+
+Snd_LRZ1_Call_FM4_PadMain:
 	dc.b	nE3, $0C, nA2, $04, nRst, $02, nE3, $04, nRst, $0E, nA2, $24
 	dc.b	nC3, $16, nRst, $02, nB2, $06, nRst, $06, nB2, $04, nRst, $02
 	dc.b	nD3, $06, nRst, $0C, nC3, $36, nRst, $06, nE3, $0C, nA2, $04
 	dc.b	nRst, $02, nE3, $04, nRst, $0E, nA2, $24, nC3, $16, nRst, $02
 	dc.b	nB2, $06, nRst, $06, nB2, $04, nRst, $02, nD3, $06, nRst, $06
 	dc.b	nB2, $04, nRst, $02, nC3, $3C
-	smpsFMAlterVol      $FC
-	smpsJump            Snd_LRZ1_FM4
+	smpsReturn
 
-; FM5 Data
-Snd_LRZ1_FM5:
-	smpsSetvoice        $0B
-	smpsAlterNote       $FF
+; FM4 Data (retail; proto FM1 uses same note calls)
+Snd_LRZ1_FM4:
+	smpsSetvoice        $06
+	smpsAlterNote       $01
 	smpsModSet          $0A, $01, $03, $06
+
+Snd_LRZ1_FM4_Loop:
+	smpsCall            Snd_LRZ1_Call_FM4_Arpeggio
+	smpsSetvoice        $06
+	smpsAlterNote       $03
+	smpsModSet          $00, $01, $03, $06
+	smpsCall            Snd_LRZ1_Call_FM4_PadBridge
+	smpsSetvoice        $0D
+	smpsAlterNote       $01
+	smpsModSet          $0F, $01, $06, $04
+	smpsFMAlterVol      $04
+	smpsCall            Snd_LRZ1_Call_FM4_PadMain
+	smpsFMAlterVol      $FC
+	smpsJump            Snd_LRZ1_FM4_Loop
+
+; FM5 / proto-FM2 shared note calls
+Snd_LRZ1_Call_FM5_Arpeggio:
 	dc.b	nA3, $0A, nRst, $02, nC4, $04, nRst, $02, nA3, $0A, nRst, $02
 	dc.b	nB3, $0A, nRst, $02, nG3, $0C, nA3, $0A, nRst, $02, nG3, $06
 	dc.b	nF3, $08, nRst, $04, nE3, $04, nRst, $08, nA3, $0C, nC4, $04
@@ -268,9 +280,9 @@ Snd_LRZ1_FM5:
 	dc.b	nE3, $04, nRst, $08, nA3, $0A, nRst, $02, nC4, $06, nA3, $0C
 	dc.b	nB3, $0A, nRst, $02, nG3, $0C, nA3, $0A, nRst, $02, nD3, $06
 	dc.b	nG3, $0E, nRst, $0A
-	smpsSetvoice        $06
-	smpsAlterNote       $FD
-	smpsModSet          $00, $01, $03, $06
+	smpsReturn
+
+Snd_LRZ1_Call_FM5_PadBridge:
 	dc.b	nC4, $04, nRst, $02, nC4, $04, nRst, $02, nC4, $04, nRst, $02
 	dc.b	nC4, $04, nRst, $1A, nF4, $02, nG4, $02, nA4, $0E, nA4, $12
 	dc.b	nC5, $06, nB4, $02, nA4, $02, nG4, $02, nD4, $04, nRst, $02
@@ -280,18 +292,36 @@ Snd_LRZ1_FM5:
 	dc.b	nC4, $04, nRst, $08, nE4, $10, nRst, $02, nE4, $04, nRst, $0C
 	dc.b	nE4, $06, nRst, $08, nF4, $10, nRst, $02, nF4, $04, nRst, $0E
 	dc.b	nF4, $04, nRst, $08, nG4, $16, nRst, $02, nD4, $16, nRst, $02
-	smpsSetvoice        $0D
-	smpsAlterNote       $FF
-	smpsModSet          $0F, $01, $06, $04
-	smpsFMAlterVol      $04
+	smpsReturn
+
+Snd_LRZ1_Call_FM5_PadMain:
 	dc.b	nC4, $0C, nF3, $04, nRst, $02, nC4, $04, nRst, $0E, nF3, $24
 	dc.b	nA3, $16, nRst, $02, nG3, $06, nRst, $06, nG3, $04, nRst, $02
 	dc.b	nB3, $06, nRst, $0C, nA3, $36, nRst, $06, nC4, $0C, nF3, $04
 	dc.b	nRst, $02, nC4, $04, nRst, $0E, nF3, $24, nA3, $16, nRst, $02
 	dc.b	nG3, $06, nRst, $06, nG3, $04, nRst, $02, nB3, $06, nRst, $06
 	dc.b	nG3, $04, nRst, $02, nA3, $3C
+	smpsReturn
+
+; FM5 Data (retail; proto FM2 uses same note calls)
+Snd_LRZ1_FM5:
+	smpsSetvoice        $0B
+	smpsAlterNote       $FF
+	smpsModSet          $0A, $01, $03, $06
+
+Snd_LRZ1_FM5_Loop:
+	smpsCall            Snd_LRZ1_Call_FM5_Arpeggio
+	smpsSetvoice        $06
+	smpsAlterNote       $FD
+	smpsModSet          $00, $01, $03, $06
+	smpsCall            Snd_LRZ1_Call_FM5_PadBridge
+	smpsSetvoice        $0D
+	smpsAlterNote       $FF
+	smpsModSet          $0F, $01, $06, $04
+	smpsFMAlterVol      $04
+	smpsCall            Snd_LRZ1_Call_FM5_PadMain
 	smpsFMAlterVol      $FC
-	smpsJump            Snd_LRZ1_FM5
+	smpsJump            Snd_LRZ1_FM5_Loop
 
 ; PSG1 Data
 Snd_LRZ1_PSG1:

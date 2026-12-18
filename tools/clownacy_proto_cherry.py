@@ -32,6 +32,8 @@ ENTRY_OVERRIDES: dict[str, dict[str, str]] = {
         "FM4": "Snd_MHZ2_Jump02",
     },
     "Snd_LRZ1": {
+        "FM1": "Snd_LRZ1_FM4",
+        "FM2": "Snd_LRZ1_FM5",
         "FM3": "Snd_LRZ1_Jump02",
         "FM4": "Snd_LRZ1_FM2",
         "FM5": "Snd_LRZ1_FM3",
