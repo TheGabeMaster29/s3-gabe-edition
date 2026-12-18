@@ -3761,10 +3761,10 @@ S3K_ApplyProto:
 	lea	(S3K_Ver_Table).w,a1
 	move.b	(a1,d2.w),d1
 	beq.s	.pno
-	subq.b	#1,d1
+	; d2 is the S3K_Ver_Table / S3K_AltTable row (HCZ2=0 .. DDZ=7), not (version-1).
 	lea	S3K_AltTable(pc),a1
-	lsl.w	#2,d1
-	movea.l	(a1,d1.w),a4
+	lsl.w	#2,d2
+	movea.l	(a1,d2.w),a4
 	move.w	(sp)+,d0
 	ori	#1,ccr
 	rts
