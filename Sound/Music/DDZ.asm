@@ -14,10 +14,10 @@ Snd_DDZ_Header:
 	smpsHeaderPSG       Snd_DDZ_PSG2,	$E8, $04, $00, $00
 	smpsHeaderPSG       Snd_DDZ_PSG3,	$E8, $02, $00, $00
 
-; Proto YES: retail channels + `Snd_DDZ_Proto_Voices` (slot $02 = Clownacy s3p28 loud synth).
+; Proto YES: retail channels + `Snd_DDZ_Proto_VoicePtrs` (slot $02 = s3p28 loud synth).
 Snd_DDZ_Proto_Header:
 	smpsHeaderStartSong 3
-	smpsHeaderVoice     Snd_DDZ_Proto_Voices
+	smpsHeaderVoice     Snd_DDZ_Proto_VoicePtrs
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $0A
 	smpsHeaderDAC       Snd_DDZ_DAC

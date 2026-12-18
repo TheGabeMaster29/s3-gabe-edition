@@ -1,39 +1,25 @@
-; Doomsday proto YES: retail `smpsSetvoice` indices; slot $02 only is Clownacy s3p28 voice $01
-; (proto FM1 opening loud synth). Retail twinkle bytecode still uses smpsSetvoice $02.
-; Slots $00,$01,$03-$05 match `Snd_DDZ_Voices`.
+; Doomsday proto YES: retail channel bytecode; per-slot pointers (like FBZ/MHZ).
+; Opening vs Clownacy s3p28 `28.asm`: FM1/FM5 smpsSetvoice $02 → loud synth; FM2 $01 → s3p28 $00.
+; Slots $00,$03-$05 → retail `Snd_DDZ_Voices`.
 
-Snd_DDZ_Proto_Voices:
-;	Voice $00 — retail DDZ
-	smpsVcAlgorithm     $05
+; s3p28_Voices voice $00 — proto FM2 bass (retail opening uses smpsSetvoice $01)
+Snd_DDZ_Proto_Fm2Voice:
+	smpsVcAlgorithm     $04
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $06, $07, $01, $04
-	smpsVcCoarseFreq    $01, $02, $00, $01
-	smpsVcRateScale     $00, $01, $00, $00
-	smpsVcAttackRate    $17, $16, $17, $12
-	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $03, $06, $06, $04
-	smpsVcDecayRate2    $00, $00, $0F, $00
-	smpsVcDecayLevel    $01, $05, $03, $01
-	smpsVcReleaseRate   $0F, $0F, $0F, $0F
-	smpsVcTotalLevel    $0B, $0B, $08, $1A
-
-;	Voice $01 — retail DDZ
-	smpsVcAlgorithm     $05
-	smpsVcFeedback      $05
-	smpsVcUnusedBits    $00
-	smpsVcDetune        $00, $03, $05, $00
-	smpsVcCoarseFreq    $01, $00, $04, $01
+	smpsVcDetune        $00, $00, $00, $00
+	smpsVcCoarseFreq    $00, $00, $00, $01
 	smpsVcRateScale     $00, $00, $00, $00
-	smpsVcAttackRate    $1F, $1F, $1F, $1F
+	smpsVcAttackRate    $1F, $15, $1F, $1F
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0A, $0A, $0E, $12
-	smpsVcDecayRate2    $03, $04, $04, $00
-	smpsVcDecayLevel    $02, $02, $02, $02
-	smpsVcReleaseRate   $0F, $0F, $0F, $0F
-	smpsVcTotalLevel    $06, $06, $0B, $0E
+	smpsVcDecayRate1    $05, $12, $0D, $11
+	smpsVcDecayRate2    $02, $09, $04, $07
+	smpsVcDecayLevel    $01, $02, $03, $05
+	smpsVcReleaseRate   $0A, $05, $0A, $05
+	smpsVcTotalLevel    $80, $07, $80, $1A
 
-;	Voice $02 — Clownacy Sonic 3 proto `28.asm` / s3p28_Voices voice $01 (FM1 loud synth)
+; s3p28_Voices voice $01 — loud synth (proto FM1; retail twinkle bytecode uses index $02)
+Snd_DDZ_Proto_LoudSynth:
 	smpsVcAlgorithm     $05
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
@@ -48,47 +34,12 @@ Snd_DDZ_Proto_Voices:
 	smpsVcReleaseRate   $0A, $0A, $0A, $05
 	smpsVcTotalLevel    $80, $80, $80, $15
 
-;	Voice $03 — retail DDZ
-	smpsVcAlgorithm     $02
-	smpsVcFeedback      $02
-	smpsVcUnusedBits    $00
-	smpsVcDetune        $07, $05, $03, $02
-	smpsVcCoarseFreq    $01, $00, $00, $02
-	smpsVcRateScale     $00, $00, $00, $00
-	smpsVcAttackRate    $1A, $11, $12, $0E
-	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $00, $00, $00, $00
-	smpsVcDecayRate2    $00, $00, $00, $00
-	smpsVcDecayLevel    $0F, $0F, $0F, $0F
-	smpsVcReleaseRate   $0F, $0F, $0F, $0F
-	smpsVcTotalLevel    $06, $17, $17, $1A
+Snd_DDZ_Proto_VoicePtrs:
+	dc.l	Snd_DDZ_Voices
+	dc.l	Snd_DDZ_Proto_Fm2Voice
+	dc.l	Snd_DDZ_Proto_LoudSynth
+	dc.l	Snd_DDZ_Voices+75
+	dc.l	Snd_DDZ_Voices+100
+	dc.l	Snd_DDZ_Voices+125
 
-;	Voice $04 — retail DDZ
-	smpsVcAlgorithm     $04
-	smpsVcFeedback      $00
-	smpsVcUnusedBits    $00
-	smpsVcDetune        $07, $00, $00, $01
-	smpsVcCoarseFreq    $04, $06, $03, $07
-	smpsVcRateScale     $01, $01, $01, $01
-	smpsVcAttackRate    $1F, $1F, $1F, $1F
-	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $00, $00, $08, $00
-	smpsVcDecayRate2    $0A, $00, $00, $00
-	smpsVcDecayLevel    $00, $00, $0F, $00
-	smpsVcReleaseRate   $0F, $0F, $0F, $0F
-	smpsVcTotalLevel    $08, $23, $09, $1C
-
-;	Voice $05 — retail DDZ
-	smpsVcAlgorithm     $05
-	smpsVcFeedback      $00
-	smpsVcUnusedBits    $00
-	smpsVcDetune        $07, $04, $04, $07
-	smpsVcCoarseFreq    $02, $00, $01, $01
-	smpsVcRateScale     $00, $00, $00, $00
-	smpsVcAttackRate    $1A, $16, $17, $12
-	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $00, $00, $00, $00
-	smpsVcDecayRate2    $0B, $0C, $13, $0C
-	smpsVcDecayLevel    $0F, $0F, $0F, $0F
-	smpsVcReleaseRate   $0F, $0F, $0F, $0F
-	smpsVcTotalLevel    $05, $07, $0A, $10
+Snd_DDZ_Proto_Voices equ Snd_DDZ_Proto_VoicePtrs

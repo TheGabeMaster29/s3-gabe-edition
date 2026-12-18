@@ -3918,6 +3918,10 @@ SetVoice:
 	move.b	SMPS_Track.VoiceIndex(a5),d0		; Get new voice ID again
 	movea.l	SMPS_Track.VoicePtr(a5),a1		; SFX track voice pointer
 
+    if Sonic3_Complete
+	bsr.s	DDZProto_FixVoicePtr
+    endif
+
     if SMPS_EnableUniversalVoiceBank
 	; UVB tracks store a pointer-table base (not UniVoiceBank). Index*4 then
 	; dereference so Proto slots can share Retail/Main voice bytes.
@@ -4409,6 +4413,16 @@ S3D_MenuTable:
 ; d2.w = song header UVB bank (0 Retail / 1 1103 / 2 Origins)
 ; Returns d2.l = UniVoicePtrs_* table for that bank, after applying UVB_Setting.
     if SMPS_EnableUniversalVoiceBank
+; Proto YES may still leave `Snd_DDZ_Voices` on tracks after a fade; force DDZ ptr table.
+DDZProto_FixVoicePtr:
+	tst.b	(S3K_Ver_Table+7).w
+	beq.s	.ddzpv_rt
+	cmpa.l	#AudioPtr(Snd_DDZ_Voices),a1
+	bne.s	.ddzpv_rt
+	movea.l	#AudioPtr(Snd_DDZ_Proto_VoicePtrs),a1
+.ddzpv_rt:
+	rts
+
 ; Carry set when a1 is a SongVoicePtrTableList entry (per-song proto voice tables).
 IsSongVoicePtrTable:
 	movea.l	a1,a2
@@ -4458,6 +4472,9 @@ SendVoiceTL:
 	moveq	#0,d0
 	move.b	SMPS_Track.VoiceIndex(a5),d0		; Current voice
 	movea.l	SMPS_Track.VoicePtr(a5),a1
+    if Sonic3_Complete
+	bsr.s	DDZProto_FixVoicePtr
+    endif
     if SMPS_EnableUniversalVoiceBank
 	cmpa.l	#UniVoicePtrs_Retail,a1
 	beq.s	.uvb_ptr
