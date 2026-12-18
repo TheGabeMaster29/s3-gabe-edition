@@ -9370,7 +9370,11 @@ loc_7EF0:
 		move.w	d0,(Sound_test_sound).w
 		btst	#button_C,d1
 		beq.s	loc_7EF8
-		move.w	(Sound_test_sound).w,d0
+		move.w	d0,d1
+	if SoundOptionsMenu_Enable
+		jsr	(SoundOptions_ApplySoundTestKit).l
+		move.b	d1,d0
+	endif
 		jsr	(Play_Music).l
 
 loc_7EF8:
