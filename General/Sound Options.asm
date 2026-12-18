@@ -702,7 +702,7 @@ SoundOptions_CycleVersion:
 		bra.w	SoundOptions_PlayIfC
 
 SoundOptions_DefaultSlot:
-		dc.b	0, 0, 2, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 1, 3, 2, 1, 0, 2, 4, 2, 2
+		dc.b	0, 0, 3, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 3, 2, 1, 0, 2, 4, 2, 2
 SoundOptions_DefaultSlot_End:
 		even
 
@@ -1979,7 +1979,7 @@ SoundOptions_ExtraMode:
 		dc.b	$FF, $FF, $FF
 SoundOptions_ExtraMax:
 		dc.b	2, 2, 0, 2, 1, 1, 5, 1, 1
-		dc.b	6, 8, 3, 2, 3, 3, 4, 7
+		dc.b	6, 6, 3, 2, 3, 3, 4, 8
 		dc.b	0, 0, 0
 	if (SoundOptions_ExtraMax-SoundOptions_ExtraMode)<>PickerExtra
 		fatal "SoundOptions_ExtraMode size"

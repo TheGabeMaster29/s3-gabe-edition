@@ -193,6 +193,7 @@ DACKit_ListS1P:
 	kit	dClapS3,		dClap_S2P			; Clap
 	kit	dEchoedClapHit_S3,	dClap_S2P			; Echoed clap hit (S3)
 	kit	dLowerEchoedClapHit_S3,	dClap_S2P			; Lower echoed clap hit (S3)
+	kit	dScratch,		dScratch_S2P			; Scratch (S1/S2 id $84, proto MTZ)
 	kit	dScratchS3,		dScratch_S2P			; Scratch
 	dc.b	0
 	even
@@ -246,6 +247,7 @@ DACKit_ListS2P:
 	kit	dEchoedClapHit_S3,	dClap_S2P
 	kit	dLowerEchoedClapHit_S3,	dClap_S2P
 
+	kit	dScratch,		dScratch_S2P			; Scratch (S1/S2 id $84, proto MTZ)
 	kit	dScratchS3,		dScratch_S2P
 
 	kit	dHiWoodBlock,		dHighBongo_S2
