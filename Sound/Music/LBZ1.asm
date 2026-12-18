@@ -14,6 +14,7 @@ Snd_LBZ1_Header:
 	smpsHeaderPSG       Snd_LBZ1_PSG2,	$F4, $04, $00, $00
 	smpsHeaderPSG       Snd_LBZ_PSG3,	$00, $02, $00, $00
 
+; Proto YES: UVB1103 + cherry — intentional remix timbre (not Clownacy `13.asm` voices).
 Snd_LBZ1_Proto_Header:
 	smpsHeaderStartSong 3
 	smpsHeaderVoiceUVB1103

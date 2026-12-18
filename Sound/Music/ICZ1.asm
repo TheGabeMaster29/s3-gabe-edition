@@ -16,7 +16,7 @@ Snd_ICZ1_Header:
 
 Snd_ICZ1_Proto_Header:
 	smpsHeaderStartSong 3
-	smpsHeaderVoiceUVB1103
+	smpsHeaderVoice     Snd_ICZ1_Proto_Voices
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $19
 	smpsHeaderDAC       Snd_ICZ1_Proto_DAC
@@ -25,9 +25,11 @@ Snd_ICZ1_Proto_Header:
 	smpsHeaderFM        Snd_ICZ1_Proto_FM3,	$0C, $1E
 	smpsHeaderFM        Snd_ICZ1_Proto_FM4,	$0C, $1E
 	smpsHeaderFM        Snd_ICZ1_Proto_FM5,	$18, $1B
-	smpsHeaderPSG       Snd_ICZ1_Proto_PSG1,	$00, $03, $00, $00
-	smpsHeaderPSG       Snd_ICZ1_Proto_PSG2,	$00, $05, $00, $00
-	smpsHeaderPSG       Snd_ICZ1_Proto_PSG3,	$00, $01, $00, $00
+	smpsHeaderPSG       Snd_ICZ1_Proto_PSG1,	$00, $03, $00, sTone_05
+	smpsHeaderPSG       Snd_ICZ1_Proto_PSG2,	$00, $05, $00, sTone_05
+	smpsHeaderPSG       Snd_ICZ1_Proto_PSG3,	$00, $01, $00, sTone_02
+
+	include "Sound/Music/Proto/Clownacy/ICZ1-Proto-voices.asm"
 
 ; FM1 Data
 Snd_ICZ1_FM1:

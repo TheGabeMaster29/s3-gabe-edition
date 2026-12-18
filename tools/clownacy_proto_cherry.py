@@ -96,6 +96,8 @@ EMBEDDED_PROTO_VOICES: dict[str, str] = {
     "Snd_FBZ2": "Snd_FBZ2_Proto_VoicePtrs",
     "Snd_MHZ1": "Snd_MHZ1_Proto_VoicePtrs",
     "Snd_MHZ2": "Snd_MHZ2_Proto_VoicePtrs",
+    "Snd_ICZ1": "Snd_ICZ1_Proto_Voices",
+    "Snd_ICZ2": "Snd_ICZ2_Proto_Voices",
 }
 
 TRACKS = [

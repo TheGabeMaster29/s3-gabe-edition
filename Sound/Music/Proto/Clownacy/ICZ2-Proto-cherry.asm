@@ -189,6 +189,7 @@ Snd_ICZ2_Proto_Call00:
 
 ; PSG2 full proto channel (no retail join found)
 Snd_ICZ2_Proto_PSG2:
+	smpsPSGvoice        sTone_05
 	dc.b	nRst, $09
 	smpsJump            Snd_ICZ2_Proto_PSG1
 
