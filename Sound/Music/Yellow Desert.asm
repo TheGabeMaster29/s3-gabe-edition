@@ -603,8 +603,8 @@ YellowDesert_FM3:
 	smpsJump	YellowDesert_FM3
 YellowDesert_FM4:
 	smpsPan		panCenter, $00
-	dc.b	nRst, $7F, smpsNoAttack, $7F, smpsNoAttack, $7F, smpsNoAttack, $7F
-	dc.b	smpsNoAttack, $7F, smpsNoAttack, $7F, smpsNoAttack, $51
+	dc.b	nRst, $7F, nRst, $7F, nRst, $7F, nRst, $7F
+	dc.b	nRst, $7F, nRst, $7F, nRst, $51
 	smpsSetvoice	$04
 	smpsAlterVol	$09
 	dc.b	nC2, $08, nE2, $08, nC2, $08, nE2, $10
@@ -620,7 +620,7 @@ YellowDesert_FM4:
 	dc.b	nE2, $50, nE2, $10, nC2, $08, nC2, $08
 	dc.b	nG2, $04, nFs2, $04, nF2, $04, nE2, $04
 	dc.b	nEb2, $04, nD2, $04, nCs2, $05, nC2, $04
-	dc.b	nRst, $7F, smpsNoAttack, $7F, smpsNoAttack, $7F, smpsNoAttack, $64
+	dc.b	nRst, $7F, nRst, $7F, nRst, $7F, nRst, $64
 	dc.b	nG2, $08, nE2, $08, nG2, $09, nE2, $08
 	smpsSetvoice	$05
 	smpsAlterVol	$07
@@ -659,26 +659,26 @@ YellowDesert_FM4:
 	smpsAlterVol	$FF
 	dc.b	nG2, $10, nC2, $10, nE2, $08, nC2, $08
 	dc.b	nE2, $08, nG2, $08, nAb2, $08, nG2, $08
-	dc.b	nE2, $08, nRst, $7F, smpsNoAttack, $2B
+	dc.b	nE2, $08, nRst, $7F, nRst, $2B
 	smpsAlterVol	$F1
 	smpsJump	YellowDesert_FM4
 YellowDesert_FM5:
 	smpsPan		panCenter, $00
-	dc.b	nRst, $7F, smpsNoAttack, $7F, smpsNoAttack, $7F, smpsNoAttack, $7F
-	dc.b	smpsNoAttack, $7F, smpsNoAttack, $7F, smpsNoAttack, $7F, smpsNoAttack, $7F
-	dc.b	smpsNoAttack, $7F, smpsNoAttack, $7F, smpsNoAttack, $7F, smpsNoAttack, $7F
-	dc.b	smpsNoAttack, $7F, smpsNoAttack, $7F, smpsNoAttack, $7F, smpsNoAttack, $16
+	dc.b	nRst, $7F, nRst, $7F, nRst, $7F, nRst, $7F
+	dc.b	nRst, $7F, nRst, $7F, nRst, $7F, nRst, $7F
+	dc.b	nRst, $7F, nRst, $7F, nRst, $7F, nRst, $7F
+	dc.b	nRst, $7F, nRst, $7F, nRst, $7F, nRst, $16
 	smpsSetvoice	$05
 	smpsAlterVol	$10
 	dc.b	nEb5, $08, nD5, $08, nEb5, $08, nRst, $08
 	dc.b	nC5, $08, nRst, $08, nBb4, $08, nRst, $08
 	dc.b	nA4, $08, nBb4, $08, nRst, $08, nEb5, $08
 	dc.b	nRst, $08, nF5, $08, nEb5, $09, nD5, $08
-	dc.b	nRst, $7F, smpsNoAttack, $7F, smpsNoAttack, $03, nD3, $40
+	dc.b	nRst, $7F, nRst, $7F, nRst, $03, nD3, $40
 	dc.b	nC3, $40, nBb2, $40, nD3, $41, nD3, $40
 	dc.b	nC3, $40, nBb2, $40, nD3, $41, nC3, $40
 	dc.b	nBb2, $40, nA2, $40, nD3, $41, nRst, $7F
-	dc.b	smpsNoAttack, $7F, smpsNoAttack, $03, nD3, $04, nG3, $04
+	dc.b	nRst, $7F, nRst, $03, nD3, $04, nG3, $04
 	dc.b	nD3, $04, nG3, $04, nD3, $04, nG3, $04
 	dc.b	nD3, $04, nG3, $04, nRst, $20, nBb2, $04
 	dc.b	nD3, $04, nBb2, $04, nD3, $04, nBb2, $04
@@ -743,7 +743,7 @@ YellowDesert_FM5:
 	dc.b	nD3, $04, nF3, $04, nD3, $04, nF3, $04
 	dc.b	nD3, $04, nF3, $04, nD3, $04, nF3, $04
 	dc.b	nD3, $04, nF3, $04, nD3, $04, nF3, $04
-	dc.b	nD3, $04, nF3, $04, nRst, $7F, smpsNoAttack, $03
+	dc.b	nD3, $04, nF3, $04, nRst, $7F, nRst, $03
 	smpsAlterVol	$F0
 	smpsJump	YellowDesert_FM5
 YellowDesert_PSG1:
