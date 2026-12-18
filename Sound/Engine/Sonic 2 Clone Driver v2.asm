@@ -3875,7 +3875,11 @@ S3D_Apply:
 	driverPick	S3D_Ending,S12_EndingTable,3
 .oneup:
     if SoundOptionsMenu_Enable
+	move.b	(Game_mode).w,d2
+	cmpi.b	#GameMode_SoundOptions,d2
+	beq.s	.oneuplive
 	jsr	(JingleVer_LoadFromSRAM).l
+.oneuplive:
     endif
 	driverPick	Jingle_Ver_Table,S12_OneUpTable,2
 .actclear:

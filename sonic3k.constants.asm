@@ -312,6 +312,7 @@ S3D_OptCount = 12
 ; Sonic 1 / Sonic 2 zone themes: S3D_Track values S3D_TrackCount and up,
 ; listed in the picker just before the S3D rows.
 S12_TrackCount = 22
+S12_HPTrack = 16		; S2 Hidden Palace — session kit only (no SRAM row)
 S12_VerCount = 14		; S1/S2 rows that have Simon Wai prototype Versions
 Jingle_Count = 6		; kit/version tables: 1UP, Act Clear, Emerald, Drowning, Game Over, Invincibility
 ; On-screen rows after the 29 zones and before the S3D themes.
