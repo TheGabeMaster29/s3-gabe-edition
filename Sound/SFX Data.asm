@@ -350,3 +350,7 @@ SoundE7:	include "Sound/SFX/DA.asm"
 	even
 SoundE8:	include "Sound/SFX/DB.asm"
 	even
+SoundE9:	include "Sound/SFX/DC.asm"
+	even
+SoundEA:	include "Sound/SFX/DD.asm"
+	even

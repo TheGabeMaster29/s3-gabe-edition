@@ -199,6 +199,10 @@ SndID_Ring			= sfx_RingRight
 SndID_RingLeft			= sfx_RingLeft
 ;	| ID of your alternate ring SFX
 ;
+SndID_RingReversed		= sfx_RingReversedRight
+SndID_RingReversedLeft		= sfx_RingReversedLeft
+;	| FM ring collect when Game Options reversed ring is on
+;
 SndID_SpindashRev		= sfx_Spindash
 ;	| Set this to the ID of your Spin Dash SFX (if you have one). Use with EnableSpinDashSFX
 ;

@@ -182,6 +182,8 @@ ptr_sndE5:	SMPS_SFX_METADATA	SoundE5, $70, 0
 ptr_sndE6:	SMPS_SFX_METADATA	SoundE6, $70, 0
 ptr_sndE7:	SMPS_SFX_METADATA	SoundE7, $70, 0
 ptr_sndE8:	SMPS_SFX_METADATA	SoundE8, $70, 0
+ptr_sndE9:	SMPS_SFX_METADATA	SoundE9, $70, 0
+ptr_sndEA:	SMPS_SFX_METADATA	SoundEA, $70, 0
 ptr_sndend
 
 ; SFX bytes live in SFX Data.asm. Same rule as the songs.

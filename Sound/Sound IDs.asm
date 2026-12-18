@@ -255,6 +255,8 @@ sfx_UnknownSaw =		SMPS_id(ptr_sndE5)
 sfx_MagneticSpike =		SMPS_id(ptr_sndE6)
 sfx_LeafBlower =		SMPS_id(ptr_sndE7)
 sfx_WaterSkid =			SMPS_id(ptr_sndE8)
+sfx_RingReversedRight =		SMPS_id(ptr_sndE9)
+sfx_RingReversedLeft =		SMPS_id(ptr_sndEA)
 
 sfx__Last =			SMPS_id(ptr_sndend)-1
 

@@ -292,7 +292,7 @@ SRAM_driver_uvb		ds.w 2			; low byte is UVB option (Origins/1103/Retail/Default)
 SRAM_driver_dacint	ds.w 2			; low byte is Z80 DAC interrupts (0 off, 1 on)
 		ds.w 2
 SRAM_driver_titlecard	ds.w 2			; $2003F9: 0 unset, 1 off, 2 on
-		ds.w 2				; $2003FD and $2003FF, still unused
+SRAM_driver_reversedring	ds.w 2			; $2003FD: low byte is reversed ring SFX (0 off, 1 on)
 ; Per-level kits: one odd byte each, after the retail FeRAM end ($2003FF).
 ; Retail competition / S3 / S&K blocks untouched.
 SongKit_Count = 30			; 29 picker rows + Yellow Desert ($3F), not a row
@@ -375,6 +375,9 @@ SRAM_end	=		*
 	endif
 	if SRAM_driver_dacint<>$2003F1
 		fatal "SRAM_driver_dacint must stay at $2003F1"
+	endif
+	if SRAM_driver_reversedring<>$2003FD
+		fatal "SRAM_driver_reversedring must stay at $2003FD"
 	endif
 	if SRAM_driver_kits<=$2003FF
 		fatal "song kits must start after the retail FeRAM end"
@@ -1118,6 +1121,7 @@ Competition_settings =		*			; both items and game type
 Competition_items		ds.b 1			; 0 = Enabled, FF = Disabled.
 Competition_type		ds.b 1			; 0 = grand prix, 3 = match race, -1 = time attack
 _tempFF8C		ds.b 1				; this is used in Sonic 3 Alone, but unused in Sonic & Knuckles and Sonic 3 Complete
+Reversed_ring_sfx :=		_tempFF8C		; 0 retail ring, 1 FM reversed; SRAM copy on backout
 UVB_Setting			ds.b 1			; UVB option (UVB_Opt_*). Soft-reset + SRAM (no menu row)
 Total_bonus_countup		ds.w 1			; the total points to be added due to various bonuses this frame in the end of level results screen
 Current_music			ds.w 1

@@ -459,6 +459,7 @@ SonicAndKnucklesStartup:
 		bsr.w	SoundDriverLoad
 		bsr.w	Init_Controllers
 		clr.b	(Comp_TitleCard).w		; default off. SRAM 0/unset keeps this; 1 is off, 2 is on
+		clr.b	(Reversed_ring_sfx).w		; default off. SRAM 0/unset keeps this
 		jsr	(SRAM_Load).l
 	if AudioMapper
 		jsr	(Init_AudioMapper).l
@@ -14794,8 +14795,15 @@ DriverOptions_Load:
 		movep.w	0(a0),d0
 		subq.b	#1,d0
 		cmpi.b	#1,d0
-		bhi.s	.kits
+		bhi.s	.reversedring
 		move.b	d0,(Comp_TitleCard).w
+
+.reversedring:
+		lea	(SRAM_driver_reversedring).l,a0
+		movep.w	0(a0),d0
+		cmpi.b	#1,d0
+		bhi.s	.kits
+		move.b	d0,(Reversed_ring_sfx).w
 
 .kits:
 		lea	(SRAM_driver_kits).l,a0
@@ -15027,6 +15035,10 @@ DriverOptions_Save:
 		move.b	(Comp_TitleCard).w,d0
 		addq.b	#1,d0				; RAM 0/1 becomes SRAM 1/2 at $2003F9
 		lea	(SRAM_driver_titlecard).l,a0
+		movep.w	d0,0(a0)
+		moveq	#0,d0
+		move.b	(Reversed_ring_sfx).w,d0
+		lea	(SRAM_driver_reversedring).l,a0
 		movep.w	d0,0(a0)
 		lea	(SRAM_driver_kits).l,a0
 		lea	(Song_Kit_Table).w,a1
@@ -184178,6 +184190,25 @@ loc_881F6:
 
 ; =============== S U B R O U T I N E =======================================
 
+; MegaChopper ring drain only. Normal pickups always use retail PlaySFX_Ring.
+Play_MegaChopperDrainSFX:
+		cmpi.b	#1,(Reversed_ring_sfx).w
+		bne.s	.retail
+		lea	(Clone_Driver_RAM+SMPS_RAM.bitfield1).w,a1
+		bchg	#0,(a1)				; v_ring_speaker in driver bitfield1
+		bne.s	.reversed_left
+		moveq	#signextendB(sfx_RingReversedRight),d0
+		bra.s	.play
+.reversed_left:
+		moveq	#signextendB(sfx_RingReversedLeft),d0
+		bra.s	.play
+.retail:
+		moveq	#signextendB(sfx_RingRight),d0
+.play:
+		jmp	(Play_SFX).l
+
+; =============== S U B R O U T I N E =======================================
+
 
 sub_881FE:
 		subq.w	#1,$2E(a0)
@@ -184199,8 +184230,7 @@ loc_88230:
 
 loc_88236:
 		move.w	d0,(Ring_count).w
-		moveq	#signextendB(sfx_RingRight),d0
-		jsr	(Play_SFX).l
+		jsr	(Play_MegaChopperDrainSFX).l
 
 loc_88242:
 		moveq	#0,d0
