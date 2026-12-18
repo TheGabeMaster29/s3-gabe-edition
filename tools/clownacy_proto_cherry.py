@@ -19,6 +19,8 @@ CHANNELS = ["DAC", "FM1", "FM2", "FM3", "FM4", "FM5", "PSG1", "PSG2", "PSG3"]
 ENTRY_OVERRIDES: dict[str, dict[str, str]] = {
     "Snd_MHZ1": {"DAC": "Snd_MHZ1_Jump00", "FM2": "Snd_MHZ1_Jump04"},
     "Snd_MHZ2": {"FM1": "Snd_MHZ2_Jump05"},
+    # Clownacy 28.asm PSG2 matches retail; proto uses header volume only.
+    "Snd_SpecialS": {"PSG2": "Snd_SpecialS_PSG2"},
 }
 
 TRACKS = [

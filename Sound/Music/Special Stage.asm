@@ -26,7 +26,7 @@ Snd_SpecialS_Proto_Header:
 	smpsHeaderFM        Snd_SpecialS_FM4,	$00, $1A
 	smpsHeaderFM        Snd_SpecialS_Proto_FM5,	$00, $22
 	smpsHeaderPSG       Snd_SpecialS_PSG1,	$0C, $06, $00, sTone_0C
-	smpsHeaderPSG       Snd_SpecialS_Proto_PSG2,	$0C, $06, $00, sTone_0C
+	smpsHeaderPSG       Snd_SpecialS_PSG2,	$0C, $06, $00, sTone_0C
 	smpsHeaderPSG       Snd_SpecialS_PSG3,	$00, $05, $00, sTone_02
 
 

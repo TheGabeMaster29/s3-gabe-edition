@@ -53,38 +53,3 @@ Snd_SpecialS_Proto_FM5:
 	smpsDetune          $F8
 
 	smpsJump            Snd_SpecialS_Jump00
-
-; PSG2 proto fork → Snd_SpecialS_Loop1D
-Snd_SpecialS_Proto_PSG2:
-	dc.b	nRst, $12, nA1, $06, nE1, nRst, nA1, nRst, nB1, nRst, nCs2, nRst
-	dc.b	nE2, nRst, nG2, nRst, nE2, nE2, nRst, nE2, nE2, nRst, nE2, nE2
-	dc.b	nRst, nD2, nRst, nD2, nD2, $0C, nE2, nRst, $60
-
-Snd_SpecialS_Proto_Loop1A:
-	dc.b	nCs2, $0C, nA1, $06, nE1, nRst, nA1, nRst, nB1, $0C, nG1, $06
-	dc.b	nG1, nG1, $0C, nD1, $06, nB1, nB1
-	smpsLoop            $00, $04, Snd_SpecialS_Proto_Loop1A
-
-Snd_SpecialS_Proto_Loop1B:
-	dc.b	nA1, $0C, nFs1, $06, nA1, nRst, nFs1, nRst, nB1, $0C, nD1, $06
-	dc.b	nD1, nFs1, $0C, nD1, $06, nFs1, nB1, nE1, $0C, nB0, $06, nB0
-	dc.b	nRst, nE1, nRst, nA1, $0C, nE1, $06, nE1, nA1, $0C, nA0, $06
-	dc.b	nE1, nCs1
-	smpsLoop            $00, $02, Snd_SpecialS_Proto_Loop1B
-	smpsPSGvoice        sTone_09
-
-Snd_SpecialS_Proto_Loop1C:
-	dc.b	nD2, $60, nCs2, nD2, nE2
-	smpsLoop            $00, $02, Snd_SpecialS_Proto_Loop1C
-	dc.b	nD2, $30, nE2, $12, nE2, nE2, $0C
-	smpsPSGvoice        sTone_0C
-	dc.b	nE2, $06, nE2, nRst, nE2, nE2, nRst, nE2, nE2, nRst, nD2, nRst
-	dc.b	nD2, nD2, $0C, nE2
-	smpsPSGvoice        sTone_09
-	smpsDetune          $FE
-	smpsPSGAlterVol     $02
-	dc.b	nRst, $12
-	smpsCall            Snd_SpecialS_Call04
-	smpsPSGvoice        sTone_0C
-
-	smpsJump            Snd_SpecialS_Loop1D
