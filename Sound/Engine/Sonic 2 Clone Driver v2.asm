@@ -3917,9 +3917,6 @@ SetVoice:
 	moveq	#0,d0
 	move.b	SMPS_Track.VoiceIndex(a5),d0		; Get new voice ID again
 	movea.l	SMPS_Track.VoicePtr(a5),a1		; SFX track voice pointer
-    if Sonic3_Complete
-	bsr.w	DDZProto_RemapVoiceIndex
-    endif
 
     if SMPS_EnableUniversalVoiceBank
 	; UVB tracks store a pointer-table base (not UniVoiceBank). Index*4 then
@@ -4408,18 +4405,6 @@ S3D_MenuTable:
 
 ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
 ; Not between cfSetVoice and SetVoice: cfSetVoice falls through into SetVoice.
-    if Sonic3_Complete
-; a1 = song voice base, d0.w = smpsSetvoice index. DDZ proto keeps retail $02 ops
-; but voice $00 is the Nov '93 loud synth.
-DDZProto_RemapVoiceIndex:
-	cmp.b	#$02,d0
-	bne.s	.ddzpv_rt
-	cmpa.l	#Snd_DDZ_Proto_Voices,a1
-	bne.s	.ddzpv_rt
-	moveq	#$00,d0
-.ddzpv_rt:
-	rts
-    endif
 
 ; d2.w = song header UVB bank (0 Retail / 1 1103 / 2 Origins)
 ; Returns d2.l = UniVoicePtrs_* table for that bank, after applying UVB_Setting.
@@ -4473,9 +4458,6 @@ SendVoiceTL:
 	moveq	#0,d0
 	move.b	SMPS_Track.VoiceIndex(a5),d0		; Current voice
 	movea.l	SMPS_Track.VoicePtr(a5),a1
-    if Sonic3_Complete
-	bsr.w	DDZProto_RemapVoiceIndex
-    endif
     if SMPS_EnableUniversalVoiceBank
 	cmpa.l	#UniVoicePtrs_Retail,a1
 	beq.s	.uvb_ptr
