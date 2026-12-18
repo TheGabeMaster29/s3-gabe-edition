@@ -14977,7 +14977,7 @@ DriverOptions_Load:
 		moveq	#S3K_VerCount-1,d1
 .s3kver:
 		move.b	(a0),d0
-		cmpi.b	#1,d0
+		cmpi.b	#2,d0
 		bls.s	.s3kverok
 		moveq	#0,d0
 .s3kverok:
@@ -15012,6 +15012,7 @@ DriverOptions_Load:
 		addq.w	#1,a1
 		addq.w	#2,a0
 		dbf	d1,.s12kit
+		bsr.w	RevFreq_Unpack
 	endif
 
 .close:
@@ -15248,12 +15249,81 @@ DriverOptions_Save:
 		move.b	d0,(a0)
 		addq.w	#2,a0
 		dbf	d1,.bonussave
+		bsr.w	RevFreq_Pack
 .s3ddone:
 	endif
 		move.b	#0,(SRAM_access_flag).l
 		move.w	(sp)+,sr
 		rts
 ; End of function DriverOptions_Save
+
+	if Sonic3_Complete
+; SRAM odd bytes to the working bitfield. Anything other than 1 is off.
+; SRAM access is already on. 85 bits, bit 0 of byte 0 is picker index 0.
+RevFreq_Unpack:
+		lea	(SRAM_revfreq_sfx).l,a0
+		move.b	(a0),d0
+		cmpi.b	#1,d0
+		beq.s	.sfon
+		moveq	#0,d0
+.sfon:
+		move.b	d0,(RevFreq_SFX).w
+		lea	(SRAM_revfreq_music).l,a0
+		lea	(RevFreq_MusicBits).w,a1
+		moveq	#0,d2
+		moveq	#0,d3
+		moveq	#RevFreq_PickerCount-1,d1
+.bit:
+		move.b	(a0),d0
+		addq.w	#2,a0
+		cmpi.b	#1,d0
+		bne.s	.off
+		bset	d3,d2
+.off:
+		addq.b	#1,d3
+		cmpi.b	#8,d3
+		blo.s	.next
+		move.b	d2,(a1)+
+		moveq	#0,d2
+		moveq	#0,d3
+.next:
+		dbf	d1,.bit
+		tst.b	d3
+		beq.s	.done
+		move.b	d2,(a1)
+.done:
+		rts
+
+; Working bitfield back to SRAM odd bytes. Only 0 and 1 are written.
+RevFreq_Pack:
+		moveq	#0,d0
+		move.b	(RevFreq_SFX).w,d0
+		andi.b	#1,d0
+		lea	(SRAM_revfreq_sfx).l,a0
+		move.b	d0,(a0)
+		lea	(SRAM_revfreq_music).l,a0
+		lea	(RevFreq_MusicBits).w,a1
+		move.b	(a1),d2
+		moveq	#0,d3
+		moveq	#RevFreq_PickerCount-1,d1
+.bit:
+		moveq	#0,d0
+		btst	d3,d2
+		beq.s	.store
+		moveq	#1,d0
+.store:
+		move.b	d0,(a0)
+		addq.w	#2,a0
+		addq.b	#1,d3
+		cmpi.b	#8,d3
+		blo.s	.next
+		moveq	#0,d3
+		addq.w	#1,a1
+		move.b	(a1),d2
+.next:
+		dbf	d1,.bit
+		rts
+	endif
 	endif
 
 ; ---------------------------------------------------------------------------

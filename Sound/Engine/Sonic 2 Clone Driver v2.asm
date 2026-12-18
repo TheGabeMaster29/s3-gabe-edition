@@ -535,9 +535,56 @@ FMSetFreq:
 .legal:
     endif
 	andi.w	#$7F,d5				; Clear high byte and sign bit
+    if SoundOptionsMenu_Enable
+	; FraGag mirrors the Z80's 96-note range, not this 96-word table.
+	; Clone index 1 is Z80 index 0 (C). The hack loads block 7 ($38)
+	; and walks the block down, then reads a reversed 12-note table
+	; whose B is $04C0. That is frequency(95 - (d5-1)). Index 0 is
+	; the slot under C; it clamps to the top note. The $025E rewrite
+	; below is for the stock table, so a mirrored note skips it.
+	cmpi.b	#12*8,d5
+	bhs.s	.lookup
+	bsr.w	RevFreq_LatchOn
+	beq.s	.lookup
+	; Percussion follows the voice SetVoice stored. A later SetVoice
+	; on this same channel (Yellow Desert FM4 leaves the tap for the
+	; lead) is what the next note sees.
+	bsr.w	RevFreq_FMPercussion
+	beq.s	.lookup
+	tst.w	d5
+	beq.s	.rev_top
+	moveq	#96,d0
+	sub.w	d5,d0
+	cmpi.w	#95,d0
+	bls.s	.rev_split
+.rev_top:
+	moveq	#95,d0
+.rev_split:
+	divu.w	#12,d0
+	move.l	d0,d1
+	swap	d1				; d1 = semitone; d0.w stays the octave
+	add.w	d1,d1
+	move.l	a0,-(sp)
+	lea	RevFreqFMOctave(pc),a0
+	move.w	(a0,d1.w),d5
+	move.l	(sp)+,a0
+	lsl.w	#8,d0
+	lsl.w	#3,d0				; octave * $800
+	add.w	d0,d5
+	bra.s	.storefreq
+.lookup:
+    endif
 	move.w	d5,d0
 	add.w	d5,d5
+    if SoundOptionsMenu_Enable
+	; Percussion test sits between this load and the table.
+	move.l	a0,-(sp)
+	lea	FMFrequencies(pc),a0
+	move.w	(a0,d5.w),d5
+	move.l	(sp)+,a0
+    else
 	move.w	FMFrequencies(pc,d5.w),d5
+    endif
 	; The 96-entry table stores B as the next block's $25E. Sonic 3's Z80
 	; stores that same B as $4C0 in the block below. Hydrocity's small fan
 	; opens on that B and adds $0F to the word every frame for $30 frames,
@@ -563,6 +610,218 @@ FMSetFreq:
 	move.w	d5,SMPS_Track.Freq(a5)
 	rts
 ; End of function FMSetFreq
+
+    if SoundOptionsMenu_Enable
+; Z set when this channel's pool was started at normal frequency.
+; Music track RAM uses the music latch. SFX and special SFX share one.
+; Clobbers d0. A later SFX start replaces that latch; an older effect's
+; later notes follow the latch from the newer start.
+RevFreq_LatchOn:
+	move.l	a5,d0
+	sub.l	a6,d0
+	cmpi.w	#SMPS_RAM.v_music_track_ram_end,d0
+	bhs.s	.sfx
+	tst.b	(RevFreq_MusicLatch).w
+	rts
+.sfx:
+	tst.b	(RevFreq_SFXLatch).w
+	rts
+
+; Z set if this channel's current FM voice is percussion, so the note
+; keeps the stock pitch. Z clear means a melodic tone. The voice id is
+; the one cfSetVoice wrote; it is not latched for the whole channel.
+; Preserves d5/a4/a5/a6. Clobbers CCR only, from the caller's point of view.
+RevFreq_FMPercussion:
+	movem.l	d0-d4/a0-a1,-(sp)
+	moveq	#0,d0
+	move.b	SMPS_Track.VoiceIndex(a5),d0
+	movea.l	SMPS_Track.VoicePtr(a5),a1
+	move.l	a1,d1
+	beq.s	.melodic
+    if SMPS_EnableUniversalVoiceBank
+	cmpa.l	#UniVoicePtrs_Retail,a1
+	beq.s	.uvb
+	cmpa.l	#UniVoicePtrs_1103,a1
+	beq.s	.uvb
+	cmpa.l	#UniVoicePtrs_Origins,a1
+	beq.s	.uvb
+	bsr.w	IsSongVoicePtrTable
+	bcs.s	.uvb
+	bra.s	.raw
+.uvb:
+	add.w	d0,d0
+	add.w	d0,d0
+	movea.l	(a1,d0.w),a1
+	bra.s	.have
+.raw:
+    endif
+	adda.w	d0,a1
+	lsl.w	#3,d0
+	adda.w	d0,a1
+	adda.w	d0,a1
+	adda.w	d0,a1
+.have:
+	bsr.s	RevFreq_TestVoice
+	movem.l	(sp)+,d0-d4/a0-a1
+	rts
+.melodic:
+	moveq	#1,d0
+	movem.l	(sp)+,d0-d4/a0-a1
+	rts
+
+; a1 = 25-byte FM voice. Returns Z set for percussion, clear for a tone.
+; Clobbers d0-d4/a0. Caller restores them.
+RevFreq_TestVoice:
+	move.b	(a1),d0
+	move.b	d0,d1
+	andi.b	#7,d0			; algorithm
+	lsr.b	#3,d1
+	andi.b	#7,d1			; feedback
+	move.b	d1,-(sp)
+	move.b	d0,-(sp)		; (sp) = alg, 1(sp) = feedback
+	moveq	#0,d2			; bit0 mul, 1 AR, 2 DL!=1, 3 RR, 4 DL!=$F, 5 DT
+	moveq	#0,d3			; operators whose detune nibble is $F
+	lea	1(a1),a0
+	moveq	#4-1,d4
+.dtmul:
+	move.b	(a0)+,d0
+	move.b	d0,d1
+	andi.b	#$0F,d1
+	beq.s	.mul0
+	bset	#0,d2
+.mul0:
+	lsr.b	#4,d0
+	beq.s	.dt0
+	bset	#5,d2
+	cmpi.b	#$0F,d0
+	bne.s	.dt0
+	addq.b	#1,d3
+.dt0:
+	dbf	d4,.dtmul
+	lea	9(a1),a0
+	moveq	#4-1,d4
+.ar:
+	move.b	(a0)+,d0
+	andi.b	#$1F,d0
+	cmpi.b	#$1F,d0
+	beq.s	.arok
+	bset	#1,d2
+.arok:
+	dbf	d4,.ar
+	lea	21(a1),a0
+	moveq	#4-1,d4
+.sl:
+	move.b	(a0)+,d0
+	move.b	d0,d1
+	andi.b	#$0F,d1
+	cmpi.b	#$0F,d1
+	beq.s	.rrok
+	bset	#3,d2
+.rrok:
+	lsr.b	#4,d0
+	cmpi.b	#$01,d0
+	beq.s	.sl1
+	bset	#2,d2
+.sl1:
+	cmpi.b	#$0F,d0
+	beq.s	.slf
+	bset	#4,d2
+.slf:
+	dbf	d4,.sl
+	move.b	(sp)+,d0		; algorithm
+	move.b	(sp)+,d1		; feedback
+	; Untuned click: every multiple is 0, attack is $1F, sustain is 1, release is $F.
+	move.b	d2,d4
+	andi.b	#$0F,d4
+	beq.w	.percussion
+	; Noise snare: algorithm 4, feedback 7, exactly two detunes of $F and no other detune.
+	cmpi.b	#4,d0
+	bne.s	.notsnare
+	cmpi.b	#7,d1
+	bne.s	.notsnare
+	cmpi.b	#2,d3
+	bne.s	.notsnare
+	btst	#5,d2
+	beq.s	.notsnare
+	; bit 5 is set for any detune. Two $F and the bit set means those are the only detunes
+	; only if the nonzero detunes are exactly the $F ones. Count was 2, so yes if we
+	; didn't count a non-$F detune. A non-$F also sets bit 5 and does not increment d3,
+	; so d3==2 with a third detune would be 2 $F plus another. Require bit 5 and d3==2
+	; is not enough. Tracked below: fall through unless no extra detune was recorded.
+	bra.s	.snare_ok
+.notsnare:
+	; Multi-carrier tap (Yellow Desert FM4 $04, Oil Ocean FM3): algorithm 5-7,
+	; no sustain, release $F. A later SetVoice of a tone clears this.
+	cmpi.b	#5,d0
+	blo.s	.nottap
+	btst	#3,d2
+	bne.s	.nottap
+	btst	#4,d2
+	beq.w	.percussion
+.nottap:
+	; Dry tom. No feedback, no detune, release $F. All four sustain levels
+	; at $F is the S&K Knuckles FM2 hit. Three multiples of 0, three sustain
+	; levels of $F, and full attack is the Sonic 3 Knuckles FM2 tom.
+	tst.b	d1
+	bne.w	.melodic
+	btst	#5,d2
+	bne.w	.melodic
+	btst	#3,d2
+	bne.w	.melodic
+	btst	#4,d2
+	beq.w	.percussion
+	btst	#1,d2
+	bne.w	.melodic
+	moveq	#0,d3
+	lea	1(a1),a0
+	moveq	#4-1,d4
+.mulc:
+	move.b	(a0)+,d0
+	andi.b	#$0F,d0
+	bne.s	.mulcnext
+	addq.b	#1,d3
+.mulcnext:
+	dbf	d4,.mulc
+	cmpi.b	#3,d3
+	blo.s	.melodic
+	moveq	#0,d3
+	lea	21(a1),a0
+	moveq	#4-1,d4
+.slc:
+	move.b	(a0)+,d0
+	lsr.b	#4,d0
+	cmpi.b	#$0F,d0
+	bne.s	.slcnext
+	addq.b	#1,d3
+.slcnext:
+	dbf	d4,.slc
+	cmpi.b	#3,d3
+	bhs.s	.percussion
+	bra.s	.melodic
+.snare_ok:
+	; Reject a third detune that is not $F. d3 is the $F count. If any detune
+	; was not 0 and not $F, bit 5 is set and d3 is still 2. Re-scan is below.
+	lea	1(a1),a0
+	moveq	#4-1,d4
+.dtsnare:
+	move.b	(a0)+,d0
+	lsr.b	#4,d0
+	beq.s	.dtsnare0
+	cmpi.b	#$0F,d0
+	bne.s	.melodic
+.dtsnare0:
+	dbf	d4,.dtsnare
+.percussion:
+	moveq	#0,d0
+	rts
+.melodic:
+	moveq	#1,d0
+	rts
+
+; One Z80 octave, C through B. B is $04C0, not the next block's $025E.
+RevFreqFMOctave:
+	dc.w	$0284,$02AB,$02D3,$02FE,$032D,$035C,$038F,$03C5,$03FF,$043C,$047C,$04C0
+    endif
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -828,7 +1087,8 @@ DoModulationEnvelope:
 
 .apply_frequency:
     endif
-	; Add detune
+	; Add detune. FraGag leaves this sign alone: the mirrored note
+	; is already in Freq, and detune is the same offset as stock.
 	move.b	SMPS_Track.Detune(a5),d0
 	ext.w	d0
 	add.w	d0,d6
@@ -1333,6 +1593,7 @@ Sound_PlayBGM:
 	; back when smpsFade restores it.
 	move.b	(DAC_DrumKit).w,(Sound_kit_backup).w
 	move.b	(Sound_playing_event).w,(Sound_event_backup).w
+	move.b	(RevFreq_MusicLatch).w,(RevFreq_MusicLatchBak).w
     endif
 	bra.s	.bgm_loadMusic
 ; ===========================================================================
@@ -1360,6 +1621,7 @@ Sound_PlayBGM:
     if SoundOptionsMenu_Enable
 	move.w	d7,d0
 	jsr	(Apply_LevelSongKit).l
+	jsr	(RevFreq_LatchMusic).l
     endif
     if SMPS_EnableContSFX
 	; InitMusicPlayback clears the continuous SFX id and channel count.
@@ -1736,6 +1998,13 @@ Sound_PlaySFX:
 .sfx_notcont:
     endif
 
+    if SoundOptionsMenu_Enable
+	; One latch for every SFX start. Re-queueing the same continuous
+	; effect returns above and does not sample the menu byte again.
+	move.b	(RevFreq_SFX).w,d0
+	andi.b	#1,d0
+	move.b	d0,(RevFreq_SFXLatch).w
+    endif
 	subi.w	#SndID__First,d7	; Make it 0-based
 	add.w	d7,d7			; Convert sfx ID into index
 	add.w	d7,d7
@@ -1957,6 +2226,11 @@ SFX_SFXChannelRAM:
 Sound_PlaySpecial:
 	btst	#f_1up_playing,SMPS_RAM.variables.bitfield2(a6)	; Is 1-up playing?
 	bne.w	.locret						; Return if so
+    if SoundOptionsMenu_Enable
+	move.b	(RevFreq_SFX).w,d0
+	andi.b	#1,d0
+	move.b	d0,(RevFreq_SFXLatch).w
+    endif
 ;	tst.b	SMPS_RAM.variables.v_fadeout_counter(a6)	; Is music being faded out?	; Clownacy | S2's driver didn't bother with this in Sound_PlaySFX
 ;	bne.w	.locret						; Exit if it is
 	lea	(SpecSoundIndex).l,a0
@@ -2922,6 +3196,37 @@ PSGSetFreq:
 .legal:
     endif
 	andi.w	#$7F,d5				; Clear high byte and sign bit
+    if SoundOptionsMenu_Enable
+	; FraGag reverses the 82 pitched entries (index 81 is $0010,
+	; index 0 is $03FF). The two trailing zeros stay zeros. Noise
+	; keeps the period the song wrote. Oil Ocean and Simon Wai SSZ
+	; PSG3 are a fixed-pitch tap on fTone_01; that envelope is also
+	; a melodic lead elsewhere, so those two tracks are named here.
+	cmpi.b	#$E0,SMPS_Track.VoiceControl(a5)
+	beq.s	.revfreq_done
+	cmpi.b	#$C0,SMPS_Track.VoiceControl(a5)
+	bne.s	.notap
+	move.l	SMPS_Track.DataPointer(a5),d0
+	andi.l	#$FFFFFF,d0
+	cmp.l	#S2_OOZ_OOZ_PSG3,d0
+	blo.s	.chkssz
+	cmp.l	#S2_OOZ_OOZ_DAC,d0
+	blo.s	.revfreq_done
+.chkssz:
+	cmp.l	#SW_SSZ_Mus_SSZ_PSG3,d0
+	blo.s	.notap
+	cmp.l	#SW_SSZ_Mus_SSZ_DAC,d0
+	blo.s	.revfreq_done
+.notap:
+	cmpi.b	#81,d5
+	bhi.s	.revfreq_done
+	bsr.w	RevFreq_LatchOn
+	beq.s	.revfreq_done
+	moveq	#81,d0
+	sub.w	d5,d0
+	move.w	d0,d5
+.revfreq_done:
+    endif
 	add.w	d5,d5
 	move.w	PSGFrequencies(pc,d5.w),SMPS_Track.Freq(a5)	; Set new frequency
 	; Clownacy | Sonic 2's driver doesn't continue to FinishTrackUpdate
@@ -3479,6 +3784,7 @@ cfFadeInToPrevious:
     if SoundOptionsMenu_Enable
 	move.b	(Sound_kit_backup).w,(DAC_DrumKit).w
 	move.b	(Sound_event_backup).w,(Sound_playing_event).w
+	move.b	(RevFreq_MusicLatchBak).w,(RevFreq_MusicLatch).w
     endif
 	adda.w	#4*3,sp				; Tamper return value so we don't return to caller
 	rts
@@ -3770,7 +4076,7 @@ SongVersion_Retarget:
 
 S3K_ApplyProto:
 	move.w	d0,-(sp)
-	lea	S3K_VerMusSlot(pc),a1
+	lea	(S3K_VerMusSlot).l,a1
 	subi.w	#mus_AIZ1,d0
 	cmp.w	#(mus_DDZ-mus_AIZ1),d0
 	bhi.s	.pno
@@ -3791,7 +4097,7 @@ S3K_ApplyProto:
 	rts
 .altpick:
 	; d2 is the S3K_Ver_Table / S3K_AltTable row (HCZ2=0 .. DDZ=7), not (version-1).
-	lea	S3K_AltTable(pc),a1
+	lea	(S3K_AltTable).l,a1
 	lsl.w	#2,d2
 	movea.l	(a1,d2.w),a4
 	move.w	(sp)+,d0
@@ -4026,6 +4332,10 @@ S3K_VerMusSlot:
 	dc.b	5,6,$FF
 	dc.b	$FF,$FF,$FF,$FF
 	dc.b	7
+	if (*-S3K_VerMusSlot)<>(mus_DDZ-mus_AIZ1+1)
+		fatal "S3K_VerMusSlot must cover mus_AIZ1..mus_DDZ"
+	endif
+	even
 S3K_AltTable:
 	dc.l	AudioPtr(Snd_HCZ2_Proto_Header)
 	dc.l	AudioPtr(Snd_MHZ1_Proto_Header)

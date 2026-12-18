@@ -3,7 +3,8 @@
 ; S3&K / Complete only.
 ;
 ; Rows: Music Event: <name>, Version, Drum Kit (per shared picker index),
-;       Enable FM6, Z80 No Attack, Delay First Frame, Z80 DAC Interrupts,
+;       REV FREQ (that same index), Enable FM6, Z80 No Attack,
+;       Delay First Frame, Z80 DAC Interrupts, SFX REV FREQ,
 ;       Comp Title Card, Sound Test, Back.
 ; Campaign + 2P share one picker. Kits: Song_Kit_Table ↔ FeRAM.
 ; ---------------------------------------------------------------------------
@@ -11,20 +12,23 @@
 SoundOpt_Level = 0
 SoundOpt_Version = 1
 SoundOpt_Kit = 2
-SoundOpt_FM6 = 3
-SoundOpt_NoAttack = 4
-SoundOpt_Delay = 5
+SoundOpt_RevFreq = 3
+SoundOpt_FM6 = 4
+SoundOpt_NoAttack = 5
+SoundOpt_Delay = 6
     if SMPS_Z80DACInterrupts
-SoundOpt_DACInt = 6
-SoundOpt_TitleCard = 7
-SoundOpt_SoundTest = 8
-SoundOpt_Back = 9
-SoundOpt_Rows = 10
+SoundOpt_DACInt = 7
+SoundOpt_SFXRev = 8
+SoundOpt_TitleCard = 9
+SoundOpt_SoundTest = 10
+SoundOpt_Back = 11
+SoundOpt_Rows = 12
     else
-SoundOpt_TitleCard = 6
-SoundOpt_SoundTest = 7
-SoundOpt_Back = 8
-SoundOpt_Rows = 9
+SoundOpt_SFXRev = 7
+SoundOpt_TitleCard = 8
+SoundOpt_SoundTest = 9
+SoundOpt_Back = 10
+SoundOpt_Rows = 11
     endif
 
 ; Each row is centered on the 40-column plane: start = (40 - width) / 2.
@@ -68,6 +72,12 @@ SoundOpt_PlaneWidth = 40
 	if strlen("DRUM KIT:")+1+strlen("NOT AVAILABLE")>SoundOpt_PlaneWidth
 		fatal "NOT AVAILABLE drum kit label does not fit the plane"
 	endif
+	if strlen("REV FREQ:")+1+3>SoundOpt_PlaneWidth
+		fatal "REV FREQ row does not fit the plane"
+	endif
+	if strlen("SFX REV FREQ:")+1+3>SoundOpt_PlaneWidth
+		fatal "SFX REV FREQ row does not fit the plane"
+	endif
 SoundOpt_DefaultNameLen = 7
 SoundOpt_S3ProtoNameLen = 8
 SoundOpt_S3ProtoVoxNameLen = 9
@@ -76,6 +86,9 @@ GO_DDZ_PickerIndex = 23	; Game_options_level_index for Doomsday (S3K_Ver_Table+7
 GOCampaign_Count = 24
 GOTwop_Count = 5
 GOLevel_Count = GOCampaign_Count+GOTwop_Count	; 29
+	if RevFreq_PickerCount<>(GOLevel_Count+PickerExtra+S12_TrackCount+S3D_TrackCount)
+		fatal "rev freq picker count drifted from the music rows"
+	endif
 ; 0–12 campaign, 13–17 2P, then one zone per jingle/slot row,
 ; then one zone per S3D act pair (Green Grove through Panic Puppet).
 GOZone_Last = 17+PickerExtra+S12_TrackCount+(S3D_TrackCount/2)
@@ -511,6 +524,8 @@ SoundOptions_Adjust:
 		beq.w	SoundOptions_CycleVersion
 		cmpi.b	#SoundOpt_Kit,d0
 		beq.w	SoundOptions_CycleKit
+		cmpi.b	#SoundOpt_RevFreq,d0
+		beq.w	SoundOptions_CycleRevFreq
 		lea	(Clone_Driver_RAM+SMPS_RAM.v_smps_enable_fm6).w,a1
 		cmpi.b	#SoundOpt_FM6,d0
 		beq.s	SoundOptions_Flip
@@ -525,6 +540,9 @@ SoundOptions_Adjust:
 		cmpi.b	#SoundOpt_DACInt,d0
 		beq.s	SoundOptions_Flip
     endif
+		lea	(RevFreq_SFX).w,a1
+		cmpi.b	#SoundOpt_SFXRev,d0
+		beq.s	SoundOptions_Flip
 		lea	(Comp_TitleCard).w,a1
 		cmpi.b	#SoundOpt_TitleCard,d0
 		beq.s	SoundOptions_Flip
@@ -1345,6 +1363,83 @@ SoundOptions_KitPrev:
 		even
 ; ---------------------------------------------------------------------------
 
+; Left/right flips REV FREQ for the highlighted picker row only.
+; C starts that track, which is what latches the new bit.
+SoundOptions_CycleRevFreq:
+		moveq	#0,d0
+		move.b	(Game_options_level_index).w,d0
+		cmpi.b	#RevFreq_PickerCount,d0
+		bhs.w	SoundOptions_PlayIfC
+		move.w	d0,-(sp)
+		bsr.w	SoundOptions_RevFreqGet
+		move.b	(Ctrl_1_pressed).w,d1
+		andi.b	#button_left_mask|button_right_mask,d1
+		beq.s	.play
+		eori.b	#1,d0
+		move.b	1(sp),d1		; low byte of the saved index
+		bsr.w	SoundOptions_RevFreqSet
+.play:
+		addq.w	#2,sp
+		bra.w	SoundOptions_PlayIfC
+
+; d0.b = picker index. Returns d0.b = 0 or 1. Clobbers d1/a0.
+SoundOptions_RevFreqGet:
+		moveq	#0,d1
+		move.b	d0,d1
+		move.w	d1,d0
+		lsr.w	#3,d1
+		lea	(RevFreq_MusicBits).w,a0
+		move.b	(a0,d1.w),d1
+		andi.w	#7,d0
+		btst	d0,d1
+		sne	d0
+		neg.b	d0
+		rts
+
+; d0.b = 0 or 1. d1.b = picker index. Clobbers d1/d2/a0.
+SoundOptions_RevFreqSet:
+		move.l	d2,-(sp)
+		moveq	#0,d2
+		move.b	d1,d2
+		lsr.w	#3,d2
+		andi.w	#7,d1
+		lea	(RevFreq_MusicBits).w,a0
+		tst.b	d0
+		beq.s	.clr
+		bset	d1,(a0,d2.w)
+		bra.s	.done
+.clr:
+		bclr	d1,(a0,d2.w)
+.done:
+		move.l	(sp)+,d2
+		rts
+
+; d0 = music id. Sound_playing_event is the picker index, or $FF.
+; Yellow Desert's kit-only slot stores index 29, which is also the first
+; extra row. That slot has no rev-freq bit. Meta YDZ on a Sandopolis
+; row keeps that row's index and uses its bit.
+RevFreq_LatchMusic:
+		movem.l	d0-d2/a0,-(sp)
+		moveq	#0,d1
+		move.b	(Sound_playing_event).w,d1
+		cmpi.b	#RevFreq_PickerCount,d1
+		bhs.s	.off
+		cmpi.w	#mus_YellowDesert,d0
+		bne.s	.use
+		cmpi.b	#GOLevel_Count,d1
+		beq.s	.off
+.use:
+		move.w	d1,d0
+		bsr.w	SoundOptions_RevFreqGet
+		move.b	d0,(RevFreq_MusicLatch).w
+		bra.s	.out
+.off:
+		clr.b	(RevFreq_MusicLatch).w
+.out:
+		movem.l	(sp)+,d0-d2/a0
+		rts
+; ---------------------------------------------------------------------------
+
 ; a1 → Song_Kit_Table[Game_options_level_index]
 SoundOptions_KitPtr:
 		moveq	#0,d0
@@ -1493,6 +1588,17 @@ SoundOptions_StampValues:
 		bsr.w	SoundOptions_PlaceRow
 		bsr.w	SoundOptions_Copy13
 .kitdone:
+		; REV FREQ for the shared picker index.
+		moveq	#0,d0
+		move.b	(Game_options_level_index).w,d0
+		bsr.w	SoundOptions_RevFreqGet
+		bsr.w	SoundOptions_NameOff
+		lea	(OnOff_Names).l,a0
+		lea	(a0,d0.w),a0
+		moveq	#SoundOpt_RevFreq,d0
+		moveq	#3,d1
+		bsr.w	SoundOptions_PlaceRow
+		bsr.w	SoundOptions_Copy3
 		; Enable FM6
 		moveq	#0,d0
 		move.b	(Clone_Driver_RAM+SMPS_RAM.v_smps_enable_fm6).w,d0
@@ -1539,6 +1645,17 @@ SoundOptions_StampValues:
 		bsr.w	SoundOptions_PlaceRow
 		bsr.w	SoundOptions_Copy3
     endif
+		; SFX REV FREQ. One global. The music picker does not change it.
+		moveq	#0,d0
+		move.b	(RevFreq_SFX).w,d0
+		andi.b	#1,d0
+		bsr.w	SoundOptions_NameOff
+		lea	(OnOff_Names).l,a0
+		lea	(a0,d0.w),a0
+		moveq	#SoundOpt_SFXRev,d0
+		moveq	#3,d1
+		bsr.w	SoundOptions_PlaceRow
+		bsr.w	SoundOptions_Copy3
 		; Comp Title Card
 		moveq	#0,d0
 		move.b	(Comp_TitleCard).w,d0
@@ -1963,12 +2080,14 @@ SoundOptions_Text:
 		levselstr " "
 		levselstr "MUSIC VERSION:"
 		levselstr "DRUM KIT:"
+		levselstr "REV FREQ:"
 		levselstr "ENABLE FM6:"
 		levselstr "Z80 NO ATTACK:"
 		levselstr "DELAY FIRST FRAME:"
     if SMPS_Z80DACInterrupts
 		levselstr "Z80 DAC INTERRUPTS:"
     endif
+		levselstr "SFX REV FREQ:"
 		levselstr "COMP TITLE CARD:"
 		levselstr "SOUND TEST"
 		levselstr "BACK"

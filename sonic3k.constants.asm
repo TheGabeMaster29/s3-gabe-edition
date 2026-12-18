@@ -315,6 +315,8 @@ S12_TrackCount = 22
 S12_HPTrack = 16		; S2 Hidden Palace — session kit only (no SRAM row)
 S12_VerCount = 15		; S1/S2 rows; slot 14 = S1 SYZ proto bass tail
 S3K_VerCount = 8		; campaign rows with S3 Nov '93 proto patches
+Driver_PreResults_Budget = $2B	; bytes before Results_screen_2P ($23 + S3K scratch)
+S3K_DriverScratchBytes = S3K_VerCount+1+12	; S3K_Ver_Table + Special_ProtoSnare + revfreq bits
 Jingle_Count = 6		; kit/version tables: 1UP, Act Clear, Emerald, Drowning, Game Over, Invincibility
 ; On-screen rows after the 29 zones and before the S3D themes.
 ; Block 1 is the common jingles, alphabetical, including Continue, Knuckles, Title.
@@ -356,6 +358,15 @@ SRAM_s12_kits		ds.w S12_TrackCount	; appended; 0 = unset (S2 kit), else kit+1
 SRAM_s12_ver		ds.w S12_VerCount	; appended; 0 = retail song, else prototype Version
 SRAM_s3k_ver		ds.w S3K_VerCount	; S3K rows: 0=retail, 1=proto; DDZ only also 2=proto voices + retail FM1
 SRAM_bonus_kits		ds.w BonusBlock	; appended; Slots, Gumball, Glowing Spheres kits (0 = S3K)
+; Reversed frequency, appended. Earlier fields stay put, including magic $534B.
+; $2004F7 is the global SFX toggle. $2004F9-$2005A1 are one odd byte per
+; picker index. 0 is off, 1 is on. A blank $FF loads as off.
+RevFreq_PickerCount = 29+PickerExtra+S12_TrackCount+S3D_TrackCount
+SRAM_revfreq_sfx	ds.w 1
+SRAM_revfreq_music	ds.w RevFreq_PickerCount
+	if SRAM_revfreq_sfx<>($2004A9+((S12_TrackCount+S12_VerCount+S3K_VerCount+BonusBlock)*2))
+		fatal "SFX rev freq must follow S1/S2 + S3K proto SRAM words"
+	endif
 	if SRAM_s3d_ending<>$20044F
 		fatal "Ending version must stay at $20044F"
 	endif
@@ -386,8 +397,8 @@ SRAM_end	=		*
 		fatal "SRAM_driver_kits must extend past the retail FeRAM window"
 	endif
 	if Sonic3_Complete
-	if SRAM_end<>($2004A9+((S12_TrackCount+S12_VerCount+S3K_VerCount+BonusBlock)*2))
-		fatal "SRAM_end must stay at $2004A9 plus the S1/S2 kit, Version, and S3K proto bytes; the S3D kit hole is not compacted"
+	if SRAM_end<>($2004A9+((S12_TrackCount+S12_VerCount+S3K_VerCount+BonusBlock)*2)+((1+RevFreq_PickerCount)*2))
+		fatal "SRAM_end must include S3K proto words and reversed-frequency tail"
 	endif
 	endif
 	dephase
@@ -1071,6 +1082,18 @@ Bonus_Kit_Table			= S12_Ver_Table+S12_VerCount
 	if Bonus_Kit_Table+BonusBlock>SegaCD_Mode
 		fatal "S12 tables overlap SegaCD_Mode"
 	endif
+; Latches live in the four free bytes after the S12 tables ($407–$40A).
+; $40A stays unused. SegaCD_Mode stays at $40B. The 85-bit working copy
+; does not fit here; it sits in front of Results_screen_2P.
+RevFreq_MusicLatch		= Snd_driver_RAM+$407
+RevFreq_SFXLatch		= Snd_driver_RAM+$408
+RevFreq_MusicLatchBak		= Snd_driver_RAM+$409
+	if Bonus_Kit_Table+BonusBlock<>RevFreq_MusicLatch
+		fatal "rev freq latches must start where the S12 tables end"
+	endif
+	if RevFreq_MusicLatchBak+2<>SegaCD_Mode
+		fatal "rev freq latches must leave $40A free and stop before SegaCD_Mode"
+	endif
 	endif
 ; Which picker row is actually playing ($FF = none). Sound_kit_hold tells
 ; the next BGM start to keep the kit the menu just chose. The backup pair
@@ -1080,13 +1103,23 @@ Sound_kit_hold			ds.b 1
 Sound_kit_backup		ds.b 1
 Sound_event_backup		ds.b 1
 	if Sonic3_Complete
+	if (Driver_PreResults_Budget-Jingle_Count-SlotKit_Count-4)<S3K_DriverScratchBytes
+		fatal "S3K proto + revfreq bits do not fit before Results_screen_2P"
+	endif
 S3K_Ver_Table			ds.b S3K_VerCount	; campaign S3 proto Versions (SRAM shadow)
 Special_ProtoSnare		ds.b 1	; Blue Sphere proto snare remap while retail SMPS plays
-			ds.b $23-Jingle_Count-SlotKit_Count-4-S3K_VerCount-1
+RevFreq_MusicBits		ds.b 11
+RevFreq_SFX			ds.b 1
+			ds.b (Driver_PreResults_Budget-Jingle_Count-SlotKit_Count-4-S3K_DriverScratchBytes)
 	else
 			ds.b $23-4			; unused
 	endif
 Results_screen_2P		ds.w 1			; left over from Sonic 2
+	if Sonic3_Complete
+	if RevFreq_MusicBits+12<>Results_screen_2P
+		fatal "revfreq + S3K scratch moved Results_screen_2P"
+	endif
+	endif
 Perfect_rings_left		ds.w 1			; left over from Sonic 2
 Perfect_rings_flag		ds.w 1			; unknown
 Player_mode			ds.w 1			; 0 = Sonic and Tails, 1 = Sonic alone, 2 = Tails alone, 3 = Knuckles alone
