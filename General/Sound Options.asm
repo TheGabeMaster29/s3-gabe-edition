@@ -60,6 +60,9 @@ SoundOpt_PlaneWidth = 40
 	if strlen("MUSIC VERSION:")+1+strlen("Cursed Proto")>SoundOpt_PlaneWidth
 		fatal "Cursed Proto version name does not fit the plane"
 	endif
+	if strlen("MUSIC VERSION:")+1+strlen("Origins")>SoundOpt_PlaneWidth
+		fatal "Origins version name does not fit the plane"
+	endif
 	if strlen("MUSIC VERSION:")+1+strlen("INSPECTOR GADGET")>SoundOpt_PlaneWidth
 		fatal "Inspector Gadget version name does not fit the plane"
 	endif
@@ -84,6 +87,7 @@ SoundOpt_PlaneWidth = 40
 SoundOpt_DefaultNameLen = 7
 SoundOpt_S3ProtoNameLen = 8
 SoundOpt_CursedProtoNameLen = 12
+SoundOpt_OriginsNameLen = 7
 GO_DDZ_PickerIndex = 23	; Game_options_level_index for Doomsday (S3K_Ver_Table+7)
 
 GOCampaign_Count = 24
@@ -718,30 +722,35 @@ SoundOptions_CycleVersion:
 		bsr.w	SoundOptions_SyncICZS3K
 		bra.w	SoundOptions_PlayIfC
 
-; LAUNCH BASE: S3 proto, Default, Cursed Proto (left → right).
+; LAUNCH BASE: Origins, S3 proto, Default, Cursed Proto (left → right).
 .lbzcycle:
 		move.b	(a1),d0
-		cmpi.b	#2,d0
+		cmpi.b	#4,d0
 		beq.s	.lbzat0
+		cmpi.b	#2,d0
+		beq.s	.lbzat1
 		cmpi.b	#3,d0
-		beq.s	.lbzat2
-		moveq	#1,d0
+		beq.s	.lbzat3
+		moveq	#2,d0
 		bra.s	.lbzstep
 .lbzat0:
 		moveq	#0,d0
 		bra.s	.lbzstep
-.lbzat2:
-		moveq	#2,d0
+.lbzat1:
+		moveq	#1,d0
+		bra.s	.lbzstep
+.lbzat3:
+		moveq	#3,d0
 .lbzstep:
 		btst	#button_left,d1
 		beq.s	.lbzup
 		subq.b	#1,d0
 		bpl.s	.lbzpick
-		moveq	#2,d0
+		moveq	#3,d0
 		bra.s	.lbzpick
 .lbzup:
 		addq.b	#1,d0
-		cmpi.b	#3,d0
+		cmpi.b	#4,d0
 		blo.s	.lbzpick
 		moveq	#0,d0
 .lbzpick:
@@ -808,7 +817,7 @@ SoundOptions_ICZVerOrder:
 		dc.b	2, 0, 1
 		even
 SoundOptions_LBZVerOrder:
-		dc.b	2, 0, 3
+		dc.b	4, 2, 0, 3
 		even
 
 ; Song_Ver_ICZ* value 2; Song_Ver_LBZ1 values 2 or 3 → S3K proto bit on alt rows.
@@ -1430,9 +1439,17 @@ SoundOptions_StampVersion:
 .mode24:
 		tst.b	d0
 		beq.w	.default
+		cmpi.b	#4,d0
+		beq.w	.lbzorigins
 		cmpi.b	#3,d0
 		beq.w	.lbzcursed
-		bra.w	.s3protodisp
+		cmpi.b	#2,d0
+		beq.w	.s3protodisp
+		bra.w	.default
+.lbzorigins:
+		lea	(SoundOptions_OriginsName).l,a0
+		moveq	#SoundOpt_OriginsNameLen-1,d1
+		bra.w	.copy
 .lbzcursed:
 		lea	(SoundOptions_CursedProtoName).l,a0
 		moveq	#SoundOpt_CursedProtoNameLen-1,d1
@@ -2304,6 +2321,9 @@ SoundOptions_DefaultName:
 		dc.b	"DEFAULT"
 SoundOptions_CursedProtoName:
 		dc.b	"Cursed Proto"
+		even
+SoundOptions_OriginsName:
+		dc.b	"Origins"
 		even
 SoundOptions_FlintName:
 		dc.b	"Flintstones"

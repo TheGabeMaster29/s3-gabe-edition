@@ -4055,9 +4055,14 @@ SongVersion_Retarget:
 .keep:
 	cmpi.w	#mus_LBZ1,d0
 	bne.s	.keep_rts
+	cmpi.b	#4,(Song_Ver_LBZ1).w
+	beq.s	.lbz_origins
 	cmpi.b	#3,(Song_Ver_LBZ1).w
 	bne.s	.keep_rts
 	movea.l	#AudioPtr(Snd_LBZ1_Cursed_Header),a4
+	bra.s	.keep_rts
+.lbz_origins:
+	movea.l	#AudioPtr(Snd_LBZ1_Origins_Header),a4
 .keep_rts:
 	rts
 

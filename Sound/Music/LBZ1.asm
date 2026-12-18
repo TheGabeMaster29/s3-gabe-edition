@@ -338,3 +338,4 @@ Snd_LBZ1_Call02:
 
 	include "Sound/Music/Proto/Clownacy/LBZ1-Proto-cherry.asm"
 	include "Sound/Music/Proto/Clownacy/LBZ1-Cursed-cherry.asm"
+	include "Sound/Music/Proto/MDTravis/LBZ1-Origins-cherry.asm"
