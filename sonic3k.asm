@@ -14917,6 +14917,8 @@ DriverOptions_Load:
 		lea	(S12_Kit_Table).w,a1
 		moveq	#S12_TrackCount-1,d1
 .s12kit:
+		cmpi.w	#S12_TrackCount-1-S12_HPTrack,d1
+		beq.s	.s12next
 		move.b	(a0),d0
 		beq.s	.s12next
 		subq.b	#1,d0
@@ -15117,12 +15119,15 @@ DriverOptions_Save:
 		moveq	#S12_TrackCount-1,d1
 .s12save:
 		move.b	(a1)+,d0
+		cmpi.w	#S12_TrackCount-1-S12_HPTrack,d1
+		beq.s	.s12hpskip
 		cmpi.b	#DACKit__Last,d0
 		bls.s	.s12ok
 		move.b	#DACKit_S12,d0
 .s12ok:
 		addq.b	#1,d0
 		move.b	d0,(a0)
+.s12hpskip:
 		addq.w	#2,a0
 		dbf	d1,.s12save
 		lea	(SRAM_s12_ver).l,a0
