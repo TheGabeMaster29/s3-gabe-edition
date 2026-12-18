@@ -711,9 +711,6 @@ SoundOptions_CycleVersion:
 		bsr.w	SoundOptions_SyncICZS3K
 		bra.w	SoundOptions_PlayIfC
 
-SoundOptions_ICZVerOrder:
-		dc.b	2, 0, 1
-
 .s3ktoggle:
 		move.b	(a1),d0
 		cmpi.b	#1,d0
@@ -766,6 +763,10 @@ SoundOptions_ICZVerOrder:
 		move.b	d0,(a1)
 		bsr.w	SoundOptions_SyncICZS3K
 		bra.w	SoundOptions_PlayIfC
+
+SoundOptions_ICZVerOrder:
+		dc.b	2, 0, 1
+		even
 
 ; Song_Ver_ICZ* value 2 → S3K_Ver_Table row 10/11 proto bit for the driver.
 SoundOptions_SyncICZS3K:
