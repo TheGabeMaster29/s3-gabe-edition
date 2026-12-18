@@ -536,17 +536,35 @@ FMSetFreq:
     endif
 	andi.w	#$7F,d5				; Clear high byte and sign bit
     if SoundOptionsMenu_Enable
-	; Reversed frequency is latched when the song or SFX started.
-	; Index 95 is the top of the 96-word table. A note already in
-	; Freq is left alone. Out-of-range indexes stay as written.
+	; FraGag mirrors the Z80's 96-note range, not this 96-word table.
+	; Clone index 1 is Z80 index 0 (C). The hack loads block 7 ($38)
+	; and walks the block down, then reads a reversed 12-note table
+	; whose B is $04C0. That is frequency(95 - (d5-1)). Index 0 is
+	; the slot under C; it clamps to the top note. The $025E rewrite
+	; below is for the stock table, so a mirrored note skips it.
 	cmpi.b	#12*8,d5
-	bhs.s	.revfreq_done
+	bhs.s	.lookup
 	bsr.w	RevFreq_LatchOn
-	beq.s	.revfreq_done
-	moveq	#12*8-1,d0
+	beq.s	.lookup
+	tst.w	d5
+	beq.s	.rev_top
+	moveq	#96,d0
 	sub.w	d5,d0
-	move.w	d0,d5
-.revfreq_done:
+	cmpi.w	#95,d0
+	bls.s	.rev_split
+.rev_top:
+	moveq	#95,d0
+.rev_split:
+	divu.w	#12,d0
+	move.l	d0,d1
+	swap	d1				; d1 = semitone; d0.w stays the octave
+	add.w	d1,d1
+	move.w	RevFreqFMOctave(pc,d1.w),d5
+	lsl.w	#8,d0
+	lsl.w	#3,d0				; octave * $800
+	add.w	d0,d5
+	bra.s	.storefreq
+.lookup:
     endif
 	move.w	d5,d0
 	add.w	d5,d5
@@ -593,16 +611,9 @@ RevFreq_LatchOn:
 	tst.b	(RevFreq_SFXLatch).w
 	rts
 
-; Negate d6 when that latch is on and the channel is not PSG noise.
-; Clobbers d0. Stored ModulationDelta is not touched.
-RevFreq_NegateBend:
-	cmpi.b	#$E0,SMPS_Track.VoiceControl(a5)
-	beq.s	.keep
-	bsr.s	RevFreq_LatchOn
-	beq.s	.keep
-	neg.w	d6
-.keep:
-	rts
+; One Z80 octave, C through B. B is $04C0, not the next block's $025E.
+RevFreqFMOctave:
+	dc.w	$0284,$02AB,$02D3,$02FE,$032D,$035C,$038F,$03C5,$03FF,$043C,$047C,$04C0
     endif
 
 ; ===========================================================================
@@ -830,14 +841,7 @@ DoModulationEnvelope:
 	; Obtain pointer to modulation envelope
 	add.w	d0,d0
 	add.w	d0,d0
-    if SoundOptionsMenu_Enable
-	; The bend flip sits between this load and the table, past the
-	; 8-bit PC displacement. The index is still id*4, base-4.
-	lea	ModEnvPointers-4(pc),a0
-	movea.l	(a0,d0.w),a0
-    else
 	movea.l	ModEnvPointers-4(pc,d0.w),a0
-    endif
 
 	; Get the track's current index into the envelope
 	moveq	#0,d3
@@ -876,12 +880,8 @@ DoModulationEnvelope:
 
 .apply_frequency:
     endif
-	; Add detune. A reversed-frequency latch flips the envelope
-	; contribution first. Detune itself stays a fixed offset, and
-	; Freq was already placed by the table invert.
-    if SoundOptionsMenu_Enable
-	bsr.w	RevFreq_NegateBend
-    endif
+	; Add detune. FraGag leaves this sign alone: the mirrored note
+	; is already in Freq, and detune is the same offset as stock.
 	move.b	SMPS_Track.Detune(a5),d0
 	ext.w	d0
 	add.w	d0,d6
@@ -897,16 +897,7 @@ DoModulationEnvelope:
 	btst	#3,SMPS_Track.PlaybackControl(a5)
 	beq.s	.no_modulation
     endif
-    if SoundOptionsMenu_Enable
-	; Flip the bend being added. The stored ModulationVal and
-	; ModulationDelta stay as the envelope wrote them.
-	move.w	d6,-(sp)
-	move.w	SMPS_Track.ModulationVal(a5),d6
-	bsr.w	RevFreq_NegateBend
-	add.w	(sp)+,d6
-    else
 	add.w	SMPS_Track.ModulationVal(a5),d6
-    endif
 
 .no_modulation:
 	; d6 is returned by this subroutine, holding the final frequency value
@@ -916,29 +907,17 @@ DoModulationEnvelope:
 .reset_index:
 	; Go back to the beginning of the envelope
 	clr.b	d3
-    if SoundOptionsMenu_Enable
-	bra.w	.process_next_byte
-    else
 	bra.s	.process_next_byte
-    endif
 
 .hold_note:
 	; Go back to the previous byte (if the previous byte isn't a frequency modifier then we're in huge trouble)
 	subq.b	#1,d3
-    if SoundOptionsMenu_Enable
-	bra.w	.process_next_byte
-    else
 	bra.s	.process_next_byte
-    endif
 
 .set_index:
 	; Go to an arbitrary location in the envelope
 	move.b	1(a0,d3.w),d3
-    if SoundOptionsMenu_Enable
-	bra.w	.process_next_byte
-    else
 	bra.s	.process_next_byte
-    endif
 
 .stop_note:
 	; Set track at rest
@@ -954,11 +933,7 @@ DoModulationEnvelope:
 	move.b	1(a0,d3.w),d0
 	add.b	d0,SMPS_Track.ModEnvSens(a5)
 	addq.b	#2,d3	; Advance past $84 and its data byte
-    if SoundOptionsMenu_Enable
-	bra.w	.process_next_byte
-    else
 	bra.s	.process_next_byte
-    endif
 
 ModEnvPointers:
 	dc.l	ModEnv_00
@@ -3015,15 +2990,16 @@ PSGSetFreq:
     endif
 	andi.w	#$7F,d5				; Clear high byte and sign bit
     if SoundOptionsMenu_Enable
-	; Legal PSG tones are 0-83. Inverting inside that range stays on
-	; a real period. Noise ($E0) keeps the period the song wrote.
+	; FraGag reverses the 82 pitched entries (index 81 is $0010,
+	; index 0 is $03FF). The two trailing zeros stay zeros. Noise
+	; keeps the period the song wrote.
 	cmpi.b	#$E0,SMPS_Track.VoiceControl(a5)
 	beq.s	.revfreq_done
-	cmpi.b	#12*7,d5
-	bhs.s	.revfreq_done
+	cmpi.b	#81,d5
+	bhi.s	.revfreq_done
 	bsr.w	RevFreq_LatchOn
 	beq.s	.revfreq_done
-	moveq	#12*7-1,d0
+	moveq	#81,d0
 	sub.w	d5,d0
 	move.w	d0,d5
 .revfreq_done:
