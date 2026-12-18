@@ -50,17 +50,7 @@ ENTRY_OVERRIDES: dict[str, dict[str, str]] = {
         "PSG2": "Snd_HCZ2_PSG2",
         "PSG3": "Snd_HCZ2_PSG3",
     },
-    # Proto DDZ: per-song proto voices (`Snd_DDZ_Proto_Voices`); FM1 cherry only.
-    "Snd_DDZ": {
-        "DAC": "Snd_DDZ_DAC",
-        "FM2": "Snd_DDZ_FM2",
-        "FM3": "Snd_DDZ_FM3",
-        "FM4": "Snd_DDZ_FM4",
-        "FM5": "Snd_DDZ_FM5",
-        "PSG1": "Snd_DDZ_PSG1",
-        "PSG2": "Snd_DDZ_PSG2",
-        "PSG3": "Snd_DDZ_PSG3",
-    },
+    # DDZ (Doomsday): Clownacy `33.asm` is ground truth — no retail channel overrides.
     # LRZ2 proto swaps FM roles vs retail layout; PSG3 matches retail (packed asm only).
     # FBZ2 proto: proto FM1/FM5 bell timing + voice $00 + header vols (TCRF).
     "Snd_FBZ2": {
