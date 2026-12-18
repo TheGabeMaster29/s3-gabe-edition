@@ -511,7 +511,7 @@ S3D_Special			ds.b 1	; $1C: 0 retail, 1–5 S12_SpecialTable (4 = S3 PROTO, 5 = 
 S3D_CompMenu			ds.b 1	; $2D Competition menu (SRAM in kit-hole byte 0)
 S3D_Kit_Table			ds.b S3D_TrackCount
 Jingle_Kit_Table		ds.b Jingle_Count
-			ds.b ($44-(2+SongKit_Count+4+S3D_OptCount+S3D_TrackCount+Jingle_Count))
+			ds.b ($44-(2+SongKit_Count+5+S3D_OptCount+S3D_TrackCount+Jingle_Count))
 	else
 			ds.b ($44-(4+SongKit_Count+4))
 	endif
