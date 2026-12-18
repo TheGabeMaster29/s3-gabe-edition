@@ -14,10 +14,9 @@ Snd_LBZ1_Header:
 	smpsHeaderPSG       Snd_LBZ1_PSG2,	$F4, $04, $00, $00
 	smpsHeaderPSG       Snd_LBZ_PSG3,	$00, $02, $00, $00
 
-; Proto YES: UVB1103 + cherry — intentional remix timbre (not Clownacy `13.asm` voices).
 Snd_LBZ1_Proto_Header:
 	smpsHeaderStartSong 3
-	smpsHeaderVoiceUVB1103
+	smpsHeaderVoice     Snd_LBZ1_Proto_Voices
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $10
 	smpsHeaderDAC       Snd_LBZ1_Proto_DAC
@@ -26,9 +25,11 @@ Snd_LBZ1_Proto_Header:
 	smpsHeaderFM        Snd_LBZ1_Proto_FM3,	$00, $17
 	smpsHeaderFM        Snd_LBZ1_Proto_FM4,	$00, $19
 	smpsHeaderFM        Snd_LBZ1_Proto_FM5,	$00, $19
-	smpsHeaderPSG       Snd_LBZ1_Proto_PSG1,	$00, $05, $00, sTone_0C
-	smpsHeaderPSG       Snd_LBZ1_Proto_PSG2,	$00, $05, $00, sTone_0C
-	smpsHeaderPSG       Snd_LBZ1_Proto_PSG3,	$00, $03, $00, sTone_0C
+	smpsHeaderPSG       Snd_LBZ1_Proto_PSG1,	$00, $05, $00, sTone_0A
+	smpsHeaderPSG       Snd_LBZ1_Proto_PSG2,	$00, $05, $00, sTone_0A
+	smpsHeaderPSG       Snd_LBZ1_Proto_PSG3,	$00, $03, $00, sTone_02
+
+	include "Sound/Music/Proto/Clownacy/LBZ1-Proto-voices.asm"
 
 ; FM1 Data
 Snd_LBZ1_FM1:
