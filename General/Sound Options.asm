@@ -665,6 +665,8 @@ SoundOptions_CycleVersion:
 		beq.w	SoundOptions_PlayIfC
 		cmpi.b	#17,d2
 		beq.w	.s3ktoggle
+		cmpi.b	#23,d2
+		beq.w	.iczcycle
 		cmpi.b	#2,d2
 		bhs.w	.multi
 		move.b	(a1),d0
@@ -676,6 +678,41 @@ SoundOptions_CycleVersion:
 		move.b	d0,(a1)
 		bsr.w	SoundOptions_SyncICZS3K
 		bra.w	SoundOptions_PlayIfC
+
+; ICECAP: S3 proto, Default, Flintstones (left → right).
+.iczcycle:
+		move.b	(a1),d0
+		cmpi.b	#2,d0
+		beq.s	.iczat0
+		cmpi.b	#1,d0
+		beq.s	.iczat2
+		moveq	#1,d0
+		bra.s	.iczstep
+.iczat0:
+		moveq	#0,d0
+		bra.s	.iczstep
+.iczat2:
+		moveq	#2,d0
+.iczstep:
+		btst	#button_left,d1
+		beq.s	.iczup
+		subq.b	#1,d0
+		bpl.s	.iczpick
+		moveq	#2,d0
+		bra.s	.iczpick
+.iczup:
+		addq.b	#1,d0
+		cmpi.b	#3,d0
+		blo.s	.iczpick
+		moveq	#0,d0
+.iczpick:
+		move.b	SoundOptions_ICZVerOrder(pc,d0.w),d0
+		move.b	d0,(a1)
+		bsr.w	SoundOptions_SyncICZS3K
+		bra.w	SoundOptions_PlayIfC
+
+SoundOptions_ICZVerOrder:
+		dc.b	2, 0, 1
 
 .s3ktoggle:
 		move.b	(a1),d0
@@ -761,7 +798,7 @@ SoundOptions_SyncICZS3K:
 SoundOptions_DefaultSlot:
 		dc.b	0, 0, 3, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 4, 2, 1, 0, 2, 4, 4, 2
 		dc.b	3				; mode 22 (1UP): DEFAULT after 1/2/3
-		dc.b	2				; mode 23 (ICZ): Flintstones / S3 proto / Default
+		dc.b	0				; mode 23 (ICZ): custom .iczcycle order
 SoundOptions_DefaultSlot_End:
 		even
 
