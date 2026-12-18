@@ -3780,6 +3780,16 @@ S3K_ApplyProto:
 	lea	(S3K_Ver_Table).w,a1
 	move.b	(a1,d2.w),d1
 	beq.s	.pno
+	; DDZ only: version 2 = proto patches + retail FM1 (listen A/B vs full 33.asm).
+	cmpi.b	#7,d2
+	bne.s	.altpick
+	cmpi.b	#2,d1
+	bne.s	.altpick
+	movea.l	#AudioPtr(Snd_DDZ_Proto_VoxOnly_Header),a4
+	move.w	(sp)+,d0
+	ori	#1,ccr
+	rts
+.altpick:
 	; d2 is the S3K_Ver_Table / S3K_AltTable row (HCZ2=0 .. DDZ=7), not (version-1).
 	lea	S3K_AltTable(pc),a1
 	lsl.w	#2,d2
