@@ -45,12 +45,12 @@ dGoSnare_S1P =			dacGoSnareS1P.id
 
 	if SMPS_S3DACSamples||SMPS_SKDACSamples||SMPS_S3DDACSamples
 ; Sonic 3, Sonic & Knuckles, and Sonic 3D Blast share these
-dSnare_S3 =			dac92.id
-dHighTom_S3 =			dac93.id
-dMidTom_S3 =			dac94.id
-dLowTom_S3 =			dac95.id
-dFloorTom_S3 =			dac96.id
-dKick_S3 =			dac97.id
+dSnare_S3 =			dac82.id
+dHighTom_S3 =			dac86.id
+dMidTom_S3 =			dac8C.id
+dLowTom_S3 =			dac8D.id
+dFloorTom_S3 =			dac8E.id
+dKick_S3 =			dac81.id
 dMuffledSnare_S3 =		dac98.id
 dCrashCymbal_S3 =		dac99.id
 dLowMetalHit_S3 =		dac9B.id
@@ -58,7 +58,7 @@ dMetalHit_S3 =			dac9C.id
 dHighMetalHit_S3 =		dac9D.id
 dHigherMetalHit_S3 =		dac9E.id
 dMidMetalHit_S3 =		dac9F.id
-dClap_S3 =			dacA0.id
+dClap_S3 =			dac83.id
 dElectricHighTom_S3 =		dacA1.id
 dElectricMidTom_S3 =		dacA2.id
 dElectricLowTom_S3 =		dacA3.id
@@ -67,9 +67,9 @@ dTightSnare_S3 =		dacA5.id
 dMidpitchSnare_S3 =		dacA6.id
 dLooseSnare_S3 =		dacA7.id
 dLooserSnare_S3 =		dacA8.id
-dHiTimpani_S3 =			dacA9.id
-dLowTimpani_S3 =		dacAA.id
-dMidTimpani_S3 =		dacAB.id
+dHiTimpani_S3 =			dac88.id
+dLowTimpani_S3 =		dac8A.id
+dMidTimpani_S3 =		dac89.id
 dQuickLooseSnare_S3 =		dacAC.id
 dClick_S3 =			dacAD.id
 dPowerKick_S3 =			dacAE.id
@@ -90,8 +90,8 @@ dWoo_S3 =			dacBA.id
 dGo_S3 =			dacBB.id
 dSnareGo_S3 =			dacBC.id
 dPowerTom_S3 =			dacBD.id
-dHiWoodBlock_S3 =		dacBE.id
-dLowWoodBlock_S3 =		dacBF.id
+dHiWoodBlock_S3 =		dac8F.id
+dLowWoodBlock_S3 =		dac91.id
 dHiHitDrum_S3 =			dacC0.id
 dLowHitDrum_S3 =		dacC1.id
 dMetalCrashHit_S3 =		dacC2.id
@@ -102,7 +102,7 @@ dBassHey_S3 =			dacC7.id
 dDanceStyleKick_S3 =		dacC8.id
 dHipHopHitKick2_S3 =		dacC9.id
 dReverseFadingWind_S3 =		dacCA.id
-dScratch_S3 =			dacCB.id
+dScratch_S3 =			dac84.id
 dLooseSnareNoise_S3 =		dacCC.id
 dCrashingNoiseWoo_S3 =		dacCE.id
 dQuickHit_S3 =			dacCF.id
@@ -139,13 +139,13 @@ dHey_SC =			dacDF.id
 	if SMPS_S1DACSamples||SMPS_S2DACSamples
 ; Sonic 1 prototype. Same Kick / Snare / Timpani recordings as retail
 ; Sonic 1, played at the slower prototype rates. See the DAC table.
-dKick_S1P =			dacS1PKick.id
+dKick_S1P =			dKick_S1
+dTimpani_S1P =			dTimpani_S1
+dHiTimpani_S1P =		dHiTimpani_S1
+dMidTimpani_S1P =		dMidTimpani_S1
+dLowTimpani_S1P =		dLowTimpani_S1
+dVLowTimpani_S1P =		dVLowTimpani_S1
 dSnare_S1P =			dacS1PSnare.id
-dTimpani_S1P =			dacS1PTimpani.id
-dHiTimpani_S1P =		dacS1PHiTimpani.id
-dMidTimpani_S1P =		dacS1PMidTimpani.id
-dLowTimpani_S1P =		dacS1PLowTimpani.id
-dVLowTimpani_S1P =		dacS1PVLowTimpani.id
 	endif
 
 	if SMPS_S3DACSamples||SMPS_SKDACSamples||SMPS_S3DDACSamples
@@ -159,33 +159,33 @@ dBassHeySnare_S2 =		dacBassHeySnareS2.id
 dBassHeySnare_S1P =		dacBassHeySnareS1P.id
 ; Simon Wai clap, scratch, and tom. Kick/snare/timpani use dKick_S2
 ; and the other retail S2 ids above.
-dClap_S2P =			dacS2PClap.id
-dScratch_S2P =			dacS2PScratch.id
-dHiTom_S2P =			dacS2PHiTom.id
-dMidTom_S2P =			dacS2PHiTom.id
-dLowTom_S2P =			dacS2PLowTom.id
-dFloorTom_S2P =			dacS2PFloorTom.id
+dClap_S2P =			dClap_S2
+dScratch_S2P =			dScratch_S2
+dHiTom_S2P =			dHiTom_S2
+dMidTom_S2P =			dHiTom_S2
+dLowTom_S2P =			dLowTom_S2
+dFloorTom_S2P =			dFloorTom_S2
 	endif
 
 	if HQ_S2_Kit
 ; HQ Sonic 2. Same pitches as the retail S2 rows, from the matched masters.
-dKick_HQ2 =			dacHQKick.id
-dSnare_HQ2 =			dacHQSnare.id
+dKick_HQ2 =			dKick_S1
+dSnare_HQ2 =			dSnare_S1
 dMidpitchSnare_HQ2 =		dacHQMidpitchSnare.id
-dTimpani_HQ2 =			dacHQTimpani.id
-dHiTimpani_HQ2 =		dacHQHiTimpani.id
-dMidTimpani_HQ2 =		dacHQMidTimpani.id
-dLowTimpani_HQ2 =		dacHQLowTimpani.id
-dVLowTimpani_HQ2 =		dacHQVLowTimpani.id
-dHiTom_HQ2 =			dacHQHiTom.id
-dMidTom_HQ2 =			dacHQMidTom.id
-dLowTom_HQ2 =			dacHQLowTom.id
-dFloorTom_HQ2 =			dacHQFloorTom.id
-dClap_HQ2 =			dacHQClap.id
-dScratch_HQ2 =			dacHQScratch.id
-dHighBongo_HQ2 =		dacHQHighBongo.id
-dMidBongo_HQ2 =		dacHQMidBongo.id
-dLowBongo_HQ2 =			dacHQLowBongo.id
+dTimpani_HQ2 =			dTimpani_S1
+dHiTimpani_HQ2 =		dHiTimpani_S1
+dMidTimpani_HQ2 =		dMidTimpani_S1
+dLowTimpani_HQ2 =		dLowTimpani_S1
+dVLowTimpani_HQ2 =		dVLowTimpani_S1
+dHiTom_HQ2 =			dHiTom_S2
+dMidTom_HQ2 =			dMidTom_S2
+dLowTom_HQ2 =			dLowTom_S2
+dFloorTom_HQ2 =			dFloorTom_S2
+dClap_HQ2 =			dClap_S2
+dScratch_HQ2 =			dScratch_S2
+dHighBongo_HQ2 =		dHighBongo_S2
+dMidBongo_HQ2 =			dMidBongo_S2
+dLowBongo_HQ2 =			dLowBongo_S2
 dGoSnare_HQ2 =			dacHQGoSnare.id
 dBassHeySnare_HQ2 =		dacHQBassHeySnare.id
 	endif
