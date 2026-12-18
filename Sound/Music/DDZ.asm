@@ -29,14 +29,14 @@ Snd_DDZ_Proto_Header:
 	smpsHeaderPSG       Snd_DDZ_Proto_PSG2,	$00, $02, $00, $00
 	smpsHeaderPSG       Snd_DDZ_PSG3,	$00, $02, $00, $00
 
-; A/B: Clownacy `33.asm` proto voice ROM + proto DAC/FM2–5/PSG1–2; retail FM1 twinkle notes.
+; A/B: proto voice ROM + proto DAC/FM2–5/PSG1–2; retail FM1 notes with proto voice $00 synth.
 Snd_DDZ_Proto_VoxOnly_Header:
 	smpsHeaderStartSong 3
 	smpsHeaderVoice     Snd_DDZ_Proto_Voices
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $08
 	smpsHeaderDAC       Snd_DDZ_Proto_DAC
-	smpsHeaderFM        Snd_DDZ_FM1,	$00, $10
+	smpsHeaderFM        Snd_DDZ_Proto_VoxOnly_FM1,	$00, $10
 	smpsHeaderFM        Snd_DDZ_Proto_FM2,	$00, $10
 	smpsHeaderFM        Snd_DDZ_Proto_FM3,	$00, $10
 	smpsHeaderFM        Snd_DDZ_Proto_FM4,	$00, $10
