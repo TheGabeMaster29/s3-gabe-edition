@@ -963,37 +963,37 @@ SoundOptions_VersionInfo:
 .soundid:
 		move.w	(Sound_test_sound).w,d0
 		cmpi.b	#$18,d0
-		beq.s	.bmini
+		beq.w	.bmini
 		cmpi.b	#$19,d0
-		beq.s	.bmain
+		beq.w	.bmain
 		cmpi.b	#$30,d0
-		beq.s	.bfinal
+		beq.w	.bfinal
 		cmpi.b	#$33,d0
-		beq.s	.bcredits
+		beq.w	.bcredits
 		cmpi.b	#$32,d0
-		beq.s	.bending
+		beq.w	.bending
 		cmpi.b	#$2F,d0
-		beq.s	.bmenu
+		beq.w	.bmenu
 		cmpi.b	#$2D,d0
-		beq.s	.bcompmenu
+		beq.w	.bcompmenu
 		cmpi.b	#$1C,d0
-		beq.s	.bspecial
+		beq.w	.bspecial
 		cmpi.b	#$25,d0
-		beq.s	.btitle
+		beq.w	.btitle
 		cmpi.b	#$28,d0
-		beq.s	.bcont
+		beq.w	.bcont
 		cmpi.b	#$2C,d0
-		beq.s	.binv
+		beq.w	.binv
 		cmpi.b	#$1F,d0
-		beq.s	.bknux
+		beq.w	.bknux
 		cmpi.b	#$35,d0
-		beq.s	.stproto14
+		beq.w	.stproto14
 		cmpi.b	#$36,d0
-		beq.s	.stproto15
+		beq.w	.stproto15
 		cmpi.b	#$37,d0
-		beq.s	.stproto16
+		beq.w	.stproto16
 		cmpi.b	#$38,d0
-		beq.s	.stproto17
+		beq.w	.stproto17
 		bra.w	.blevel
 .stproto14:
 		lea	(S3K_Ver_Table+14).w,a1
