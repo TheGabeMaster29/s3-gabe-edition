@@ -1156,7 +1156,12 @@ SoundOptions_StampVersion:
 .mode16:
 		tst.b	d0
 		beq.w	.default
-		bra.w	.s2name
+		moveq	#0,d1
+		move.b	(Game_options_level_index).w,d1
+		subi.b	#GOLevel_Count,d1
+		cmpi.b	#4,d1		; Drowning picker row
+		bne.w	.s2name
+		bra.w	.s12name
 .mode18:
 		tst.b	d0
 		beq.w	.default
