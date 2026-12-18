@@ -648,12 +648,6 @@ SoundOptions_CycleVersion:
 		beq.w	SoundOptions_PlayIfC
 		cmpi.b	#17,d2
 		beq.w	.s3ktoggle
-		cmpi.b	#14,d2
-		beq.w	.spherecycle
-		cmpi.b	#15,d2
-		beq.w	.verordinal
-		cmpi.b	#22,d2
-		beq.w	.oneupcycle
 		cmpi.b	#2,d2
 		bhs.w	.multi
 		move.b	(a1),d0
@@ -665,81 +659,6 @@ SoundOptions_CycleVersion:
 		move.b	d0,(a1)
 		bra.w	SoundOptions_PlayIfC
 
-; Continue: stored byte is the variant (0..d3), no DefaultSlot remap.
-; Blue Sphere uses .spherecycle; 1UP uses .oneupcycle.
-.spherecycle:
-		lea	(SoundOptions_SphereOrd).l,a2
-		moveq	#0,d4
-		move.b	(a1),d0
-.findsph:
-		cmp.b	(a2,d4.w),d0
-		beq.w	.stepsph
-		addq.b	#1,d4
-		cmp.b	d4,d3
-		bls.w	.findsph
-		moveq	#0,d4
-.stepsph:
-		btst	#button_left,d1
-		beq.w	.sphright
-		subq.b	#1,d4
-		bpl.w	.sphwrite
-		move.b	d3,d4
-		bra.w	.sphwrite
-.sphright:
-		addq.b	#1,d4
-		cmp.b	d4,d3
-		bls.w	.sphwrite
-		moveq	#0,d4
-.sphwrite:
-		move.b	(a2,d4.w),d0
-		move.b	d0,(a1)
-		bra.w	SoundOptions_PlayIfC
-.verordinal:
-		move.b	(a1),d0
-		btst	#button_left,d1
-		beq.w	.verord_up
-		subq.b	#1,d0
-		bmi.w	.verord_wrap
-		bra.w	.verord_write
-.verord_up:
-		addq.b	#1,d0
-		cmp.b	d0,d3
-		bls.w	.verord_write
-		moveq	#0,d0
-		bra.w	.verord_write
-.verord_wrap:
-		move.b	d3,d0
-.verord_write:
-		move.b	d0,(a1)
-		bra.w	SoundOptions_PlayIfC
-; 1UP row: on-screen order is S1 * S2 → S3 PROTO → S3 → DEFAULT (stored 1,3,2,0).
-.oneupcycle:
-		lea	(SoundOptions_1UPOrd).l,a2
-		moveq	#0,d4
-		move.b	(a1),d0
-.find1up:
-		cmp.b	(a2,d4.w),d0
-		beq.w	.step1up
-		addq.b	#1,d4
-		cmpi.b	#4,d4
-		blo.w	.find1up
-		moveq	#3,d4
-.step1up:
-		btst	#button_left,d1
-		beq.w	.1upright
-		subq.b	#1,d4
-		bpl.w	.1upwrite
-		moveq	#3,d4
-		bra.w	.1upwrite
-.1upright:
-		addq.b	#1,d4
-		cmpi.b	#4,d4
-		blo.w	.1upwrite
-		moveq	#0,d4
-.1upwrite:
-		move.b	(a2,d4.w),d0
-		move.b	d0,(a1)
-		bra.w	SoundOptions_PlayIfC
 .s3ktoggle:
 		move.b	(a1),d0
 		cmpi.b	#1,d0
@@ -793,12 +712,8 @@ SoundOptions_CycleVersion:
 		bra.w	SoundOptions_PlayIfC
 
 SoundOptions_DefaultSlot:
-		dc.b	0, 0, 3, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 3, 2, 1, 0, 2, 4, 2, 2
+		dc.b	0, 0, 3, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 5, 2, 3, 0, 2, 3, 2, 2
 SoundOptions_DefaultSlot_End:
-SoundOptions_1UPOrd:
-		dc.b	1, 3, 2, 0
-SoundOptions_SphereOrd:
-		dc.b	0, 1, 2, 3, 4, 5
 		even
 
 ; d2.b = -1 if this level has no alternate, 0 Flintstones, 1 Meta YDZ.
@@ -1108,8 +1023,6 @@ SoundOptions_StampVersion:
 		beq.w	.mode20
 		cmpi.b	#21,d2
 		beq.w	.mode21
-		cmpi.b	#22,d2
-		beq.w	.mode22
 		cmpi.b	#10,d2
 		beq.s	.s3dinv
 		cmpi.b	#9,d2
@@ -1237,16 +1150,6 @@ SoundOptions_StampVersion:
 		cmpi.b	#1,d0
 		beq.w	.s1name
 		bra.w	.s3name
-.mode22:
-		tst.b	d0
-		beq.w	.default
-		cmpi.b	#1,d0
-		beq.w	.s12name
-		cmpi.b	#2,d0
-		beq.w	.s3name
-		cmpi.b	#3,d0
-		beq.w	.s3protodisp
-		bra.w	.unused
 .mode16:
 		tst.b	d0
 		beq.w	.default
@@ -1276,7 +1179,9 @@ SoundOptions_StampVersion:
 		beq.w	.default
 		cmpi.b	#1,d0
 		beq.w	.s12name
-		bra.w	.swname
+		cmpi.b	#2,d0
+		beq.w	.s3protodisp
+		bra.w	.s3name
 .mode21:
 		tst.b	d0
 		beq.w	.default
@@ -2159,7 +2064,7 @@ SoundOptions_ExtraPtr:
 	endif
 ; $FF = Default only. Otherwise the StampVersion mode.
 SoundOptions_ExtraMode:
-		dc.b	22, 20, $FF, 15, 16, 16, 19, 8, 8
+		dc.b	20, 20, $FF, 15, 16, 16, 19, 8, 8
 		dc.b	14, 2, 21, 10, 21, 18, 14, 7
 		dc.b	$FF, $FF, $FF
 SoundOptions_ExtraMax:

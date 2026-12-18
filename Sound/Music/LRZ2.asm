@@ -16,7 +16,7 @@ Snd_LRZ2_Header:
 
 Snd_LRZ2_Proto_Header:
 	smpsHeaderStartSong 3
-	smpsHeaderVoiceUVB
+	smpsHeaderVoiceUVB1103
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $33
 	smpsHeaderDAC       Snd_LRZ2_DAC

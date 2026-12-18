@@ -4053,8 +4053,8 @@ S12_EndingTable:
 	dc.l	AudioPtr(S3D_Snd_Ending_Header)
 S12_OneUpTable:
 	dc.l	AudioPtr(S1_1UP_Mus88_Extra_Life_Header)
-	dc.l	AudioPtr(Snd_S3_1UP_Header)
 	dc.l	AudioPtr(Snd_S3_1UP_Proto_Header)
+	dc.l	AudioPtr(Snd_S3_1UP_Header)
 S12_ClearTable:
 	dc.l	AudioPtr(S2_Clr_End_of_level_Header)
 	dc.l	AudioPtr(SW_Clr_Mus_ActClear_Header)
