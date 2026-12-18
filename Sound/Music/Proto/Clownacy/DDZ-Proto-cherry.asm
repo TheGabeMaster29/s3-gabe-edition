@@ -39,7 +39,7 @@ Snd_DDZ_Proto_Jump00:
 	dc.b	dSnareS3, dKickS3, $0C, dSnareS3, $12, dKickS3, $06, dSnareS3, $0C, dKickS3, dSnareS3, $12
 	dc.b	dKickS3, $06, dSnareS3, $0C, dKickS3, dSnareS3, $12, dKickS3, $06, dSnareS3, $0C, dKickS3
 	dc.b	dSnareS3, dSnareS3, $06, dSnareS3, dKickS3, dSnareS3
-	smpsJump            Snd_DDZ_Jump00
+	smpsJump            Snd_DDZ_Proto_Jump00
 
 
 ; FM1 full proto channel (no retail join found)
@@ -223,7 +223,7 @@ Snd_DDZ_Proto_Jump03:
 	dc.b	nE5, nA3, nA3, nFs5, nA3, nE5, nA3, nA3, nE5, nAb5, nA3, nA3
 	dc.b	nCs5, nA3, nA3, nCs5, nE5, nB3, nB3, nFs5, nB3, nEb5, nB3, nE5
 	dc.b	nB3, nEb5, nE5, nB3, nFs5, nB3, nB3, nB4, nEb5
-	smpsJump            Snd_DDZ_Jump03
+	smpsJump            Snd_DDZ_Proto_Jump03
 
 ; FM4 Data
 
@@ -291,7 +291,7 @@ Snd_DDZ_Proto_Jump02:
 	dc.b	nRst, $0C, nA5, $06, nA5, nRst, $0C, nE5, $06, nRst, $0C, nE5
 	dc.b	$06, nAb5, nRst, $0C, nB5, $06, nRst, nFs5, nRst, nAb5, nRst, nFs5
 	dc.b	nAb5, nRst, nB5, nRst, $0C, nEb5, $06, nFs5
-	smpsJump            Snd_DDZ_Jump02
+	smpsJump            Snd_DDZ_Proto_Jump02
 
 ; FM5 Data
 
@@ -312,7 +312,7 @@ Snd_DDZ_Proto_Jump01:
 	dc.b	smpsNoAttack, $30, nEb5, smpsNoAttack, $30, nCs5, nD5, nEb5, smpsNoAttack, $30, nRst, $30
 	dc.b	nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst
 	dc.b	nRst, nRst, nRst
-	smpsJump            Snd_DDZ_Jump01
+	smpsJump            Snd_DDZ_Proto_Jump01
 
 ; PSG1 Data
 

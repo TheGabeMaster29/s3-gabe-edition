@@ -165,22 +165,8 @@ def remap_retail_targets(lines: list[str], r_prefix: str, retail_text: str) -> l
                 r_lab = find_retail_label(retail_text, r_prefix, suf)
                 if r_lab:
                     s = re.sub(r"smpsCall\s+\S+", f"smpsCall            {r_lab}", s)
-        # smpsJump targets are never remapped: loop points use proto channel labels (FM1/DAC/Jump*)
-        # that differ from retail; intro cherry-picks already emit retail labels directly.
-        m = re.search(r"smpsLoop\s+([^,]+),\s*([^,]+),\s*(\S+)", s)
-        if m:
-            target = m.group(3)
-            if target.startswith(f"{r_prefix}_Proto_"):
-                pass
-            else:
-                suf = (
-                    target.replace(f"{r_prefix}_", "", 1)
-                    if target.startswith(r_prefix + "_")
-                    else target
-                )
-                r_lab = find_retail_label(retail_text, r_prefix, suf)
-                if r_lab and target != r_lab:
-                    s = s.replace(target, r_lab)
+        # smpsJump/smpsLoop targets are never remapped: loop points stay on proto labels.
+        # Intro cherry-picks (MHZ) emit retail labels directly in generated stubs.
         out.append(s)
     return out
 

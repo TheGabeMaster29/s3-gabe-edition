@@ -14,7 +14,7 @@ Snd_FBZ2_Proto_Loop07:
 	dc.b	nA4, $18, nE4, $24, nRst, $60
 	smpsSetvoice        $02
 	dc.b	nRst, $36, nD5, $06, nE5, nG5, nB4, nC5, nA4, $0C
-	smpsLoop            $00, $02, Snd_FBZ2_Loop07
+	smpsLoop            $00, $02, Snd_FBZ2_Proto_Loop07
 	smpsSetvoice        $05
 	dc.b	nE4, $48, nE4, $06, nA4, nRst, nE4, $42, nD4, $06, nRst, nC4
 	dc.b	nRst, nB3, nRst, nC4, $12, nA3, $06, nRst, $48, nRst, $60, nE4
@@ -29,7 +29,7 @@ Snd_FBZ2_Proto_Loop07:
 	dc.b	nRst, $07, nG4, $24, nB4, $0C, nA4, nAb4, $12, nB4, $06, nRst
 	dc.b	$0C, nD5, $18, nF5, $06, nRst, nE5, nRst, nD5, nRst, nE5, nD5
 	dc.b	nE5, $7F, smpsNoAttack, nE5, $05, nRst, $30
-	smpsJump            Snd_FBZ2_Loop07
+	smpsJump            Snd_FBZ2_Proto_Loop07
 
 ; FM2 Data
 
@@ -47,7 +47,7 @@ Snd_FBZ2_Proto_Loop03:
 	dc.b	nA4, $18, nE4, $24, nRst, $60
 	smpsSetvoice        $02
 	dc.b	nRst, $36, nD5, $06, nE5, nG5, nB4, nC5, nA4, $0C
-	smpsLoop            $00, $02, Snd_FBZ2_Loop03
+	smpsLoop            $00, $02, Snd_FBZ2_Proto_Loop03
 	smpsSetvoice        $05
 	dc.b	nE4, $48, nE4, $06, nA4, $04, nRst, $08, nE4, $42, nD4, $06
 	dc.b	nRst, nC4, nRst, nB3, nRst, nC4, $12, nA3, $06, nRst, $48, nRst
@@ -62,6 +62,6 @@ Snd_FBZ2_Proto_Loop03:
 	dc.b	nB4, $0B, nRst, $07, nG4, $24, nB4, $0C, nA4, nAb4, $12, nB4
 	dc.b	$06, nRst, $0C, nD5, $18, nF5, $06, nRst, nE5, nRst, nD5, nRst
 	dc.b	nE5, nD5, nE5, $7F, smpsNoAttack, nE5, $05, nRst, $30
-	smpsJump            Snd_FBZ2_Loop03
+	smpsJump            Snd_FBZ2_Proto_Loop03
 
 ; DAC Data

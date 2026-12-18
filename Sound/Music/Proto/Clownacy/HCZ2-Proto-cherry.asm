@@ -47,7 +47,7 @@ Snd_HCZ2_Proto_DAC:
 	dc.b	dKickS3, $0C, dSnareS3, $18, dKickS3, $12, dKickS3, $06, dSnareS3, $1E, dKickS3, $06
 	dc.b	dKickS3, $0C, dSnareS3, $1E, dSnareS3, $0C, dSnareS3, dSnareS3, $06, dSnareS3, $0C, dSnareS3
 	dc.b	$18, dSnareS3, $02, dSnareS3, dSnareS3, dSnareS3, $06, dSnareS3, dSnareS3
-	smpsJump            Snd_HCZ2_DAC
+	smpsJump            Snd_HCZ2_Proto_DAC
 
 ; FM1 Data
 
@@ -131,7 +131,7 @@ Snd_HCZ2_Proto_FM1:
 	dc.b	$0A, nRst, $02, nAb3, $0A, nRst, $08, nG3, $04, nRst, $08, nG3
 	dc.b	$04, nRst, $08, nG3, $04, nRst, $02, nG3, $0A, nRst, $02, nG3
 	dc.b	$04, nRst, $2C
-	smpsJump            Snd_HCZ2_FM1
+	smpsJump            Snd_HCZ2_Proto_FM1
 
 ; FM2 Data
 
@@ -211,7 +211,7 @@ Snd_HCZ2_Proto_FM2:
 	dc.b	nRst, $02, nEb3, $0A, nRst, $08, nD3, $04, nRst, $08, nD3, $04
 	dc.b	nRst, $08, nD3, $04, nRst, $02, nD3, $0A, nRst, $02, nD3, $04
 	dc.b	nRst, $2C
-	smpsJump            Snd_HCZ2_FM2
+	smpsJump            Snd_HCZ2_Proto_FM2
 
 ; FM3 Data
 
@@ -283,7 +283,7 @@ Snd_HCZ2_Proto_FM3:
 	dc.b	$0A, nRst, $02, nEb4, $04, nRst, $08, nAb4, $04, nRst, $0E, nC5
 	dc.b	$04, nRst, $08, nC5, $04, nRst, $08, nC5, $04, nRst, $02, nC5
 	dc.b	$0A, nRst, $02, nB4, $04, nRst, $2C
-	smpsJump            Snd_HCZ2_FM3
+	smpsJump            Snd_HCZ2_Proto_FM3
 
 ; FM4 Data
 
@@ -355,7 +355,7 @@ Snd_HCZ2_Proto_FM4:
 	dc.b	$08, nG0, $04, nRst, $08, nG0, $04, nRst, $02, nG0, $0A, nRst
 	dc.b	$02, nG0, $04, nRst, $14, nF0, $04, nRst, $02, nFs0, $04, nRst
 	dc.b	$02, nG0, $04, nRst, $02, nBb0, $04, nRst, $02
-	smpsJump            Snd_HCZ2_FM4
+	smpsJump            Snd_HCZ2_Proto_FM4
 
 ; FM5 Data
 
@@ -430,7 +430,7 @@ Snd_HCZ2_Proto_Jump00:
 	dc.b	$0A, nRst, $02, nEb4, $04, nRst, $08, nAb4, $04, nRst, $0E, nC5
 	dc.b	$04, nRst, $08, nC5, $04, nRst, $08, nC5, $04, nRst, $02, nC5
 	dc.b	$0A, nRst, $02, nB4, $04, nRst, $2C
-	smpsJump            Snd_HCZ2_Jump00
+	smpsJump            Snd_HCZ2_Proto_Jump00
 
 ; PSG1 Data
 
@@ -545,7 +545,7 @@ Snd_HCZ2_Proto_Loop00:
 	dc.b	nMaxPSG1, $06
 	smpsPSGvoice        sTone_01
 	dc.b	nMaxPSG1, $06
-	smpsLoop            $01, $03, Snd_HCZ2_Loop00
+	smpsLoop            $01, $03, Snd_HCZ2_Proto_Loop00
 	smpsPSGvoice        sTone_01
 	dc.b	nMaxPSG1, $06
 	smpsPSGvoice        sTone_01
@@ -596,7 +596,7 @@ Snd_HCZ2_Proto_Loop01:
 	dc.b	nMaxPSG1, $0C
 	smpsPSGvoice        sTone_08
 	dc.b	nMaxPSG1, $0C
-	smpsLoop            $01, $03, Snd_HCZ2_Loop01
+	smpsLoop            $01, $03, Snd_HCZ2_Proto_Loop01
 	dc.b	smpsNoAttack, $18, smpsNoAttack, $18, smpsNoAttack, $18, smpsNoAttack, $18
 
 Snd_HCZ2_Proto_Loop02:
@@ -616,7 +616,7 @@ Snd_HCZ2_Proto_Loop02:
 	dc.b	nMaxPSG1, $0C
 	smpsPSGvoice        sTone_08
 	dc.b	nMaxPSG1, $0C
-	smpsLoop            $01, $03, Snd_HCZ2_Loop02
+	smpsLoop            $01, $03, Snd_HCZ2_Proto_Loop02
 	dc.b	smpsNoAttack, $18, smpsNoAttack, $18, smpsNoAttack, $18, smpsNoAttack, $18
 	smpsPSGvoice        sTone_01
 	dc.b	nMaxPSG1, $06
@@ -834,4 +834,4 @@ Snd_HCZ2_Proto_Loop02:
 	dc.b	nMaxPSG1, $06
 	smpsPSGvoice        sTone_01
 	dc.b	nMaxPSG1, $06, smpsNoAttack, $18, smpsNoAttack, $18, smpsNoAttack, $18, smpsNoAttack, $18
-	smpsJump            Snd_HCZ2_Jump01
+	smpsJump            Snd_HCZ2_Proto_Jump01

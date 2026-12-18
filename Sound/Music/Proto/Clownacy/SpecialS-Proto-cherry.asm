@@ -12,36 +12,36 @@ Snd_SpecialS_Proto_DAC:
 Snd_SpecialS_Proto_Loop00:
 	dc.b	dKickS3, $12, dKickS3, $06, dSnareS3, dKickS3, $0C, dKickS3, dKickS3, $12, dSnareS3, $06
 	dc.b	dKickS3, $12
-	smpsLoop            $00, $03, Snd_SpecialS_Loop00
+	smpsLoop            $00, $03, Snd_SpecialS_Proto_Loop00
 	dc.b	dKickS3, $12, dKickS3, $06, dSnareS3, dKickS3, $0C, dKickS3, dKickS3, $12, dSnareS3, $0C
 	dc.b	dSnareS3, $06, dSnareS3
 
 Snd_SpecialS_Proto_Loop01:
 	dc.b	dKickS3, $12, dKickS3, $06, dSnareS3, $0C, dKickS3, $06, dSnareS3, $12, dKickS3, $0C
 	dc.b	dSnareS3, dKickS3, $06, dKickS3
-	smpsLoop            $00, $03, Snd_SpecialS_Loop01
+	smpsLoop            $00, $03, Snd_SpecialS_Proto_Loop01
 	dc.b	dKickS3, $12, dKickS3, $06, dSnareS3, $0C, dKickS3, dSnareS3, dKickS3, dSnareS3, dKickS3
 
 Snd_SpecialS_Proto_Loop02:
 	dc.b	dKickS3, $12, dKickS3, $06, dSnareS3, $0C, dKickS3
-	smpsLoop            $00, $10, Snd_SpecialS_Loop02
+	smpsLoop            $00, $10, Snd_SpecialS_Proto_Loop02
 	dc.b	dKickS3, $12, dKickS3, $06, dSnareS3, $0C, dKickS3, $12, dKickS3, dSnareS3, $06, dKickS3
 	dc.b	$12, dSnareS3, $06, dSnareS3, $0C, dSnareS3, $06, dKickS3, $0C, dSnareS3, $06, dSnareS3
 	dc.b	$0C, dKickS3, dKickS3, $06, dSnareS3, $0C, dSnareS3, $06, dSnareS3, $06
 
 Snd_SpecialS_Proto_Loop03:
 	dc.b	dKickS3, $12, dKickS3, dKickS3, $24, dSnareS3, $18
-	smpsLoop            $00, $07, Snd_SpecialS_Loop03
+	smpsLoop            $00, $07, Snd_SpecialS_Proto_Loop03
 	dc.b	dKickS3, $12, dKickS3, $06, dSnareS3, $0C, dKickS3, $1E, dKickS3, $06, dSnareS3, dSnareS3
 	dc.b	dSnareS3, dSnareS3
 
 Snd_SpecialS_Proto_Loop04:
 	dc.b	dKickS3, $12, dKickS3, $06, dSnareS3, dKickS3, $0C, dKickS3, dKickS3, $12, dSnareS3, $06
 	dc.b	dKickS3, $12
-	smpsLoop            $00, $07, Snd_SpecialS_Loop04
+	smpsLoop            $00, $07, Snd_SpecialS_Proto_Loop04
 	dc.b	dKickS3, $06, dKickS3, dSnareS3, dKickS3, dKickS3, dSnareS3, $0C, dSnareS3, $06, dKickS3, dHighTom
 	dc.b	$03, dHighTom, dHighTom, $06, dHighTom, dMidTomS3, dMidTomS3, dLowTomS3, dLowTomS3
-	smpsJump            Snd_SpecialS_Loop00
+	smpsJump            Snd_SpecialS_Proto_Loop00
 
 
 ; FM5 proto fork → Snd_SpecialS_Jump00
