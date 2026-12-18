@@ -16,7 +16,7 @@
 		incdac	TomHQ, "Sound/DAC/Sonic 2 HQ/Tom.pcm"
 		incdac	BongoHQ, "Sound/DAC/Sonic 2 HQ/Bongo.pcm"
 		; Go and Bass Hey are the S3 voice samples. Snare is the re-encoded
-		; SnareHQ at 23784 Hz playback, mixed at full level with clipping
-		; like the retail GoSnare and BassHeySnare rows.
+		; SnareHQ at 25012 Hz playback (HQ snare base), mixed at full level
+		; with clipping like the retail GoSnare and BassHeySnare rows.
 		incdac	GoSnareHQ, "Sound/DAC/Sonic 2 HQ/GoSnare.pcm"
 		incdac	BassHeySnareHQ, "Sound/DAC/Sonic 2 HQ/BassHeySnare.pcm"

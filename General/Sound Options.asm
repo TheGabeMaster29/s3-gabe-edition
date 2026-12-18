@@ -3,7 +3,8 @@
 ; S3&K / Complete only.
 ;
 ; Rows: Music Event: <name>, Version, Drum Kit (per shared picker index),
-;       Enable FM6, Z80 No Attack, Delay First Frame, Z80 DAC Interrupts,
+;       REV FREQ (that same index), Enable FM6, Z80 No Attack,
+;       Delay First Frame, Z80 DAC Interrupts, SFX REV FREQ,
 ;       Comp Title Card, Sound Test, Back.
 ; Campaign + 2P share one picker. Kits: Song_Kit_Table ↔ FeRAM.
 ; ---------------------------------------------------------------------------
@@ -11,20 +12,23 @@
 SoundOpt_Level = 0
 SoundOpt_Version = 1
 SoundOpt_Kit = 2
-SoundOpt_FM6 = 3
-SoundOpt_NoAttack = 4
-SoundOpt_Delay = 5
+SoundOpt_RevFreq = 3
+SoundOpt_FM6 = 4
+SoundOpt_NoAttack = 5
+SoundOpt_Delay = 6
     if SMPS_Z80DACInterrupts
-SoundOpt_DACInt = 6
-SoundOpt_TitleCard = 7
-SoundOpt_SoundTest = 8
-SoundOpt_Back = 9
-SoundOpt_Rows = 10
+SoundOpt_DACInt = 7
+SoundOpt_SFXRev = 8
+SoundOpt_TitleCard = 9
+SoundOpt_SoundTest = 10
+SoundOpt_Back = 11
+SoundOpt_Rows = 12
     else
-SoundOpt_TitleCard = 6
-SoundOpt_SoundTest = 7
-SoundOpt_Back = 8
-SoundOpt_Rows = 9
+SoundOpt_SFXRev = 7
+SoundOpt_TitleCard = 8
+SoundOpt_SoundTest = 9
+SoundOpt_Back = 10
+SoundOpt_Rows = 11
     endif
 
 ; Each row is centered on the 40-column plane: start = (40 - width) / 2.
@@ -65,11 +69,23 @@ SoundOpt_PlaneWidth = 40
 	if strlen("DRUM KIT:")+1+5>SoundOpt_PlaneWidth
 		fatal "Drum Kit row does not fit the plane"
 	endif
+	if strlen("DRUM KIT:")+1+strlen("NOT AVAILABLE")>SoundOpt_PlaneWidth
+		fatal "NOT AVAILABLE drum kit label does not fit the plane"
+	endif
+	if strlen("REV FREQ:")+1+3>SoundOpt_PlaneWidth
+		fatal "REV FREQ row does not fit the plane"
+	endif
+	if strlen("SFX REV FREQ:")+1+3>SoundOpt_PlaneWidth
+		fatal "SFX REV FREQ row does not fit the plane"
+	endif
 SoundOpt_DefaultNameLen = 7
 
 GOCampaign_Count = 24
 GOTwop_Count = 5
 GOLevel_Count = GOCampaign_Count+GOTwop_Count	; 29
+	if RevFreq_PickerCount<>(GOLevel_Count+PickerExtra+S12_TrackCount+S3D_TrackCount)
+		fatal "rev freq picker count drifted from the music rows"
+	endif
 ; 0–12 campaign, 13–17 2P, then one zone per jingle/slot row,
 ; then one zone per S3D act pair (Green Grove through Panic Puppet).
 GOZone_Last = 17+PickerExtra+S12_TrackCount+(S3D_TrackCount/2)
@@ -256,12 +272,17 @@ SoundOptions_InitSongKits:
 .next:
 		addq.w	#1,a1
 		dbf	d1,.fill
+		move.b	#DACKit_NA,(Jingle_Kit_Table+2).w
 		rts
 
 ; Copy Song_Kit_Table[level] → DAC_DrumKit for audition / C-play only.
 SoundOptions_SyncLiveKit:
 		bsr.w	SoundOptions_KitPtr
-		move.b	(a1),(DAC_DrumKit).w
+		move.b	(a1),d0
+		cmpi.b	#DACKit_NA,d0
+		beq.s	.done
+		move.b	d0,(DAC_DrumKit).w
+.done:
 		rts
 
 ; =============== S U B R O U T I N E =======================================
@@ -281,6 +302,8 @@ Apply_LevelSongKit:
 		bra.s	.done
 .resolve:
 		bsr.w	SoundOptions_ResolveKit
+		cmpi.b	#DACKit_NA,d2
+		beq.s	.done
 		move.b	d2,(DAC_DrumKit).w
 .done:
 		movem.l	(sp)+,d0-d3/a0-a1
@@ -290,6 +313,8 @@ Apply_LevelSongKit:
 ; Writes Sound_playing_event. An unknown id returns the live kit.
 SoundOptions_ResolveKit:
 		move.b	d0,d1
+		cmpi.b	#mus_YellowDesert,d1
+		beq.w	.ydzmeta
 		lea	(SoundOptions_LevelMusic).l,a0
 		moveq	#0,d0
 		moveq	#SongKit_Count-1,d3
@@ -312,11 +337,16 @@ SoundOptions_ResolveKit:
 	endif
 		st	(Sound_playing_event).w
 		move.b	(DAC_DrumKit).w,d2
-		bra.s	.clamp
+		bra.w	.clamp
 .levelhit:
 		cmpi.w	#GOLevel_Count,d0
 		blo.s	.levelrow
+		cmpi.w	#GOLevel_Count,d0
+		beq.s	.kitonlyrow
 		st	(Sound_playing_event).w
+		bra.s	.levelkit
+.kitonlyrow:
+		move.b	d0,(Sound_playing_event).w
 		bra.s	.levelkit
 .levelrow:
 		move.b	d0,(Sound_playing_event).w
@@ -357,7 +387,45 @@ SoundOptions_ResolveKit:
 		lea	(S12_Kit_Table).w,a0
 		move.b	(a0,d0.w),d2
 	endif
+		bra.w	.clamp
+.ydzmeta:
+		bsr.w	SoundOptions_YdzSoundTestKit
 .clamp:
+		cmpi.b	#DACKit__Last,d2
+		bls.s	.ok
+		move.b	#DACKit_S3K,d2
+.ok:
+		rts
+
+; d0 = sound-test music id (low byte). Resolve Song_Kit_Table row, set
+; Sound_playing_event, and copy the kit into DAC_DrumKit.
+SoundOptions_ApplySoundTestKit:
+		andi.w	#$FF,d0
+		bsr.w	SoundOptions_ResolveKit
+		move.b	d2,(DAC_DrumKit).w
+		rts
+
+; $3F kit: Meta YDZ on the highlighted SOZ act uses that row's kit
+; (same as C-play on Sandopolis with Version Meta YDZ). Otherwise the
+; kit-only index 29 entry applies (cleared save = S3K remap).
+SoundOptions_YdzSoundTestKit:
+		moveq	#0,d0
+		move.b	(Game_options_level_index).w,d0
+		cmpi.b	#16,d0
+		bne.s	.soz2
+		cmpi.b	#1,(Song_Ver_SOZ1).w
+		beq.s	.picker
+.soz2:
+		cmpi.b	#17,d0
+		bne.s	.standalone
+		cmpi.b	#1,(Song_Ver_SOZ2).w
+		beq.s	.picker
+.standalone:
+		moveq	#GOLevel_Count,d0
+.picker:
+		move.b	d0,(Sound_playing_event).w
+		lea	(Song_Kit_Table).w,a0
+		move.b	(a0,d0.w),d2
 		cmpi.b	#DACKit__Last,d2
 		bls.s	.ok
 		move.b	#DACKit_S3K,d2
@@ -453,6 +521,8 @@ SoundOptions_Adjust:
 		beq.w	SoundOptions_CycleVersion
 		cmpi.b	#SoundOpt_Kit,d0
 		beq.w	SoundOptions_CycleKit
+		cmpi.b	#SoundOpt_RevFreq,d0
+		beq.w	SoundOptions_CycleRevFreq
 		lea	(Clone_Driver_RAM+SMPS_RAM.v_smps_enable_fm6).w,a1
 		cmpi.b	#SoundOpt_FM6,d0
 		beq.s	SoundOptions_Flip
@@ -467,6 +537,9 @@ SoundOptions_Adjust:
 		cmpi.b	#SoundOpt_DACInt,d0
 		beq.s	SoundOptions_Flip
     endif
+		lea	(RevFreq_SFX).w,a1
+		cmpi.b	#SoundOpt_SFXRev,d0
+		beq.s	SoundOptions_Flip
 		lea	(Comp_TitleCard).w,a1
 		cmpi.b	#SoundOpt_TitleCard,d0
 		beq.s	SoundOptions_Flip
@@ -647,7 +720,7 @@ SoundOptions_CycleVersion:
 		bra.w	SoundOptions_PlayIfC
 
 SoundOptions_DefaultSlot:
-		dc.b	0, 0, 2, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 1, 3, 2, 1, 0, 2, 4, 2, 2
+		dc.b	0, 0, 3, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 3, 2, 1, 0, 2, 4, 2, 2
 SoundOptions_DefaultSlot_End:
 		even
 
@@ -745,12 +818,12 @@ SoundOptions_VersionInfo:
 .bmini:
 		lea	(S3D_BossMini).w,a1
 		moveq	#7,d2
-		moveq	#4,d3
+		moveq	#8,d3
 		rts
 .bmain:
 		lea	(S3D_BossMain).w,a1
 		moveq	#2,d2
-		moveq	#3,d3
+		moveq	#6,d3
 		rts
 .bfinal:
 		lea	(S3D_Final).w,a1
@@ -937,9 +1010,11 @@ SoundOptions_StampVersion:
 .miniboss:
 		tst.b	d0
 		beq.w	.default
-		cmpi.b	#7,d0
+		cmpi.b	#1,d0
+		beq.w	.s1name
+		cmpi.b	#8,d0
 		beq.s	.gadgetname
-		cmpi.b	#3,d0
+		cmpi.b	#4,d0
 		beq.w	.s3name
 		blo.w	.boss
 		subq.b	#1,d0
@@ -971,16 +1046,18 @@ SoundOptions_StampVersion:
 		tst.b	d0
 		beq.w	.default
 		cmpi.b	#1,d0
-		beq.w	.swname
+		beq.w	.s1name
 		cmpi.b	#2,d0
-		beq.w	.s2name
+		beq.w	.swname
 		cmpi.b	#3,d0
+		beq.w	.s2name
+		cmpi.b	#4,d0
 		bne.s	.boss2
 		lea	(SoundOptions_Boss1Name).l,a0
 		moveq	#10-1,d1
 		bra.w	.copy
 .boss2:
-		cmpi.b	#4,d0
+		cmpi.b	#5,d0
 		bne.s	.unused
 		lea	(SoundOptions_Boss2Name).l,a0
 		moveq	#10-1,d1
@@ -1101,6 +1178,8 @@ SoundOptions_CycleKit:
 		bls.s	.known
 		moveq	#DACKit_S3K,d0
 .known:
+		cmpi.b	#DACKit_NA,d0
+		beq.w	SoundOptions_PlayIfC
 		move.b	(Ctrl_1_pressed).w,d1
 		move.b	d1,d2
 		andi.b	#button_left_mask|button_right_mask,d2
@@ -1136,6 +1215,7 @@ SoundOptions_KitNext:
 		dc.b	DACKit_S2P	; S1P → S2P
 		dc.b	DACKit_S12	; S2P → S2
 		dc.b	DACKit_S3K	; S2 HQ → S3K
+		dc.b	DACKit_NA	; N/A → N/A
 	if (*-SoundOptions_KitNext)<>(DACKit__Last+1)
 		fatal "SoundOptions_KitNext size"
 	endif
@@ -1146,10 +1226,88 @@ SoundOptions_KitPrev:
 		dc.b	DACKit_S3K	; S1P → S3K
 		dc.b	DACKit_S1P	; S2P → S1P
 		dc.b	DACKit_S12	; S2 HQ → S2
+		dc.b	DACKit_NA	; N/A → N/A
 	if (*-SoundOptions_KitPrev)<>(DACKit__Last+1)
 		fatal "SoundOptions_KitPrev size"
 	endif
 		even
+; ---------------------------------------------------------------------------
+
+; Left/right flips REV FREQ for the highlighted picker row only.
+; C starts that track, which is what latches the new bit.
+SoundOptions_CycleRevFreq:
+		moveq	#0,d0
+		move.b	(Game_options_level_index).w,d0
+		cmpi.b	#RevFreq_PickerCount,d0
+		bhs.w	SoundOptions_PlayIfC
+		move.w	d0,-(sp)
+		bsr.w	SoundOptions_RevFreqGet
+		move.b	(Ctrl_1_pressed).w,d1
+		andi.b	#button_left_mask|button_right_mask,d1
+		beq.s	.play
+		eori.b	#1,d0
+		move.b	1(sp),d1		; low byte of the saved index
+		bsr.w	SoundOptions_RevFreqSet
+.play:
+		addq.w	#2,sp
+		bra.w	SoundOptions_PlayIfC
+
+; d0.b = picker index. Returns d0.b = 0 or 1. Clobbers d1/a0.
+SoundOptions_RevFreqGet:
+		moveq	#0,d1
+		move.b	d0,d1
+		move.w	d1,d0
+		lsr.w	#3,d1
+		lea	(RevFreq_MusicBits).w,a0
+		move.b	(a0,d1.w),d1
+		andi.w	#7,d0
+		btst	d0,d1
+		sne	d0
+		neg.b	d0
+		rts
+
+; d0.b = 0 or 1. d1.b = picker index. Clobbers d1/d2/a0.
+SoundOptions_RevFreqSet:
+		move.l	d2,-(sp)
+		moveq	#0,d2
+		move.b	d1,d2
+		lsr.w	#3,d2
+		andi.w	#7,d1
+		lea	(RevFreq_MusicBits).w,a0
+		tst.b	d0
+		beq.s	.clr
+		bset	d1,(a0,d2.w)
+		bra.s	.done
+.clr:
+		bclr	d1,(a0,d2.w)
+.done:
+		move.l	(sp)+,d2
+		rts
+
+; d0 = music id. Sound_playing_event is the picker index, or $FF.
+; Yellow Desert's kit-only slot stores index 29, which is also the first
+; extra row. That slot has no rev-freq bit. Meta YDZ on a Sandopolis
+; row keeps that row's index and uses its bit.
+RevFreq_LatchMusic:
+		movem.l	d0-d2/a0,-(sp)
+		moveq	#0,d1
+		move.b	(Sound_playing_event).w,d1
+		cmpi.b	#RevFreq_PickerCount,d1
+		bhs.s	.off
+		cmpi.w	#mus_YellowDesert,d0
+		bne.s	.use
+		cmpi.b	#GOLevel_Count,d1
+		beq.s	.off
+.use:
+		move.w	d1,d0
+		bsr.w	SoundOptions_RevFreqGet
+		move.b	d0,(RevFreq_MusicLatch).w
+		bra.s	.out
+.off:
+		clr.b	(RevFreq_MusicLatch).w
+.out:
+		movem.l	(sp)+,d0-d2/a0
+		rts
 ; ---------------------------------------------------------------------------
 
 ; a1 → Song_Kit_Table[Game_options_level_index]
@@ -1257,12 +1415,9 @@ SoundOptions_SoundTest:
 		move.w	d0,(Sound_test_sound).w
 		btst	#button_C,d1
 		beq.s	.done
-		; Audition with the Drum Kit for the current Choose A Level
-		; index. A music id keeps that kit and notes which row the id is,
-		; so the Drum Kit row updates live only when it is that row.
-		bsr.w	SoundOptions_SyncLiveKit
-		move.w	(Sound_test_sound).w,d0
-		bsr.w	SoundOptions_ArmHeldKit
+		move.w	d0,d1
+		bsr.w	SoundOptions_ApplySoundTestKit
+		move.b	d1,d0
 		jsr	(Play_Music).l
 
 .done:
@@ -1282,6 +1437,8 @@ SoundOptions_StampValues:
 		moveq	#DACKit_S3K,d0
 		move.b	d0,(a1)
 .kitok:
+		cmpi.b	#DACKit_NA,d0
+		beq.s	.kitna
 		; Five columns, same centering as the other rows. NameOff is
 		; for the 3-wide on/off names, so this row does its own index.
 		move.w	d0,d1
@@ -1293,6 +1450,25 @@ SoundOptions_StampValues:
 		moveq	#5,d1
 		bsr.w	SoundOptions_PlaceRow
 		bsr.w	SoundOptions_Copy5
+		bra.s	.kitdone
+.kitna:
+		lea	(DrumKit_NameNA).l,a0
+		moveq	#SoundOpt_Kit,d0
+		move.w	#13,d1
+		bsr.w	SoundOptions_PlaceRow
+		bsr.w	SoundOptions_Copy13
+.kitdone:
+		; REV FREQ for the shared picker index.
+		moveq	#0,d0
+		move.b	(Game_options_level_index).w,d0
+		bsr.w	SoundOptions_RevFreqGet
+		bsr.w	SoundOptions_NameOff
+		lea	(OnOff_Names).l,a0
+		lea	(a0,d0.w),a0
+		moveq	#SoundOpt_RevFreq,d0
+		moveq	#3,d1
+		bsr.w	SoundOptions_PlaceRow
+		bsr.w	SoundOptions_Copy3
 		; Enable FM6
 		moveq	#0,d0
 		move.b	(Clone_Driver_RAM+SMPS_RAM.v_smps_enable_fm6).w,d0
@@ -1339,6 +1515,17 @@ SoundOptions_StampValues:
 		bsr.w	SoundOptions_PlaceRow
 		bsr.w	SoundOptions_Copy3
     endif
+		; SFX REV FREQ. One global. The music picker does not change it.
+		moveq	#0,d0
+		move.b	(RevFreq_SFX).w,d0
+		andi.b	#1,d0
+		bsr.w	SoundOptions_NameOff
+		lea	(OnOff_Names).l,a0
+		lea	(a0,d0.w),a0
+		moveq	#SoundOpt_SFXRev,d0
+		moveq	#3,d1
+		bsr.w	SoundOptions_PlaceRow
+		bsr.w	SoundOptions_Copy3
 		; Comp Title Card
 		moveq	#0,d0
 		move.b	(Comp_TitleCard).w,d0
@@ -1621,6 +1808,16 @@ SoundOptions_Copy5:
 		dbf	d1,.char
 		rts
 
+SoundOptions_Copy13:
+		move.w	#12,d1
+
+.copy13:
+		moveq	#0,d0
+		move.b	(a0)+,d0
+		move.w	d0,(a1)+
+		dbf	d1,.copy13
+		rts
+
 SoundOptions_Copy7:
 		moveq	#SoundOpt_DefaultNameLen-1,d1
 
@@ -1753,12 +1950,14 @@ SoundOptions_Text:
 		levselstr " "
 		levselstr "MUSIC VERSION:"
 		levselstr "DRUM KIT:"
+		levselstr "REV FREQ:"
 		levselstr "ENABLE FM6:"
 		levselstr "Z80 NO ATTACK:"
 		levselstr "DELAY FIRST FRAME:"
     if SMPS_Z80DACInterrupts
 		levselstr "Z80 DAC INTERRUPTS:"
     endif
+		levselstr "SFX REV FREQ:"
 		levselstr "COMP TITLE CARD:"
 		levselstr "SOUND TEST"
 		levselstr "BACK"
@@ -1812,9 +2011,12 @@ DrumKit_Names:
 		dc.b "S1P  "
 		dc.b "S2P  "
 		dc.b "S2 HQ"
+		dc.b "NA   "
 	if (*-DrumKit_Names)<>(DACKit__Last+1)*5
 		fatal "DrumKit_Names size"
 	endif
+DrumKit_NameNA:
+		dc.b	"NOT AVAILABLE"
 OnOff_Names:
 		dc.b "OFF"
 		dc.b "ON "
@@ -1896,7 +2098,7 @@ SoundOptions_ExtraMode:
 		dc.b	$FF, $FF, $FF
 SoundOptions_ExtraMax:
 		dc.b	2, 2, 0, 2, 1, 1, 5, 1, 1
-		dc.b	4, 5, 3, 2, 3, 3, 4, 7
+		dc.b	6, 6, 3, 2, 3, 3, 4, 8
 		dc.b	0, 0, 0
 	if (SoundOptions_ExtraMax-SoundOptions_ExtraMode)<>PickerExtra
 		fatal "SoundOptions_ExtraMode size"

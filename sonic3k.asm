@@ -60,6 +60,12 @@ AlwaysEnableCheats = 0
 ; from either of the first two choices. Debug mode is available in a level
 ; (press B).
 
+S3ATitleScreen = 1
+; If 1, the S3 title leaves out "& Knuckles" and uses the Sonic 3 Alone
+; layout: no V-scroll raise, banner resting at $F0, TM at $108. S3K scrolls
+; the ring and banner up ($D4, V-scroll $10) to free a line under the emblem.
+; If 0, that retail "& Knuckles" title is built instead. Title music is unchanged.
+
 ;Size_of_Snd_driver_guess = $E00
 ;Size_of_Snd_driver2_guess = $690
 ; Approximate size of compressed sound driver. Change when appropriate
@@ -5396,6 +5402,7 @@ Title_Screen:
 	if SoundOptionsMenu_Enable
 		clr.b	(Sound_options_source).w	; a soft reset must not skip the level select music
 	endif
+		clr.b	(Competition_music_id).w	; title music is not the Competition track
 		moveq	#signextendB(mus_Stop),d0	; mus_FadeOut
 		bsr.w	Play_Music			; Fade music if any is playing
 
@@ -5605,16 +5612,20 @@ loc_4140:
 		move.l	#vdpComm(tiles_to_bytes(ArtTile_Title_Misc),VRAM,WRITE),(VDP_control_port).l		; to VRAM $8000
 		lea	(ArtNem_Title_SonicSprites).l,a0
 		bsr.w	Nem_Decomp
+	if S3ATitleScreen=0
 		move.l	#vdpComm(tiles_to_bytes(ArtTile_Title_ANDKnuckles),VRAM,WRITE),(VDP_control_port).l	; to VRAM $9800
 		lea	(ArtNem_Title_ANDKnuckles).l,a0
 		bsr.w	Nem_Decomp
+	endif
 		move.l	#Obj_TitleBanner,(Player_1).w
 		move.l	#Obj_TitleSelection,(Player_2).w
 		move.l	#Obj_TitleCopyright,(Dynamic_object_RAM).w
 		move.l	#Obj_TitleSonicFinger,(Dynamic_object_RAM+object_size).w
 		move.l	#Obj_TitleSonicWink,(Dynamic_object_RAM+(object_size*2)).w
 		move.l	#Obj_TitleTailsPlane,(Dynamic_object_RAM+(object_size*3)).w
-		move.l	#Obj_TitleANDKnuckles,(Dynamic_object_RAM+(object_size*4)).w		; Load all applicable title objects
+	if S3ATitleScreen=0
+		move.l	#Obj_TitleANDKnuckles,(Dynamic_object_RAM+(object_size*4)).w		; "& Knuckles" under the emblem
+	endif
 		move.b	#0,(Title_anim_delay).w
 
 loc_41D4:
@@ -6053,11 +6064,17 @@ loc_48B4:
 loc_48C2:
 		move.w	$30(a0),d0
 		neg.w	d0
+	if S3ATitleScreen
+		addi.w	#$F0,d0				; Sonic 3 Alone emblem height
+	else
 		addi.w	#$D4,d0
+	endif
 		move.w	d0,y_pos(a0)
+	if S3ATitleScreen=0
 		cmpi.w	#$10,(V_scroll_value).w		; Raise title screen Y position to make room for the &KNUCKLES
 		beq.s	Obj_TitleBanner_Display
 		addq.w	#1,(V_scroll_value).w
+	endif
 
 Obj_TitleBanner_Display:
 		subq.b	#1,anim_frame_timer(a0)
@@ -6081,7 +6098,11 @@ Obj_TitleTM:
 		move.l	#Map_S3TitleBanner,mappings(a0)		;S3DATA
 		move.w	#make_art_tile(ArtTile_Title_Banner,3,1),art_tile(a0)	; Start at $A000
 		move.w	#$188,x_pos(a0)
+	if S3ATitleScreen
+		move.w	#$108,y_pos(a0)			; Sonic 3 Alone TM, under the lower banner
+	else
 		move.w	#$EC,y_pos(a0)
+	endif
 		move.w	#$80,priority(a0)
 		move.b	#$C,width_pixels(a0)
 		move.b	#4,height_pixels(a0)
@@ -6448,6 +6469,7 @@ LevelMusic_Playlist:
 ; ---------------------------------------------------------------------------
 
 Level:
+		clr.b	(Competition_music_id).w	; the level track is not the Competition menu
 		bset	#7,(Game_mode).w		; Set bit 7 of F600 is indicate that we're loading the level
 		tst.w	(Demo_mode_flag).w		; Are we on an ending demo? (Sonic 1 leftover)
 		bmi.s	loc_5FC4			; If so, branch (Sonic 1 leftover)
@@ -9370,7 +9392,11 @@ loc_7EF0:
 		move.w	d0,(Sound_test_sound).w
 		btst	#button_C,d1
 		beq.s	loc_7EF8
-		move.w	(Sound_test_sound).w,d0
+		move.w	d0,d1
+	if SoundOptionsMenu_Enable
+		jsr	(SoundOptions_ApplySoundTestKit).l
+		move.b	d1,d0
+	endif
 		jsr	(Play_Music).l
 
 loc_7EF8:
@@ -12593,7 +12619,7 @@ loc_A988:
 		jsr	(Process_Sprites).l
 		jsr	(Render_Sprites).l
 		moveq	#signextendB(mus_CompetitionMenu),d0
-		jsr	(Play_Music).l
+		jsr	Competition_PlayMusic(pc)
 		move.b	#VInt_ID_1E,(V_int_routine).w
 		jsr	(Wait_VSync).l
 		move.w	(VDP_reg_1_command).w,d0
@@ -12905,7 +12931,7 @@ loc_AD8A:
 		addi.w	#make_art_tile(ArtTile_Competition_LevSel,2,1),art_tile(a0)
 		move.w	#$B0,x_pos(a0)
 		moveq	#signextendB(mus_CompetitionMenu),d0
-		jsr	(Play_Music).l
+		jsr	Competition_PlayMusic(pc)
 		move.b	#VInt_ID_1E,(V_int_routine).w
 		jsr	(Wait_VSync).l
 		move.w	(VDP_reg_1_command).w,d0
@@ -13483,7 +13509,7 @@ loc_B406:
 		jsr	(Process_Sprites).l
 		jsr	(Render_Sprites).l
 		moveq	#signextendB(mus_CompetitionMenu),d0
-		jsr	(Play_Music).l
+		jsr	Competition_PlayMusic(pc)
 		move.b	#VInt_ID_1E,(V_int_routine).w
 		jsr	(Wait_VSync).l
 		move.w	(VDP_reg_1_command).w,d0
@@ -13850,7 +13876,7 @@ loc_B8B4:
 		jsr	(Process_Sprites).l
 		jsr	(Render_Sprites).l
 		moveq	#signextendB(mus_Continue),d0
-		jsr	(Play_Music).l
+		jsr	Competition_PlayMusic(pc)
 		move.b	#VInt_ID_1E,(V_int_routine).w
 		jsr	(Wait_VSync).l
 		move.w	(VDP_reg_1_command).w,d0
@@ -14272,7 +14298,7 @@ loc_BDE8:
 		jsr	(Process_Sprites).l
 		jsr	(Render_Sprites).l
 		moveq	#signextendB(mus_Continue),d0
-		jsr	(Play_Music).l
+		jsr	Competition_PlayMusic(pc)
 		move.b	#VInt_ID_1E,(V_int_routine).w
 		jsr	(Wait_VSync).l
 		move.w	(VDP_reg_1_command).w,d0
@@ -14427,6 +14453,17 @@ CompTimeAttack_LevelNameMaps:
 
 ; =============== S U B R O U T I N E =======================================
 
+
+; d0 = sign-extended music id. A Competition screen that is already
+; on this track does not queue it again, so the song does not restart.
+Competition_PlayMusic:
+		cmp.b	(Competition_music_id).w,d0
+		beq.s	Competition_PlayMusic_Keep
+		move.b	d0,(Competition_music_id).w
+		jsr	(Play_Music).l
+
+Competition_PlayMusic_Keep:
+		rts
 
 KosArt_To_VDP:
 		movea.l	a1,a3		; a1 will be changed by Kos_Decomp, so we're backing it up to a3
@@ -14840,6 +14877,23 @@ DriverOptions_Load:
 .remapcont12:
 		moveq	#1,d0
 .noremapcont:
+		cmpi.w	#10,d1
+		bne.s	.noremapmini
+		tst.b	d0
+		beq.s	.noremapmini
+		cmpi.b	#7,d0
+		bhi.s	.noremapmini
+		addq.b	#1,d0
+		bra.s	.noremapmain
+.noremapmini:
+		cmpi.w	#9,d1
+		bne.s	.noremapmain
+		tst.b	d0
+		beq.s	.noremapmain
+		cmpi.b	#4,d0
+		bhi.s	.noremapmain
+		addq.b	#1,d0
+.noremapmain:
 		move.b	.s3dmax(pc,d1.w),d2
 		cmp.b	d2,d0
 		bls.s	.s3dok
@@ -14855,6 +14909,11 @@ DriverOptions_Load:
 		moveq	#Jingle_Count-1,d1
 .jkit:
 		move.b	(a0),d0
+		cmpi.w	#3,d1
+		bne.s	.jkitnorm
+		move.b	#DACKit_NA,d0
+		bra.s	.jkitok
+.jkitnorm:
 		cmpi.b	#DACKit__Last,d0
 		bls.s	.jkitok
 		move.b	#DACKit_S3K,d0
@@ -14865,7 +14924,7 @@ DriverOptions_Load:
 		bra.s	.slotkits
 ; Indexed by d1 as it counts down. d1=11 is the $34 track, d1=0 is Special Stage.
 .s3dmax:
-		dc.b	4, 1, 5, 2, 1, 3, 3, 2, 4, 5, 6, S3D_TrackCount-1
+		dc.b	4, 1, 5, 2, 1, 3, 3, 2, 4, 6, 8, S3D_TrackCount-1
 		even
 .slotkits:
 		lea	(SRAM_slot_kits).l,a0
@@ -14917,6 +14976,8 @@ DriverOptions_Load:
 		lea	(S12_Kit_Table).w,a1
 		moveq	#S12_TrackCount-1,d1
 .s12kit:
+		cmpi.w	#S12_TrackCount-1-S12_HPTrack,d1
+		beq.s	.s12next
 		move.b	(a0),d0
 		beq.s	.s12next
 		subq.b	#1,d0
@@ -14927,6 +14988,7 @@ DriverOptions_Load:
 		addq.w	#1,a1
 		addq.w	#2,a0
 		dbf	d1,.s12kit
+		bsr.w	RevFreq_Unpack
 	endif
 
 .close:
@@ -15068,9 +15130,14 @@ DriverOptions_Save:
 		moveq	#Jingle_Count-1,d1
 .jkit:
 		move.b	(a1)+,d0
+		cmpi.w	#3,d1
+		beq.s	.jkitemerald
 		cmpi.b	#DACKit__Last,d0
 		bls.s	.jkitok
 		move.b	#DACKit_S3K,d0
+		bra.s	.jkitok
+.jkitemerald:
+		move.b	#DACKit_NA,d0
 .jkitok:
 		move.b	d0,(a0)
 		addq.w	#2,a0
@@ -15091,7 +15158,7 @@ DriverOptions_Save:
 		blo.s	.jver
 		bra.s	.slotkits
 .s3dmax:
-		dc.b	4, 1, 5, 2, 1, 3, 3, 2, 4, 5, 6, S3D_TrackCount-1
+		dc.b	4, 1, 5, 2, 1, 3, 3, 2, 4, 6, 8, S3D_TrackCount-1
 .jvermax:
 		dc.b	2, 2, 0, 1, 1, 0
 		even
@@ -15117,12 +15184,15 @@ DriverOptions_Save:
 		moveq	#S12_TrackCount-1,d1
 .s12save:
 		move.b	(a1)+,d0
+		cmpi.w	#S12_TrackCount-1-S12_HPTrack,d1
+		beq.s	.s12hpskip
 		cmpi.b	#DACKit__Last,d0
 		bls.s	.s12ok
 		move.b	#DACKit_S12,d0
 .s12ok:
 		addq.b	#1,d0
 		move.b	d0,(a0)
+.s12hpskip:
 		addq.w	#2,a0
 		dbf	d1,.s12save
 		lea	(SRAM_s12_ver).l,a0
@@ -15149,12 +15219,81 @@ DriverOptions_Save:
 		move.b	d0,(a0)
 		addq.w	#2,a0
 		dbf	d1,.bonussave
+		bsr.w	RevFreq_Pack
 .s3ddone:
 	endif
 		move.b	#0,(SRAM_access_flag).l
 		move.w	(sp)+,sr
 		rts
 ; End of function DriverOptions_Save
+
+	if Sonic3_Complete
+; SRAM odd bytes to the working bitfield. Anything other than 1 is off.
+; SRAM access is already on. 85 bits, bit 0 of byte 0 is picker index 0.
+RevFreq_Unpack:
+		lea	(SRAM_revfreq_sfx).l,a0
+		move.b	(a0),d0
+		cmpi.b	#1,d0
+		beq.s	.sfon
+		moveq	#0,d0
+.sfon:
+		move.b	d0,(RevFreq_SFX).w
+		lea	(SRAM_revfreq_music).l,a0
+		lea	(RevFreq_MusicBits).w,a1
+		moveq	#0,d2
+		moveq	#0,d3
+		moveq	#RevFreq_PickerCount-1,d1
+.bit:
+		move.b	(a0),d0
+		addq.w	#2,a0
+		cmpi.b	#1,d0
+		bne.s	.off
+		bset	d3,d2
+.off:
+		addq.b	#1,d3
+		cmpi.b	#8,d3
+		blo.s	.next
+		move.b	d2,(a1)+
+		moveq	#0,d2
+		moveq	#0,d3
+.next:
+		dbf	d1,.bit
+		tst.b	d3
+		beq.s	.done
+		move.b	d2,(a1)
+.done:
+		rts
+
+; Working bitfield back to SRAM odd bytes. Only 0 and 1 are written.
+RevFreq_Pack:
+		moveq	#0,d0
+		move.b	(RevFreq_SFX).w,d0
+		andi.b	#1,d0
+		lea	(SRAM_revfreq_sfx).l,a0
+		move.b	d0,(a0)
+		lea	(SRAM_revfreq_music).l,a0
+		lea	(RevFreq_MusicBits).w,a1
+		move.b	(a1),d2
+		moveq	#0,d3
+		moveq	#RevFreq_PickerCount-1,d1
+.bit:
+		moveq	#0,d0
+		btst	d3,d2
+		beq.s	.store
+		moveq	#1,d0
+.store:
+		move.b	d0,(a0)
+		addq.w	#2,a0
+		addq.b	#1,d3
+		cmpi.b	#8,d3
+		blo.s	.next
+		moveq	#0,d3
+		addq.w	#1,a1
+		move.b	(a1),d2
+.next:
+		dbf	d1,.bit
+		rts
+	endif
 	endif
 
 ; ---------------------------------------------------------------------------
@@ -203098,7 +203237,7 @@ SSLayoutData2_Kos:
 		include "Lockon S3/LockOn Data.asm"
 
 ; ---------------------------------------------------------------------------
-; Vladikcomper's Mega PCM 2.1 - DAC Sound Driver
+; Vladikcomper's Mega PCM 2.2 - DAC Sound Driver
 ; ---------------------------------------------------------------------------
 
 		include "Sound/Engine/MegaPCM.asm"
@@ -203118,6 +203257,7 @@ SSLayoutData2_Kos:
 ; Clone sound driver subroutines
 ; ---------------------------------------------------------------------------
 
+	even						; Mega PCM 2.2 blob size change (#180)
 	if SoundOptionsMenu_Enable
 		include "General/Sound Options.asm"
 	endif

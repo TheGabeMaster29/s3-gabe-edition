@@ -167,7 +167,7 @@ dacBassHeySnareS1P:	dcSample TYPE_PCM, BassHeySnareS1P, 16433
 			; are Sample 6 at pitch $0A, so both toms are 13508.
 			; There is no prototype bongo.
 dacS2PClap:		dcSample TYPE_PCM, ClapS2P, 8248		; $83 pitch $17
-dacS2PScratch:		dcSample TYPE_PCM, ScratchS2P, 19142	; $84 pitch $04
+dacS2PScratch:		dcSample TYPE_PCM, ScratchS2P, 19142	; $84 pitch $04 — Simon Wai Z80 rate (byte_F8D)
 dacS2PHiTom:		dcSample TYPE_PCM, TomS2P, 13508		; $86 pitch $0A
 			; Mid electric tom matches hi-tom (same take and pitch byte).
 dacS2PLowTom:		dcSample TYPE_PCM, TomS2P, 11292		; $8D pitch $0E
@@ -187,7 +187,7 @@ dacS2PFloorTom:		dcSample TYPE_PCM, TomS2P, 9371		; $8E pitch $13
 ; effective) so that clocking matches retail S2 snare pitch. Mid-pitch
 ; is 17233 Hz (~17232 Hz), the 16433/23784 ratio vs base, about -5
 ; cents from the retail S1P snare step. Go and Bass Hey mixes were
-; rebuilt from this snare at 23784 Hz playback.
+; rebuilt from this snare at 25012 Hz playback.
 dacHQKick:		dcSample TYPE_PCM_TURBO, KickHQ, 32000
 dacHQSnare:		dcSample TYPE_PCM, SnareHQ, 25012
 dacHQMidpitchSnare:	dcSample TYPE_PCM, SnareHQ, 17233
@@ -207,9 +207,9 @@ dacHQMidBongo:		dcSample TYPE_PCM, BongoHQ, 21467	; retail 13064
 dacHQLowBongo:		dcSample TYPE_PCM, BongoHQ, 16051	; retail 9806
 			; Voice from S3 Go / Bass Hey at dGo and dBassHey rates,
 			; HQ snare at S2 pitch. Both at gain 1.0, overflow limited.
-			; Go resampled 13482 -> 23784; Bass Hey 12279 -> 23784.
-dacHQGoSnare:		dcSample TYPE_PCM, GoSnareHQ, 23784
-dacHQBassHeySnare:	dcSample TYPE_PCM, BassHeySnareHQ, 23784
+			; Go resampled 13482 -> 25012; Bass Hey 12279 -> 25012.
+dacHQGoSnare:		dcSample TYPE_PCM, GoSnareHQ, 25012
+dacHQBassHeySnare:	dcSample TYPE_PCM, BassHeySnareHQ, 25012
 	endif
 			; HQ very-low bongo was removed for Go Gadget. Mid HQ bongo stays for the kit.
 dacGoGadget:	dcSample	TYPE_PCM, GoGadget, 12279			; "Go! Gadget!"

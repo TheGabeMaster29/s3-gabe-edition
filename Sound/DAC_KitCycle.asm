@@ -51,6 +51,7 @@ DACKit_Lists:
 	dc.l	DACKit_ListS1P
 	dc.l	DACKit_ListS2P
 	dc.l	DACKit_ListHQ2
+	dc.l	DACKit_ListNA
 	if (*-DACKit_Lists)/4<>(DACKit__Last+1)
 		fatal "DACKit_Lists size"
 	endif
@@ -192,6 +193,7 @@ DACKit_ListS1P:
 	kit	dClapS3,		dClap_S2P			; Clap
 	kit	dEchoedClapHit_S3,	dClap_S2P			; Echoed clap hit (S3)
 	kit	dLowerEchoedClapHit_S3,	dClap_S2P			; Lower echoed clap hit (S3)
+	kit	dScratch,		dScratch_S2P			; Scratch (S1/S2 id $84, proto MTZ)
 	kit	dScratchS3,		dScratch_S2P			; Scratch
 	dc.b	0
 	even
@@ -245,6 +247,7 @@ DACKit_ListS2P:
 	kit	dEchoedClapHit_S3,	dClap_S2P
 	kit	dLowerEchoedClapHit_S3,	dClap_S2P
 
+	kit	dScratch,		dScratch_S2P			; Scratch (S1/S2 id $84, proto MTZ)
 	kit	dScratchS3,		dScratch_S2P
 
 	kit	dHiWoodBlock,		dHighBongo_S2
@@ -315,6 +318,10 @@ DACKit_ListHQ2:
 	dc.b	0
 	even
 
+DACKit_ListNA:
+	dc.b	0
+	even
+
 ; ---------------------------------------------------------------------------
 ; Substitute d2.b from the current kit's list. On S1P, a miss
 ; continues in the S2 list. No list entry means leave d2 alone.
@@ -323,6 +330,8 @@ DACKit_ListHQ2:
 DAC_ApplyKit:
 	moveq	#0,d0
 	move.b	(DAC_DrumKit).w,d0
+	cmpi.b	#DACKit_NA,d0
+	beq.s	.keep
 	cmpi.b	#DACKit__Last,d0
 	bhi.s	.keep
 	movem.l	d0-d1/a0,-(sp)
