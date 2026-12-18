@@ -648,6 +648,8 @@ SoundOptions_CycleVersion:
 		beq.w	SoundOptions_PlayIfC
 		cmpi.b	#17,d2
 		beq.s	.s3ktoggle
+		cmpi.b	#14,d2
+		beq.s	.verordinal
 		cmpi.b	#15,d2
 		beq.s	.verordinal
 		cmpi.b	#22,d2
@@ -663,7 +665,8 @@ SoundOptions_CycleVersion:
 		move.b	d0,(a1)
 		bra.w	SoundOptions_PlayIfC
 
-; 1UP and Continue: stored byte is the variant (0..d3), no DefaultSlot remap.
+; Blue Sphere, Continue, and 1UP: stored byte is the variant (0..d3),
+; no DefaultSlot remap.
 .verordinal:
 		move.b	(a1),d0
 		btst	#button_left,d1
@@ -918,8 +921,8 @@ SoundOptions_VersionInfo:
 		rts
 .bspecial:
 		lea	(S3D_Special).w,a1
-		moveq	#12,d2
-		moveq	#1,d3
+		moveq	#14,d2
+		moveq	#5,d3
 		rts
 .btitle:
 		lea	(S3_Title).w,a1
@@ -1151,13 +1154,17 @@ SoundOptions_StampVersion:
 .mode14:
 		tst.b	d0
 		beq.w	.default
-		cmpi.b	#3,d0
-		beq.w	.s3proto
 		cmpi.b	#1,d0
 		beq.w	.s1name
 		cmpi.b	#2,d0
 		beq.w	.swname
-		bra.w	.s3donly
+		cmpi.b	#3,d0
+		beq.w	.s2name
+		cmpi.b	#4,d0
+		beq.w	.s3donly
+		cmpi.b	#5,d0
+		beq.w	.s3proto
+		bra.w	.default
 .mode15:
 		tst.b	d0
 		beq.w	.default

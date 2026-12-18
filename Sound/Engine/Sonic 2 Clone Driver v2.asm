@@ -3916,7 +3916,7 @@ S3D_Apply:
 	driverPick	Jingle_Ver_Table+3,S12_DrownTable,1
 .special:
 	move.b	(S3D_Special).w,d1
-	cmpi.b	#3,d1
+	cmpi.b	#5,d1
 	bne.s	.specialpick
 	move.b	#1,(Special_ProtoSnare).w
 	bra.w	.no
