@@ -65,8 +65,8 @@ SoundOpt_PlaneWidth = 40
 	if strlen("DRUM KIT:")+1+5>SoundOpt_PlaneWidth
 		fatal "Drum Kit row does not fit the plane"
 	endif
-	if strlen("DRUM KIT:")+1+strlen("N/A  ")>SoundOpt_PlaneWidth
-		fatal "N/A drum kit label does not fit the plane"
+	if strlen("DRUM KIT:")+1+strlen("NA  ")>SoundOpt_PlaneWidth
+		fatal "NA drum kit label does not fit the plane"
 	endif
 SoundOpt_DefaultNameLen = 7
 
