@@ -1,4 +1,5 @@
 ; Proto YES: retail `smpsSetvoice` layout; voice $02 only = Clownacy `28.asm` loud synth (s3p28 $01).
+; Placed immediately after `Snd_DDZ_Proto_Header` so header VoicePtr → this bank.
 ; Other slots match `Snd_DDZ_Voices` in `DDZ.asm`.
 
 Snd_DDZ_Proto_Voices:
@@ -91,3 +92,7 @@ Snd_DDZ_Proto_Voices:
 	smpsVcDecayLevel    $0F, $0F, $0F, $0F
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $05, $07, $0A, $10
+
+	if (*-Snd_DDZ_Proto_Voices)<>(6*25)
+		fatal "Snd_DDZ_Proto_Voices must be 6 FM patches"
+	endif

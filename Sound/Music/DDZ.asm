@@ -30,7 +30,7 @@ Snd_DDZ_Proto_Header:
 	smpsHeaderPSG       Snd_DDZ_PSG2,	$0C, $06, $00, sTone_0C
 	smpsHeaderPSG       Snd_DDZ_PSG3,	$E8, $02, $00, $00
 
-
+	include "Sound/Music/Proto/Clownacy/DDZ-Proto-voices.asm"
 
 ; FM1 Data
 Snd_DDZ_FM1:
@@ -422,5 +422,3 @@ Snd_DDZ_Voices:
 	smpsVcDecayLevel    $0F, $0F, $0F, $0F
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $05, $07, $0A, $10
-
-	include "Sound/Music/Proto/Clownacy/DDZ-Proto-voices.asm"

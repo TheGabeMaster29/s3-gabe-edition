@@ -3866,8 +3866,6 @@ cfSetTempoDividerAll:
 cfChangePSGVolume:
 	move.b	(a4)+,d0			; Get volume change
 	add.b	d0,SMPS_Track.Volume(a5)	; Apply it
-
-locret_72CAA:
 	rts
 ; ===========================================================================
     if SMPS_PushSFXBehaviour
@@ -3897,13 +3895,15 @@ cfStopSpecialFM4:
 	rts
     endif
 ; ===========================================================================
+locret_72CAA:
+	rts
 ; loc_72C26:
 cfSetVoice:
 	move.b	(a4)+,SMPS_Track.VoiceIndex(a5)		; Store new voice
 	tst.b	SMPS_Track.VoiceControl(a5)		; Is this a PSG track?
 	bmi.s	locret_72CAA
 	btst	#2,SMPS_Track.PlaybackControl(a5)	; Is SFX overriding this track?
-	bne.s	locret_72CAA				; Return if yes
+	bne.s	locret_72CAA
 	; Do not call FMSilenceChannel. That keys the note off and mutes every
 	; operator. sfx_BigRing ($C0) plays a short FM4 attack, then changes
 	; voice and holds the new pitch with smpsNoAttack. With SMPS_Z80NoAttack
@@ -4005,8 +4005,6 @@ SetVoice:
 	move.b	SMPS_Track.AMSFMSPan(a5),d1	; Value to send
 	bra.w	WriteFMIorII
 
-;locret_72CAA:
-;	rts
 ; End of function SetVoice
 
 ; d0.w = music id the game asked for. a4 = that id's header.
