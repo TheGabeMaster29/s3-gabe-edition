@@ -60,6 +60,12 @@ AlwaysEnableCheats = 0
 ; from either of the first two choices. Debug mode is available in a level
 ; (press B).
 
+S3ATitleScreen = 1
+; If 1, the S3 title leaves out "& Knuckles" and uses the Sonic 3 Alone
+; layout: no V-scroll raise, banner resting at $F0, TM at $108. S3K scrolls
+; the ring and banner up ($D4, V-scroll $10) to free a line under the emblem.
+; If 0, that retail "& Knuckles" title is built instead. Title music is unchanged.
+
 ;Size_of_Snd_driver_guess = $E00
 ;Size_of_Snd_driver2_guess = $690
 ; Approximate size of compressed sound driver. Change when appropriate
@@ -1474,11 +1480,20 @@ VDP_register_values:
 
 Clear_DisplayData:
 		stopZ80
+		btst	#CompArt_BG,(Competition_art_cache).w
+		bne.s	Clear_DisplayData_KeepMenuBG
 		dmaFillVRAM 0,$0000,$40
+		bra.s	Clear_DisplayData_Planes
+; ---------------------------------------------------------------------------
 
+Clear_DisplayData_KeepMenuBG:
+		dmaFillVRAM 0,$0000,$20		; tile 0 only; tile $0001 is the cached menu background
+
+Clear_DisplayData_Planes:
 		tst.w	(Competition_mode).w
 		beq.s	Clear_DisplayData_No2P
-		dmaFillVRAM 0,$8000,$4000
+		dmaFillVRAM 0,$8000,$4000	; this covers the character-sprite tiles at $05C9
+		bclr	#CompArt_Player,(Competition_art_cache).w
 		bra.s	Clear_DisplayData_Cont
 ; ---------------------------------------------------------------------------
 
@@ -5396,6 +5411,8 @@ Title_Screen:
 	if SoundOptionsMenu_Enable
 		clr.b	(Sound_options_source).w	; a soft reset must not skip the level select music
 	endif
+		clr.b	(Competition_music_id).w	; title music is not the Competition track
+		clr.b	(Competition_art_cache).w	; title art replaces the Competition tiles
 		moveq	#signextendB(mus_Stop),d0	; mus_FadeOut
 		bsr.w	Play_Music			; Fade music if any is playing
 
@@ -5605,16 +5622,20 @@ loc_4140:
 		move.l	#vdpComm(tiles_to_bytes(ArtTile_Title_Misc),VRAM,WRITE),(VDP_control_port).l		; to VRAM $8000
 		lea	(ArtNem_Title_SonicSprites).l,a0
 		bsr.w	Nem_Decomp
+	if S3ATitleScreen=0
 		move.l	#vdpComm(tiles_to_bytes(ArtTile_Title_ANDKnuckles),VRAM,WRITE),(VDP_control_port).l	; to VRAM $9800
 		lea	(ArtNem_Title_ANDKnuckles).l,a0
 		bsr.w	Nem_Decomp
+	endif
 		move.l	#Obj_TitleBanner,(Player_1).w
 		move.l	#Obj_TitleSelection,(Player_2).w
 		move.l	#Obj_TitleCopyright,(Dynamic_object_RAM).w
 		move.l	#Obj_TitleSonicFinger,(Dynamic_object_RAM+object_size).w
 		move.l	#Obj_TitleSonicWink,(Dynamic_object_RAM+(object_size*2)).w
 		move.l	#Obj_TitleTailsPlane,(Dynamic_object_RAM+(object_size*3)).w
-		move.l	#Obj_TitleANDKnuckles,(Dynamic_object_RAM+(object_size*4)).w		; Load all applicable title objects
+	if S3ATitleScreen=0
+		move.l	#Obj_TitleANDKnuckles,(Dynamic_object_RAM+(object_size*4)).w		; "& Knuckles" under the emblem
+	endif
 		move.b	#0,(Title_anim_delay).w
 
 loc_41D4:
@@ -6053,11 +6074,17 @@ loc_48B4:
 loc_48C2:
 		move.w	$30(a0),d0
 		neg.w	d0
+	if S3ATitleScreen
+		addi.w	#$F0,d0				; Sonic 3 Alone emblem height
+	else
 		addi.w	#$D4,d0
+	endif
 		move.w	d0,y_pos(a0)
+	if S3ATitleScreen=0
 		cmpi.w	#$10,(V_scroll_value).w		; Raise title screen Y position to make room for the &KNUCKLES
 		beq.s	Obj_TitleBanner_Display
 		addq.w	#1,(V_scroll_value).w
+	endif
 
 Obj_TitleBanner_Display:
 		subq.b	#1,anim_frame_timer(a0)
@@ -6081,7 +6108,11 @@ Obj_TitleTM:
 		move.l	#Map_S3TitleBanner,mappings(a0)		;S3DATA
 		move.w	#make_art_tile(ArtTile_Title_Banner,3,1),art_tile(a0)	; Start at $A000
 		move.w	#$188,x_pos(a0)
+	if S3ATitleScreen
+		move.w	#$108,y_pos(a0)			; Sonic 3 Alone TM, under the lower banner
+	else
 		move.w	#$EC,y_pos(a0)
+	endif
 		move.w	#$80,priority(a0)
 		move.b	#$C,width_pixels(a0)
 		move.b	#4,height_pixels(a0)
@@ -6448,6 +6479,8 @@ LevelMusic_Playlist:
 ; ---------------------------------------------------------------------------
 
 Level:
+		clr.b	(Competition_music_id).w	; the level track is not the Competition menu
+		clr.b	(Competition_art_cache).w	; level tiles replace the Competition art
 		bset	#7,(Game_mode).w		; Set bit 7 of F600 is indicate that we're loading the level
 		tst.w	(Demo_mode_flag).w		; Are we on an ending demo? (Sonic 1 leftover)
 		bmi.s	loc_5FC4			; If so, branch (Sonic 1 leftover)
@@ -12546,20 +12579,22 @@ loc_A8DC:
 		moveq	#40-1,d1
 		moveq	#28-1,d2
 		jsr	(Plane_Map_To_VRAM).l
-		lea	(ArtKos_S3MenuBG).l,a0				; Decompress source
-		lea	(RAM_start).l,a1				; Decompress destination/Transfer source
-		movea.w	#tiles_to_bytes(ArtTile_S3MenuBG),a2	; Transfer destination
-		jsr	KosArt_To_VDP(pc)
+		moveq	#CompArt_BG,d0
+		lea	(ArtKos_S3MenuBG).l,a0
+		movea.w	#tiles_to_bytes(ArtTile_S3MenuBG),a2
+		jsr	Competition_LoadKos(pc)
 		move.l	#locret_A85C,(_unkEF44_1).w
 		move.b	#VInt_ID_1E,(V_int_routine).w
 		jsr	(Wait_VSync).l
-		lea	(ArtKos_CompetitionLevel).l,a0				; Decompress source
-		lea	(RAM_start).l,a1					; Decompress destination/Transfer source, used by the next KosArt_To_VDP also
-		movea.w	#tiles_to_bytes(ArtTile_Competition_LevSel),a2	; Transfer destination
-		jsr	KosArt_To_VDP(pc)
-		lea	(ArtKos_CompetitionMode).l,a0				; Decompress source
-		movea.w	#tiles_to_bytes(ArtTile_Competition_ModeSel),a2	; Transfer destination
-		jsr	KosArt_To_VDP(pc)
+		moveq	#CompArt_Level,d0
+		lea	(ArtKos_CompetitionLevel).l,a0
+		movea.w	#tiles_to_bytes(ArtTile_Competition_LevSel),a2
+		jsr	Competition_LoadKos(pc)
+		bclr	#CompArt_Results,(Competition_art_cache).w	; mode art shares this VRAM
+		moveq	#CompArt_Mode,d0
+		lea	(ArtKos_CompetitionMode).l,a0
+		movea.w	#tiles_to_bytes(ArtTile_Competition_ModeSel),a2
+		jsr	Competition_LoadKos(pc)
 		move.b	#VInt_ID_1E,(V_int_routine).w
 		jsr	(Wait_VSync).l
 		lea	(Pal_Competition1).l,a0
@@ -12593,7 +12628,7 @@ loc_A988:
 		jsr	(Process_Sprites).l
 		jsr	(Render_Sprites).l
 		moveq	#signextendB(mus_CompetitionMenu),d0
-		jsr	(Play_Music).l
+		jsr	Competition_PlayMusic(pc)
 		move.b	#VInt_ID_1E,(V_int_routine).w
 		jsr	(Wait_VSync).l
 		move.w	(VDP_reg_1_command).w,d0
@@ -12827,20 +12862,21 @@ Competition_LevelSelect:
 		move.w	d0,(V_scroll_value).w
 		jsr	sub_B006(pc)
 		jsr	sub_B036(pc)
-		lea	(ArtKos_S3MenuBG).l,a0				; Decompress source
-		lea	(RAM_start).l,a1				; Decompress destination/Transfer source
-		movea.w	#tiles_to_bytes(ArtTile_S3MenuBG),a2	; Transfer destination
-		jsr	KosArt_To_VDP(pc)
+		moveq	#CompArt_BG,d0
+		lea	(ArtKos_S3MenuBG).l,a0
+		movea.w	#tiles_to_bytes(ArtTile_S3MenuBG),a2
+		jsr	Competition_LoadKos(pc)
 		move.l	#locret_A85C,(_unkEF44_1).w
 		move.b	#VInt_ID_1E,(V_int_routine).w
 		jsr	(Wait_VSync).l
-		lea	(ArtKos_CompetitionLevel).l,a0				; Decompress source
-		lea	(RAM_start).l,a1					; Decompress destination/Transfer source, used by the next KosArt_To_VDP also
-		movea.w	#tiles_to_bytes(ArtTile_Competition_LevSel),a2	; Transfer destination
-		jsr	KosArt_To_VDP(pc)
-		lea	(ArtKos_CompetitionPlayer).l,a0				; Decompress source
-		movea.w	#tiles_to_bytes(ArtTile_Competition_CharSel),a2	; Transfer destination
-		jsr	KosArt_To_VDP(pc)
+		moveq	#CompArt_Level,d0
+		lea	(ArtKos_CompetitionLevel).l,a0
+		movea.w	#tiles_to_bytes(ArtTile_Competition_LevSel),a2
+		jsr	Competition_LoadKos(pc)
+		moveq	#CompArt_Player,d0
+		lea	(ArtKos_CompetitionPlayer).l,a0
+		movea.w	#tiles_to_bytes(ArtTile_Competition_CharSel),a2
+		jsr	Competition_LoadKos(pc)
 		move.b	#VInt_ID_1E,(V_int_routine).w
 		jsr	(Wait_VSync).l
 		lea	(Pal_CompetitionMenuBG).l,a0
@@ -12905,7 +12941,7 @@ loc_AD8A:
 		addi.w	#make_art_tile(ArtTile_Competition_LevSel,2,1),art_tile(a0)
 		move.w	#$B0,x_pos(a0)
 		moveq	#signextendB(mus_CompetitionMenu),d0
-		jsr	(Play_Music).l
+		jsr	Competition_PlayMusic(pc)
 		move.b	#VInt_ID_1E,(V_int_routine).w
 		jsr	(Wait_VSync).l
 		move.w	(VDP_reg_1_command).w,d0
@@ -13419,20 +13455,21 @@ Competition_PlayerSelect:
 		moveq	#40-1,d1
 		moveq	#28-1,d2
 		jsr	(Plane_Map_To_VRAM).l
-		lea	(ArtKos_S3MenuBG).l,a0				; Decompress source
-		lea	(RAM_start).l,a1				; Decompress destination/Transfer source
-		movea.w	#tiles_to_bytes(ArtTile_S3MenuBG),a2	; Transfer destination
-		jsr	KosArt_To_VDP(pc)
+		moveq	#CompArt_BG,d0
+		lea	(ArtKos_S3MenuBG).l,a0
+		movea.w	#tiles_to_bytes(ArtTile_S3MenuBG),a2
+		jsr	Competition_LoadKos(pc)
 		move.l	#locret_A85C,(_unkEF44_1).w
 		move.b	#VInt_ID_1E,(V_int_routine).w
 		jsr	(Wait_VSync).l
-		lea	(ArtKos_CompetitionLevel).l,a0				; Decompress source
-		lea	(RAM_start).l,a1					; Decompress destination/Transfer source, used by the next KosArt_To_VDP also
-		movea.w	#tiles_to_bytes(ArtTile_Competition_LevSel),a2	; Transfer destination
-		jsr	KosArt_To_VDP(pc)
-		lea	(ArtKos_CompetitionPlayer).l,a0				; Decompress source
-		movea.w	#tiles_to_bytes(ArtTile_Competition_CharSel),a2	; Transfer destination
-		jsr	KosArt_To_VDP(pc)
+		moveq	#CompArt_Level,d0
+		lea	(ArtKos_CompetitionLevel).l,a0
+		movea.w	#tiles_to_bytes(ArtTile_Competition_LevSel),a2
+		jsr	Competition_LoadKos(pc)
+		moveq	#CompArt_Player,d0
+		lea	(ArtKos_CompetitionPlayer).l,a0
+		movea.w	#tiles_to_bytes(ArtTile_Competition_CharSel),a2
+		jsr	Competition_LoadKos(pc)
 		move.b	#VInt_ID_1E,(V_int_routine).w
 		jsr	(Wait_VSync).l
 		lea	(Pal_CompetitionMenuBG).l,a0
@@ -13483,7 +13520,7 @@ loc_B406:
 		jsr	(Process_Sprites).l
 		jsr	(Render_Sprites).l
 		moveq	#signextendB(mus_CompetitionMenu),d0
-		jsr	(Play_Music).l
+		jsr	Competition_PlayMusic(pc)
 		move.b	#VInt_ID_1E,(V_int_routine).w
 		jsr	(Wait_VSync).l
 		move.w	(VDP_reg_1_command).w,d0
@@ -13790,23 +13827,26 @@ Competition_Results:
 		lea	VRAMDatList_BBAC(pc),a0
 		jsr	Copy_Listed_Data_To_VRAM(pc)
 		jsr	sub_BA04(pc)
-		lea	(ArtKos_S3MenuBG).l,a0				; Decompress source
-		lea	(RAM_start).l,a1				; Decompress destination/Transfer source
-		movea.w	#tiles_to_bytes(ArtTile_S3MenuBG),a2	; Transfer destination
-		jsr	KosArt_To_VDP(pc)
+		moveq	#CompArt_BG,d0
+		lea	(ArtKos_S3MenuBG).l,a0
+		movea.w	#tiles_to_bytes(ArtTile_S3MenuBG),a2
+		jsr	Competition_LoadKos(pc)
 		move.l	#locret_A85C,(_unkEF44_1).w
 		move.b	#VInt_ID_1E,(V_int_routine).w
 		jsr	(Wait_VSync).l
-		lea	(ArtKos_CompetitionLevel).l,a0				; Decompress source
-		lea	(RAM_start).l,a1					; Decompress destination/Transfer source, used by the next two KosArt_To_VDP also
-		movea.w	#tiles_to_bytes(ArtTile_Competition_LevSel),a2	; Transfer destination
-		jsr	KosArt_To_VDP(pc)
-		lea	(ArtKos_CompetitionResults).l,a0			; Decompress source
-		movea.w	#tiles_to_bytes(ArtTile_Competition_Results),a2	; Transfer destination
-		jsr	KosArt_To_VDP(pc)
-		lea	(ArtKos_CompetitionPlayer).l,a0				; Decompress source
-		movea.w	#tiles_to_bytes(ArtTile_Competition_CharSel),a2	; Transfer destination
-		jsr	KosArt_To_VDP(pc)
+		moveq	#CompArt_Level,d0
+		lea	(ArtKos_CompetitionLevel).l,a0
+		movea.w	#tiles_to_bytes(ArtTile_Competition_LevSel),a2
+		jsr	Competition_LoadKos(pc)
+		bclr	#CompArt_Mode,(Competition_art_cache).w	; results art shares this VRAM
+		moveq	#CompArt_Results,d0
+		lea	(ArtKos_CompetitionResults).l,a0
+		movea.w	#tiles_to_bytes(ArtTile_Competition_Results),a2
+		jsr	Competition_LoadKos(pc)
+		moveq	#CompArt_Player,d0
+		lea	(ArtKos_CompetitionPlayer).l,a0
+		movea.w	#tiles_to_bytes(ArtTile_Competition_CharSel),a2
+		jsr	Competition_LoadKos(pc)
 		move.b	#VInt_ID_1E,(V_int_routine).w
 		jsr	(Wait_VSync).l
 		lea	(Pal_CompetitionMenuBG).l,a0
@@ -13850,7 +13890,7 @@ loc_B8B4:
 		jsr	(Process_Sprites).l
 		jsr	(Render_Sprites).l
 		moveq	#signextendB(mus_Continue),d0
-		jsr	(Play_Music).l
+		jsr	Competition_PlayMusic(pc)
 		move.b	#VInt_ID_1E,(V_int_routine).w
 		jsr	(Wait_VSync).l
 		move.w	(VDP_reg_1_command).w,d0
@@ -14198,23 +14238,26 @@ TimeAttack_Records:
 		move.l	#vdpComm(tiles_to_bytes(ArtTile_Competition_Text+$14),VRAM,WRITE),(VDP_control_port).l
 		lea	(ArtNem_S38x16Font).l,a0
 		jsr	(Nem_Decomp).l
-		lea	(ArtKos_S3MenuBG).l,a0				; Decompress source
-		lea	(RAM_start).l,a1				; Decompress destination/Transfer source
-		movea.w	#tiles_to_bytes(ArtTile_S3MenuBG),a2	; Transfer destination
-		jsr	KosArt_To_VDP(pc)
+		moveq	#CompArt_BG,d0
+		lea	(ArtKos_S3MenuBG).l,a0
+		movea.w	#tiles_to_bytes(ArtTile_S3MenuBG),a2
+		jsr	Competition_LoadKos(pc)
 		move.l	#locret_A85C,(_unkEF44_1).w
 		move.b	#VInt_ID_1E,(V_int_routine).w
 		jsr	(Wait_VSync).l
-		lea	(ArtKos_CompetitionLevel).l,a0				; Decompress source
-		lea	(RAM_start).l,a1					; Decompress destination/Transfer source, used by the next two KosArt_To_VDP also
-		movea.w	#tiles_to_bytes(ArtTile_Competition_LevSel),a2	; Transfer destination
-		jsr	KosArt_To_VDP(pc)
-		lea	(ArtKos_CompetitionResults).l,a0			; Decompress source
-		movea.w	#tiles_to_bytes(ArtTile_Competition_Results),a2	; Transfer destination
-		jsr	KosArt_To_VDP(pc)
-		lea	(ArtKos_CompetitionPlayer).l,a0				; Decompress source
-		movea.w	#tiles_to_bytes(ArtTile_Competition_CharSel),a2	; Transfer destination
-		jsr	KosArt_To_VDP(pc)
+		moveq	#CompArt_Level,d0
+		lea	(ArtKos_CompetitionLevel).l,a0
+		movea.w	#tiles_to_bytes(ArtTile_Competition_LevSel),a2
+		jsr	Competition_LoadKos(pc)
+		bclr	#CompArt_Mode,(Competition_art_cache).w	; results art shares this VRAM
+		moveq	#CompArt_Results,d0
+		lea	(ArtKos_CompetitionResults).l,a0
+		movea.w	#tiles_to_bytes(ArtTile_Competition_Results),a2
+		jsr	Competition_LoadKos(pc)
+		moveq	#CompArt_Player,d0
+		lea	(ArtKos_CompetitionPlayer).l,a0
+		movea.w	#tiles_to_bytes(ArtTile_Competition_CharSel),a2
+		jsr	Competition_LoadKos(pc)
 		move.b	#VInt_ID_1E,(V_int_routine).w
 		jsr	(Wait_VSync).l
 		lea	(ArtKos_SSResultsGeneral).l,a0
@@ -14272,7 +14315,7 @@ loc_BDE8:
 		jsr	(Process_Sprites).l
 		jsr	(Render_Sprites).l
 		moveq	#signextendB(mus_Continue),d0
-		jsr	(Play_Music).l
+		jsr	Competition_PlayMusic(pc)
 		move.b	#VInt_ID_1E,(V_int_routine).w
 		jsr	(Wait_VSync).l
 		move.w	(VDP_reg_1_command).w,d0
@@ -14427,6 +14470,38 @@ CompTimeAttack_LevelNameMaps:
 
 ; =============== S U B R O U T I N E =======================================
 
+
+; d0 = CompArt_* bit. a0 = Kos art, a2 = VRAM address. Skip when that
+; art is already in VRAM. Decompress runs with VBlank on.
+Competition_LoadKos:
+		btst	d0,(Competition_art_cache).w
+		bne.s	Competition_LoadKos_Skip
+		bset	d0,(Competition_art_cache).w
+		lea	(RAM_start).l,a1
+		jsr	Competition_KosArt(pc)
+
+Competition_LoadKos_Skip:
+		rts
+
+; d0 = sign-extended music id. A Competition screen that is already
+; on this track does not queue it again, so the song does not restart.
+Competition_PlayMusic:
+		cmp.b	(Competition_music_id).w,d0
+		beq.s	Competition_PlayMusic_Keep
+		move.b	d0,(Competition_music_id).w
+		jsr	(Play_Music).l
+
+Competition_PlayMusic_Keep:
+		rts
+
+; KosArt_To_VDP with the sound driver still ticking. VInt 0 is music
+; only outside a level, so it does not touch VDP or the DMA queue.
+Competition_KosArt:
+		clr.b	(V_int_routine).w
+		move	#$2300,sr
+		jsr	KosArt_To_VDP(pc)
+		move	#$2700,sr
+		rts
 
 KosArt_To_VDP:
 		movea.l	a1,a3		; a1 will be changed by Kos_Decomp, so we're backing it up to a3

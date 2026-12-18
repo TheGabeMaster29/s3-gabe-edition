@@ -1117,6 +1117,7 @@ Competition_settings =		*			; both items and game type
 Competition_items		ds.b 1			; 0 = Enabled, FF = Disabled.
 Competition_type		ds.b 1			; 0 = grand prix, 3 = match race, -1 = time attack
 _tempFF8C		ds.b 1				; this is used in Sonic 3 Alone, but unused in Sonic & Knuckles and Sonic 3 Complete
+Competition_music_id :=		_tempFF8C		; byte ; music id last queued by a Competition screen. 0 = none
 UVB_Setting			ds.b 1			; UVB option (UVB_Opt_*). Soft-reset + SRAM (no menu row)
 Total_bonus_countup		ds.w 1			; the total points to be added due to various bonuses this frame in the end of level results screen
 Current_music			ds.w 1
@@ -1124,6 +1125,12 @@ Collected_special_ring_array	ds.l 1			; each bit indicates a special stage entry
 Saved2_status_secondary		ds.b 1
 Respawn_table_keep		ds.b 1			; if set, respawn table is not reset during level load
 _tempFF98		ds.w 1				; this is used in Sonic 3 Alone, but unused in Sonic & Knuckles and Sonic 3 Complete
+Competition_art_cache :=	_tempFF98		; byte ; which Competition tiles are still in VRAM
+CompArt_BG =			0			; S3 menu background (tile $0001)
+CompArt_Level =			1			; level-select tiles
+CompArt_Mode =			2			; mode-select tiles at $034A
+CompArt_Results =		3			; results tiles, same VRAM as mode select
+CompArt_Player =		4			; character sprites at $05C9
 Saved_apparent_zone_and_act	ds.w 1
 Saved2_apparent_zone_and_act	ds.w 1
 Comp_TitleCard			ds.b 1			; 0 off, 1 on. Competition title cards. Default off; SRAM copy
