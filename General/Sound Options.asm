@@ -290,6 +290,8 @@ Apply_LevelSongKit:
 ; Writes Sound_playing_event. An unknown id returns the live kit.
 SoundOptions_ResolveKit:
 		move.b	d0,d1
+		cmpi.b	#mus_YellowDesert,d1
+		beq.w	.ydzmeta
 		lea	(SoundOptions_LevelMusic).l,a0
 		moveq	#0,d0
 		moveq	#SongKit_Count-1,d3
@@ -312,7 +314,7 @@ SoundOptions_ResolveKit:
 	endif
 		st	(Sound_playing_event).w
 		move.b	(DAC_DrumKit).w,d2
-		bra.s	.clamp
+		bra.w	.clamp
 .levelhit:
 		cmpi.w	#GOLevel_Count,d0
 		blo.s	.levelrow
@@ -362,6 +364,9 @@ SoundOptions_ResolveKit:
 		lea	(S12_Kit_Table).w,a0
 		move.b	(a0,d0.w),d2
 	endif
+		bra.w	.clamp
+.ydzmeta:
+		bsr.w	SoundOptions_YdzSoundTestKit
 .clamp:
 		cmpi.b	#DACKit__Last,d2
 		bls.s	.ok
@@ -375,6 +380,33 @@ SoundOptions_ApplySoundTestKit:
 		andi.w	#$FF,d0
 		bsr.w	SoundOptions_ResolveKit
 		move.b	d2,(DAC_DrumKit).w
+		rts
+
+; $3F kit: Meta YDZ on the highlighted SOZ act uses that row's kit
+; (same as C-play on Sandopolis with Version Meta YDZ). Otherwise the
+; kit-only index 29 entry applies (cleared save = S3K remap).
+SoundOptions_YdzSoundTestKit:
+		moveq	#0,d0
+		move.b	(Game_options_level_index).w,d0
+		cmpi.b	#16,d0
+		bne.s	.soz2
+		cmpi.b	#1,(Song_Ver_SOZ1).w
+		beq.s	.picker
+.soz2:
+		cmpi.b	#17,d0
+		bne.s	.standalone
+		cmpi.b	#1,(Song_Ver_SOZ2).w
+		beq.s	.picker
+.standalone:
+		moveq	#GOLevel_Count,d0
+.picker:
+		move.b	d0,(Sound_playing_event).w
+		lea	(Song_Kit_Table).w,a0
+		move.b	(a0,d0.w),d2
+		cmpi.b	#DACKit__Last,d2
+		bls.s	.ok
+		move.b	#DACKit_S3K,d2
+.ok:
 		rts
 
 ; d0 = sound id. If this id starts a BGM, remember which row that track
