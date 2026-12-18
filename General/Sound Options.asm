@@ -65,8 +65,8 @@ SoundOpt_PlaneWidth = 40
 	if strlen("DRUM KIT:")+1+5>SoundOpt_PlaneWidth
 		fatal "Drum Kit row does not fit the plane"
 	endif
-	if strlen("DRUM KIT:")+1+strlen("NA  ")>SoundOpt_PlaneWidth
-		fatal "NA drum kit label does not fit the plane"
+	if strlen("DRUM KIT:")+1+strlen("NOT AVAILABLE")>SoundOpt_PlaneWidth
+		fatal "NOT AVAILABLE drum kit label does not fit the plane"
 	endif
 SoundOpt_DefaultNameLen = 7
 
@@ -1342,6 +1342,8 @@ SoundOptions_StampValues:
 		moveq	#DACKit_S3K,d0
 		move.b	d0,(a1)
 .kitok:
+		cmpi.b	#DACKit_NA,d0
+		beq.s	.kitna
 		; Five columns, same centering as the other rows. NameOff is
 		; for the 3-wide on/off names, so this row does its own index.
 		move.w	d0,d1
@@ -1353,6 +1355,14 @@ SoundOptions_StampValues:
 		moveq	#5,d1
 		bsr.w	SoundOptions_PlaceRow
 		bsr.w	SoundOptions_Copy5
+		bra.s	.kitdone
+.kitna:
+		lea	(DrumKit_NameNA).l,a0
+		moveq	#SoundOpt_Kit,d0
+		move.w	#13,d1
+		bsr.w	SoundOptions_PlaceRow
+		bsr.w	SoundOptions_Copy13
+.kitdone:
 		; Enable FM6
 		moveq	#0,d0
 		move.b	(Clone_Driver_RAM+SMPS_RAM.v_smps_enable_fm6).w,d0
@@ -1681,6 +1691,16 @@ SoundOptions_Copy5:
 		dbf	d1,.char
 		rts
 
+SoundOptions_Copy13:
+		move.w	#12,d1
+
+.copy13:
+		moveq	#0,d0
+		move.b	(a0)+,d0
+		move.w	d0,(a1)+
+		dbf	d1,.copy13
+		rts
+
 SoundOptions_Copy7:
 		moveq	#SoundOpt_DefaultNameLen-1,d1
 
@@ -1872,10 +1892,12 @@ DrumKit_Names:
 		dc.b "S1P  "
 		dc.b "S2P  "
 		dc.b "S2 HQ"
-		dc.b "N/A  "
+		dc.b "NA  "
 	if (*-DrumKit_Names)<>(DACKit__Last+1)*5
 		fatal "DrumKit_Names size"
 	endif
+DrumKit_NameNA:
+		dc.b	"NOT AVAILABLE"
 OnOff_Names:
 		dc.b "OFF"
 		dc.b "ON "
