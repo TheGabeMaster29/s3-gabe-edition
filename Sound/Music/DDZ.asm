@@ -16,7 +16,7 @@ Snd_DDZ_Header:
 
 Snd_DDZ_Proto_Header:
 	smpsHeaderStartSong 3
-	smpsHeaderVoiceUVB1103
+	smpsHeaderVoice     Snd_DDZ_Proto_Voices
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $08
 	smpsHeaderDAC       Snd_DDZ_DAC
@@ -424,4 +424,5 @@ Snd_DDZ_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $05, $07, $0A, $10
 
+	include "Sound/Music/Proto/Clownacy/33-Proto-voices.asm"
 	include "Sound/Music/Proto/Clownacy/DDZ-Proto-cherry.asm"

@@ -1,8 +1,8 @@
 ; Clownacy Sonic 3 prototype `33.asm` cherry-picks → `Snd_DDZ_Proto_*`
 ; Source: github.com/Clownacy/Sonic-2-Clone-Driver-v2/.../Sonic 3 (prototype)/music/33.asm
-; Proto vs retail: FM1 lead uses voice $00 (loud synth) under UVB1103; other channels share retail.
+; Proto vs retail: FM1 lead uses per-song voice $00 (loud synth); other channels share retail.
 
-; FM1 proto fork (voice $00 lead; retail FM1 uses $02 twinkle on same slot layout)
+; FM1 proto fork (hardware FM1 — voice $00 + proto melody; retail FM1 is voice $02 twinkle runs)
 Snd_DDZ_Proto_FM1:
 	dc.b	nRst, $30
 

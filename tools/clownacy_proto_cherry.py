@@ -50,7 +50,7 @@ ENTRY_OVERRIDES: dict[str, dict[str, str]] = {
         "PSG2": "Snd_HCZ2_PSG2",
         "PSG3": "Snd_HCZ2_PSG3",
     },
-    # Proto DDZ: FM1 lead uses UVB1103 voice $00; other channels match retail sequence.
+    # Proto DDZ: per-song proto voices (`Snd_DDZ_Proto_Voices`); FM1 cherry only.
     "Snd_DDZ": {
         "DAC": "Snd_DDZ_DAC",
         "FM2": "Snd_DDZ_FM2",
@@ -102,6 +102,7 @@ UVB_ORIGINS_SONGS: frozenset[str] = frozenset({"Snd_Results"})
 
 # Clownacy tracks with per-song FM patches (not UVB1103); use embedded proto voice ROM.
 EMBEDDED_PROTO_VOICES: dict[str, str] = {
+    "Snd_DDZ": "Snd_DDZ_Proto_Voices",
     "Snd_FBZ1": "Snd_FBZ1_Proto_VoicePtrs",
     "Snd_FBZ2": "Snd_FBZ2_Proto_VoicePtrs",
     "Snd_MHZ1": "Snd_MHZ1_Proto_VoicePtrs",
