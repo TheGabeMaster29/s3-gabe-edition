@@ -53,8 +53,11 @@ SMPS_LoadDACDriver:
     endif
     if SoundOptionsMenu_Enable
 	; Cross-reset RAM. A held kit from before the reset must not skip
-	; the title song's own kit.
+	; the title song's own kit. Latches are sampled again at the next start.
 	clr.b	(Sound_kit_hold).w
+	clr.b	(RevFreq_MusicLatch).w
+	clr.b	(RevFreq_SFXLatch).w
+	clr.b	(RevFreq_MusicLatchBak).w
     endif
 	move.b	#UVB_Opt_Default,(UVB_Setting).w
 	rts
