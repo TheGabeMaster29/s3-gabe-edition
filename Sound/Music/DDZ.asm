@@ -45,6 +45,8 @@ Snd_DDZ_Proto_VoxOnly_Header:
 	smpsHeaderPSG       Snd_DDZ_Proto_PSG2,	$00, $02, $00, $00
 	smpsHeaderPSG       Snd_DDZ_PSG3,	$00, $02, $00, $00
 
+	include "Sound/Music/Proto/Clownacy/DDZ-Proto-VoxOnly-FM1.asm"
+
 
 
 
