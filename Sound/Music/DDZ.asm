@@ -14,21 +14,23 @@ Snd_DDZ_Header:
 	smpsHeaderPSG       Snd_DDZ_PSG2,	$E8, $04, $00, $00
 	smpsHeaderPSG       Snd_DDZ_PSG3,	$E8, $02, $00, $00
 
-; Proto YES: retail channels + `Snd_DDZ_Proto_VoicePtrs` (slot $02 = s3p28 loud synth).
+; Proto YES: Clownacy `28.asm` cherry (`Snd_DDZ_Proto_*`) + `Snd_DDZ_Proto_Voices`.
 Snd_DDZ_Proto_Header:
 	smpsHeaderStartSong 3
-	smpsHeaderVoice     Snd_DDZ_Proto_VoicePtrs
+	smpsHeaderVoice     Snd_DDZ_Proto_Voices
 	smpsHeaderChan      $06, $03
-	smpsHeaderTempo     $01, $0A
-	smpsHeaderDAC       Snd_DDZ_DAC
-	smpsHeaderFM        Snd_DDZ_FM1,	$00, $0E
-	smpsHeaderFM        Snd_DDZ_FM2,	$00, $0A
-	smpsHeaderFM        Snd_DDZ_FM3,	$00, $04
-	smpsHeaderFM        Snd_DDZ_FM4,	$00, $04
-	smpsHeaderFM        Snd_DDZ_FM5,	$00, $15
-	smpsHeaderPSG       Snd_DDZ_PSG1,	$E8, $04, $00, $00
-	smpsHeaderPSG       Snd_DDZ_PSG2,	$E8, $04, $00, $00
-	smpsHeaderPSG       Snd_DDZ_PSG3,	$E8, $02, $00, $00
+	smpsHeaderTempo     $01, $25
+	smpsHeaderDAC       Snd_DDZ_Proto_DAC
+	smpsHeaderFM        Snd_DDZ_Proto_FM1,	$00, $1A
+	smpsHeaderFM        Snd_DDZ_Proto_FM2,	$00, $12
+	smpsHeaderFM        Snd_DDZ_Proto_FM3,	$00, $1A
+	smpsHeaderFM        Snd_DDZ_Proto_FM4,	$00, $1A
+	smpsHeaderFM        Snd_DDZ_Proto_FM5,	$00, $22
+	smpsHeaderPSG       Snd_DDZ_Proto_PSG1,	$0C, $06, $00, sTone_0C
+	smpsHeaderPSG       Snd_DDZ_Proto_PSG2,	$0C, $06, $00, sTone_0C
+	smpsHeaderPSG       Snd_DDZ_Proto_PSG3,	$00, $05, $00, sTone_02
+
+
 
 ; FM1 Data
 Snd_DDZ_FM1:
@@ -422,3 +424,5 @@ Snd_DDZ_Voices:
 	smpsVcTotalLevel    $05, $07, $0A, $10
 
 	include "Sound/Music/Proto/Clownacy/DDZ-Proto-voices.asm"
+
+	include "Sound/Music/Proto/Clownacy/DDZ-Proto-cherry.asm"
