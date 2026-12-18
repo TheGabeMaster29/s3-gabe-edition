@@ -761,7 +761,7 @@ SoundOptions_SyncICZS3K:
 SoundOptions_DefaultSlot:
 		dc.b	0, 0, 3, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 4, 2, 1, 0, 2, 4, 4, 2
 		dc.b	3				; mode 22 (1UP): DEFAULT after 1/2/3
-		dc.b	1				; mode 23 (ICZ): DEFAULT between Flint and S3 proto
+		dc.b	2				; mode 23 (ICZ): Flintstones / S3 proto / Default
 SoundOptions_DefaultSlot_End:
 		even
 
