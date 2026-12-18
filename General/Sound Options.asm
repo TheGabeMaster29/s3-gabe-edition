@@ -712,7 +712,8 @@ SoundOptions_CycleVersion:
 		bra.w	SoundOptions_PlayIfC
 
 SoundOptions_DefaultSlot:
-		dc.b	0, 0, 3, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 5, 2, 3, 0, 2, 3, 2, 2
+		dc.b	0, 0, 3, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 5, 2, 1, 0, 2, 4, 4, 2
+		dc.b	3				; mode 22 (1UP): DEFAULT after 1/2/3
 SoundOptions_DefaultSlot_End:
 		even
 
@@ -1023,6 +1024,8 @@ SoundOptions_StampVersion:
 		beq.w	.mode20
 		cmpi.b	#21,d2
 		beq.w	.mode21
+		cmpi.b	#22,d2
+		beq.w	.mode22
 		cmpi.b	#10,d2
 		beq.s	.s3dinv
 		cmpi.b	#9,d2
@@ -1138,9 +1141,9 @@ SoundOptions_StampVersion:
 		cmpi.b	#2,d0
 		beq.w	.swname
 		cmpi.b	#3,d0
-		beq.w	.s2name
-		cmpi.b	#4,d0
 		beq.w	.s3donly
+		cmpi.b	#4,d0
+		beq.w	.s2name
 		cmpi.b	#5,d0
 		beq.w	.s3protodisp
 		bra.w	.unused
@@ -1148,12 +1151,12 @@ SoundOptions_StampVersion:
 		tst.b	d0
 		beq.w	.default
 		cmpi.b	#1,d0
-		beq.w	.s1name
+		beq.w	.s12name
 		bra.w	.s3name
 .mode16:
 		tst.b	d0
 		beq.w	.default
-		bra.w	.s12name
+		bra.w	.s2name
 .mode18:
 		tst.b	d0
 		beq.w	.default
@@ -1179,9 +1182,17 @@ SoundOptions_StampVersion:
 		beq.w	.default
 		cmpi.b	#1,d0
 		beq.w	.s12name
+		bra.w	.swname
+.mode22:
+		tst.b	d0
+		beq.w	.default
+		cmpi.b	#1,d0
+		beq.w	.s12name
 		cmpi.b	#2,d0
+		beq.w	.s3name
+		cmpi.b	#3,d0
 		beq.w	.s3protodisp
-		bra.w	.s3name
+		bra.w	.default
 .mode21:
 		tst.b	d0
 		beq.w	.default
@@ -2064,7 +2075,7 @@ SoundOptions_ExtraPtr:
 	endif
 ; $FF = Default only. Otherwise the StampVersion mode.
 SoundOptions_ExtraMode:
-		dc.b	20, 20, $FF, 15, 16, 16, 19, 8, 8
+		dc.b	22, 20, $FF, 15, 16, 16, 19, 8, 8
 		dc.b	14, 2, 21, 10, 21, 18, 14, 7
 		dc.b	$FF, $FF, $FF
 SoundOptions_ExtraMax:
