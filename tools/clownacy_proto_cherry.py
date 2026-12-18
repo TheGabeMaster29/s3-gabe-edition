@@ -157,22 +157,32 @@ def remap_retail_targets(lines: list[str], r_prefix: str, retail_text: str) -> l
     out: list[str] = []
     for line in lines:
         s = line
-        for macro, group in (("smpsCall", 1), ("smpsJump", 1)):
+        for macro in ("smpsCall", "smpsJump"):
             m = re.search(rf"{macro}\s+(\S+)", s)
-            if m:
-                target = m.group(1)
-                if target.startswith(f"{r_prefix}_Proto_"):
-                    suf = target.replace(f"{r_prefix}_Proto_", "")
-                    r_lab = find_retail_label(retail_text, r_prefix, suf)
-                    if r_lab:
-                        s = re.sub(rf"{macro}\s+\S+", f"{macro}            {r_lab}", s)
-        m = re.search(r"smpsLoop\s+([^,]+),\s*([^,]+),\s*(\S+)", s)
-        if m:
-            target = m.group(3)
+            if not m:
+                continue
+            target = m.group(1)
+            if macro == "smpsJump" and target.startswith(f"{r_prefix}_Proto_"):
+                # In-channel loop jumps must stay on proto labels (retail JumpXX is different music).
+                continue
             if target.startswith(f"{r_prefix}_Proto_"):
                 suf = target.replace(f"{r_prefix}_Proto_", "")
                 r_lab = find_retail_label(retail_text, r_prefix, suf)
                 if r_lab:
+                    s = re.sub(rf"{macro}\s+\S+", f"{macro}            {r_lab}", s)
+        m = re.search(r"smpsLoop\s+([^,]+),\s*([^,]+),\s*(\S+)", s)
+        if m:
+            target = m.group(3)
+            if target.startswith(f"{r_prefix}_Proto_"):
+                pass
+            else:
+                suf = (
+                    target.replace(f"{r_prefix}_", "", 1)
+                    if target.startswith(r_prefix + "_")
+                    else target
+                )
+                r_lab = find_retail_label(retail_text, r_prefix, suf)
+                if r_lab and target != r_lab:
                     s = s.replace(target, r_lab)
         out.append(s)
     return out
