@@ -318,6 +318,7 @@ DACKit_ListHQ2:
 
 DACKit_ListNA:
 	dc.b	0
+	even
 
 ; ---------------------------------------------------------------------------
 ; Substitute d2.b from the current kit's list. On S1P, a miss
