@@ -4065,8 +4065,8 @@ S12_DrownTable:
 S12_SpecialTable:
 	dc.l	AudioPtr(S1_SpecStg_Mus89_Special_Stage_Header)
 	dc.l	AudioPtr(SW_SpecStg_Mus_SpecStg_Header)
-	dc.l	AudioPtr(S3D_Snd_SpecialS_Header)
 	dc.l	AudioPtr(S2_SpecStg_SpecStg_Header)
+	dc.l	AudioPtr(S3D_Snd_SpecialS_Header)
 S12_MenuTable:
 	dc.l	AudioPtr(SW_LvlSel_Mus_LevelSel_Header)
 	dc.l	AudioPtr(S2_Opt_Options_Header)

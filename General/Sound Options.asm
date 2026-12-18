@@ -712,7 +712,7 @@ SoundOptions_CycleVersion:
 		bra.w	SoundOptions_PlayIfC
 
 SoundOptions_DefaultSlot:
-		dc.b	0, 0, 3, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 5, 2, 1, 0, 2, 4, 2, 2
+		dc.b	0, 0, 3, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 3, 2, 1, 0, 2, 4, 2, 2
 		dc.b	3				; mode 22 (1UP): DEFAULT after 1/2/3
 SoundOptions_DefaultSlot_End:
 		even
@@ -1141,12 +1141,10 @@ SoundOptions_StampVersion:
 		cmpi.b	#2,d0
 		beq.w	.swname
 		cmpi.b	#3,d0
-		beq.w	.s3donly
-		cmpi.b	#4,d0
 		beq.w	.s2name
 		cmpi.b	#5,d0
 		beq.w	.s3protodisp
-		bra.w	.unused
+		bra.w	.s3donly
 .mode15:
 		tst.b	d0
 		beq.w	.default
