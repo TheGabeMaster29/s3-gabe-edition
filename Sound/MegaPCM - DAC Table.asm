@@ -167,7 +167,7 @@ dacBassHeySnareS1P:	dcSample TYPE_PCM, BassHeySnareS1P, 16433
 			; are Sample 6 at pitch $0A, so both toms are 13508.
 			; There is no prototype bongo.
 dacS2PClap:		dcSample TYPE_PCM, ClapS2P, 8248		; $83 pitch $17
-dacS2PScratch:		dcSample TYPE_PCM, ScratchS2P, 14700	; $84 pitch $04 — measured from SW_MTZ_Scratch.vgm DAC timing
+dacS2PScratch:		dcSample TYPE_PCM, ScratchS2P, 16800	; $84 pitch $04 — tuned above VGM median; below Simon Wai table 19142
 dacS2PHiTom:		dcSample TYPE_PCM, TomS2P, 13508		; $86 pitch $0A
 			; Mid electric tom matches hi-tom (same take and pitch byte).
 dacS2PLowTom:		dcSample TYPE_PCM, TomS2P, 11292		; $8D pitch $0E
