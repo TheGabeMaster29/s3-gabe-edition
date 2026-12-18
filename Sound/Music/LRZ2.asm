@@ -16,7 +16,7 @@ Snd_LRZ2_Header:
 
 Snd_LRZ2_Proto_Header:
 	smpsHeaderStartSong 3
-	smpsHeaderVoiceUVB
+	smpsHeaderVoice     Snd_LRZ2_Proto_Voices
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $33
 	smpsHeaderDAC       Snd_LRZ2_DAC
@@ -28,6 +28,8 @@ Snd_LRZ2_Proto_Header:
 	smpsHeaderPSG       Snd_LRZ2_PSG1,	$F4, $05, $00, sTone_0C
 	smpsHeaderPSG       Snd_LRZ2_PSG2,	$F4, $04, $00, sTone_0C
 	smpsHeaderPSG       Snd_LRZ2_PSG3,	$00, $02, $00, sTone_0C
+
+	include "Sound/Music/LRZ2 Proto Voices.asm"
 
 ; DAC Data
 Snd_LRZ2_DAC:

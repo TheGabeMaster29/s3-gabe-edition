@@ -648,6 +648,10 @@ SoundOptions_CycleVersion:
 		beq.w	SoundOptions_PlayIfC
 		cmpi.b	#17,d2
 		beq.s	.s3ktoggle
+		cmpi.b	#15,d2
+		beq.s	.verordinal
+		cmpi.b	#22,d2
+		beq.s	.verordinal
 		cmpi.b	#2,d2
 		bhs.s	.multi
 		move.b	(a1),d0
@@ -656,6 +660,26 @@ SoundOptions_CycleVersion:
 		moveq	#0,d0
 .toggle:
 		eori.b	#1,d0
+		move.b	d0,(a1)
+		bra.w	SoundOptions_PlayIfC
+
+; 1UP and Continue: stored byte is the variant (0..d3), no DefaultSlot remap.
+.verordinal:
+		move.b	(a1),d0
+		btst	#button_left,d1
+		beq.s	.verord_up
+		subq.b	#1,d0
+		bmi.s	.verord_wrap
+		bra.s	.verord_write
+.verord_up:
+		addq.b	#1,d0
+		cmp.b	d0,d3
+		bls.s	.verord_write
+		moveq	#0,d0
+		bra.s	.verord_write
+.verord_wrap:
+		move.b	d3,d0
+.verord_write:
 		move.b	d0,(a1)
 		bra.w	SoundOptions_PlayIfC
 .s3ktoggle:
@@ -1015,6 +1039,8 @@ SoundOptions_StampVersion:
 		beq.w	.mode20
 		cmpi.b	#21,d2
 		beq.w	.mode21
+		cmpi.b	#22,d2
+		beq.w	.mode22
 		cmpi.b	#10,d2
 		beq.s	.s3dinv
 		cmpi.b	#9,d2
@@ -1135,11 +1161,19 @@ SoundOptions_StampVersion:
 .mode15:
 		tst.b	d0
 		beq.w	.default
-		cmpi.b	#2,d0
-		beq.w	.s3proto
 		cmpi.b	#1,d0
-		beq.w	.s12name
+		beq.w	.s1name
 		bra.w	.s3name
+.mode22:
+		tst.b	d0
+		beq.w	.default
+		cmpi.b	#3,d0
+		beq.w	.s3proto
+		cmpi.b	#2,d0
+		beq.w	.s3name
+		cmpi.b	#1,d0
+		beq.w	.s1name
+		bra.w	.default
 .mode16:
 		tst.b	d0
 		beq.w	.default
@@ -2052,7 +2086,7 @@ SoundOptions_ExtraPtr:
 	endif
 ; $FF = Default only. Otherwise the StampVersion mode.
 SoundOptions_ExtraMode:
-		dc.b	15, 20, $FF, 15, 16, 16, 19, 8, 8
+		dc.b	22, 20, $FF, 15, 16, 16, 19, 8, 8
 		dc.b	14, 2, 21, 10, 21, 18, 14, 7
 		dc.b	$FF, $FF, $FF
 SoundOptions_ExtraMax:
