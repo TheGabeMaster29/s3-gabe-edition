@@ -203187,6 +203187,7 @@ SSLayoutData2_Kos:
 ; Clone sound driver subroutines
 ; ---------------------------------------------------------------------------
 
+	even						; Mega PCM 2.2 blob size change (#180)
 	if SoundOptionsMenu_Enable
 		include "General/Sound Options.asm"
 	endif
