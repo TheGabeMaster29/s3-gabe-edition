@@ -1,5 +1,6 @@
-; Doomsday proto YES: retail `smpsSetvoice` indices with voice $02 = Nov '93 loud synth.
-; Slots $00,$01,$03-$05 match `Snd_DDZ_Voices` so FM3/FM4 $00/$03/etc stay correct.
+; Doomsday proto YES: retail `smpsSetvoice` indices; slot $02 only is Clownacy s3p28 voice $01
+; (proto FM1 opening loud synth). Retail twinkle bytecode still uses smpsSetvoice $02.
+; Slots $00,$01,$03-$05 match `Snd_DDZ_Voices`.
 
 Snd_DDZ_Proto_Voices:
 ;	Voice $00 — retail DDZ
@@ -32,20 +33,20 @@ Snd_DDZ_Proto_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $06, $06, $0B, $0E
 
-;	Voice $02 — proto Doomsday loud synth (retail FM1/FM5 twinkle uses smpsSetvoice $02)
-	smpsVcAlgorithm     $03
-	smpsVcFeedback      $00
+;	Voice $02 — Clownacy Sonic 3 proto `28.asm` / s3p28_Voices voice $01 (FM1 loud synth)
+	smpsVcAlgorithm     $05
+	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $00, $00, $0F, $03
-	smpsVcCoarseFreq    $01, $03, $08, $01
-	smpsVcRateScale     $00, $00, $00, $00
-	smpsVcAttackRate    $16, $11, $0F, $10
+	smpsVcDetune        $00, $00, $00, $00
+	smpsVcCoarseFreq    $01, $01, $01, $01
+	smpsVcRateScale     $00, $00, $00, $02
+	smpsVcAttackRate    $19, $19, $19, $14
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $08, $02, $08, $05
-	smpsVcDecayRate2    $00, $00, $00, $00
-	smpsVcDecayLevel    $01, $00, $00, $09
-	smpsVcReleaseRate   $0F, $0F, $0F, $0F
-	smpsVcTotalLevel    $15, $22, $27, $17
+	smpsVcDecayRate1    $0D, $0D, $0D, $0F
+	smpsVcDecayRate2    $04, $04, $04, $07
+	smpsVcDecayLevel    $01, $01, $01, $02
+	smpsVcReleaseRate   $0A, $0A, $0A, $05
+	smpsVcTotalLevel    $80, $80, $80, $15
 
 ;	Voice $03 — retail DDZ
 	smpsVcAlgorithm     $02
