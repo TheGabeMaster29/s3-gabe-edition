@@ -4303,12 +4303,13 @@ S3K_VerMusSlot:
 	dc.b	3,4,$FF,$FF,$FF,$FF
 	dc.b	1,2,$FF,$FF
 	dc.b	5,6,$FF
-	dc.b	$FF,$FF,$FF,$FF
-	dc.b	7
+	dc.b	$FF,$FF,$FF,$FF,7
 	if (*-S3K_VerMusSlot)<>26
 		fatal "S3K_VerMusSlot must cover mus_AIZ1..mus_DDZ"
 	endif
-	even
+	; VerMusSlot is 26 bytes (mus_AIZ1..mus_DDZ). `even` is word-only; longwords
+	; need mod-4 or AltTable pointers misread (DDZ proto sounded like BPZ).
+	cnop 0,4
 S3K_AltTable:
 	dc.l	AudioPtr(Snd_HCZ2_Proto_Header)
 	dc.l	AudioPtr(Snd_MHZ1_Proto_Header)
