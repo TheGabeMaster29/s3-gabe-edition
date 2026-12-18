@@ -16,7 +16,7 @@ Snd_Results_Header:
 
 Snd_Results_Proto_Header:
 	smpsHeaderStartSong 3
-	smpsHeaderVoiceUVB1103
+	smpsHeaderVoiceUVBOrigins
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $25
 	smpsHeaderDAC       Snd_Results_DAC

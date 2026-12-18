@@ -16,18 +16,18 @@ Snd_MHZ2_Header:
 
 Snd_MHZ2_Proto_Header:
 	smpsHeaderStartSong 3
-	smpsHeaderVoice     Snd_MHZ2_Voices
+	smpsHeaderVoiceUVB1103
 	smpsHeaderChan      $06, $03
-	smpsHeaderTempo     $01, $30
-	smpsHeaderDAC       Snd_MHZ2_DAC
-	smpsHeaderFM        Snd_MHZ2_FM1,	$00, $10
-	smpsHeaderFM        Snd_MHZ2_FM2,	$00, $0E
-	smpsHeaderFM        Snd_MHZ2_FM3,	$00, $10
-	smpsHeaderFM        Snd_MHZ2_FM4,	$00, $10
-	smpsHeaderFM        Snd_MHZ2_FM5,	$00, $19
-	smpsHeaderPSG       Snd_MHZ2_PSG1,	$E8, $02, $00, $00
-	smpsHeaderPSG       Snd_MHZ2_PSG2,	$E8, $02, $00, $00
-	smpsHeaderPSG       Snd_MHZ2_PSG3,	$E8, $02, $00, $00
+	smpsHeaderTempo     $01, $3D
+	smpsHeaderDAC       Snd_MHZ2_Proto_DAC
+	smpsHeaderFM        Snd_MHZ2_Proto_FM1,	$00, $0F
+	smpsHeaderFM        Snd_MHZ2_Proto_FM2,	$00, $10
+	smpsHeaderFM        Snd_MHZ2_Proto_FM3,	$00, $10
+	smpsHeaderFM        Snd_MHZ2_Proto_FM4,	$00, $10
+	smpsHeaderFM        Snd_MHZ2_Proto_FM5,	$00, $15
+	smpsHeaderPSG       Snd_MHZ2_Proto_PSG1,	$E8, $02, $00, $00
+	smpsHeaderPSG       Snd_MHZ2_Proto_PSG2,	$E8, $02, $00, $00
+	smpsHeaderPSG       Snd_MHZ2_Proto_PSG3,	$E8, $02, $00, $00
 
 ; FM1 Data
 Snd_MHZ2_FM1:
@@ -374,3 +374,5 @@ Snd_MHZ2_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $01, $01, $01, $01
 
+
+	include "Sound/Music/Proto/Awuwunya/MHZ2-Proto-body.asm"

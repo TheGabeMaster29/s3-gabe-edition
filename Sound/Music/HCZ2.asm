@@ -19,15 +19,15 @@ Snd_HCZ2_Proto_Header:
 	smpsHeaderVoiceUVB1103
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $25
-	smpsHeaderDAC       Snd_HCZ2_DAC
-	smpsHeaderFM        Snd_HCZ2_FM1,	$0C, $12
-	smpsHeaderFM        Snd_HCZ2_FM2,	$0C, $12
-	smpsHeaderFM        Snd_HCZ2_FM3,	$18, $18
-	smpsHeaderFM        Snd_HCZ2_FM4,	$18, $0D
-	smpsHeaderFM        Snd_HCZ2_FM5,	$18, $18
-	smpsHeaderPSG       Snd_HCZ2_PSG1,	$F4, $05, $00, sTone_0C
-	smpsHeaderPSG       Snd_HCZ2_PSG2,	$F4, $05, $00, sTone_0C
-	smpsHeaderPSG       Snd_HCZ2_PSG3,	$00, $03, $00, sTone_0C
+	smpsHeaderDAC       Snd_HCZ2_Proto_DAC
+	smpsHeaderFM        Snd_HCZ2_Proto_FM1,	$0C, $12
+	smpsHeaderFM        Snd_HCZ2_Proto_FM2,	$0C, $12
+	smpsHeaderFM        Snd_HCZ2_Proto_FM3,	$18, $18
+	smpsHeaderFM        Snd_HCZ2_Proto_FM4,	$18, $0D
+	smpsHeaderFM        Snd_HCZ2_Proto_FM5,	$18, $18
+	smpsHeaderPSG       Snd_HCZ2_Proto_PSG1,	$F4, $05, $00, sTone_0C
+	smpsHeaderPSG       Snd_HCZ2_Proto_PSG2,	$F4, $05, $00, sTone_0C
+	smpsHeaderPSG       Snd_HCZ2_Proto_PSG3,	$00, $03, $00, sTone_0C
 
 ; DAC Data
 Snd_HCZ2_DAC:
@@ -653,3 +653,5 @@ Snd_HCZ2_Loop06:
 	dc.b	nMaxPSG1, $06, smpsNoAttack, $18, smpsNoAttack, $18, smpsNoAttack, $18, smpsNoAttack, $18
 	smpsJump            Snd_HCZ2_Jump01
 
+
+	include "Sound/Music/Proto/Awuwunya/HCZ2-Proto-body.asm"

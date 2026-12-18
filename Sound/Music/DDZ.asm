@@ -16,18 +16,18 @@ Snd_DDZ_Header:
 
 Snd_DDZ_Proto_Header:
 	smpsHeaderStartSong 3
-	smpsHeaderVoice     Snd_DDZ_Voices
+	smpsHeaderVoiceUVB1103
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $08
-	smpsHeaderDAC       Snd_DDZ_DAC
-	smpsHeaderFM        Snd_DDZ_FM1,	$00, $10
-	smpsHeaderFM        Snd_DDZ_FM2,	$00, $10
-	smpsHeaderFM        Snd_DDZ_FM3,	$00, $10
-	smpsHeaderFM        Snd_DDZ_FM4,	$00, $10
-	smpsHeaderFM        Snd_DDZ_FM5,	$00, $10
-	smpsHeaderPSG       Snd_DDZ_PSG1,	$00, $02, $00, $00
-	smpsHeaderPSG       Snd_DDZ_PSG2,	$00, $02, $00, $00
-	smpsHeaderPSG       Snd_DDZ_PSG3,	$00, $02, $00, $00
+	smpsHeaderDAC       Snd_DDZ_Proto_DAC
+	smpsHeaderFM        Snd_DDZ_Proto_FM1,	$00, $10
+	smpsHeaderFM        Snd_DDZ_Proto_FM2,	$00, $10
+	smpsHeaderFM        Snd_DDZ_Proto_FM3,	$00, $10
+	smpsHeaderFM        Snd_DDZ_Proto_FM4,	$00, $10
+	smpsHeaderFM        Snd_DDZ_Proto_FM5,	$00, $10
+	smpsHeaderPSG       Snd_DDZ_Proto_PSG1,	$00, $02, $00, $00
+	smpsHeaderPSG       Snd_DDZ_Proto_PSG2,	$00, $02, $00, $00
+	smpsHeaderPSG       Snd_DDZ_Proto_PSG3,	$00, $02, $00, $00
 
 ; FM1 Data
 Snd_DDZ_FM1:
@@ -418,3 +418,5 @@ Snd_DDZ_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $05, $07, $0A, $10
 
+
+	include "Sound/Music/Proto/Awuwunya/DDZ-Proto-body.asm"

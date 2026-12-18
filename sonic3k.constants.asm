@@ -492,7 +492,7 @@ S3_Title			ds.b 1	; $25
 S3_Continue			ds.b 1	; $28
 S3_Invinc			ds.b 1	; $2C: 0 retail, 1 Sonic 3, 2 S3D
 S3_Knuckles			ds.b 1	; $1F
-S3D_Special			ds.b 1	; $1C: 0 retail, 1–4 S12_SpecialTable, 5 proto snare on retail
+S3D_Special			ds.b 1	; $1C: 0 retail, 1–5 S12_SpecialTable (4 = S3 PROTO, 5 = S3D)
 S3D_CompMenu			ds.b 1	; $2D Competition menu (SRAM in kit-hole byte 0)
 S3D_Kit_Table			ds.b S3D_TrackCount
 Jingle_Kit_Table		ds.b Jingle_Count
