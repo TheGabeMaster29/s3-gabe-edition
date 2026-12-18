@@ -50,6 +50,18 @@ ENTRY_OVERRIDES: dict[str, dict[str, str]] = {
         "PSG2": "Snd_HCZ2_PSG2",
         "PSG3": "Snd_HCZ2_PSG3",
     },
+    # DDZ: retail channels; proto header vols + voice $02 in DDZ-Proto-voices.asm (no cherry body).
+    "Snd_DDZ": {
+        "DAC": "Snd_DDZ_DAC",
+        "FM1": "Snd_DDZ_FM1",
+        "FM2": "Snd_DDZ_FM2",
+        "FM3": "Snd_DDZ_FM3",
+        "FM4": "Snd_DDZ_FM4",
+        "FM5": "Snd_DDZ_FM5",
+        "PSG1": "Snd_DDZ_PSG1",
+        "PSG2": "Snd_DDZ_PSG2",
+        "PSG3": "Snd_DDZ_PSG3",
+    },
     # LRZ2 proto swaps FM roles vs retail layout; PSG3 matches retail (packed asm only).
     # FBZ2 proto: proto FM1/FM5 bell timing + voice $00 + header vols (TCRF).
     "Snd_FBZ2": {
@@ -456,6 +468,8 @@ def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     seen_cherry: set[str] = set()
     for rel, cf, r_prefix, c_prefix in TRACKS:
+        if r_prefix == "Snd_DDZ":
+            continue
         cherry_name = f"{r_prefix.replace('Snd_', '')}-Proto-cherry.asm"
         if cherry_name in seen_cherry and "FBZ1" in r_prefix:
             # SK FBZ1 shares cherry file with S3

@@ -1,28 +1,38 @@
-; Clownacy Sonic 3 prototype `28.asm` — `s3p28_Voices` as `Snd_DDZ_Proto_Voices`.
+; Proto YES: retail `smpsSetvoice` layout; voice $02 only = Clownacy `28.asm` loud synth (s3p28 $01).
+; Other slots match `Snd_DDZ_Voices` in `DDZ.asm`.
 
 Snd_DDZ_Proto_Voices:
-;	Voice $00
-;	$3C
-;	$01, $00, $00, $00, 	$1F, $1F, $15, $1F, 	$11, $0D, $12, $05
-;	$07, $04, $09, $02, 	$55, $3A, $25, $1A, 	$1A, $80, $07, $80
-	smpsVcAlgorithm     $04
+;	Voice $00 — retail DDZ
+	smpsVcAlgorithm     $05
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $00, $00, $00, $00
-	smpsVcCoarseFreq    $00, $00, $00, $01
-	smpsVcRateScale     $00, $00, $00, $00
-	smpsVcAttackRate    $1F, $15, $1F, $1F
+	smpsVcDetune        $06, $07, $01, $04
+	smpsVcCoarseFreq    $01, $02, $00, $01
+	smpsVcRateScale     $00, $01, $00, $00
+	smpsVcAttackRate    $17, $16, $17, $12
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $05, $12, $0D, $11
-	smpsVcDecayRate2    $02, $09, $04, $07
-	smpsVcDecayLevel    $01, $02, $03, $05
-	smpsVcReleaseRate   $0A, $05, $0A, $05
-	smpsVcTotalLevel    $80, $07, $80, $1A
+	smpsVcDecayRate1    $03, $06, $06, $04
+	smpsVcDecayRate2    $00, $00, $0F, $00
+	smpsVcDecayLevel    $01, $05, $03, $01
+	smpsVcReleaseRate   $0F, $0F, $0F, $0F
+	smpsVcTotalLevel    $0B, $0B, $08, $1A
 
-;	Voice $01
-;	$3D
-;	$01, $01, $01, $01, 	$94, $19, $19, $19, 	$0F, $0D, $0D, $0D
-;	$07, $04, $04, $04, 	$25, $1A, $1A, $1A, 	$15, $80, $80, $80
+;	Voice $01 — retail DDZ
+	smpsVcAlgorithm     $05
+	smpsVcFeedback      $05
+	smpsVcUnusedBits    $00
+	smpsVcDetune        $00, $03, $05, $00
+	smpsVcCoarseFreq    $01, $00, $04, $01
+	smpsVcRateScale     $00, $00, $00, $00
+	smpsVcAttackRate    $1F, $1F, $1F, $1F
+	smpsVcAmpMod        $00, $00, $00, $00
+	smpsVcDecayRate1    $0A, $0A, $0E, $12
+	smpsVcDecayRate2    $03, $04, $04, $00
+	smpsVcDecayLevel    $02, $02, $02, $02
+	smpsVcReleaseRate   $0F, $0F, $0F, $0F
+	smpsVcTotalLevel    $06, $06, $0B, $0E
+
+;	Voice $02 — Clownacy s3p28 loud synth (retail FM1/FM5 twinkle uses smpsSetvoice $02)
 	smpsVcAlgorithm     $05
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
@@ -37,56 +47,47 @@ Snd_DDZ_Proto_Voices:
 	smpsVcReleaseRate   $0A, $0A, $0A, $05
 	smpsVcTotalLevel    $80, $80, $80, $15
 
-;	Voice $02
-;	$03
-;	$00, $D7, $33, $02, 	$5F, $9F, $5F, $1F, 	$13, $0F, $0A, $0A
-;	$10, $0F, $02, $09, 	$35, $15, $25, $1A, 	$13, $16, $15, $80
-	smpsVcAlgorithm     $03
+;	Voice $03 — retail DDZ
+	smpsVcAlgorithm     $02
+	smpsVcFeedback      $02
+	smpsVcUnusedBits    $00
+	smpsVcDetune        $07, $05, $03, $02
+	smpsVcCoarseFreq    $01, $00, $00, $02
+	smpsVcRateScale     $00, $00, $00, $00
+	smpsVcAttackRate    $1A, $11, $12, $0E
+	smpsVcAmpMod        $00, $00, $00, $00
+	smpsVcDecayRate1    $00, $00, $00, $00
+	smpsVcDecayRate2    $00, $00, $00, $00
+	smpsVcDecayLevel    $0F, $0F, $0F, $0F
+	smpsVcReleaseRate   $0F, $0F, $0F, $0F
+	smpsVcTotalLevel    $06, $17, $17, $1A
+
+;	Voice $04 — retail DDZ
+	smpsVcAlgorithm     $04
 	smpsVcFeedback      $00
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $00, $03, $0D, $00
-	smpsVcCoarseFreq    $02, $03, $07, $00
-	smpsVcRateScale     $00, $01, $02, $01
+	smpsVcDetune        $07, $00, $00, $01
+	smpsVcCoarseFreq    $04, $06, $03, $07
+	smpsVcRateScale     $01, $01, $01, $01
 	smpsVcAttackRate    $1F, $1F, $1F, $1F
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0A, $0A, $0F, $13
-	smpsVcDecayRate2    $09, $02, $0F, $10
-	smpsVcDecayLevel    $01, $02, $01, $03
-	smpsVcReleaseRate   $0A, $05, $05, $05
-	smpsVcTotalLevel    $80, $15, $16, $13
+	smpsVcDecayRate1    $00, $00, $08, $00
+	smpsVcDecayRate2    $0A, $00, $00, $00
+	smpsVcDecayLevel    $00, $00, $0F, $00
+	smpsVcReleaseRate   $0F, $0F, $0F, $0F
+	smpsVcTotalLevel    $08, $23, $09, $1C
 
-;	Voice $03
-;	$34
-;	$00, $02, $01, $01, 	$1F, $1F, $1F, $1F, 	$10, $06, $06, $06
-;	$01, $06, $06, $06, 	$35, $1A, $15, $1A, 	$10, $80, $18, $80
-	smpsVcAlgorithm     $04
-	smpsVcFeedback      $06
+;	Voice $05 — retail DDZ
+	smpsVcAlgorithm     $05
+	smpsVcFeedback      $00
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $00, $00, $00, $00
-	smpsVcCoarseFreq    $01, $01, $02, $00
+	smpsVcDetune        $07, $04, $04, $07
+	smpsVcCoarseFreq    $02, $00, $01, $01
 	smpsVcRateScale     $00, $00, $00, $00
-	smpsVcAttackRate    $1F, $1F, $1F, $1F
+	smpsVcAttackRate    $1A, $16, $17, $12
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $06, $06, $06, $10
-	smpsVcDecayRate2    $06, $06, $06, $01
-	smpsVcDecayLevel    $01, $01, $01, $03
-	smpsVcReleaseRate   $0A, $05, $0A, $05
-	smpsVcTotalLevel    $80, $18, $80, $10
-
-;	Voice $04
-;	$3E
-;	$07, $01, $02, $01, 	$1F, $1F, $1F, $1F, 	$0D, $06, $00, $00
-;	$08, $06, $00, $00, 	$15, $0A, $0A, $0A, 	$1B, $80, $80, $80
-	smpsVcAlgorithm     $06
-	smpsVcFeedback      $07
-	smpsVcUnusedBits    $00
-	smpsVcDetune        $00, $00, $00, $00
-	smpsVcCoarseFreq    $01, $02, $01, $07
-	smpsVcRateScale     $00, $00, $00, $00
-	smpsVcAttackRate    $1F, $1F, $1F, $1F
-	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $00, $00, $06, $0D
-	smpsVcDecayRate2    $00, $00, $06, $08
-	smpsVcDecayLevel    $00, $00, $00, $01
-	smpsVcReleaseRate   $0A, $0A, $0A, $05
-	smpsVcTotalLevel    $80, $80, $80, $1B
+	smpsVcDecayRate1    $00, $00, $00, $00
+	smpsVcDecayRate2    $0B, $0C, $13, $0C
+	smpsVcDecayLevel    $0F, $0F, $0F, $0F
+	smpsVcReleaseRate   $0F, $0F, $0F, $0F
+	smpsVcTotalLevel    $05, $07, $0A, $10
