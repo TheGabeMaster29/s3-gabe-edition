@@ -674,6 +674,7 @@ SoundOptions_CycleVersion:
 .toggle:
 		eori.b	#1,d0
 		move.b	d0,(a1)
+		bsr.w	SoundOptions_SyncICZS3K
 		bra.w	SoundOptions_PlayIfC
 
 .s3ktoggle:
@@ -726,11 +727,41 @@ SoundOptions_CycleVersion:
 .above:
 .write:
 		move.b	d0,(a1)
+		bsr.w	SoundOptions_SyncICZS3K
 		bra.w	SoundOptions_PlayIfC
+
+; Song_Ver_ICZ* value 2 → S3K_Ver_Table row 10/11 proto bit for the driver.
+SoundOptions_SyncICZS3K:
+		moveq	#0,d0
+		move.b	(Game_options_level_index).w,d0
+		cmpi.b	#8,d0
+		beq.s	.icz1
+		cmpi.b	#9,d0
+		bne.w	.rts
+		bra.s	.icz2
+.icz1:
+		lea	(Song_Ver_ICZ1).w,a0
+		lea	(S3K_Ver_Table+10).w,a1
+		bra.s	.apply
+.icz2:
+		lea	(Song_Ver_ICZ2).w,a0
+		lea	(S3K_Ver_Table+11).w,a1
+.apply:
+		moveq	#0,d0
+		move.b	(a0),d0
+		moveq	#0,d1
+		cmpi.b	#2,d0
+		bne.s	.store
+		moveq	#1,d1
+.store:
+		move.b	d1,(a1)
+.rts:
+		rts
 
 SoundOptions_DefaultSlot:
 		dc.b	0, 0, 3, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 4, 2, 1, 0, 2, 4, 4, 2
 		dc.b	3				; mode 22 (1UP): DEFAULT after 1/2/3
+		dc.b	1				; mode 23 (ICZ): DEFAULT between Flint and S3 proto
 SoundOptions_DefaultSlot_End:
 		even
 
@@ -747,10 +778,6 @@ SoundOptions_S3KVerInfo:
 		beq.s	.s3kv8
 		cmpi.b	#7,d1
 		beq.s	.s3kv9
-		cmpi.b	#8,d1
-		beq.s	.s3kv10
-		cmpi.b	#9,d1
-		beq.s	.s3kv11
 		cmpi.b	#10,d1
 		beq.s	.s3kv12
 		cmpi.b	#11,d1
@@ -801,12 +828,6 @@ SoundOptions_S3KVerInfo:
 .s3kv9:
 		moveq	#9,d2
 		bra.s	.s3kptr
-.s3kv10:
-		moveq	#10,d2
-		bra.s	.s3kptr
-.s3kv11:
-		moveq	#11,d2
-		bra.s	.s3kptr
 .s3kv12:
 		moveq	#12,d2
 		bra.s	.s3kptr
@@ -843,6 +864,10 @@ SoundOptions_VersionInfo:
 		beq.w	.soz1
 		cmpi.b	#17,d0
 		beq.w	.soz2
+		cmpi.b	#8,d0
+		beq.w	.icz1tri
+		cmpi.b	#9,d0
+		beq.w	.icz2tri
 		bsr.w	SoundOptions_S3KVerInfo
 		tst.w	d0
 		bmi.w	.soundid
@@ -876,13 +901,17 @@ SoundOptions_VersionInfo:
 		adda.w	d1,a1
 		moveq	#13,d2
 		rts
-.icz1:
+.icz1tri:
 		lea	(Song_Ver_ICZ1).w,a1
-		moveq	#0,d2
+		moveq	#23,d2
+		moveq	#2,d3
+		moveq	#0,d0
 		rts
-.icz2:
+.icz2tri:
 		lea	(Song_Ver_ICZ2).w,a1
-		moveq	#0,d2
+		moveq	#23,d2
+		moveq	#2,d3
+		moveq	#0,d0
 		rts
 .soz1:
 		lea	(Song_Ver_SOZ1).w,a1
@@ -1102,6 +1131,8 @@ SoundOptions_StampVersion:
 		beq.w	.mode21
 		cmpi.b	#22,d2
 		beq.w	.mode22
+		cmpi.b	#23,d2
+		beq.w	.mode23
 		cmpi.b	#10,d2
 		beq.s	.s3dinv
 		cmpi.b	#9,d2
@@ -1273,6 +1304,14 @@ SoundOptions_StampVersion:
 		cmpi.b	#3,d0
 		beq.w	.s3name
 		bra.w	.default
+.mode23:
+		tst.b	d0
+		beq.w	.default
+		cmpi.b	#1,d0
+		bne.w	.s3protodisp
+		lea	(SoundOptions_FlintName).l,a0
+		moveq	#11-1,d1
+		bra.w	.copy
 .mode21:
 		tst.b	d0
 		beq.w	.default

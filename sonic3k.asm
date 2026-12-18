@@ -14855,6 +14855,13 @@ DriverOptions_Load:
 		moveq	#4-1,d1
 .verloop:
 		move.b	(a0),d0
+		cmpi.w	#2,d1
+		blo.s	.sozclip
+		cmpi.b	#2,d0
+		bls.s	.verok
+		moveq	#0,d0
+		bra.s	.verok
+.sozclip:
 		cmpi.b	#1,d0
 		bls.s	.verok
 		moveq	#0,d0
@@ -14984,6 +14991,19 @@ DriverOptions_Load:
 		move.b	d0,(a1)+
 		addq.w	#2,a0
 		dbf	d1,.s3kver
+		tst.b	(S3K_Ver_Table+10).w
+		beq.s	.icz1mig
+		tst.b	(Song_Ver_ICZ1).w
+		bne.s	.icz1mig
+		move.b	#2,(Song_Ver_ICZ1).w
+.icz1mig:
+		tst.b	(S3K_Ver_Table+11).w
+		beq.s	.icz2mig
+		tst.b	(Song_Ver_ICZ2).w
+		bne.s	.icz2mig
+		move.b	#2,(Song_Ver_ICZ2).w
+.icz2mig:
+		bsr.w	DriverOptions_SyncICZS3KBoth
 		lea	(SRAM_bonus_kits).l,a0
 		lea	(Bonus_Kit_Table).w,a1
 		moveq	#BonusBlock-1,d1
@@ -15023,6 +15043,31 @@ DriverOptions_Load:
 		move.w	(sp)+,sr
 		rts
 ; End of function DriverOptions_Load
+
+
+; Keep ICZ S3K proto rows aligned with Song_Ver_ICZ* (2 = proto).
+DriverOptions_SyncICZS3KBoth:
+		lea	(Song_Ver_ICZ1).w,a0
+		lea	(S3K_Ver_Table+10).w,a1
+		moveq	#0,d0
+		move.b	(a0),d0
+		moveq	#0,d2
+		cmpi.b	#2,d0
+		bne.s	.icz1s
+		moveq	#1,d2
+.icz1s:
+		move.b	d2,(a1)
+		lea	(Song_Ver_ICZ2).w,a0
+		lea	(S3K_Ver_Table+11).w,a1
+		moveq	#0,d0
+		move.b	(a0),d0
+		moveq	#0,d2
+		cmpi.b	#2,d0
+		bne.s	.icz2s
+		moveq	#1,d2
+.icz2s:
+		move.b	d2,(a1)
+		rts
 
 
 ; Copy SRAM_jingle_ver[] into Jingle_Ver_Table[] with per-row limits.
@@ -15113,6 +15158,13 @@ DriverOptions_Save:
 		moveq	#4-1,d1
 .verloop:
 		move.b	(a1)+,d0
+		cmpi.w	#2,d1
+		blo.s	.sozclip
+		cmpi.b	#2,d0
+		bls.s	.verok
+		moveq	#0,d0
+		bra.s	.verok
+.sozclip:
 		cmpi.b	#1,d0
 		bls.s	.verok
 		moveq	#0,d0
@@ -15121,6 +15173,7 @@ DriverOptions_Save:
 		addq.w	#2,a0
 		dbf	d1,.verloop
 	if Sonic3_Complete
+		bsr.w	DriverOptions_SyncICZS3KBoth
 		lea	(SRAM_s3d_track).l,a0
 		lea	(S3D_Track).w,a1
 		moveq	#S3D_OptCount-1,d1
