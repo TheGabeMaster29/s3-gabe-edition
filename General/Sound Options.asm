@@ -653,7 +653,7 @@ SoundOptions_CycleVersion:
 		cmpi.b	#15,d2
 		beq.s	.verordinal
 		cmpi.b	#22,d2
-		beq.s	.verordinal
+		beq.s	.oneupcycle
 		cmpi.b	#2,d2
 		bhs.s	.multi
 		move.b	(a1),d0
@@ -665,8 +665,8 @@ SoundOptions_CycleVersion:
 		move.b	d0,(a1)
 		bra.w	SoundOptions_PlayIfC
 
-; Blue Sphere, Continue, and 1UP: stored byte is the variant (0..d3),
-; no DefaultSlot remap.
+; Blue Sphere and Continue: stored byte is the variant (0..d3), no
+; DefaultSlot remap. 1UP uses .oneupcycle instead.
 .verordinal:
 		move.b	(a1),d0
 		btst	#button_left,d1
@@ -683,6 +683,33 @@ SoundOptions_CycleVersion:
 .verord_wrap:
 		move.b	d3,d0
 .verord_write:
+		move.b	d0,(a1)
+		bra.w	SoundOptions_PlayIfC
+; 1UP row: on-screen order is S1 * S2 → S3 PROTO → S3 → DEFAULT (stored 1,3,2,0).
+.oneupcycle:
+		moveq	#0,d4
+		move.b	(a1),d0
+.find1up:
+		cmp.b	SoundOptions_1UPOrd(pc,d4.w),d0
+		beq.s	.step1up
+		addq.b	#1,d4
+		cmpi.b	#4,d4
+		blo.s	.find1up
+		moveq	#3,d4
+.step1up:
+		btst	#button_left,d1
+		beq.s	.1upright
+		subq.b	#1,d4
+		bpl.s	.1upwrite
+		moveq	#3,d4
+		bra.s	.1upwrite
+.1upright:
+		addq.b	#1,d4
+		cmpi.b	#4,d4
+		blo.s	.1upwrite
+		moveq	#0,d4
+.1upwrite:
+		move.b	SoundOptions_1UPOrd(pc,d4.w),d0
 		move.b	d0,(a1)
 		bra.w	SoundOptions_PlayIfC
 .s3ktoggle:
@@ -740,6 +767,8 @@ SoundOptions_CycleVersion:
 SoundOptions_DefaultSlot:
 		dc.b	0, 0, 3, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 3, 2, 1, 0, 2, 4, 2, 2
 SoundOptions_DefaultSlot_End:
+SoundOptions_1UPOrd:
+		dc.b	1, 3, 2, 0
 		even
 
 ; d2.b = -1 if this level has no alternate, 0 Flintstones, 1 Meta YDZ.

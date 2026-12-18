@@ -15029,19 +15029,6 @@ JingleVer_LoadFromSRAM:
 		moveq	#0,d1
 .load:
 		move.b	(a0),d0
-		tst.w	d1
-		bne.s	.noremap1up
-		tst.b	d0
-		beq.s	.noremap1up
-		cmpi.b	#1,d0
-		bls.s	.noremap1up
-		cmpi.b	#2,d0
-		beq.s	.remap12
-		subq.b	#1,d0
-		bra.s	.noremap1up
-.remap12:
-		moveq	#1,d0
-.noremap1up:
 		cmp.b	JingleVer_LoadMax(pc,d1.w),d0
 		bls.s	.ok
 		moveq	#0,d0
@@ -15176,7 +15163,7 @@ DriverOptions_Save:
 .s3dmax:
 		dc.b	4, 1, 5, 2, 1, 3, 3, 2, 4, 6, 8, S3D_TrackCount-1
 .jvermax:
-		dc.b	2, 2, 0, 1, 1, 0
+		dc.b	3, 2, 0, 1, 1, 0
 		even
 .slotkits:
 		lea	(SRAM_slot_kits).l,a0
