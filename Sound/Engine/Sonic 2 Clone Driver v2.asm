@@ -3935,6 +3935,11 @@ S3D_Apply:
 	driverPick	Jingle_Ver_Table+3,S12_DrownTable,1
 .special:
 	clr.b	(Special_ProtoSnare).w
+	move.b	(S3D_Special).w,d2
+	cmpi.b	#4,d2
+	bne.s	.specialpick
+	move.b	#1,(Special_ProtoSnare).w
+.specialpick:
 	driverPick	S3D_Special,S12_SpecialTable,5
 .datamenu:
 	driverPick	S3D_Menu,S12_MenuTable,3
@@ -4080,7 +4085,7 @@ S12_SpecialTable:
 	dc.l	AudioPtr(S1_SpecStg_Mus89_Special_Stage_Header)
 	dc.l	AudioPtr(SW_SpecStg_Mus_SpecStg_Header)
 	dc.l	AudioPtr(S2_SpecStg_SpecStg_Header)
-	dc.l	AudioPtr(Snd_SpecialS_Proto_Header)
+	dc.l	AudioPtr(Snd_SpecialS_Header)
 	dc.l	AudioPtr(S3D_Snd_SpecialS_Header)
 S12_MenuTable:
 	dc.l	AudioPtr(SW_LvlSel_Mus_LevelSel_Header)
