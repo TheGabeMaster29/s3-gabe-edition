@@ -120,3 +120,8 @@ UniVoicePtrTables:
 	dc.l	UniVoicePtrs_Retail
 	dc.l	UniVoicePtrs_1103
 	dc.l	UniVoicePtrs_Origins
+
+; Per-song proto headers: longword tables like UVB (slot * 4 → voice patch).
+SongVoicePtrTableList:
+	dc.l	Snd_FBZ2_Proto_VoicePtrs
+	dc.l	0

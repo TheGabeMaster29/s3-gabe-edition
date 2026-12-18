@@ -3608,6 +3608,22 @@ cfSetVoice:
 
 ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
 
+; Carry set when a1 is a SongVoicePtrTableList entry (per-song proto voice tables).
+IsSongVoicePtrTable:
+	movea.l	a1,a2
+	lea	(SongVoicePtrTableList).l,a0
+-	move.l	(a0)+,d1
+	beq.s	.isvp_not
+	cmp.l	d1,a2
+	beq.s	.isvp_yes
+	bra.s	-
+.isvp_not:
+	andi	#$FE,ccr
+	rts
+.isvp_yes:
+	ori	#1,ccr
+	rts
+
 ; sub_72C4E:
 SetVoice:
 	moveq	#0,d0
@@ -3622,7 +3638,10 @@ SetVoice:
 	cmpa.l	#UniVoicePtrs_1103,a1
 	beq.s	.uvb_ptr
 	cmpa.l	#UniVoicePtrs_Origins,a1
-	bne.s	.voice_multiply
+	beq.s	.uvb_ptr
+	bsr.w	IsSongVoicePtrTable
+	bcs.s	.uvb_ptr
+	bra.s	.voice_multiply
 .uvb_ptr:
 	add.w	d0,d0
 	add.w	d0,d0
@@ -4129,7 +4148,10 @@ SendVoiceTL:
 	cmpa.l	#UniVoicePtrs_1103,a1
 	beq.s	.uvb_ptr
 	cmpa.l	#UniVoicePtrs_Origins,a1
-	bne.s	.voice_multiply
+	beq.s	.uvb_ptr
+	bsr.w	IsSongVoicePtrTable
+	bcs.s	.uvb_ptr
+	bra.s	.voice_multiply
 .uvb_ptr:
 	add.w	d0,d0
 	add.w	d0,d0

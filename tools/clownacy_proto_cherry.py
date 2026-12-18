@@ -33,6 +33,18 @@ ENTRY_OVERRIDES: dict[str, dict[str, str]] = {
         "PSG3": "Snd_DDZ_PSG3",
     },
     # LRZ2 proto swaps FM roles vs retail layout; PSG3 matches retail (packed asm only).
+    # FBZ2 proto: retail bell riffs + proto voice $00 + header vols (TCRF bell/sustain/vol).
+    "Snd_FBZ2": {
+        "DAC": "Snd_FBZ2_DAC",
+        "FM1": "Snd_FBZ2_FM1",
+        "FM2": "Snd_FBZ2_FM2",
+        "FM3": "Snd_FBZ2_FM3",
+        "FM4": "Snd_FBZ2_FM4",
+        "FM5": "Snd_FBZ2_FM5",
+        "PSG1": "Snd_FBZ2_PSG1",
+        "PSG2": "Snd_FBZ2_PSG2",
+        "PSG3": "Snd_FBZ2_PSG3",
+    },
     "Snd_LRZ2": {
         "DAC": "Snd_LRZ2_DAC",
         "PSG1": "Snd_LRZ2_PSG1",
@@ -49,7 +61,7 @@ ENTRY_OVERRIDES: dict[str, dict[str, str]] = {
 # Clownacy tracks with per-song FM patches (not UVB1103); use embedded proto voice ROM.
 EMBEDDED_PROTO_VOICES: dict[str, str] = {
     "Snd_FBZ1": "Snd_FBZ1_Proto_Voices",
-    "Snd_FBZ2": "Snd_FBZ2_Proto_Voices",
+    "Snd_FBZ2": "Snd_FBZ2_Proto_VoicePtrs",
     "Snd_MHZ1": "Snd_MHZ1_Proto_Voices",
     "Snd_MHZ2": "Snd_MHZ2_Proto_Voices",
 }
@@ -397,7 +409,7 @@ def patch_retail_file(
             text = text.rstrip() + f"\n\n{include_line}\n"
     else:
         text = re.sub(
-            r'\tinclude "Sound/Music/Proto/Clownacy/[^"]+"',
+            rf'\tinclude "{re.escape(cherry_out.relative_to(ROOT).as_posix())}"',
             include_line,
             text,
         )
