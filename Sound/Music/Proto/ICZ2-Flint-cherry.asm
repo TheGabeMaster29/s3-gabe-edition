@@ -1,6 +1,9 @@
 ; Ice Cap 2 Flintstones / default Hard Times channel patches.
 ; Hook subs live in `ICZ-Flint-shared.asm` (included from ICZ1).
 
+; Flintstones header. Unchanged channels are shared with retail.
+; FM2, PSG1, and PSG2 above call the Ice Cap 1 phrases.
+; The loader reads this with word instructions, so it has to be even.
 	even
 Snd_ICZ2_FlintHeader:
 	smpsHeaderStartSong 3
@@ -24,9 +27,6 @@ Snd_ICZ2_FM2_Retail:
 	smpsModSet          $01, $01, $03, $03
 
 Snd_ICZ2_RLoop0C:
-	smpsSetvoice        $01
-	smpsAlterPitch      $0C
-	smpsModSet          $01, $01, $03, $03
 	dc.b	nG4, $30, smpsNoAttack, $30, smpsNoAttack, nG4, nF4, nG4, smpsNoAttack, $30, nF4, smpsNoAttack
 	dc.b	$30
 	smpsLoop            $01, $04, Snd_ICZ2_RLoop0C
@@ -44,7 +44,6 @@ Snd_ICZ2_RLoop0C:
 	smpsSetvoice        $02
 
 Snd_ICZ2_RLoop0D:
-	smpsSetvoice        $02
 	smpsCall            ICZ_FM_Hook
 	smpsLoop            $01, $04, Snd_ICZ2_RLoop0D
 
@@ -78,7 +77,6 @@ Snd_ICZ2_RLoop1B:
 	smpsPSGvoice        sTone_16
 
 Snd_ICZ2_RLoop1C:
-	smpsPSGvoice        sTone_16
 	smpsCall            ICZ_PSG_Hook
 	smpsLoop            $01, $04, Snd_ICZ2_RLoop1C
 	smpsPSGvoice        sTone_02
@@ -127,9 +125,6 @@ Snd_ICZ2_RLoop17:
 	dc.b	nRst, $18
 
 Snd_ICZ2_RLoop18:
-	smpsPSGvoice        sTone_16
-	smpsPSGAlterVol     $02
-	smpsModSet          $01, $01, $01, $03
 	smpsCall            ICZ_PSG_Hook
 	smpsLoop            $01, $03, Snd_ICZ2_RLoop18
 	smpsCall            ICZ_PSG_HookShort
@@ -146,3 +141,4 @@ Snd_ICZ2_RLoop19:
 	smpsNoteFill        $00
 	dc.b	nRst, $30, nRst, nRst, nRst, nRst, nRst, nRst, nRst
 	smpsJump            Snd_ICZ2_PSG2_Retail
+

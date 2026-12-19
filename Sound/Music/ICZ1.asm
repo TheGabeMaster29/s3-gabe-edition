@@ -99,9 +99,6 @@ Snd_ICZ1_FM2:
 	smpsModSet          $01, $01, $03, $03
 
 Snd_ICZ1_Loop0F:
-	smpsAlterPitch      $0C
-	smpsSetvoice        $01
-	smpsModSet          $01, $01, $03, $03
 	dc.b	nG4, $30, smpsNoAttack, $30, smpsNoAttack, nG4, nF4, nG4, smpsNoAttack, $30, nF4, smpsNoAttack
 	dc.b	$30
 	smpsLoop            $01, $04, Snd_ICZ1_Loop0F
@@ -109,18 +106,12 @@ Snd_ICZ1_Loop0F:
 	smpsSetvoice        $02
 
 Snd_ICZ1_Loop10:
-	smpsSetvoice        $01
-	smpsAlterPitch      $0C
-	smpsModSet          $01, $01, $03, $03
 	smpsCall            ICZ_FM_HookRest
 	smpsLoop            $01, $02, Snd_ICZ1_Loop10
 	smpsSetvoice        $01
 	smpsAlterPitch      $0C
 
 Snd_ICZ1_Loop11:
-	smpsAlterPitch      $0C
-	smpsSetvoice        $01
-	smpsModSet          $01, $01, $03, $03
 	dc.b	nG4, $30, smpsNoAttack, $30, smpsNoAttack, nG4, nF4, nG4, smpsNoAttack, $30, nF4, smpsNoAttack
 	dc.b	$30
 	smpsLoop            $01, $02, Snd_ICZ1_Loop11
@@ -128,9 +119,6 @@ Snd_ICZ1_Loop11:
 	smpsSetvoice        $02
 
 Snd_ICZ1_Loop12:
-	smpsSetvoice        $01
-	smpsAlterPitch      $0C
-	smpsModSet          $01, $01, $03, $03
 	smpsCall            ICZ_FM_HookRest
 	smpsLoop            $01, $04, Snd_ICZ1_Loop12
 	smpsJump            Snd_ICZ1_FM2

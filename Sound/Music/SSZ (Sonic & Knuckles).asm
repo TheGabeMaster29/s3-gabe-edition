@@ -188,7 +188,6 @@ Snd_SSZ_PSG1:
 	smpsPSGvoice        sTone_04
 
 Snd_SSZ_Loop09:
-	smpsPSGvoice        sTone_04
 	dc.b	nG4, $06, nF4, nC4, nF4
 	smpsLoop            $00, $0E, Snd_SSZ_Loop09
 	dc.b	nRst, $0C, nB3, nRst, $18
