@@ -330,6 +330,14 @@ DACKit_ListNA:
 DAC_ApplyKit:
 	moveq	#0,d0
 	move.b	(DAC_DrumKit).w,d0
+    if Sonic3_Complete
+	tst.b	(Special_ProtoSnare).w
+	beq.s	.kitpick
+	cmpi.b	#dSnareS3,d2
+	bne.s	.kitpick
+	moveq	#DACKit_S1P,d0
+.kitpick:
+    endif
 	cmpi.b	#DACKit_NA,d0
 	beq.s	.keep
 	cmpi.b	#DACKit__Last,d0

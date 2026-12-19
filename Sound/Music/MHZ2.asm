@@ -14,6 +14,23 @@ Snd_MHZ2_Header:
 	smpsHeaderPSG       Snd_MHZ2_PSG2,	$E8, $02, $00, $00
 	smpsHeaderPSG       Snd_MHZ2_PSG3,	$E8, $02, $00, $00
 
+Snd_MHZ2_Proto_Header:
+	smpsHeaderStartSong 3
+	smpsHeaderVoice     Snd_MHZ2_Proto_VoicePtrs
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $01, $30
+	smpsHeaderDAC       Snd_MHZ2_Jump00
+	smpsHeaderFM        Snd_MHZ2_Jump05,	$00, $10
+	smpsHeaderFM        Snd_MHZ2_Jump04,	$00, $0E
+	smpsHeaderFM        Snd_MHZ2_Jump03,	$00, $10
+	smpsHeaderFM        Snd_MHZ2_Jump02,	$00, $10
+	smpsHeaderFM        Snd_MHZ2_Proto_FM5,	$00, $19
+	smpsHeaderPSG       Snd_MHZ2_PSG1,	$E8, $02, $00, $00
+	smpsHeaderPSG       Snd_MHZ2_PSG2,	$E8, $02, $00, $00
+	smpsHeaderPSG       Snd_MHZ2_PSG3,	$E8, $02, $00, $00
+
+
+
 ; FM1 Data
 Snd_MHZ2_FM1:
 	dc.b	nRst, $60
@@ -359,3 +376,5 @@ Snd_MHZ2_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $01, $01, $01, $01
 
+	include "Sound/Music/Proto/Clownacy/16-Proto-voices.asm"
+	include "Sound/Music/Proto/Clownacy/MHZ2-Proto-cherry.asm"

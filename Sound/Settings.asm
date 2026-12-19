@@ -44,6 +44,11 @@ SMPS_EnablePWM			= 0
 SMPS_Asserts			= 0
 ;	| If 1, some debugging logic is enabled to catch broken behaviour in songs and sounds.
 ;
+FixMusicAndSFXDataBugs		= 1
+;	| If 1, apply sonicretro SMPS data fixes (loop jumps re-init channel voice
+;	| state; vanilla-only init is kept only when this is 0). Matches Filter011
+;	| s3-1103-disasm when enabled.
+;
 SMPS_SoundTest			= 0
 ;	| If 1, some some extra logic for my 'sound test' homebrew is enabled.
 ;

@@ -14,6 +14,23 @@ Snd_FBZ1_Header:
 	smpsHeaderPSG       Snd_FBZ1_PSG2,	$E8, $02, $00, $00
 	smpsHeaderPSG       Snd_FBZ1_PSG3,	$E8, $02, $00, $00
 
+Snd_FBZ1_Proto_Header:
+	smpsHeaderStartSong 3
+	smpsHeaderVoice     Snd_FBZ1_Proto_VoicePtrs
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $01, $00
+	smpsHeaderDAC       Snd_FBZ1_DAC
+	smpsHeaderFM        Snd_FBZ1_FM1,	$00, $10
+	smpsHeaderFM        Snd_FBZ1_FM2,	$00, $0D
+	smpsHeaderFM        Snd_FBZ1_FM3,	$00, $10
+	smpsHeaderFM        Snd_FBZ1_FM4,	$00, $10
+	smpsHeaderFM        Snd_FBZ1_FM5,	$00, $16
+	smpsHeaderPSG       Snd_FBZ1_PSG1,	$E8, $02, $00, $00
+	smpsHeaderPSG       Snd_FBZ1_PSG2,	$E8, $02, $00, $00
+	smpsHeaderPSG       Snd_FBZ1_PSG3,	$E8, $02, $00, $00
+
+
+
 ; FM1 Data
 Snd_FBZ1_FM1:
 	smpsModSet          $0D, $01, $02, $06
@@ -318,4 +335,6 @@ Snd_FBZ1_Voices:
 	smpsVcDecayLevel    $08, $0D, $0E, $0F
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $05, $21, $38, $36
+
+	include "Sound/Music/Proto/Clownacy/9-Proto-voices.asm"
 

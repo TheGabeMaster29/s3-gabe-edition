@@ -72,7 +72,7 @@ mus_FinalBoss =			SMPS_id(ptr_mus30)
 mus_Drowning =			SMPS_id(ptr_mus31)
 mus_Ending =			SMPS_id(ptr_mus32)
 mus_CreditsK =			SMPS_id(ptr_mus33)
-	; Complete ROM only. $34-$3E stay empty; this is the $3F slot.
+	; Complete ROM only. $35-$3E proto sound-test; $3F = Yellow Desert.
 	if Sonic3_Complete
 mus_YellowDesert =		SMPS_id(ptr_mus3F)
 	endif

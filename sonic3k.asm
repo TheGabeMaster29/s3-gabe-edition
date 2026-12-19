@@ -14773,6 +14773,11 @@ DriverOptions_Load:
 .s12vdef:
 		clr.b	(a1)+
 		dbf	d1,.s12vdef
+		lea	(S3K_Ver_Table).w,a1
+		moveq	#S3K_VerCount-1,d1
+.s3kvdef:
+		clr.b	(a1)+
+		dbf	d1,.s3kvdef
 	endif
 		lea	(SRAM_driver_magic).l,a0
 		movep.w	0(a0),d0
@@ -14847,9 +14852,23 @@ DriverOptions_Load:
 
 		lea	(SRAM_driver_ver_icz1).l,a0
 		lea	(Song_Ver_ICZ1).w,a1
-		moveq	#4-1,d1
+		moveq	#5-1,d1
 .verloop:
 		move.b	(a0),d0
+		cmpi.w	#4,d1
+		beq.s	.lbzclip
+		cmpi.w	#2,d1
+		blo.s	.sozclip
+		cmpi.b	#2,d0
+		bls.s	.verok
+		moveq	#0,d0
+		bra.s	.verok
+.lbzclip:
+		cmpi.b	#3,d0
+		bls.s	.verok
+		moveq	#0,d0
+		bra.s	.verok
+.sozclip:
 		cmpi.b	#1,d0
 		bls.s	.verok
 		moveq	#0,d0
@@ -14863,8 +14882,16 @@ DriverOptions_Load:
 		lea	(S3D_Track).w,a1
 		moveq	#S3D_OptCount-1,d1
 .s3dopt:
+		cmpi.w	#0,d1
+		bne.s	.s3dfromsram
+		lea	(SRAM_s3d_comp_menu).l,a2
+		move.b	(a2),d0
+		bra.s	.s3dclip
+.s3dfromsram:
 		move.b	(a0),d0
-		cmpi.w	#3,d1
+		addq.w	#2,a0
+.s3dclip:
+		cmpi.w	#4,d1
 		bne.s	.noremapcont
 		tst.b	d0
 		beq.s	.noremapcont
@@ -14900,7 +14927,6 @@ DriverOptions_Load:
 		moveq	#0,d0
 .s3dok:
 		move.b	d0,(a1)+
-		addq.w	#2,a0
 		dbf	d1,.s3dopt
 		; SRAM_s3d_kits is a hole. S3D zone kits stay in S3D_Kit_Table
 		; for this session and are not loaded. Boot clears that table.
@@ -14922,9 +14948,9 @@ DriverOptions_Load:
 		addq.w	#2,a0
 		dbf	d1,.jkit
 		bra.s	.slotkits
-; Indexed by d1 as it counts down. d1=11 is the $34 track, d1=0 is Special Stage.
+; Indexed by d1 as it counts down. d1=12 is the $34 track, d1=0 is Comp. menu.
 .s3dmax:
-		dc.b	4, 1, 5, 2, 1, 3, 3, 2, 4, 6, 8, S3D_TrackCount-1
+		dc.b	3, 5, 1, 5, 2, 2, 3, 3, 2, 4, 6, 8, S3D_TrackCount-1
 		even
 .slotkits:
 		lea	(SRAM_slot_kits).l,a0
@@ -14960,6 +14986,37 @@ DriverOptions_Load:
 		addq.w	#1,d1
 		cmpi.w	#S12_VerCount,d1
 		blo.s	.s12ver
+		lea	(SRAM_s3k_ver).l,a0
+		lea	(S3K_Ver_Table).w,a1
+		moveq	#S3K_VerCount-1,d1
+.s3kver:
+		move.b	(a0),d0
+		cmpi.b	#1,d0
+		bls.s	.s3kverok
+		moveq	#0,d0
+.s3kverok:
+		move.b	d0,(a1)+
+		addq.w	#2,a0
+		dbf	d1,.s3kver
+		tst.b	(S3K_Ver_Table+10).w
+		beq.s	.icz1mig
+		tst.b	(Song_Ver_ICZ1).w
+		bne.s	.icz1mig
+		move.b	#2,(Song_Ver_ICZ1).w
+.icz1mig:
+		tst.b	(S3K_Ver_Table+11).w
+		beq.s	.icz2mig
+		tst.b	(Song_Ver_ICZ2).w
+		bne.s	.icz2mig
+		move.b	#2,(Song_Ver_ICZ2).w
+.icz2mig:
+		tst.b	(S3K_Ver_Table+12).w
+		beq.s	.lbz1mig
+		tst.b	(Song_Ver_LBZ1).w
+		bne.s	.lbz1mig
+		move.b	#2,(Song_Ver_LBZ1).w
+.lbz1mig:
+		bsr.w	DriverOptions_SyncICZS3KBoth
 		lea	(SRAM_bonus_kits).l,a0
 		lea	(Bonus_Kit_Table).w,a1
 		moveq	#BonusBlock-1,d1
@@ -15001,6 +15058,44 @@ DriverOptions_Load:
 ; End of function DriverOptions_Load
 
 
+; Keep ICZ S3K proto rows aligned with Song_Ver_ICZ* (2 = proto).
+DriverOptions_SyncICZS3KBoth:
+		lea	(Song_Ver_ICZ1).w,a0
+		lea	(S3K_Ver_Table+10).w,a1
+		moveq	#0,d0
+		move.b	(a0),d0
+		moveq	#0,d2
+		cmpi.b	#2,d0
+		bne.s	.icz1s
+		moveq	#1,d2
+.icz1s:
+		move.b	d2,(a1)
+		lea	(Song_Ver_ICZ2).w,a0
+		lea	(S3K_Ver_Table+11).w,a1
+		moveq	#0,d0
+		move.b	(a0),d0
+		moveq	#0,d2
+		cmpi.b	#2,d0
+		bne.s	.icz2s
+		moveq	#1,d2
+.icz2s:
+		move.b	d2,(a1)
+		lea	(Song_Ver_LBZ1).w,a0
+		lea	(S3K_Ver_Table+12).w,a1
+		moveq	#0,d0
+		move.b	(a0),d0
+		moveq	#0,d2
+		cmpi.b	#2,d0
+		beq.s	.lbz1p
+		cmpi.b	#3,d0
+		bne.s	.lbz1s
+.lbz1p:
+		moveq	#1,d2
+.lbz1s:
+		move.b	d2,(a1)
+		rts
+
+
 ; Copy SRAM_jingle_ver[] into Jingle_Ver_Table[] with per-row limits.
 ; Called on every DriverOptions_Load exit and when a 1UP jingle starts.
 JingleVer_LoadFromSRAM:
@@ -15013,19 +15108,6 @@ JingleVer_LoadFromSRAM:
 		moveq	#0,d1
 .load:
 		move.b	(a0),d0
-		tst.w	d1
-		bne.s	.noremap1up
-		tst.b	d0
-		beq.s	.noremap1up
-		cmpi.b	#1,d0
-		bls.s	.noremap1up
-		cmpi.b	#2,d0
-		beq.s	.remap12
-		subq.b	#1,d0
-		bra.s	.noremap1up
-.remap12:
-		moveq	#1,d0
-.noremap1up:
 		cmp.b	JingleVer_LoadMax(pc,d1.w),d0
 		bls.s	.ok
 		moveq	#0,d0
@@ -15040,7 +15122,7 @@ JingleVer_LoadFromSRAM:
 		movem.l	(sp)+,d0-d1/a0-a1
 		rts
 JingleVer_LoadMax:
-		dc.b	2, 2, 0, 1, 1, 0
+		dc.b	3, 4, 0, 1, 1, 0
 		even
 
 
@@ -15099,9 +15181,23 @@ DriverOptions_Save:
 		dbf	d1,.kitloop
 		lea	(SRAM_driver_ver_icz1).l,a0
 		lea	(Song_Ver_ICZ1).w,a1
-		moveq	#4-1,d1
+		moveq	#5-1,d1
 .verloop:
 		move.b	(a1)+,d0
+		cmpi.w	#4,d1
+		beq.s	.lbzclip
+		cmpi.w	#2,d1
+		blo.s	.sozclip
+		cmpi.b	#2,d0
+		bls.s	.verok
+		moveq	#0,d0
+		bra.s	.verok
+.lbzclip:
+		cmpi.b	#3,d0
+		bls.s	.verok
+		moveq	#0,d0
+		bra.s	.verok
+.sozclip:
 		cmpi.b	#1,d0
 		bls.s	.verok
 		moveq	#0,d0
@@ -15110,6 +15206,7 @@ DriverOptions_Save:
 		addq.w	#2,a0
 		dbf	d1,.verloop
 	if Sonic3_Complete
+		bsr.w	DriverOptions_SyncICZS3KBoth
 		lea	(SRAM_s3d_track).l,a0
 		lea	(S3D_Track).w,a1
 		moveq	#S3D_OptCount-1,d1
@@ -15120,10 +15217,17 @@ DriverOptions_Save:
 		bls.s	.s3dok
 		moveq	#0,d0
 .s3dok:
+		cmpi.w	#0,d1
+		bne.s	.s3dtosram
+		lea	(SRAM_s3d_comp_menu).l,a2
+		move.b	d0,(a2)
+		bra.s	.s3dcont
+.s3dtosram:
 		move.b	d0,(a0)
 		addq.w	#2,a0
+.s3dcont:
 		dbf	d1,.s3dopt
-		; Do not write SRAM_s3d_kits. A later save leaves whatever was
+		; Do not write SRAM_s3d_kits past comp byte. A later save leaves whatever was
 		; already there (old kit ids, or the empty fill).
 		lea	(SRAM_jingle_kits).l,a0
 		lea	(Jingle_Kit_Table).w,a1
@@ -15158,9 +15262,9 @@ DriverOptions_Save:
 		blo.s	.jver
 		bra.s	.slotkits
 .s3dmax:
-		dc.b	4, 1, 5, 2, 1, 3, 3, 2, 4, 6, 8, S3D_TrackCount-1
+		dc.b	3, 5, 1, 5, 2, 2, 3, 3, 2, 4, 6, 8, S3D_TrackCount-1
 .jvermax:
-		dc.b	2, 2, 0, 1, 1, 0
+		dc.b	3, 3, 0, 1, 1, 0
 		even
 .slotkits:
 		lea	(SRAM_slot_kits).l,a0
@@ -15207,6 +15311,18 @@ DriverOptions_Save:
 		move.b	d0,(a0)
 		addq.w	#2,a0
 		dbf	d1,.s12versave
+		lea	(SRAM_s3k_ver).l,a0
+		lea	(S3K_Ver_Table).w,a1
+		moveq	#S3K_VerCount-1,d1
+.s3kversave:
+		move.b	(a1)+,d0
+		cmpi.b	#1,d0
+		bls.s	.s3kvsok
+		moveq	#0,d0
+.s3kvsok:
+		move.b	d0,(a0)
+		addq.w	#2,a0
+		dbf	d1,.s3kversave
 		lea	(SRAM_bonus_kits).l,a0
 		lea	(Bonus_Kit_Table).w,a1
 		moveq	#BonusBlock-1,d1

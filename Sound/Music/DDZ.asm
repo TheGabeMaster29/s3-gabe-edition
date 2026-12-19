@@ -14,9 +14,29 @@ Snd_DDZ_Header:
 	smpsHeaderPSG       Snd_DDZ_PSG2,	$E8, $04, $00, $00
 	smpsHeaderPSG       Snd_DDZ_PSG3,	$E8, $02, $00, $00
 
+; Proto YES: Clownacy `26.asm` Doomsday — proto header vols + voice $02/$04 cherry-picks; retail channel data.
+Snd_DDZ_Proto_Header:
+	smpsHeaderStartSong 3
+	smpsHeaderVoice     Snd_DDZ_Proto_VoicePtrs
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $01, $0A
+	smpsHeaderDAC       Snd_DDZ_DAC
+	smpsHeaderFM        Snd_DDZ_FM1,	$00, $11
+	smpsHeaderFM        Snd_DDZ_FM2,	$00, $0D
+	smpsHeaderFM        Snd_DDZ_FM3,	$00, $07
+	smpsHeaderFM        Snd_DDZ_FM4,	$00, $07
+	smpsHeaderFM        Snd_DDZ_FM5,	$00, $18
+	smpsHeaderPSG       Snd_DDZ_PSG1,	$E8, $04, $00, $00
+	smpsHeaderPSG       Snd_DDZ_PSG2,	$E8, $04, $00, $00
+	smpsHeaderPSG       Snd_DDZ_PSG3,	$E8, $02, $00, $00
+
+	include "Sound/Music/Proto/Clownacy/DDZ-Proto-voices.asm"
+
 ; FM1 Data
 Snd_DDZ_FM1:
 	smpsSetvoice        $02
+
+Snd_DDZ_FM1_AfterVoice:
 	smpsModSet          $0D, $01, $02, $06
 	dc.b	nRst, $3C, nCs5, $04, nD5, nEb5, nE5, nF5, nFs5, nG5, nAb5, nA5
 	dc.b	nBb5, nB5, nC6, nCs6, nD6, nEb6, nE6, nEb6, nD6, nCs6, nC6, nB5

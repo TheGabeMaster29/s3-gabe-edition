@@ -644,7 +644,10 @@ RevFreq_FMPercussion:
 	cmpa.l	#UniVoicePtrs_1103,a1
 	beq.s	.uvb
 	cmpa.l	#UniVoicePtrs_Origins,a1
-	bne.s	.raw
+	beq.s	.uvb
+	bsr.w	IsSongVoicePtrTable
+	bcs.s	.uvb
+	bra.s	.raw
 .uvb:
 	add.w	d0,d0
 	add.w	d0,d0
@@ -1426,14 +1429,13 @@ PlaySoundID:	; For the love of god, don't rearrange the order of the groups, it 
 	cmpi.w	#MusID__End,d7				; Is this music ($01 up to the last slot)?
 	bhs.s	.notmusic
     if Sonic3_Complete
-	; $34 is the S3D level picker. $35-$3E stay empty.
-	; $3F is Yellow Desert. $40 remains the first SFX (MusID__End).
+	; $34 is the S3D level picker. $35-$3E = proto sound-test songs. $3F = Yellow Desert.
 	cmpi.w	#$34,d7
 	beq.s	.playmusic
 	cmpi.w	#$35,d7
 	blo.s	.playmusic
 	cmpi.w	#mus_YellowDesert,d7
-	blo.w	CycleSoundQueue.locret
+	bhi.w	CycleSoundQueue.locret
     endif
 .playmusic:
 	if MSUMode
@@ -3863,8 +3865,6 @@ cfSetTempoDividerAll:
 cfChangePSGVolume:
 	move.b	(a4)+,d0			; Get volume change
 	add.b	d0,SMPS_Track.Volume(a5)	; Apply it
-
-locret_72CAA:
 	rts
 ; ===========================================================================
     if SMPS_PushSFXBehaviour
@@ -3894,13 +3894,15 @@ cfStopSpecialFM4:
 	rts
     endif
 ; ===========================================================================
+locret_72CAA:
+	rts
 ; loc_72C26:
 cfSetVoice:
 	move.b	(a4)+,SMPS_Track.VoiceIndex(a5)		; Store new voice
 	tst.b	SMPS_Track.VoiceControl(a5)		; Is this a PSG track?
 	bmi.s	locret_72CAA
 	btst	#2,SMPS_Track.PlaybackControl(a5)	; Is SFX overriding this track?
-	bne.s	locret_72CAA				; Return if yes
+	bne.s	locret_72CAA
 	; Do not call FMSilenceChannel. That keys the note off and mutes every
 	; operator. sfx_BigRing ($C0) plays a short FM4 attack, then changes
 	; voice and holds the new pitch with smpsNoAttack. With SMPS_Z80NoAttack
@@ -3908,8 +3910,6 @@ cfSetVoice:
 	; the giant-ring sound while FM5 kept going.
 	bsr.w	SetMaxRelRate
 	; Fall through into SetVoice. A routine here returns before FM is programmed.
-
-; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
 
 ; sub_72C4E:
 SetVoice:
@@ -3925,7 +3925,10 @@ SetVoice:
 	cmpa.l	#UniVoicePtrs_1103,a1
 	beq.s	.uvb_ptr
 	cmpa.l	#UniVoicePtrs_Origins,a1
-	bne.s	.voice_multiply
+	beq.s	.uvb_ptr
+	bsr.w	IsSongVoicePtrTable
+	bcs.s	.uvb_ptr
+	bra.s	.voice_multiply
 .uvb_ptr:
 	add.w	d0,d0
 	add.w	d0,d0
@@ -4001,8 +4004,6 @@ SetVoice:
 	move.b	SMPS_Track.AMSFMSPan(a5),d1	; Value to send
 	bra.w	WriteFMIorII
 
-;locret_72CAA:
-;	rts
 ; End of function SetVoice
 
 ; d0.w = music id the game asked for. a4 = that id's header.
@@ -4020,34 +4021,198 @@ driverPick macro var,tbl,cnt
 
 SongVersion_Retarget:
 	bsr.w	S3D_Apply
-	bcs.s	.keep
+	bcs.w	.keep
+	bsr.w	S3K_ApplyProto
+	bsr.w	S3K_ApplyMJVer
+	; ICZ1 Song_Ver must override S3K proto table (Origins/Default vs stale row bits).
+	bsr.w	S3K_ApplySTProto
+	bcs.w	.keep
 	cmpi.w	#mus_ICZ1,d0
 	bne.s	.not_icz1
-	cmpi.b	#1,(Song_Ver_ICZ1).w
-	bne.s	.keep
+	moveq	#0,d1
+	move.b	(Song_Ver_ICZ1).w,d1
+	cmpi.b	#4,d1
+	beq.s	.icz1_origins
+	cmpi.b	#2,d1
+	beq.s	.icz1_proto
+	cmpi.b	#1,d1
+	beq.s	.icz1_flint
+	tst.b	d1
+	beq.s	.icz1_retail
+	bra.w	.keep
+.icz1_origins:
+	movea.l	#AudioPtr(Snd_ICZ1_Origins_Header),a4
+	bra.w	.keep
+.icz1_proto:
+	movea.l	#AudioPtr(Snd_ICZ1_Proto_Header),a4
+	bra.w	.keep
+.icz1_flint:
 	movea.l	#AudioPtr(Snd_ICZ1_FlintHeader),a4
-	rts
+	bra.w	.keep
+.icz1_retail:
+	movea.l	#AudioPtr(Snd_ICZ1_Header),a4
+	bra.w	.keep
 .not_icz1:
 	cmpi.w	#mus_ICZ2,d0
 	bne.s	.not_icz2
 	cmpi.b	#1,(Song_Ver_ICZ2).w
-	bne.s	.keep
+	bne.w	.keep
 	movea.l	#AudioPtr(Snd_ICZ2_FlintHeader),a4
 	rts
 .not_icz2:
 	cmpi.w	#mus_SOZ1,d0
 	bne.s	.not_soz1
 	cmpi.b	#1,(Song_Ver_SOZ1).w
-	bne.s	.keep
+	bne.w	.keep
 	movea.l	#AudioPtr(YellowDesert_Header),a4
 	rts
 .not_soz1:
 	cmpi.w	#mus_SOZ2,d0
-	bne.s	.keep
+	bne.w	.keep
 	cmpi.b	#1,(Song_Ver_SOZ2).w
-	bne.s	.keep
+	bne.w	.keep
 	movea.l	#AudioPtr(YellowDesert_Header),a4
 .keep:
+	cmpi.w	#mus_LBZ1,d0
+	bne.s	.keep_rts
+	cmpi.b	#4,(Song_Ver_LBZ1).w
+	beq.s	.lbz_origins
+	cmpi.b	#3,(Song_Ver_LBZ1).w
+	bne.s	.keep_rts
+	movea.l	#AudioPtr(Snd_LBZ1_Cursed_Header),a4
+	bra.s	.keep_rts
+.lbz_origins:
+	movea.l	#AudioPtr(Snd_LBZ1_Origins_Header),a4
+.keep_rts:
+	rts
+
+S3K_ApplyProto:
+	move.w	d0,-(sp)
+	lea	(S3K_VerMusSlot).l,a1
+	subi.w	#mus_AIZ1,d0
+	cmp.w	#(mus_DDZ-mus_AIZ1),d0
+	bhi.s	.pno
+	moveq	#0,d2
+	move.b	(a1,d0.w),d2
+	bmi.s	.pno
+	lea	(S3K_Ver_Table).w,a1
+	move.b	(a1,d2.w),d1
+	beq.s	.pno
+.altpick:
+	; d2 is the S3K_Ver_Table / S3K_AltTable row (HCZ2=0 .. DDZ=7), not (version-1).
+	lea	(S3K_AltTable).l,a1
+	lsl.w	#2,d2
+	movea.l	(a1,d2.w),a4
+	move.w	(sp)+,d0
+	ori	#1,ccr
+	rts
+.pno:
+	move.w	(sp)+,d0
+	andi	#$FE,ccr
+	rts
+
+; Credits / Comp Menu / Knux: S3K_Ver_Table rows 14/16/17 (Options extra rows).
+S3K_ApplyMJVer:
+	cmpi.w	#mus_CreditsK,d0
+	beq.s	.mj14
+	cmpi.w	#mus_CompetitionMenu,d0
+	beq.s	.mj16
+	cmpi.w	#mus_Knuckles,d0
+	beq.s	.mj17
+	andi	#$FE,ccr
+	rts
+.mj14:
+	moveq	#14,d2
+	bra.s	.mjpick
+.mj16:
+	moveq	#16,d2
+	bra.s	.mjpick
+.mj17:
+	moveq	#17,d2
+.mjpick:
+	lea	(S3K_Ver_Table).w,a1
+	move.b	(a1,d2.w),d1
+	beq.s	.mjno
+	lea	(S3K_AltTable).l,a1
+	lsl.w	#2,d2
+	movea.l	(a1,d2.w),a4
+	ori	#1,ccr
+	rts
+.mjno:
+	andi	#$FE,ccr
+	rts
+
+; Sound test $35-$38: MJ/proto table; $39-$3E = campaign zone proto (AltTable rows 8-13).
+; mus_SSZ ($15): metadata alias Music15; proto via S3K_Ver_Table+18 like jingle ST swaps.
+S3K_ApplySTProto:
+	move.w	d0,-(sp)
+	cmpi.w	#mus_SSZ,d0
+	beq.s	.stssz
+	cmpi.w	#$35,d0
+	blo.s	.stno
+	cmpi.w	#$3F,d0
+	bhs.s	.stno
+	cmpi.w	#$39,d0
+	bhs.s	.stzone
+	; $35/$37/$38 → AltTable 14/16/17 (shared MJ protos). $36 → retail ending.
+	subi.w	#$35,d0
+	move.w	d0,d2
+	cmpi.w	#1,d2
+	beq.s	.stmjretail
+	cmpi.w	#0,d2
+	beq.s	.stmj14
+	cmpi.w	#2,d2
+	beq.s	.stmj16
+	moveq	#17,d2
+	bra.s	.stmjpick
+.stmj14:
+	moveq	#14,d2
+	bra.s	.stmjpick
+.stmj16:
+	moveq	#16,d2
+.stmjpick:
+	lea	(S3K_AltTable).l,a1
+	lsl.w	#2,d2
+	movea.l	(a1,d2.w),a4
+	move.w	(sp)+,d0
+	ori	#1,ccr
+	rts
+.stmjretail:
+	lea	(S3K_ST_RetailTable).l,a1
+	lsl.w	#2,d2
+	movea.l	(a1,d2.w),a4
+	move.w	(sp)+,d0
+	ori	#1,ccr
+	rts
+.stzone:
+	; $39 CNZ1 .. $3E LBZ2 → S3K_AltTable+8 .. +13
+	subi.w	#$39,d0
+	addi.w	#8,d0
+	move.w	d0,d2
+	lea	(S3K_AltTable).l,a1
+	lsl.w	#2,d2
+	movea.l	(a1,d2.w),a4
+	move.w	(sp)+,d0
+	ori	#1,ccr
+	rts
+.stssz:
+	moveq	#18,d2
+	lea	(S3K_Ver_Table).w,a1
+	move.b	(a1,d2.w),d1
+	beq.s	.stsszretail
+	lea	(S3K_AltTable).l,a1
+	lsl.w	#2,d2
+	movea.l	(a1,d2.w),a4
+	move.w	(sp)+,d0
+	ori	#1,ccr
+	rts
+.stsszretail:
+	move.w	(sp)+,d0
+	andi	#$FE,ccr
+	rts
+.stno:
+	move.w	(sp)+,d0
+	andi	#$FE,ccr
 	rts
 
 ; Carry set if a4 was replaced. 0 in an option byte keeps the retail header.
@@ -4065,9 +4230,9 @@ S3D_Apply:
 	cmpi.w	#mus_Ending,d0
 	beq.w	.ending
 	cmpi.w	#mus_DataSelect,d0
-	beq.w	.menu
+	beq.w	.datamenu
 	cmpi.w	#mus_CompetitionMenu,d0
-	beq.w	.menu
+	beq.w	.compmenu
 	cmpi.w	#mus_SpecialStage,d0
 	beq.w	.special
 	cmpi.w	#mus_TitleScreen,d0
@@ -4184,17 +4349,25 @@ S3D_Apply:
 	jsr	(JingleVer_LoadFromSRAM).l
 .oneuplive:
     endif
-	driverPick	Jingle_Ver_Table,S12_OneUpTable,2
+	driverPick	Jingle_Ver_Table,S12_OneUpTable,3
 .actclear:
-	driverPick	Jingle_Ver_Table+1,S12_ClearTable,2
+	driverPick	Jingle_Ver_Table+1,S12_ClearTable,4
 .gameover:
 	driverPick	Jingle_Ver_Table+4,S12_GameOverTable,1
 .drown:
 	driverPick	Jingle_Ver_Table+3,S12_DrownTable,1
 .special:
-	driverPick	S3D_Special,S12_SpecialTable,4
-.menu:
+	clr.b	(Special_ProtoSnare).w
+	move.b	(S3D_Special).w,d2
+	cmpi.b	#4,d2
+	bne.s	.specialpick
+	move.b	#1,(Special_ProtoSnare).w
+.specialpick:
+	driverPick	S3D_Special,S12_SpecialTable,5
+.datamenu:
 	driverPick	S3D_Menu,S12_MenuTable,3
+.compmenu:
+	driverPick	S3D_CompMenu,S12_MenuTable,3
 .title:
 	tst.b	(S3_Title).w
 	beq.w	.no
@@ -4258,6 +4431,44 @@ S3D_TrackTable:
 	dc.l	AudioPtr(S2_SCZ_SCZ_Header)
 	dc.l	AudioPtr(S2_WFZ_WFZ_Header)
 	dc.l	AudioPtr(S2_DEZ_DEZ_Header)
+S3K_VerMusSlot:
+	dc.b	$FF,$FF,$FF,0
+	dc.b	$FF,$FF,8,9
+	dc.b	3,4,10,11,12,13
+	dc.b	1,2,$FF,$FF
+	dc.b	5,6,18
+	dc.b	$FF,$FF,$FF,$FF,7
+	if (*-S3K_VerMusSlot)<>26
+		fatal "S3K_VerMusSlot must cover mus_AIZ1..mus_DDZ"
+	endif
+	; VerMusSlot is 26 bytes (mus_AIZ1..mus_DDZ). `even` is word-only; longwords
+	; need mod-4 alignment before S3K_AltTable.
+	cnop 0,4
+S3K_AltTable:
+	dc.l	AudioPtr(Snd_HCZ2_Proto_Header)
+	dc.l	AudioPtr(Snd_MHZ1_Proto_Header)
+	dc.l	AudioPtr(Snd_MHZ2_Proto_Header)
+	dc.l	AudioPtr(Snd_FBZ1_Proto_Header)
+	dc.l	AudioPtr(Snd_FBZ2_Proto_Header)
+	dc.l	AudioPtr(Snd_LRZ1_Proto_Header)
+	dc.l	AudioPtr(Snd_LRZ2_Proto_Header)
+	dc.l	AudioPtr(Snd_DDZ_Proto_Header)
+	dc.l	AudioPtr(Snd_CNZ1_Proto_Header)
+	dc.l	AudioPtr(Snd_CNZ2_Proto_Header)
+	dc.l	AudioPtr(Snd_ICZ1_Proto_Header)
+	dc.l	AudioPtr(Snd_ICZ2_Proto_Header)
+	dc.l	AudioPtr(Snd_LBZ1_Proto_Header)
+	dc.l	AudioPtr(Snd_LBZ2_Proto_Header)
+	dc.l	AudioPtr(Snd_S3Credits_Proto_Header)
+	dc.l	AudioPtr(Snd_S3_PresSega_Header)
+	dc.l	AudioPtr(Snd_S3Proto_CompMenu_Header)
+	dc.l	AudioPtr(Snd_S3_Knux_Proto_Header)
+	dc.l	AudioPtr(Snd_SSZ_Proto_Header)
+S3K_ST_RetailTable:
+	dc.l	AudioPtr(Snd_S3Credits_Header)
+	dc.l	AudioPtr(Snd_S3_PresSega_Header)
+	dc.l	AudioPtr(Snd_2PMenu_Header)
+	dc.l	AudioPtr(Snd_S3_Knux_Header)
 S12_AltTable:
 	dc.l	AudioPtr(SW_GHZ_Mus_GHZ_Header)
 	dc.l	0
@@ -4287,6 +4498,8 @@ S12_AltTable:
 	dc.l	0
 	dc.l	AudioPtr(SW_DEZ_Mus_DEZ_Header)
 	dc.l	0
+	dc.l	AudioPtr(S1_SYZ_Mus85_SYZ_Header)
+	dc.l	0
 S12_BossTable:
 	dc.l	AudioPtr(S1_Boss_Mus8C_Boss_Header)
 	dc.l	AudioPtr(SW_Boss_Mus_Boss_Music)
@@ -4302,10 +4515,13 @@ S12_EndingTable:
 	dc.l	AudioPtr(S3D_Snd_Ending_Header)
 S12_OneUpTable:
 	dc.l	AudioPtr(S1_1UP_Mus88_Extra_Life_Header)
+	dc.l	AudioPtr(Snd_S3_1UP_Proto_Header)
 	dc.l	AudioPtr(Snd_S3_1UP_Header)
 S12_ClearTable:
+	dc.l	AudioPtr(S1_GotThrough_Header)
 	dc.l	AudioPtr(S2_Clr_End_of_level_Header)
 	dc.l	AudioPtr(SW_Clr_Mus_ActClear_Header)
+	dc.l	AudioPtr(Snd_Results_Proto_Header)
 S12_GameOverTable:
 	dc.l	AudioPtr(S2_GO_GOver_Header)
 S12_DrownTable:
@@ -4314,6 +4530,7 @@ S12_SpecialTable:
 	dc.l	AudioPtr(S1_SpecStg_Mus89_Special_Stage_Header)
 	dc.l	AudioPtr(SW_SpecStg_Mus_SpecStg_Header)
 	dc.l	AudioPtr(S2_SpecStg_SpecStg_Header)
+	dc.l	AudioPtr(Snd_SpecialS_Header)
 	dc.l	AudioPtr(S3D_Snd_SpecialS_Header)
 S12_MenuTable:
 	dc.l	AudioPtr(SW_LvlSel_Mus_LevelSel_Header)
@@ -4337,15 +4554,33 @@ S3D_MenuTable:
     endif
 
 ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
-; d2.w = song header UVB bank (0 Retail / 1 1103 / 2 Origins)
-; Returns d2.l = UniVoicePtrs_* table for that bank, after applying UVB_Setting.
 ; Not between cfSetVoice and SetVoice: cfSetVoice falls through into SetVoice.
 
+; d2.w = song header UVB bank (0 Retail / 1 1103 / 2 Origins)
+; Returns d2.l = UniVoicePtrs_* table for that bank, after applying UVB_Setting.
     if SMPS_EnableUniversalVoiceBank
+; Carry set when a1 is a SongVoicePtrTableList entry (per-song proto voice tables).
+IsSongVoicePtrTable:
+	movea.l	a1,a2
+	lea	(SongVoicePtrTableList).l,a0
+-	move.l	(a0)+,d1
+	beq.s	.isvp_not
+	cmp.l	d1,a2
+	beq.s	.isvp_yes
+	bra.s	-
+.isvp_not:
+	andi	#$FE,ccr
+	rts
+.isvp_yes:
+	ori	#1,ccr
+	rts
+
 ResolveUniVoiceBank:
 	move.b	(UVB_Setting).w,d0
 	cmpi.b	#UVB_Opt_Default,d0
 	bhs.s	.use_header			; Default or invalid: song header bank
+	cmpi.w	#UVB_Bank_Retail,d2
+	bne.s	.use_header			; Header pins 1103/Origins (proto rows)
 	move.b	.opt_to_bank(pc,d0.w),d2
 
 .use_header:
@@ -4379,7 +4614,10 @@ SendVoiceTL:
 	cmpa.l	#UniVoicePtrs_1103,a1
 	beq.s	.uvb_ptr
 	cmpa.l	#UniVoicePtrs_Origins,a1
-	bne.s	.voice_multiply
+	beq.s	.uvb_ptr
+	bsr.w	IsSongVoicePtrTable
+	bcs.s	.uvb_ptr
+	bra.s	.voice_multiply
 .uvb_ptr:
 	add.w	d0,d0
 	add.w	d0,d0
