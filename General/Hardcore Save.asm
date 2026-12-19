@@ -50,41 +50,28 @@ Hardcore_LoadSaves:
 		movem.l	(sp)+,d0-d2/a0-a2/a6
 		rts
 
-; Remember the highlighted Data Select entry separately for regular and Hardcore.
-Hardcore_DataSelectSRAM:
-		lea	(SRAM_dataselect_retail).l,a0
+; Last Data Select highlight is soft RAM, same lifetime as retail Dataselect_entry.
+; Regular and Hardcore each keep their own byte. Soft reset clears both back to slot 1.
+Hardcore_DataSelectRAM:
+		lea	(Dataselect_entry_retail).w,a0
 		tst.b	(Hardcore_Mode).w
-		beq.s	.hc_ds_sram
-		lea	(SRAM_dataselect_hardcore).l,a0
-.hc_ds_sram:
+		beq.s	.hc_ds_ram
+		lea	(Dataselect_entry_hardcore).w,a0
+.hc_ds_ram:
 		rts
 
 Hardcore_RestoreDataSelectEntry:
-		movem.l	d0/a0,-(sp)
-		move.b	#1,(SRAM_access_flag).l
-		bsr.s	Hardcore_DataSelectSRAM
-		movep.w	0(a0),d0
-		move.b	#0,(SRAM_access_flag).l
-		cmpi.b	#9,d0
-		bls.s	.hc_ds_ok
-		moveq	#1,d0
-.hc_ds_ok:
-		move.b	d0,(Dataselect_entry).w
-		movem.l	(sp)+,d0/a0
+		move.l	a0,-(sp)
+		bsr.s	Hardcore_DataSelectRAM
+		move.b	(a0),(Dataselect_entry).w
+		movea.l	(sp)+,a0
 		rts
 
 Hardcore_RememberDataSelectEntry:
-		movem.l	d0/a0,-(sp)
-		move.b	(Dataselect_entry).w,d0
-		cmpi.b	#9,d0
-		bls.s	.hc_ds_save
-		moveq	#1,d0
-.hc_ds_save:
-		move.b	#1,(SRAM_access_flag).l
-		bsr.s	Hardcore_DataSelectSRAM
-		movep.w	d0,0(a0)
-		move.b	#0,(SRAM_access_flag).l
-		movem.l	(sp)+,d0/a0
+		move.l	a0,-(sp)
+		bsr.s	Hardcore_DataSelectRAM
+		move.b	(Dataselect_entry).w,(a0)
+		movea.l	(sp)+,a0
 		rts
 
 Write_HardcoreSaveGame:

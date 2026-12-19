@@ -399,8 +399,6 @@ SRAM_revfreq_music	ds.w RevFreq_PickerCount
 SRAM_hardcore_size = $54	; 8 slots + magic + checksum, same layout as retail SK saves
 SRAM_hardcore		ds.w SRAM_hardcore_size/2
 SRAM_hardcore_backup	ds.w SRAM_hardcore_size/2
-SRAM_dataselect_retail	ds.w 2			; last Data Select entry, regular mode
-SRAM_dataselect_hardcore	ds.w 2			; last Data Select entry, Hardcore mode
 	endif
 SRAM_end	=		*
 	if SRAM_driver_titlecard<>$2003F9
@@ -419,8 +417,8 @@ SRAM_end	=		*
 		fatal "SRAM_driver_kits must extend past the retail FeRAM window"
 	endif
 	if Sonic3_Complete
-	if SRAM_end<>SRAM_dataselect_hardcore+4
-		fatal "SRAM_end must include hardcore saves and per-mode Data Select entries"
+	if SRAM_end<>SRAM_hardcore_backup+SRAM_hardcore_size
+		fatal "SRAM_end must include hardcore save block after revfreq tail"
 	endif
 	endif
 	dephase
@@ -674,7 +672,9 @@ _unkEEFA			ds.w 1			; used exclusively in SSZ background events code
 Camera_RAM_end =		*
 
 Hardcore_Mode			ds.b 1			; outside Camera_RAM; survives title clear. Driver SRAM $2003FD
-			ds.b $39			; used in some instances (see above)
+Dataselect_entry_retail		ds.b 1			; last Data Select highlight, regular mode; soft RAM only
+Dataselect_entry_hardcore	ds.b 1			; last Data Select highlight, Hardcore mode; soft RAM only
+			ds.b $37			; used in some instances (see above)
 
 Spritemask_flag			ds.w 1			; when set, indicates that special sprites are used for sprite masking
 

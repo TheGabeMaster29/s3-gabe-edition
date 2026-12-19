@@ -466,6 +466,8 @@ SonicAndKnucklesStartup:
 		bsr.w	Init_Controllers
 		clr.b	(Comp_TitleCard).w		; default off. SRAM 0/unset keeps this; 1 is off, 2 is on
 		clr.b	(Hardcore_Mode).w
+		move.b	#1,(Dataselect_entry_retail).w
+		move.b	#1,(Dataselect_entry_hardcore).w
 		jsr	(SRAM_Load).l
 	if AudioMapper
 		jsr	(Init_AudioMapper).l
