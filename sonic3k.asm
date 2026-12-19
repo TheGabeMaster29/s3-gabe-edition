@@ -37886,7 +37886,7 @@ locret_1BC5E:
 
 Get_LevelSizeStart:
 		clr.b	(Deform_lock).w
-		; _unkEE08 is Hardcore_Mode — do not clear between acts
+		clr.b	(_unkEE08).w
 		clr.b	(Scroll_lock).w
 		clr.b	(Scroll_lock_P2).w
 		clr.b	(Fast_V_scroll_flag).w
