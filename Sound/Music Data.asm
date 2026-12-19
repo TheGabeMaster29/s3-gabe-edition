@@ -144,8 +144,10 @@ Music32:	include "Sound/Music/Game Complete (Sonic & Knuckles).asm"
 Music33:	include "Sound/Music/Credits (Sonic & Knuckles).asm"
 	even
 	if Sonic3_Complete
-; $35-$38: metadata aliases; S3K_ApplySTProto / S3K_ApplyMJVer use shared proto headers.
+; $35-$38: metadata aliases (retail bodies for tempo); S3K_ApplySTProto swaps headers.
+; $35/$37/$38 → S3K_AltTable 14/16/17; $36 → Snd_S3_PresSega_Header (retail ending).
 Music35:		equ	Music26
+Music36:		equ	Music32
 Music37:		equ	Music2D
 Music38:		equ	Music1F
 	even

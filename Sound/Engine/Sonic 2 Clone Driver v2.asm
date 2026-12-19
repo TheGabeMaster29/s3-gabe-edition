@@ -4154,21 +4154,30 @@ S3K_ApplySTProto:
 	bhs.s	.stno
 	cmpi.w	#$39,d0
 	bhs.s	.stzone
+	; $35/$37/$38 → AltTable 14/16/17 (shared MJ protos). $36 → retail ending.
 	subi.w	#$35,d0
 	move.w	d0,d2
 	cmpi.w	#1,d2
-	beq.s	.stretail
-	addi.w	#14,d0
-	lea	(S3K_Ver_Table).w,a1
-	move.b	(a1,d0.w),d1
-	beq.s	.stretail
+	beq.s	.stmjretail
+	cmpi.w	#0,d2
+	beq.s	.stmj14
+	cmpi.w	#2,d2
+	beq.s	.stmj16
+	moveq	#17,d2
+	bra.s	.stmjpick
+.stmj14:
+	moveq	#14,d2
+	bra.s	.stmjpick
+.stmj16:
+	moveq	#16,d2
+.stmjpick:
 	lea	(S3K_AltTable).l,a1
-	lsl.w	#2,d0
-	movea.l	(a1,d0.w),a4
+	lsl.w	#2,d2
+	movea.l	(a1,d2.w),a4
 	move.w	(sp)+,d0
 	ori	#1,ccr
 	rts
-.stretail:
+.stmjretail:
 	lea	(S3K_ST_RetailTable).l,a1
 	lsl.w	#2,d2
 	movea.l	(a1,d2.w),a4
