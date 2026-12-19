@@ -292,7 +292,7 @@ SRAM_driver_uvb		ds.w 2			; low byte is UVB option (Origins/1103/Retail/Default)
 SRAM_driver_dacint	ds.w 2			; low byte is Z80 DAC interrupts (0 off, 1 on)
 		ds.w 2
 SRAM_driver_titlecard	ds.w 2			; $2003F9: 0 unset, 1 off, 2 on
-		ds.w 2				; $2003FD and $2003FF, still unused
+SRAM_driver_hardcore	ds.w 2			; $2003FD: low byte hardcore mode (0 off, 1 on)
 ; Per-level kits: one odd byte each, after the retail FeRAM end ($2003FF).
 ; Retail competition / S3 / S&K blocks untouched.
 SongKit_Count = 30			; 29 picker rows + Yellow Desert ($3F), not a row
@@ -400,6 +400,9 @@ SRAM_revfreq_music	ds.w RevFreq_PickerCount
 SRAM_end	=		*
 	if SRAM_driver_titlecard<>$2003F9
 		fatal "SRAM_driver_titlecard must stay at $2003F9"
+	endif
+	if SRAM_driver_hardcore<>$2003FD
+		fatal "SRAM_driver_hardcore must stay at $2003FD"
 	endif
 	if SRAM_driver_dacint<>$2003F1
 		fatal "SRAM_driver_dacint must stay at $2003F1"
@@ -1162,6 +1165,7 @@ Kos_decomp_module_end =		*
 
 _unkFF7C			ds.w 1
 _unkFF7E			ds.w 1
+Hardcore_Mode			= _unkFF7E			; byte 0 off, 1 on. SRAM $2003FD
 Level_select_repeat		ds.w 1			; delay counter for repeating the button press. Allows the menu move even when up/down is held down
 Level_select_option		ds.w 1			; the current selected option in the level select
 Sound_test_sound		ds.w 1
