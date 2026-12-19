@@ -500,7 +500,6 @@ Snd_S3_Miniboss_DAC:
 	dc.b	$60, nRst, nRst, $0C, dLowerEchoedClapHit_S3, dEchoedClapHit_S3, $08, dLowerEchoedClapHit_S3, $04, $0C, $0C, $08
 	dc.b	$04, dEchoedClapHit_S3, $18
 	smpsJump            Snd_S3_Miniboss_DAC
-Snd_S3_Miniboss_DAC_End:
 
 Snd_S3_Miniboss_Voices:
 ;	Voice $00
