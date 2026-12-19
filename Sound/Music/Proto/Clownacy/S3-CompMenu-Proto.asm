@@ -19,7 +19,7 @@ Snd_S3Proto_CompMenu_Header:
 
 ; DAC Data
 Snd_S3Proto_CompMenu_DAC:
-	dc.b	nRst, $30, dSnareS3, $02, dSnareS3, dSnareS3, dSnareS3, $06, dSnareS3, dSnareS3, dSnareS3, dSnareS3
+	dc.b	dSnareS3, $02, dSnareS3, dSnareS3, dSnareS3, $06, dSnareS3, dSnareS3, dSnareS3, dSnareS3
 	dc.b	dSnareS3, dSnareS3
 
 Snd_S3Proto_CompMenu_Jump00:
@@ -55,7 +55,7 @@ Snd_S3Proto_CompMenu_FM1:
 	smpsSetvoice        $15
 	smpsDetune          $00
 	smpsModSet          $0F, $01, $06, $06
-	dc.b	nRst, $60
+	dc.b	nRst, $30
 
 Snd_S3Proto_CompMenu_Jump04:
 	dc.b	nC1, $06, nRst, $12, nC2, nG1, $06, nRst, nBb1, $04, nRst, $02
@@ -117,7 +117,7 @@ Snd_S3Proto_CompMenu_FM2:
 	smpsSetvoice        $0D
 	smpsDetune          $03
 	smpsModSet          $0F, $01, $06, $06
-	dc.b	nRst, $60
+	dc.b	nRst, $30
 
 Snd_S3Proto_CompMenu_Jump03:
 	dc.b	nRst, $1E, nBb4, $0A, nRst, $02, nA4, $04, nRst, $50, nA4, $0A
@@ -176,7 +176,7 @@ Snd_S3Proto_CompMenu_Jump03:
 ; FM3 Data
 Snd_S3Proto_CompMenu_FM3:
 	smpsSetvoice        $18
-	dc.b	nRst, $60
+	dc.b	nRst, $30
 
 Snd_S3Proto_CompMenu_Jump02:
 	dc.b	nF3, $04, nRst, $08, nEb3, $06, nF3, $04, nRst, $26, nG3, $04
@@ -232,7 +232,7 @@ Snd_S3Proto_CompMenu_Jump02:
 ; FM4 Data
 Snd_S3Proto_CompMenu_FM4:
 	smpsSetvoice        $19
-	dc.b	nRst, $60
+	dc.b	nRst, $30
 
 Snd_S3Proto_CompMenu_Jump01:
 	dc.b	nD3, $04, nRst, $08, nC3, $06, nD3, $04, nRst, $08
@@ -310,7 +310,7 @@ Snd_S3Proto_CompMenu_Jump01:
 
 ; PSG1 Data
 Snd_S3Proto_CompMenu_PSG1:
-	dc.b	nRst, $60
+	dc.b	nRst, $30
 
 Snd_S3Proto_CompMenu_Jump06:
 	dc.b	nC4, $06, nRst, nC5, nC4, nRst, $1E, nC4, $06, nRst, nC5, nC4
@@ -382,7 +382,7 @@ Snd_S3Proto_CompMenu_Jump06:
 
 ; PSG2 Data
 Snd_S3Proto_CompMenu_PSG2:
-	dc.b	nRst, $7F, nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst
+	dc.b	nRst, $4F, nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst
 	dc.b	nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst, $72
 	smpsJump            Snd_S3Proto_CompMenu_Jump06
 
@@ -390,7 +390,7 @@ Snd_S3Proto_CompMenu_PSG2:
 Snd_S3Proto_CompMenu_PSG3:
 	smpsPSGvoice        sTone_02
 	smpsPSGform         $E7
-	dc.b	nRst, $60
+	dc.b	nRst, $30
 
 Snd_S3Proto_CompMenu_Jump05:
 	dc.b	nMaxPSG1, $06, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1
