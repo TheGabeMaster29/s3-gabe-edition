@@ -14627,7 +14627,6 @@ sub_C104:
 ; ---------------------------------------------------------------------------
 
 Set_Lives_and_Continues:
-		jsr	(Hardcore_RefreshFromSRAM).l
 		clr.w	(Competition_mode).w
 
 loc_C110:
@@ -15816,7 +15815,6 @@ locret_C56E:
 ; ---------------------------------------------------------------------------
 
 SaveScreen:
-		jsr	(Hardcore_RefreshFromSRAM).l
 		jsr	(Pal_FadeToBlack).l
 		move	#$2700,sr
 		move.w	(VDP_reg_1_command).w,d0

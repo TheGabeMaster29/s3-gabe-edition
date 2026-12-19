@@ -42,27 +42,6 @@ Hardcore_PickSaveScreenMusic:
 		moveq	#signextendB(mus_DataSelect),d0
 		rts
 
-; Reload runtime flag from driver SRAM (magic $534B); leaves RAM alone if unset.
-Hardcore_RefreshFromSRAM:
-		movem.l	a0/d0,-(sp)
-		move.w	sr,-(sp)
-		ori.w	#$0700,sr
-		move.b	#1,(SRAM_access_flag).l
-		lea	(SRAM_driver_magic).l,a0
-		movep.w	0(a0),d0
-		cmpi.w	#$534B,d0
-		bne.w	.hc_ref_done
-		lea	(SRAM_driver_hardcore).l,a0
-		movep.w	0(a0),d0
-		cmpi.b	#1,d0
-		bhi.w	.hc_ref_done
-		move.b	d0,(Hardcore_Mode).w
-.hc_ref_done:
-		clr.b	(SRAM_access_flag).l
-		move.w	(sp)+,sr
-		movem.l	(sp)+,a0/d0
-		rts
-
 Hardcore_ClampLives:
 		tst.b	(Hardcore_Mode).w
 		beq.s	locret_HcClamp
