@@ -4118,21 +4118,21 @@ S3K_ApplySTProto:
 	cmpi.w	#$39,d0
 	bhs.s	.stno
 	subi.w	#$35,d0
-	addi.w	#14,d0
 	move.w	d0,d2
+	addi.w	#14,d0
 	lea	(S3K_Ver_Table).w,a1
-	move.b	(a1,d2.w),d1
+	move.b	(a1,d0.w),d1
 	beq.s	.stretail
 	lea	(S3K_AltTable).l,a1
-	lsl.w	#2,d2
-	movea.l	(a1,d2.w),a4
+	lsl.w	#2,d0
+	movea.l	(a1,d0.w),a4
 	move.w	(sp)+,d0
 	ori	#1,ccr
 	rts
 .stretail:
 	lea	(S3K_ST_RetailTable).l,a1
-	lsl.w	#2,d0
-	movea.l	(a1,d0.w),a4
+	lsl.w	#2,d2
+	movea.l	(a1,d2.w),a4
 	move.w	(sp)+,d0
 	ori	#1,ccr
 	rts

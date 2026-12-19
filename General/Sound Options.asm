@@ -324,6 +324,16 @@ SoundOptions_ResolveKit:
 		move.b	d0,d1
 		cmpi.b	#mus_YellowDesert,d1
 		beq.w	.ydzmeta
+		cmpi.b	#$35,d1
+		blo.s	.resolvelevel
+		cmpi.b	#$39,d1
+		bhs.s	.resolvelevel
+		subi.b	#$35,d1
+		lea	(SoundOptions_STProtoExtraRow).l,a0
+		moveq	#0,d0
+		move.b	(a0,d1.w),d0
+		bra.s	.extrahit
+.resolvelevel:
 		lea	(SoundOptions_LevelMusic).l,a0
 		moveq	#0,d0
 		moveq	#SongKit_Count-1,d3
@@ -2462,6 +2472,10 @@ SoundOptions_ExtraNames:
 	if (*-SoundOptions_ExtraNames)/4<>PickerExtra
 		fatal "SoundOptions_ExtraNames size"
 	endif
+; Sound test $35–$38 → SoundOptions_ExtraMusic row (Credits/Ending/Comp/Knux kits).
+SoundOptions_STProtoExtraRow:
+		dc.b	12, 14, 11, 7
+
 SoundOptions_ExtraMusic:
 		dc.b	mus_ExtraLife, mus_GotThroughAct, mus_Emerald
 		dc.b	mus_Continue, mus_Drowning, mus_GameOver
