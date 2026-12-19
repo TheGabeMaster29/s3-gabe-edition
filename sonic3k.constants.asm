@@ -316,8 +316,9 @@ S12_TrackCount = 22
 S12_HPTrack = 16		; S2 Hidden Palace — session kit only (no SRAM row)
 S12_VerCount = 15		; S1/S2 rows; slot 14 = S1 SYZ proto bass tail
 S3K_VerCount = 19		; 0-7 campaign, 8-13 CNZ–LBZ, 14-17 MJ, 18 SSZ proto
-Driver_PreResults_Budget = $36	; bytes before Results_screen_2P ($23 + 11-byte S3K row growth; row 18 SSZ)
-S3K_DriverScratchBytes = S3K_VerCount+1+12	; S3K_Ver_Table + Special_ProtoSnare + revfreq bits
+S3K_VerCount_Baseline = 18	; rows before SSZ; growth reclaims Game Options pad slack
+RevFreq_MusicBitsBytes = 11
+Song_Ver_SoftCount = 5		; Song_Ver_ICZ1/2, Song_Ver_LBZ1, Song_Ver_SOZ1/2
 Jingle_Count = 6		; kit/version tables: 1UP, Act Clear, Emerald, Drowning, Game Over, Invincibility
 ; On-screen rows after the 29 zones and before the S3D themes.
 ; Block 1 is the common jingles, alphabetical, including Continue, Knuckles, Title.
@@ -332,6 +333,12 @@ BonusBlock = 3			; Slots, Gumball, Glowing Spheres
 PickerExtra = JingleBlock+SlotBlock+BonusBlock
 SlotKit_Count = 12
 SlotKit_MainMenu = 10		; removed row; load and save store S3K
+S3K_DriverScratchBytes = S3K_VerCount+1+RevFreq_MusicBitsBytes+1
+Driver_PreResults_FixedBytes = Jingle_Count+SlotKit_Count+4
+Driver_PreResults_Budget = Driver_PreResults_FixedBytes+S3K_DriverScratchBytes
+GameOptions_PadBudget = $44
+GameOptions_PadUsedBytes = 2+SongKit_Count+Song_Ver_SoftCount+S3D_OptCount+S3D_TrackCount+Jingle_Count
+GameOptions_PadReclaimBytes = S3K_VerCount-S3K_VerCount_Baseline
 SRAM_s3d_track		ds.w 1
 SRAM_s3d_boss_mini	ds.w 1	; 0 S&K, 1 S3 Alone, 2 Boss 1, 3 Boss 2, 4 unused
 SRAM_s3d_boss_main	ds.w 1	; 0 retail, 1 Boss 1, 2 Boss 2, 3 unused
@@ -511,7 +518,12 @@ S3D_Special			ds.b 1	; $1C: 0 retail, 1–5 S12_SpecialTable (4 = S3 PROTO, 5 = 
 S3D_CompMenu			ds.b 1	; $2D Competition menu (SRAM in kit-hole byte 0)
 S3D_Kit_Table			ds.b S3D_TrackCount
 Jingle_Kit_Table		ds.b Jingle_Count
-			ds.b ($44-(2+SongKit_Count+5+S3D_OptCount+S3D_TrackCount+Jingle_Count))
+	if Sonic3_Complete
+	if GameOptions_PadUsedBytes+GameOptions_PadReclaimBytes>GameOptions_PadBudget
+		fatal "Game Options pad: $\{GameOptions_PadUsedBytes+GameOptions_PadReclaimBytes} exceeds $\{GameOptions_PadBudget}; grow pad or reclaim"
+	endif
+	endif
+			ds.b (GameOptions_PadBudget-GameOptions_PadUsedBytes-GameOptions_PadReclaimBytes)
 	else
 			ds.b ($44-(4+SongKit_Count+4))
 	endif
@@ -1105,15 +1117,11 @@ Sound_playing_event		ds.b 1
 Sound_kit_hold			ds.b 1
 Sound_kit_backup		ds.b 1
 Sound_event_backup		ds.b 1
-	if Sonic3_Complete
-	if (Driver_PreResults_Budget-Jingle_Count-SlotKit_Count-4)<S3K_DriverScratchBytes
-		fatal "S3K proto + revfreq bits do not fit before Results_screen_2P"
-	endif
 S3K_Ver_Table			ds.b S3K_VerCount	; campaign S3 proto Versions (SRAM shadow)
 Special_ProtoSnare		ds.b 1	; Blue Sphere proto snare remap while retail SMPS plays
-RevFreq_MusicBits		ds.b 11
+RevFreq_MusicBits		ds.b RevFreq_MusicBitsBytes
 RevFreq_SFX			ds.b 1
-			ds.b (Driver_PreResults_Budget-Jingle_Count-SlotKit_Count-4-S3K_DriverScratchBytes)
+			ds.b (Driver_PreResults_Budget-Driver_PreResults_FixedBytes-S3K_DriverScratchBytes)
 	else
 			ds.b $23-4			; unused
 	endif
