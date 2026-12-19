@@ -1122,10 +1122,10 @@ SoundOptions_VersionInfo:
 		beq.w	.binv
 		cmpi.b	#$1F,d0
 		beq.w	.bknux
+		cmpi.b	#$36,d0
+		beq.w	.bending
 		cmpi.b	#$35,d0
 		beq.w	.stproto14
-		cmpi.b	#$36,d0
-		beq.w	.stproto15
 		cmpi.b	#$37,d0
 		beq.w	.stproto16
 		cmpi.b	#$38,d0
@@ -1134,21 +1134,19 @@ SoundOptions_VersionInfo:
 .stproto14:
 		lea	(S3K_Ver_Table+14).w,a1
 		moveq	#17,d2
-		moveq	#0,d0
-		rts
-.stproto15:
-		lea	(S3K_Ver_Table+15).w,a1
-		moveq	#17,d2
+		moveq	#1,d3
 		moveq	#0,d0
 		rts
 .stproto16:
 		lea	(S3K_Ver_Table+16).w,a1
 		moveq	#17,d2
+		moveq	#1,d3
 		moveq	#0,d0
 		rts
 .stproto17:
 		lea	(S3K_Ver_Table+17).w,a1
 		moveq	#17,d2
+		moveq	#1,d3
 		moveq	#0,d0
 		rts
 .bmini:
@@ -2472,7 +2470,7 @@ SoundOptions_ExtraNames:
 	if (*-SoundOptions_ExtraNames)/4<>PickerExtra
 		fatal "SoundOptions_ExtraNames size"
 	endif
-; Sound test $35–$38 → SoundOptions_ExtraMusic row (Credits/Ending/Comp/Knux kits).
+; Sound test $35–$38 → extra picker kit row (Credits / Ending / Comp / Knux).
 SoundOptions_STProtoExtraRow:
 		dc.b	12, 14, 11, 7
 
@@ -2492,9 +2490,9 @@ SoundOptions_ExtraMusic:
 SoundOptions_ExtraPtr:
 		dc.l	Jingle_Ver_Table, Jingle_Ver_Table+1, SoundOptions_NoVersion
 		dc.l	S3_Continue, Jingle_Ver_Table+3, Jingle_Ver_Table+4
-		dc.l	S3_Invinc, S3_Knuckles, S3_Title
-		dc.l	S3D_Special, S3D_BossMain, S3D_CompMenu
-		dc.l	S3D_Credits, S3D_Menu, S3D_Ending
+		dc.l	S3_Invinc, S3K_Ver_Table+17, S3_Title
+		dc.l	S3D_Special, S3D_BossMain, S3K_Ver_Table+16
+		dc.l	S3K_Ver_Table+14, S3D_Menu, S3D_Ending
 		dc.l	S3D_Final, S3D_BossMini
 		dc.l	SoundOptions_NoVersion, SoundOptions_NoVersion, SoundOptions_NoVersion
 	if (*-SoundOptions_ExtraPtr)/4<>PickerExtra
@@ -2502,12 +2500,12 @@ SoundOptions_ExtraPtr:
 	endif
 ; $FF = Default only. Otherwise the StampVersion mode.
 SoundOptions_ExtraMode:
-		dc.b	22, 20, $FF, 15, 16, 16, 19, 8, 8
-		dc.b	14, 2, 21, 10, 21, 18, 14, 7
+		dc.b	22, 20, $FF, 15, 16, 16, 19, 17, 8
+		dc.b	14, 2, 17, 17, 21, 18, 14, 7
 		dc.b	$FF, $FF, $FF
 SoundOptions_ExtraMax:
 		dc.b	3, 4, 0, 2, 1, 1, 5, 1, 1
-		dc.b	5, 6, 3, 2, 3, 3, 4, 8
+		dc.b	5, 6, 1, 1, 3, 3, 4, 8
 		dc.b	0, 0, 0
 	if (SoundOptions_ExtraMax-SoundOptions_ExtraMode)<>PickerExtra
 		fatal "SoundOptions_ExtraMode size"

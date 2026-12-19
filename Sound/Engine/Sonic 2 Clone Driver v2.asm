@@ -4110,7 +4110,7 @@ S3K_ApplyProto:
 	andi	#$FE,ccr
 	rts
 
-; Sound test $35–$38: version 0 = retail MJ song, 1 = Clownacy proto (Music35–38).
+; Sound test $35,$37,$38: 0 = retail MJ, 1 = Clownacy proto. $36 = retail PresSega only.
 S3K_ApplySTProto:
 	move.w	d0,-(sp)
 	cmpi.w	#$35,d0
@@ -4119,6 +4119,8 @@ S3K_ApplySTProto:
 	bhs.s	.stno
 	subi.w	#$35,d0
 	move.w	d0,d2
+	cmpi.w	#1,d2
+	beq.s	.stretail
 	addi.w	#14,d0
 	lea	(S3K_Ver_Table).w,a1
 	move.b	(a1,d0.w),d1
@@ -4386,7 +4388,7 @@ S3K_AltTable:
 	dc.l	AudioPtr(Snd_LBZ1_Proto_Header)
 	dc.l	AudioPtr(Snd_LBZ2_Proto_Header)
 	dc.l	AudioPtr(Snd_S3PST35_Header)
-	dc.l	AudioPtr(Snd_S3PST36_Header)
+	dc.l	AudioPtr(Snd_S3_PresSega_Header)
 	dc.l	AudioPtr(Snd_S3PST37_Header)
 	dc.l	AudioPtr(Snd_S3PST38_Header)
 S3K_ST_RetailTable:

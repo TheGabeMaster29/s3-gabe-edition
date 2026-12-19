@@ -58,10 +58,10 @@ ptr_mus33:		SMPS_MUSIC_METADATA	Music33, s3TempotoS1($FF), 0
 	if Sonic3_Complete
 ; $34 is the S3D picker. SongVersion_Retarget swaps the header.
 ; The metadata here only supplies the speed-shoes tempo byte.
-; $35-$38 = MJ proto (+ version row); $39-$3E = CNZ–LBZ proto sound-test; $3F = YDZ.
+; $35,$37,$38 = MJ proto (+ S3K ver row); $36 = retail PresSega only; $39-$3E zone proto; $3F = YDZ.
 ptr_mus34:		SMPS_MUSIC_METADATA	S3D_GreenGZ1, s3TempotoS1($FF), 0
 ptr_mus35:		SMPS_MUSIC_METADATA	Music35, s3TempotoS1($FF), 0
-ptr_mus36:		SMPS_MUSIC_METADATA	Music36, s3TempotoS1($FF), 0
+ptr_mus36:		SMPS_MUSIC_METADATA	Music32, s3TempotoS1($FF), 0
 ptr_mus37:		SMPS_MUSIC_METADATA	Music37, s3TempotoS1($FF), 0
 ptr_mus38:		SMPS_MUSIC_METADATA	Music38, s3TempotoS1($FF), 0
 ptr_mus39:		SMPS_MUSIC_METADATA	Music39, s3TempotoS1($FF), 0

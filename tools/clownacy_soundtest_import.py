@@ -13,10 +13,9 @@ CLOWNACY_MUSIC = Path(
 )
 OUT_DIR = ROOT / "Sound/Music/Proto/SoundTest"
 
-# MJ-replaced protos ($35–$38): version row toggles retail vs these headers.
+# MJ-replaced protos ($35,$37,$38). $36 = retail PresSega (Music32); no proto ending import.
 MJ_SLOTS: list[tuple[int, str, str]] = [
     (0x35, "32.asm", "Proto Credits (pre-MJ)"),
-    (0x36, "46.asm", "Proto Ending"),
     (0x37, "31.asm", "Proto Competition Menu"),
     (0x38, "40.asm", "Proto Knuckles theme"),
 ]

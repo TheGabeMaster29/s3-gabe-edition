@@ -145,8 +145,6 @@ Music33:	include "Sound/Music/Credits (Sonic & Knuckles).asm"
 	if Sonic3_Complete
 Music35:	include "Sound/Music/Proto/SoundTest/ST35-32.asm"
 	even
-Music36:	include "Sound/Music/Proto/SoundTest/ST36-46.asm"
-	even
 Music37:	include "Sound/Music/Proto/SoundTest/ST37-31.asm"
 	even
 Music38:	include "Sound/Music/Proto/SoundTest/ST38-40.asm"
