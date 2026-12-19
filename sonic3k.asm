@@ -14758,6 +14758,7 @@ loc_C256:
 		move.b	#1,(Dataselect_entry).w
 	if SoundOptionsMenu_Enable
 		bsr.w	DriverOptions_Load
+		jsr	(Hardcore_LoadSaves).l
 	endif
 
 locret_C260:
@@ -16629,8 +16630,12 @@ Obj_SaveScreen_Save_Slot:
 		move.w	a0,parent2(a1)
 
 loc_D3B0:
-		jsr	(Hardcore_BindSlotToObject).l
-		movea.l	$30(a0),a1
+		moveq	#0,d0
+		move.b	$2E(a0),d0
+		mulu.w	#$A,d0
+		addi.l	#Saved_data,d0
+		move.l	d0,$30(a0)
+		movea.l	d0,a1
 		move.b	2(a1),d0
 		lsr.b	#4,d0
 		move.b	d0,$35(a0)
