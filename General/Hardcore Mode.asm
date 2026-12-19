@@ -17,28 +17,26 @@ Hardcore_RemapMonitorSubtype:
 locret_HcMonRemap:
 		rts
 
-; First Hardcore Data Select remix: shift the menu-background channels.
-; The original forced blue ($200), which read as pink. Force red instead.
-; Only palette line 1 is the menu background; slot colors stay retail.
+; Dark brick Data Select background. Same strength and shape contrast as the
+; first Hardcore remix, with the pink-making blue removed. Black stays black
+; so the background shapes remain visible, and the fill keeps a few dark red
+; shades instead of one flat color. Slot and portrait colors stay retail.
 Hardcore_TintSavePalette:
 		tst.b	(Hardcore_Mode).w
 		beq.s	locret_HcTint
+		lea	Hardcore_SaveBGPal(pc),a1
 		lea	(Target_palette).w,a0
 		moveq	#$10-1,d0
 .tint:
-		move.w	(a0),d1
-		move.w	d1,d2
-		andi.w	#$E,d2
-		lsl.w	#2,d2
-		andi.w	#$0E0,d1
-		lsr.w	#2,d1
-		or.w	d2,d1
-		ori.w	#$8,d1			; red, not the original pink-making blue
-		andi.w	#$EEE,d1
-		move.w	d1,(a0)+
+		move.w	(a1)+,(a0)+
 		dbf	d0,.tint
 locret_HcTint:
 		rts
+
+Hardcore_SaveBGPal:
+		dc.w	$0000,$0028,$0002,$0028,$0002,$0028,$0028,$0028
+		dc.w	$0028,$0002,$0028,$0002,$0028,$0028,$0028,$0008
+		even
 
 Hardcore_PickSaveScreenMusic:
 		tst.b	(Hardcore_Mode).w
