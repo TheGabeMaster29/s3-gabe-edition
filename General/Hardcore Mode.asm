@@ -17,39 +17,36 @@ Hardcore_RemapMonitorSubtype:
 locret_HcMonRemap:
 		rts
 
-; Same palette coverage and channel remix as the first Hardcore Data Select tint,
-; but the forced blue is removed so the wash reads red instead of pink.
-; Slot and portrait colors on later lines stay retail.
+; Recolor the Data Select menu background red. Green and blue are cleared so the
+; wash cannot read as orange or pink. Shading follows the original brightness.
+; Slot and portrait colors on later palette lines stay retail.
 Hardcore_TintSavePalette:
 		tst.b	(Hardcore_Mode).w
 		beq.s	locret_HcTint
 		lea	(Target_palette).w,a0
-		moveq	#$20-1,d0
+		moveq	#$10-1,d0
 .tint:
 		move.w	(a0),d1
 		beq.s	.hc_keep
 		move.w	d1,d2
 		andi.w	#$E,d2
-		lsl.w	#2,d2
-		andi.w	#$0E0,d1
-		lsr.w	#2,d1
-		or.w	d2,d1
-		; First attempt forced blue here ($200), which read as pink.
-		; Keep that remix strength, place it in red, and leave blue clear.
-		move.w	d1,d2
-		andi.w	#$E0,d2
-		lsr.w	#4,d2
+		lsr.w	#1,d2			; red 0-7
 		move.w	d1,d3
-		andi.w	#$E,d3
+		andi.w	#$E0,d3
+		lsr.w	#5,d3			; green 0-7
 		cmp.w	d3,d2
-		bhs.s	.hc_have_red
+		bhs.s	.hc_green
 		move.w	d3,d2
-.hc_have_red:
-		cmpi.w	#8,d2
-		bhs.s	.hc_red_ok
-		moveq	#8,d2			; red level 4, same strength as the first tint
-.hc_red_ok:
-		ori.w	#$20,d2			; a little green so the face art stays readable
+.hc_green:
+		move.w	d1,d3
+		andi.w	#$E00,d3
+		lsr.w	#8,d3
+		lsr.w	#1,d3			; blue 0-7
+		cmp.w	d3,d2
+		bhs.s	.hc_blue
+		move.w	d3,d2
+.hc_blue:
+		add.w	d2,d2			; brightness back into the red field
 		move.w	d2,(a0)+
 		dbf	d0,.tint
 		rts
