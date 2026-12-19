@@ -14,11 +14,6 @@ Snd_SpecialS_Header:
 	smpsHeaderPSG       Snd_SpecialS_PSG2,	$0C, $05, $00, sTone_0C
 	smpsHeaderPSG       Snd_SpecialS_PSG3,	$00, $04, $00, sTone_02
 
-
-
-
-
-
 ; FM1 Data
 Snd_SpecialS_FM1:
 	smpsSetvoice        $01

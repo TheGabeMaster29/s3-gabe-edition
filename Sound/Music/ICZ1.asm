@@ -38,15 +38,15 @@ Snd_ICZ1_Origins_Header:
 	smpsHeaderVoice     Snd_ICZ1_Origins_Voices
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $19
-	smpsHeaderDAC       Snd_ICZ1_Origins_DAC
-	smpsHeaderFM        Snd_ICZ1_Origins_FM1,	$18, $18
-	smpsHeaderFM        Snd_ICZ1_Origins_FM2,	$00, $0D
-	smpsHeaderFM        Snd_ICZ1_Origins_FM3,	$0C, $1E
-	smpsHeaderFM        Snd_ICZ1_Origins_FM4,	$0C, $1E
-	smpsHeaderFM        Snd_ICZ1_Origins_FM5,	$18, $1B
-	smpsHeaderPSG       Snd_ICZ1_Origins_PSG1,	$00, $03, $00, sTone_05
-	smpsHeaderPSG       Snd_ICZ1_Origins_PSG2,	$00, $05, $00, sTone_05
-	smpsHeaderPSG       Snd_ICZ1_Origins_PSG3,	$00, $01, $00, sTone_02
+	smpsHeaderDAC       Snd_ICZ1_Proto_DAC
+	smpsHeaderFM        Snd_ICZ1_Proto_FM1,	$18, $18
+	smpsHeaderFM        Snd_ICZ1_Proto_FM2,	$00, $0D
+	smpsHeaderFM        Snd_ICZ1_Proto_FM3,	$0C, $1E
+	smpsHeaderFM        Snd_ICZ1_Proto_FM4,	$0C, $1E
+	smpsHeaderFM        Snd_ICZ1_Proto_FM5,	$18, $1B
+	smpsHeaderPSG       Snd_ICZ1_Proto_PSG1,	$00, $03, $00, sTone_05
+	smpsHeaderPSG       Snd_ICZ1_Proto_PSG2,	$00, $05, $00, sTone_05
+	smpsHeaderPSG       Snd_ICZ1_Proto_PSG3,	$00, $01, $00, sTone_02
 
 ; FM1 Data
 Snd_ICZ1_FM1:
@@ -691,4 +691,3 @@ ICZ_Flint_Eb:
 	smpsReturn
 
 	include "Sound/Music/Proto/Clownacy/ICZ1-Proto-cherry.asm"
-	include "Sound/Music/Proto/Clownacy/ICZ1-Origins-cherry.asm"

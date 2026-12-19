@@ -88,7 +88,6 @@ SoundOpt_DefaultNameLen = 7
 SoundOpt_S3ProtoNameLen = 8
 SoundOpt_CursedProtoNameLen = 12
 SoundOpt_OriginsNameLen = 7
-GO_DDZ_PickerIndex = 23	; Game_options_level_index for Doomsday (S3K_Ver_Table+7)
 
 GOCampaign_Count = 24
 GOTwop_Count = 5

@@ -4423,7 +4423,7 @@ S12_AltTable:
 	dc.l	0
 	dc.l	AudioPtr(SW_DEZ_Mus_DEZ_Header)
 	dc.l	0
-	dc.l	AudioPtr(S1_SYZ_Mus85_SYZ_Proto_Header)
+	dc.l	AudioPtr(S1_SYZ_Mus85_SYZ_Header)
 	dc.l	0
 S12_BossTable:
 	dc.l	AudioPtr(S1_Boss_Mus8C_Boss_Header)
