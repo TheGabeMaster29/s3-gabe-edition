@@ -396,6 +396,10 @@ SRAM_revfreq_music	ds.w RevFreq_PickerCount
 	if SRAM_slot_kits<>SRAM_jingle_ver+Jingle_Count*2
 		fatal "slot kits must follow jingle versions"
 	endif
+SRAM_hardcore_magic	ds.w 2
+SRAM_hardcore_size = $22
+SRAM_hardcore		ds.w SRAM_hardcore_size/2
+SRAM_hardcore_backup	ds.w SRAM_hardcore_size/2
 	endif
 SRAM_end	=		*
 	if SRAM_driver_titlecard<>$2003F9
@@ -414,8 +418,8 @@ SRAM_end	=		*
 		fatal "SRAM_driver_kits must extend past the retail FeRAM window"
 	endif
 	if Sonic3_Complete
-	if SRAM_end<>SRAM_revfreq_sfx+(1+RevFreq_PickerCount)*2
-		fatal "SRAM_end must include S3K proto words and reversed-frequency tail"
+	if SRAM_end<>SRAM_hardcore_backup+SRAM_hardcore_size
+		fatal "SRAM_end must include hardcore save block after revfreq tail"
 	endif
 	endif
 	dephase
@@ -493,6 +497,12 @@ Pos_table 			ds.b $100		;
 Pos_table_end =			*
 Competition_saved_data		ds.b $54		; saved data from Competition Mode
 Competition_saved_data_end =	*
+Hardcore_SaveRamBytes = $1E
+Hardcore_saved_data =		Competition_saved_data
+Hardcore_saved_data_end =	Competition_saved_data+Hardcore_SaveRamBytes
+	if Hardcore_saved_data_end>Competition_saved_data_end
+		fatal "Hardcore_saved_data must fit inside Competition_saved_data"
+	endif
 			ds.b $A				; unused ($2 reclaimed for Options $44 tail even sizing)
 Save_pointer :=			*		; S3 uses a different address
 				ds.l 1			; pointer to the active save slot in 1 player mode

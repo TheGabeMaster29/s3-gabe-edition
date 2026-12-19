@@ -15616,6 +15616,10 @@ Write_SaveGeneral2:
 
 
 Write_SaveGame:
+		tst.b	(Hardcore_Mode).w
+		beq.s	.retail_sk_save
+		jmp	(Write_HardcoreSaveGame).l
+.retail_sk_save:
 		move.l	a0,-(sp)
 		move.w	d7,-(sp)
 		lea	(SRAM_SKgame).l,a0		; Save game SRAM
@@ -15900,6 +15904,7 @@ loc_C71C:
 
 		move.l	(a0)+,(a1)+
 		dbf	d0,loc_C71C
+		jsr	(Hardcore_LoadSaves).l
 		jsr	(Hardcore_TintSavePalette).l
 		lea	(Object_RAM).w,a0
 		lea	ObjDat_SaveScreen(pc),a1
@@ -16624,12 +16629,8 @@ Obj_SaveScreen_Save_Slot:
 		move.w	a0,parent2(a1)
 
 loc_D3B0:
-		moveq	#0,d0
-		move.b	$2E(a0),d0
-		mulu.w	#$A,d0
-		addi.l	#Saved_data,d0
-		move.l	d0,$30(a0)
-		movea.l	d0,a1
+		jsr	(Hardcore_BindSlotToObject).l
+		movea.l	$30(a0),a1
 		move.b	2(a1),d0
 		lsr.b	#4,d0
 		move.b	d0,$35(a0)
@@ -176083,6 +176084,8 @@ loc_8375A:
 ; ---------------------------------------------------------------------------
 
 loc_83760:
+		tst.b	(Hardcore_Mode).w
+		bne.w	loc_8375A
 		bclr	#0,$38(a1)			; If signpost has landed and is in range
 		move.l	#Obj_Monitor,(a0)	; make this object a monitor
 		move.b	#2,routine(a0)
@@ -203434,6 +203437,7 @@ SSLayoutData2_Kos:
 	even						; Mega PCM 2.2 blob size change (#180)
 	if SoundOptionsMenu_Enable
 		include "General/Hardcore Mode.asm"
+		include "General/Hardcore Save.asm"
 		include "General/Sound Options.asm"
 	endif
 		include "Sound/Engine/Sonic 2 Clone Driver v2.asm"
