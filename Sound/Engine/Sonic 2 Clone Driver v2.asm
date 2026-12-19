@@ -4143,8 +4143,11 @@ S3K_ApplyMJVer:
 	rts
 
 ; Sound test $35-$38: MJ/proto table; $39-$3E = campaign zone proto (AltTable rows 8-13).
+; mus_SSZ ($15): metadata alias Music15; proto via S3K_Ver_Table+18 like jingle ST swaps.
 S3K_ApplySTProto:
 	move.w	d0,-(sp)
+	cmpi.w	#mus_SSZ,d0
+	beq.s	.stssz
 	cmpi.w	#$35,d0
 	blo.s	.stno
 	cmpi.w	#$3F,d0
@@ -4182,6 +4185,21 @@ S3K_ApplySTProto:
 	movea.l	(a1,d2.w),a4
 	move.w	(sp)+,d0
 	ori	#1,ccr
+	rts
+.stssz:
+	moveq	#18,d2
+	lea	(S3K_Ver_Table).w,a1
+	move.b	(a1,d2.w),d1
+	beq.s	.stsszretail
+	lea	(S3K_AltTable).l,a1
+	lsl.w	#2,d2
+	movea.l	(a1,d2.w),a4
+	move.w	(sp)+,d0
+	ori	#1,ccr
+	rts
+.stsszretail:
+	move.w	(sp)+,d0
+	andi	#$FE,ccr
 	rts
 .stno:
 	move.w	(sp)+,d0
@@ -4409,7 +4427,7 @@ S3K_VerMusSlot:
 	dc.b	$FF,$FF,8,9
 	dc.b	3,4,10,11,12,13
 	dc.b	1,2,$FF,$FF
-	dc.b	5,6,$FF
+	dc.b	5,6,18
 	dc.b	$FF,$FF,$FF,$FF,7
 	if (*-S3K_VerMusSlot)<>26
 		fatal "S3K_VerMusSlot must cover mus_AIZ1..mus_DDZ"
@@ -4436,6 +4454,7 @@ S3K_AltTable:
 	dc.l	AudioPtr(Snd_S3_PresSega_Header)
 	dc.l	AudioPtr(Snd_S3Proto_CompMenu_Header)
 	dc.l	AudioPtr(Snd_S3_Knux_Proto_Header)
+	dc.l	AudioPtr(Snd_SSZ_Proto_Header)
 S3K_ST_RetailTable:
 	dc.l	AudioPtr(Snd_S3Credits_Header)
 	dc.l	AudioPtr(Snd_S3_PresSega_Header)

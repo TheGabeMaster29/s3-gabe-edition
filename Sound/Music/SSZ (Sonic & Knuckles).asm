@@ -14,6 +14,23 @@ Snd_SSZ_Header:
 	smpsHeaderPSG       Snd_SSZ_PSG2,	$F4, $05, $00, $00
 	smpsHeaderPSG       Snd_SSZ_PSG3,	$00, $02, $00, $00
 
+Snd_SSZ_Proto_Header:
+	smpsHeaderStartSong 3
+	smpsHeaderVoiceUVB1103
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $01, $15
+	smpsHeaderDAC       Snd_SSZ_Proto_DAC
+	smpsHeaderFM        Snd_SSZ_Proto_FM1,	$0C, $12
+	smpsHeaderFM        Snd_SSZ_Proto_FM2,	$18, $17
+	smpsHeaderFM        Snd_SSZ_Proto_FM3,	$0C, $12
+	smpsHeaderFM        Snd_SSZ_Proto_FM4,	$00, $14
+	smpsHeaderFM        Snd_SSZ_Proto_FM5,	$00, $14
+	smpsHeaderPSG       Snd_SSZ_Proto_PSG1,	$00, $06, $00, sTone_0C
+	smpsHeaderPSG       Snd_SSZ_Proto_PSG2,	$00, $06, $00, sTone_0C
+	smpsHeaderPSG       Snd_SSZ_Proto_PSG3,	$00, $02, $00, sTone_0C
+
+
+
 ; FM1 Data
 Snd_SSZ_FM1:
 	smpsSetvoice        $00
@@ -309,3 +326,4 @@ Snd_SSZ_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $10, $18, $10, $18
 
+	include "Sound/Music/Proto/Clownacy/SSZ-Proto-cherry.asm"

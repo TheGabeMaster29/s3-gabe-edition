@@ -963,6 +963,8 @@ SoundOptions_S3KVerInfo:
 		beq.s	.s3kv6
 		cmpi.b	#23,d1
 		beq.s	.s3kv7
+		cmpi.b	#20,d1
+		beq.s	.s3kv18
 		moveq	#-1,d0
 		rts
 .s3kv0:
@@ -1012,6 +1014,9 @@ SoundOptions_S3KVerInfo:
 		bra.s	.s3kptr
 .s3kv17:
 		moveq	#17,d2
+		bra.s	.s3kptr
+.s3kv18:
+		moveq	#18,d2
 .s3kptr:
 		lea	(S3K_Ver_Table).w,a1
 		adda.w	d2,a1

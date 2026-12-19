@@ -49,6 +49,7 @@ Music13:	include "Sound/Music/LRZ1.asm"
 Music14:	include "Sound/Music/LRZ2.asm"
 	even
 	if SonicDriverVer==3
+; mus_SSZ ($15): S3K_Ver_Table+18 / S3K_ApplySTProto retargets to Snd_SSZ_Proto_Header (UVB1103).
 Music15:	include "Sound/Music/SSZ (Sonic 3).asm"
 	else
 Music15:	include "Sound/Music/SSZ (Sonic & Knuckles).asm"

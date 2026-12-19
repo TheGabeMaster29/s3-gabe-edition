@@ -117,6 +117,8 @@ TRACKS = [
     ("Sound/Music/HCZ2.asm", "4.asm", "Snd_HCZ2", "s3p4"),
     ("Sound/Music/LRZ1.asm", "19.asm", "Snd_LRZ1", "s3p19"),
     ("Sound/Music/LRZ2.asm", "20.asm", "Snd_LRZ2", "s3p20"),
+    ("Sound/Music/SSZ (Sonic 3).asm", "21.asm", "Snd_SSZ", "s3p21"),
+    ("Sound/Music/SSZ (Sonic & Knuckles).asm", "21.asm", "Snd_SSZ", "s3p21"),
     ("Sound/Music/Level Outro.asm", "41.asm", "Snd_Results", "s3p41"),
 ]
 
