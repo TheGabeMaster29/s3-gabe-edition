@@ -665,6 +665,10 @@ Snd_S3PST39_FM5:
 	smpsDetune          $01
 
 Snd_S3PST39_Jump00:
+	smpsSetvoice        $06
+	smpsDetune          $00
+	smpsModSet          $0F, $01, $06, $06
+	smpsDetune          $01
 	dc.b	nC4, $0C, nBb3, $02, nA3, nG3, nF3, nE3, nD3, nC3, nBb2, nA2
 	dc.b	nG2, nC4, $0C, nC4, $04, nRst, $30, nBb3, $08, nBb3, $04, nRst
 	dc.b	$08, nBb3, $04, nRst, $08, nBb3, $04, nRst, $08, nBb3, $04, nBb3

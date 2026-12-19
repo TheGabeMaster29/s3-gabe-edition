@@ -28,6 +28,9 @@ Snd_S3PST37_FM1:
 	smpsModSet          $07, $01, $03, $05
 
 Snd_S3PST37_Jump04:
+	smpsPan             panCenter, $00
+	smpsSetvoice        $00
+	smpsModSet          $07, $01, $03, $05
 	dc.b	nC4, $06, nRst, nCs4, nRst, nC4, nG4, nFs4, nF4, nRst, nE4, nEb4
 	dc.b	nRst, nD4, $08, nRst, $04, nCs4, $08, nRst, $04, nC4, $06, nRst
 	dc.b	nCs4, nRst, nC4, nFs4, nF4, nE4, nRst, nEb4, nD4, nRst
@@ -75,6 +78,9 @@ Snd_S3PST37_FM2:
 	smpsModSet          $07, $01, $01, $05
 
 Snd_S3PST37_Jump03:
+	smpsPan             panLeft, $00
+	smpsSetvoice        $01
+	smpsModSet          $07, $01, $01, $05
 	dc.b	nF2, $0C, nRst, $06, nF2, $0C, $06, nRst, $0C, nF2, $06, nRst
 	dc.b	nF2, $0C, nAb2, nRst, nF2, nRst, $06, nF2, $0C, $06, nRst, $0C
 	dc.b	nF2, $06, nRst, nF2, $0C, nFs2, nRst, nF2, nRst, $06, nF2, $0C
@@ -90,6 +96,9 @@ Snd_S3PST37_FM3:
 	smpsModSet          $07, $01, $01, $05
 
 Snd_S3PST37_Jump02:
+	smpsPan             panRight, $00
+	smpsSetvoice        $01
+	smpsModSet          $07, $01, $01, $05
 	dc.b	nRst, $0C, nF3, $06, nRst, $12, nF3, $0C, nRst, $06, nF3, nRst
 	dc.b	$18, nBb3, $0C, nRst, nF3, $06, nRst, $12, nF3, $0C, nRst, $06
 	dc.b	nF3, nRst, $18, nEb3, $0C, nRst, nF3, $06, nRst, $12, nF3, $0C
@@ -106,6 +115,9 @@ Snd_S3PST37_FM4:
 	smpsModSet          $07, $01, $03, $05
 
 Snd_S3PST37_Jump01:
+	smpsPan             panLeft, $00
+	smpsSetvoice        $02
+	smpsModSet          $07, $01, $03, $05
 	dc.b	nC4, $06, nRst, nCs4, nRst, nC4, nG4, nFs4, nF4, nRst, nE4, nEb4
 	dc.b	nRst, nD4, $08, nRst, $04, nCs4, $08, nRst, $04, nC4, $06, nRst
 	dc.b	nCs4, nRst, nC4, nFs4, nF4, nE4, nRst, nEb4, nD4, nRst
@@ -143,6 +155,9 @@ Snd_S3PST37_FM5:
 	smpsModSet          $07, $01, $03, $05
 
 Snd_S3PST37_Jump00:
+	smpsPan             panRight, $00
+	smpsSetvoice        $02
+	smpsModSet          $07, $01, $03, $05
 	dc.b	nC4, $06, nRst, nCs4, nRst, nC4, nG4, nFs4, nF4, nRst, nE4, nEb4
 	dc.b	nRst, nD4, $08, nRst, $04, nCs4, $08, nRst, $04, nC4, $06, nRst
 	dc.b	nCs4, nRst, nC4, nFs4, nF4, nE4, nRst, nEb4, nD4, nRst
@@ -178,6 +193,7 @@ Snd_S3PST37_PSG1:
 	smpsPSGvoice        sTone_09
 
 Snd_S3PST37_Jump05:
+	smpsPSGvoice        sTone_09
 	dc.b	nC4, $06, nRst, nCs4, nRst, nC4, nG4, nFs4, nF4, nRst, nE4, nEb4
 	dc.b	nRst, nD4, $08, nRst, $04, nCs4, $08, nRst, $04, nC4, $06, nRst
 	dc.b	nCs4, nRst, nC4, nFs4, nF4, nE4, nRst, nEb4, nD4, nRst, nCs4, $18

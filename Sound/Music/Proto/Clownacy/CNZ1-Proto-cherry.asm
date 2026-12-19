@@ -659,6 +659,11 @@ Snd_CNZ1_Proto_FM5:
 	smpsDetune          $01
 
 Snd_CNZ1_Proto_Jump00:
+	; Loop head: re-init FM5 voice (Filter011 CNZ1 FixMusic — stale $05 after smpsJump).
+	smpsSetvoice        $06
+	smpsDetune          $00
+	smpsModSet          $0F, $01, $06, $06
+	smpsDetune          $01
 	dc.b	nC4, $0C, nBb3, $02, nA3, nG3, nF3, nE3, nD3, nC3, nBb2, nA2
 	dc.b	nG2, nC4, $0C, nC4, $04, nRst, $30, nBb3, $08, nBb3, $04, nRst
 	dc.b	$08, nBb3, $04, nRst, $08, nBb3, $04, nRst, $08, nBb3, $04, nBb3
