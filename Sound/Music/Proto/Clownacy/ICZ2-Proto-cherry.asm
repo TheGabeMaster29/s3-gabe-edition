@@ -162,14 +162,14 @@ Snd_ICZ2_Proto_PSG1:
 	dc.b	nRst, $60, nRst
 
 Snd_ICZ2_Proto_Loop01:
-	smpsCall            Snd_ICZ2_Call00
+	smpsCall            Snd_ICZ2_Proto_Call00
 	smpsLoop            $00, $04, Snd_ICZ2_Proto_Loop01
 
 Snd_ICZ2_Proto_Jump05:
 	dc.b	nRst, $60, nRst, nRst, nRst, nRst, nRst, nRst, nRst
 
 Snd_ICZ2_Proto_Loop02:
-	smpsCall            Snd_ICZ2_Call00
+	smpsCall            Snd_ICZ2_Proto_Call00
 	smpsLoop            $00, $06, Snd_ICZ2_Proto_Loop02
 	smpsJump            Snd_ICZ2_Proto_Jump05
 

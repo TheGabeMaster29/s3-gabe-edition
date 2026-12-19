@@ -419,9 +419,11 @@ SoundOptions_ResolveKit:
 ; d0 = sound-test music id (low byte). Resolve Song_Kit_Table row, set
 ; Sound_playing_event, and copy the kit into DAC_DrumKit.
 SoundOptions_ApplySoundTestKit:
+		move.w	d1,-(sp)
 		andi.w	#$FF,d0
 		bsr.w	SoundOptions_ResolveKit
 		move.b	d2,(DAC_DrumKit).w
+		move.w	(sp)+,d1
 		rts
 
 ; $3F kit: Meta YDZ on the highlighted SOZ act uses that row's kit
@@ -931,6 +933,7 @@ SoundOptions_DefaultSlot:
 		dc.b	3				; mode 22 (1UP): DEFAULT after 1/2/3
 		dc.b	0				; mode 23 (ICZ): custom .iczcycle order
 		dc.b	0				; mode 24 (LBZ1): custom .lbzcycle order
+		dc.b	0				; mode 25 (Knuckles): DEFAULT, S3, S3 PROTO
 SoundOptions_DefaultSlot_End:
 		even
 
@@ -1149,9 +1152,9 @@ SoundOptions_VersionInfo:
 		moveq	#0,d0
 		rts
 .stproto17:
-		lea	(S3K_Ver_Table+17).w,a1
-		moveq	#17,d2
-		moveq	#1,d3
+		lea	(S3_Knuckles).w,a1
+		moveq	#25,d2
+		moveq	#2,d3
 		moveq	#0,d0
 		rts
 .bmini:
@@ -1211,8 +1214,8 @@ SoundOptions_VersionInfo:
 		rts
 .bknux:
 		lea	(S3_Knuckles).w,a1
-		moveq	#8,d2
-		moveq	#1,d3
+		moveq	#25,d2
+		moveq	#2,d3
 		rts
 .blevel:
 	endif
@@ -1313,6 +1316,8 @@ SoundOptions_StampVersion:
 		beq.w	.mode23
 		cmpi.b	#24,d2
 		beq.w	.mode24
+		cmpi.b	#25,d2
+		beq.w	.mode25
 		cmpi.b	#10,d2
 		beq.s	.s3dinv
 		cmpi.b	#9,d2
@@ -1466,14 +1471,18 @@ SoundOptions_StampVersion:
 		tst.b	d0
 		beq.w	.default
 		cmpi.b	#1,d0
-		beq.w	.s1name
+		beq.w	.s12name
 		cmpi.b	#2,d0
-		beq.w	.s2name
-		cmpi.b	#3,d0
 		beq.w	.swname
-		cmpi.b	#4,d0
+		cmpi.b	#3,d0
 		beq.w	.s3protodisp
 		bra.w	.default
+.mode25:
+		tst.b	d0
+		beq.w	.default
+		cmpi.b	#1,d0
+		beq.w	.s3name
+		bra.w	.s3protodisp
 .mode22:
 		tst.b	d0
 		beq.w	.default
@@ -2495,7 +2504,7 @@ SoundOptions_ExtraMusic:
 SoundOptions_ExtraPtr:
 		dc.l	Jingle_Ver_Table, Jingle_Ver_Table+1, SoundOptions_NoVersion
 		dc.l	S3_Continue, Jingle_Ver_Table+3, Jingle_Ver_Table+4
-		dc.l	S3_Invinc, S3K_Ver_Table+17, S3_Title
+		dc.l	S3_Invinc, S3_Knuckles, S3_Title
 		dc.l	S3D_Special, S3D_BossMain, S3K_Ver_Table+16
 		dc.l	S3K_Ver_Table+14, S3D_Menu, S3D_Ending
 		dc.l	S3D_Final, S3D_BossMini
@@ -2505,11 +2514,11 @@ SoundOptions_ExtraPtr:
 	endif
 ; $FF = Default only. Otherwise the StampVersion mode.
 SoundOptions_ExtraMode:
-		dc.b	22, 20, $FF, 15, 16, 16, 19, 17, 8
+		dc.b	22, 20, $FF, 15, 16, 16, 19, 25, 8
 		dc.b	14, 2, 17, 17, 21, 18, 14, 7
 		dc.b	$FF, $FF, $FF
 SoundOptions_ExtraMax:
-		dc.b	3, 4, 0, 2, 1, 1, 5, 1, 1
+		dc.b	3, 3, 0, 2, 1, 1, 5, 2, 1
 		dc.b	5, 6, 1, 1, 3, 3, 4, 8
 		dc.b	0, 0, 0
 	if (SoundOptions_ExtraMax-SoundOptions_ExtraMode)<>PickerExtra
