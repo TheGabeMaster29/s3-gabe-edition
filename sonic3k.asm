@@ -15906,6 +15906,7 @@ loc_C71C:
 		move.l	(a0)+,(a1)+
 		dbf	d0,loc_C71C
 		jsr	(Hardcore_LoadSaves).l
+		jsr	(Hardcore_RestoreDataSelectEntry).l
 		jsr	(Hardcore_TintSavePalette).l
 		lea	(Object_RAM).w,a0
 		lea	ObjDat_SaveScreen(pc),a1
@@ -16000,6 +16001,7 @@ loc_C84E:
 loc_C856:
 		cmpi.b	#GameMode_SaveScreen,(Game_mode).w	; are we still in the savescreen mode?
 		beq.s	SaveScreen_MainLoop	; if so, loop
+		jsr	(Hardcore_RememberDataSelectEntry).l
 		moveq	#signextendB(sfx_EnterSS),d0
 		jmp	(Play_SFX).l
 

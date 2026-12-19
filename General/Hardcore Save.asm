@@ -50,6 +50,43 @@ Hardcore_LoadSaves:
 		movem.l	(sp)+,d0-d2/a0-a2/a6
 		rts
 
+; Remember the highlighted Data Select entry separately for regular and Hardcore.
+Hardcore_DataSelectSRAM:
+		lea	(SRAM_dataselect_retail).l,a0
+		tst.b	(Hardcore_Mode).w
+		beq.s	.hc_ds_sram
+		lea	(SRAM_dataselect_hardcore).l,a0
+.hc_ds_sram:
+		rts
+
+Hardcore_RestoreDataSelectEntry:
+		movem.l	d0/a0,-(sp)
+		move.b	#1,(SRAM_access_flag).l
+		bsr.s	Hardcore_DataSelectSRAM
+		movep.w	0(a0),d0
+		move.b	#0,(SRAM_access_flag).l
+		cmpi.b	#9,d0
+		bls.s	.hc_ds_ok
+		moveq	#1,d0
+.hc_ds_ok:
+		move.b	d0,(Dataselect_entry).w
+		movem.l	(sp)+,d0/a0
+		rts
+
+Hardcore_RememberDataSelectEntry:
+		movem.l	d0/a0,-(sp)
+		move.b	(Dataselect_entry).w,d0
+		cmpi.b	#9,d0
+		bls.s	.hc_ds_save
+		moveq	#1,d0
+.hc_ds_save:
+		move.b	#1,(SRAM_access_flag).l
+		bsr.s	Hardcore_DataSelectSRAM
+		movep.w	d0,0(a0)
+		move.b	#0,(SRAM_access_flag).l
+		movem.l	(sp)+,d0/a0
+		rts
+
 Write_HardcoreSaveGame:
 		move.l	a0,-(sp)
 		move.w	d7,-(sp)
