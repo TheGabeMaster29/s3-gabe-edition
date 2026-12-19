@@ -87,19 +87,16 @@ DACKit_ListS3K:
 ; Kick, snare, and timpani are the shared S1/S2 recordings.
 ; Clap, scratch, toms, and bongos are the Sonic 2 samples.
 ; Cymbals, metal hits, and voice samples are not listed.
-; S1P uses every line here that it does not replace.
+; S3A Mini-Boss claps and kicks are not listed either, so every kit
+; plays the samples DAC_Remap.asm already chose, the same way the
+; S&K Knuckles clap stays unmapped. S1P uses every line here that
+; it does not replace.
 DACKit_ListS12:
 	kit	dKickS3,		dKick_S1			; Kick
 	kit	dKick,			dKick_S1			; Kick (S1/S2 id)
 	kit	dModLooseKick,		dKick_S1			; Mod loose kick
-	kit	dHipHopHitKick,		dKick_S1			; Hip hop hit kick
-	kit	dHipHopHitPowerKick,	dKick_S1			; Hip hop power kick
 	kit	dDanceStyleKick,	dKick_S1			; Dance-style kick
 	kit	dHipHopHitKick2,	dKick_S1			; Hip hop hit kick 2
-	kit	dPowerKickHit,		dKick_S1			; Power kick hit
-	kit	dLowPowerKickHit,	dKick_S1			; Low power kick hit
-	kit	dLowerPowerKickHit,	dKick_S1			; Lower power kick hit
-	kit	dLowestPowerKickHit,	dKick_S1			; Lowest power kick hit
 
 	kit	dSnareS3,		dSnare_S1			; Snare
 	kit	dSnare,			dSnare_S1			; Snare (S1/S2 id)
@@ -130,8 +127,6 @@ DACKit_ListS12:
 	kit	dPowerTom,		dMidTom_S2			; Power tom
 
 	kit	dClapS3,		dClap_S2			; Clap
-	kit	dEchoedClapHit_S3,	dClap_S2			; Echoed clap hit (S3)
-	kit	dLowerEchoedClapHit_S3,	dClap_S2			; Lower echoed clap hit (S3)
 
 	kit	dScratchS3,		dScratch_S2			; Scratch
 
@@ -153,14 +148,8 @@ DACKit_ListS1P:
 	kit	dKickS3,		dKick_S1P			; Kick
 	kit	dKick,			dKick_S1P			; Kick (S1/S2 id)
 	kit	dModLooseKick,		dKick_S1P			; Mod loose kick
-	kit	dHipHopHitKick,		dKick_S1P			; Hip hop hit kick
-	kit	dHipHopHitPowerKick,	dKick_S1P			; Hip hop power kick
 	kit	dDanceStyleKick,	dKick_S1P			; Dance-style kick
 	kit	dHipHopHitKick2,	dKick_S1P			; Hip hop hit kick 2
-	kit	dPowerKickHit,		dKick_S1P			; Power kick hit
-	kit	dLowPowerKickHit,	dKick_S1P			; Low power kick hit
-	kit	dLowerPowerKickHit,	dKick_S1P			; Lower power kick hit
-	kit	dLowestPowerKickHit,	dKick_S1P			; Lowest power kick hit
 
 	kit	dSnareS3,		dSnare_S1P			; Snare
 	kit	dSnare,			dSnare_S1P			; Snare (S1/S2 id)
@@ -191,8 +180,6 @@ DACKit_ListS1P:
 	kit	dElectricFloorTom,	dFloorTom_S2P			; Electric floor tom
 	kit	dPowerTom,		dMidTom_S2P			; Power tom
 	kit	dClapS3,		dClap_S2P			; Clap
-	kit	dEchoedClapHit_S3,	dClap_S2P			; Echoed clap hit (S3)
-	kit	dLowerEchoedClapHit_S3,	dClap_S2P			; Lower echoed clap hit (S3)
 	kit	dScratch,		dScratch_S2P			; Scratch (S1/S2 id $84, proto MTZ)
 	kit	dScratchS3,		dScratch_S2P			; Scratch
 	dc.b	0
@@ -211,14 +198,8 @@ DACKit_ListS2P:
 	kit	dKickS3,		dKick_S2
 	kit	dKick,			dKick_S2
 	kit	dModLooseKick,		dKick_S2
-	kit	dHipHopHitKick,		dKick_S2
-	kit	dHipHopHitPowerKick,	dKick_S2
 	kit	dDanceStyleKick,	dKick_S2
 	kit	dHipHopHitKick2,	dKick_S2
-	kit	dPowerKickHit,		dKick_S2
-	kit	dLowPowerKickHit,	dKick_S2
-	kit	dLowerPowerKickHit,	dKick_S2
-	kit	dLowestPowerKickHit,	dKick_S2
 
 	kit	dSnareS3,		dSnare_S2
 	kit	dSnare,			dSnare_S2
@@ -244,8 +225,6 @@ DACKit_ListS2P:
 	kit	dPowerTom,		dMidTom_S2P
 
 	kit	dClapS3,		dClap_S2P
-	kit	dEchoedClapHit_S3,	dClap_S2P
-	kit	dLowerEchoedClapHit_S3,	dClap_S2P
 
 	kit	dScratch,		dScratch_S2P			; Scratch (S1/S2 id $84, proto MTZ)
 	kit	dScratchS3,		dScratch_S2P
@@ -264,14 +243,8 @@ DACKit_ListHQ2:
 	kit	dKickS3,		dKick_HQ2
 	kit	dKick,			dKick_HQ2
 	kit	dModLooseKick,		dKick_HQ2
-	kit	dHipHopHitKick,		dKick_HQ2
-	kit	dHipHopHitPowerKick,	dKick_HQ2
 	kit	dDanceStyleKick,	dKick_HQ2
 	kit	dHipHopHitKick2,	dKick_HQ2
-	kit	dPowerKickHit,		dKick_HQ2
-	kit	dLowPowerKickHit,	dKick_HQ2
-	kit	dLowerPowerKickHit,	dKick_HQ2
-	kit	dLowestPowerKickHit,	dKick_HQ2
 
 	kit	dSnareS3,		dSnare_HQ2
 	kit	dSnare,			dSnare_HQ2
@@ -306,8 +279,6 @@ DACKit_ListHQ2:
 	kit	dPowerTom,		dMidTom_HQ2
 
 	kit	dClapS3,		dClap_HQ2
-	kit	dEchoedClapHit_S3,	dClap_HQ2
-	kit	dLowerEchoedClapHit_S3,	dClap_HQ2
 
 	kit	dScratchS3,		dScratch_HQ2
 
