@@ -188,8 +188,8 @@ Snd_S3_InspectorGadget_FM3:
 	smpsSetvoice        $02
 	smpsModSet          $01, $01, $01, $08
 	dc.b	nBb4, $07, nBb4, $05, nRst, $07, nBb4, $05, nBb4, $07, nBb4, $05
-	dc.b	nRst, $07, nBb4, $05, nBb4, nRst, $2B, nRst, $09, nF3, $04
-	dc.b	nFs3, $06, nAb3, $05, nBb3, $07, nRst, $05, nFs3
+	dc.b	nRst, $07, nBb4, $05, nBb4, nRst, $2B, nRst, $08, nF3, $04
+	dc.b	nFs3, $07, nAb3, $05, nBb3, $07, nRst, $05, nFs3
 	dc.b	nRst, $07, nA3, $05, nRst, $07, nF3, nRst, $01, nCs4, $03, nRst, $02, nAb3, $07, nRst, $04
 	dc.b	nFs3, $05, nRst, $07, nRst, $60, nRst, $0C
 	smpsModSet          $05, $01, $13, $0E
@@ -215,8 +215,8 @@ Snd_S3_InspectorGadget_FM3:
 	smpsModSet          $01, $01, $01, $06
 	dc.b	nRst, $07, nF3, $05, nFs3, $06, nAb3, nBb3, $07, nEb3, $0C
 	smpsModOff
-	dc.b	nRst, $05, nCs4, $07, nEb4, $05, nRst, $24, nRst, $09, nF3, $04
-	dc.b	nFs3, $06, nAb3, $05, nBb3, $07, nRst, $05
+	dc.b	nRst, $05, nCs4, $07, nEb4, $05, nRst, $24, nRst, $07, nF3, $05
+	dc.b	nFs3, $07, nAb3, $05, nBb3, $07, nRst, $05
 	dc.b	nFs3, nRst, $07, nA3, $05, nRst, $07, nF3, nRst, $01, nCs4, $03, nRst, $01, nAb3, $07
 	dc.b	nRst, $05, nRst, $07, nF3, $05, nFs3, $07, nAb3, $05, nBb3, nRst
 	dc.b	$0E, nBb3, $05, nFs3, $07, nA3, $05, nF3, $07, nAb3, $05, nFs3
@@ -354,8 +354,8 @@ Snd_S3_InspectorGadget_PSG1:
 	smpsPSGvoice        sTone_22
 	smpsModSet          $01, $01, $01, $08
 	dc.b	nBb4, $07, nBb4, $05, nRst, $07, nBb4, $05, nBb4, $07, nBb4, $05
-	dc.b	nRst, $07, nBb4, $05, nBb4, nRst, $2B, nRst, $09, nF3, $04
-	dc.b	nFs3, $06, nAb3, $05, nBb3, $07, nRst, $05, nFs3
+	dc.b	nRst, $07, nBb4, $05, nBb4, nRst, $2B, nRst, $08, nF3, $04
+	dc.b	nFs3, $07, nAb3, $05, nBb3, $07, nRst, $05, nFs3
 	dc.b	nRst, $07, nA3, $05, nRst, $07, nF3, nRst, $01, nCs4, $03, nRst, $02, nAb3, $07, nRst, $04
 	dc.b	nFs3, $05, nRst, $07, nRst, $60, nRst, $0C
 	smpsModSet          $05, $01, $13, $0E
@@ -381,8 +381,8 @@ Snd_S3_InspectorGadget_PSG1:
 	smpsModChange       $04
 	dc.b	nRst, $07, nF3, $05, nFs3, $06, nAb3, nBb3, $07, nEb3, $0C
 	smpsModOff
-	dc.b	nRst, $05, nCs4, $07, nEb4, $05, nRst, $24, nRst, $09, nF3, $04
-	dc.b	nFs3, $06, nAb3, $05, nBb3, $07, nRst, $05
+	dc.b	nRst, $05, nCs4, $07, nEb4, $05, nRst, $24, nRst, $07, nF3, $05
+	dc.b	nFs3, $07, nAb3, $05, nBb3, $07, nRst, $05
 	dc.b	nFs3, nRst, $07, nA3, $05, nRst, $07, nF3, nRst, $01, nCs4, $03, nRst, $01, nAb3, $07
 	dc.b	nRst, $05, nRst, $07, nF3, $05, nFs3, $07, nAb3, $05, nBb3, nRst
 	dc.b	$0E, nBb3, $05, nFs3, $07, nA3, $05, nF3, $07, nAb3, $05, nFs3
