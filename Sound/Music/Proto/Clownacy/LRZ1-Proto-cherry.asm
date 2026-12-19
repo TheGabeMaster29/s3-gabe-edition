@@ -132,9 +132,7 @@ Snd_LRZ1_Proto_BackFM5_Loop:
 	smpsCall            Snd_LRZ1_Call05
 	smpsJump            Snd_LRZ1_Proto_BackFM5_Loop
 
-; FM3 — UVB1103 bass voice $15, then retail drone (`Jump02`).
+; FM3 — proto bass (UVB1103 $15 / HCZ2-class), shared LRZ note loop.
 Snd_LRZ1_Proto_FM3:
-	smpsSetvoice        $15
 	smpsDetune          $00
-	smpsModSet          $0F, $01, $03, $06
-	smpsJump            Snd_LRZ1_Jump02
+	smpsJump            Snd_LRZ1_Proto_Jump02

@@ -74,6 +74,18 @@ Snd_LRZ1_Jump02:
 	smpsSetvoice        $22
 	smpsAlterNote       $00
 	smpsModSet          $0F, $01, $03, $06
+	smpsCall            Snd_LRZ1_Call_BassDrone
+	smpsJump            Snd_LRZ1_Jump02
+
+; Proto FM3: UVB1103 voice $15 (proto bass timbre shared with HCZ2 FM2).
+Snd_LRZ1_Proto_Jump02:
+	smpsSetvoice        $15
+	smpsAlterNote       $00
+	smpsModSet          $0F, $01, $03, $06
+	smpsCall            Snd_LRZ1_Call_BassDrone
+	smpsJump            Snd_LRZ1_Proto_Jump02
+
+Snd_LRZ1_Call_BassDrone:
 	dc.b	nA1, $04, nRst, $08, nG1, $02, nRst, $04, nA1, $44, nRst, $0A
 	dc.b	nF1, $04, nRst, $08, nF1, $02, nRst, $04, nF1, $04, nRst, $08
 	dc.b	nF1, $04, nRst, $08, nG1, $2E, nRst, $08, nA1, $04, nRst, $08
@@ -106,7 +118,7 @@ Snd_LRZ1_Jump02:
 	dc.b	nRst, $0C, nC2, $06, nRst, $06, nC2, $04, nRst, $02, nC2, $04
 	dc.b	nRst, $0E, nD2, $02, nRst, $04, nC2, $06, nA1, $04, nRst, $08
 	dc.b	nG1, $06, nRst, $0C, nG1, $06, nRst, $0C, nA1, $36, nRst, $06
-	smpsJump            Snd_LRZ1_Jump02
+	smpsReturn
 
 ; FM2 Data
 Snd_LRZ1_FM2:
