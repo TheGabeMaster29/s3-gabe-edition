@@ -316,7 +316,7 @@ S12_TrackCount = 22
 S12_HPTrack = 16		; S2 Hidden Palace — session kit only (no SRAM row)
 S12_VerCount = 15		; S1/S2 rows; slot 14 = S1 SYZ proto bass tail
 S3K_VerCount = 19		; 0-7 campaign, 8-13 CNZ–LBZ, 14-17 MJ, 18 SSZ proto
-Driver_PreResults_Budget = $35	; bytes before Results_screen_2P ($23 + 10-byte S3K row growth)
+Driver_PreResults_Budget = $36	; bytes before Results_screen_2P ($23 + 11-byte S3K row growth; row 18 SSZ)
 S3K_DriverScratchBytes = S3K_VerCount+1+12	; S3K_Ver_Table + Special_ProtoSnare + revfreq bits
 Jingle_Count = 6		; kit/version tables: 1UP, Act Clear, Emerald, Drowning, Game Over, Invincibility
 ; On-screen rows after the 29 zones and before the S3D themes.
