@@ -17,9 +17,9 @@ Hardcore_RemapMonitorSubtype:
 locret_HcMonRemap:
 		rts
 
-; Subtle Data Select background tint. Keep the original shading, raise red one
-; step, and lower blue one step so the shift reads red rather than pink.
-; Slot and portrait colors on later palette lines stay retail.
+; First Hardcore Data Select remix: shift the menu-background channels.
+; The original forced blue ($200), which read as pink. Force red instead.
+; Only palette line 1 is the menu background; slot colors stay retail.
 Hardcore_TintSavePalette:
 		tst.b	(Hardcore_Mode).w
 		beq.s	locret_HcTint
@@ -27,24 +27,15 @@ Hardcore_TintSavePalette:
 		moveq	#$10-1,d0
 .tint:
 		move.w	(a0),d1
-		beq.s	.hc_keep
 		move.w	d1,d2
 		andi.w	#$E,d2
-		cmpi.w	#$E,d2
-		bhs.s	.hc_red_max
-		addq.w	#2,d1			; red +1
-.hc_red_max:
-		move.w	d1,d2
-		andi.w	#$E00,d2
-		beq.s	.hc_store
-		subi.w	#$200,d1			; blue -1
-.hc_store:
+		lsl.w	#2,d2
+		andi.w	#$0E0,d1
+		lsr.w	#2,d1
+		or.w	d2,d1
+		ori.w	#$8,d1			; red, not the original pink-making blue
 		andi.w	#$EEE,d1
 		move.w	d1,(a0)+
-		dbf	d0,.tint
-		rts
-.hc_keep:
-		addq.w	#2,a0
 		dbf	d0,.tint
 locret_HcTint:
 		rts
