@@ -53,6 +53,10 @@ Snd_SSZ_Proto_FM1:
 	smpsPan             panCenter, $00
 
 Snd_SSZ_Proto_Jump02:
+	smpsSetvoice        $15
+	smpsDetune          $FC
+	smpsModSet          $0F, $01, $00, $07
+	smpsPan             panCenter, $00
 	dc.b	nG1, $04, nRst, $08, nG1, $06, nRst, nG1, $24, nG2, nG1, $1C
 	dc.b	nRst, $08, nG1, $0E, nRst, $0A, nC2, $18, nB1, $0A, nRst, $02
 	dc.b	nG1, $04, nRst, $08, nG1, $06, nRst, nG1, $24, nG2, nG1, $1C

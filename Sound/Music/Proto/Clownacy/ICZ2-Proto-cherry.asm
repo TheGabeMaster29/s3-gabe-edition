@@ -162,6 +162,7 @@ Snd_ICZ2_Proto_PSG1:
 	dc.b	nRst, $60, nRst
 
 Snd_ICZ2_Proto_Loop01:
+	smpsPSGvoice        sTone_05
 	smpsCall            Snd_ICZ2_Call00
 	smpsLoop            $00, $04, Snd_ICZ2_Proto_Loop01
 
@@ -169,6 +170,7 @@ Snd_ICZ2_Proto_Jump05:
 	dc.b	nRst, $60, nRst, nRst, nRst, nRst, nRst, nRst, nRst
 
 Snd_ICZ2_Proto_Loop02:
+	smpsPSGvoice        sTone_05
 	smpsCall            Snd_ICZ2_Call00
 	smpsLoop            $00, $06, Snd_ICZ2_Proto_Loop02
 	smpsJump            Snd_ICZ2_Proto_Jump05
@@ -222,6 +224,7 @@ Snd_ICZ2_Proto_PSG3:
 	smpsPSGAlterVol     $04
 
 Snd_ICZ2_Proto_Loop00:
+	smpsPSGvoice        sTone_02
 	dc.b	nMaxPSG2, $04, nRst, $08
 	smpsPSGAlterVol     $FC
 	dc.b	nMaxPSG2, $08, nRst, $04

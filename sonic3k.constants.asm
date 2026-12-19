@@ -336,9 +336,11 @@ SlotKit_MainMenu = 10		; removed row; load and save store S3K
 S3K_DriverScratchBytes = S3K_VerCount+1+RevFreq_MusicBitsBytes+1
 Driver_PreResults_FixedBytes = Jingle_Count+SlotKit_Count+4
 Driver_PreResults_Budget = Driver_PreResults_FixedBytes+S3K_DriverScratchBytes
+; $44 is the tail after Song_Kit_Table (kits are in-prefix, not in this budget).
 GameOptions_PadBudget = $44
-GameOptions_PadUsedBytes = 2+SongKit_Count+Song_Ver_SoftCount+S3D_OptCount+S3D_TrackCount+Jingle_Count
-GameOptions_PadReclaimBytes = S3K_VerCount-S3K_VerCount_Baseline
+GameOptions_PadTailBytes = Song_Ver_SoftCount+S3D_OptCount+S3D_TrackCount+Jingle_Count
+; Each new S3K_Ver_Table row grows PreResults; borrow the same bytes from tail slack.
+GameOptions_PadBorrowForS3KVer = S3K_VerCount-S3K_VerCount_Baseline
 SRAM_s3d_track		ds.w 1
 SRAM_s3d_boss_mini	ds.w 1	; 0 S&K, 1 S3 Alone, 2 Boss 1, 3 Boss 2, 4 unused
 SRAM_s3d_boss_main	ds.w 1	; 0 retail, 1 Boss 1, 2 Boss 2, 3 unused
@@ -519,11 +521,14 @@ S3D_CompMenu			ds.b 1	; $2D Competition menu (SRAM in kit-hole byte 0)
 S3D_Kit_Table			ds.b S3D_TrackCount
 Jingle_Kit_Table		ds.b Jingle_Count
 	if Sonic3_Complete
-	if GameOptions_PadUsedBytes+GameOptions_PadReclaimBytes>GameOptions_PadBudget
-		fatal "Game Options pad: $\{GameOptions_PadUsedBytes+GameOptions_PadReclaimBytes} exceeds $\{GameOptions_PadBudget}; grow pad or reclaim"
+	if GameOptions_PadTailBytes>GameOptions_PadBudget
+		fatal "Game Options tail: $\{GameOptions_PadTailBytes} exceeds $\{GameOptions_PadBudget}"
+	endif
+	if GameOptions_PadTailBytes+GameOptions_PadBorrowForS3KVer>GameOptions_PadBudget
+		fatal "Game Options pad: $\{GameOptions_PadTailBytes+GameOptions_PadBorrowForS3KVer} exceeds $\{GameOptions_PadBudget}; S3K_VerCount needs more slack"
 	endif
 	endif
-			ds.b (GameOptions_PadBudget-GameOptions_PadUsedBytes-GameOptions_PadReclaimBytes)
+			ds.b (GameOptions_PadBudget-GameOptions_PadTailBytes-GameOptions_PadBorrowForS3KVer)
 	else
 			ds.b ($44-(4+SongKit_Count+4))
 	endif
