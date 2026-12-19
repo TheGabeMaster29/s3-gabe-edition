@@ -20,15 +20,8 @@ MJ_SLOTS: list[tuple[int, str, str]] = [
     (0x38, "40.asm", "Proto Knuckles theme"),
 ]
 
-# CNZ1–LBZ2 audition on unused $39–$3E (same Clownacy bodies as campaign proto).
-ZONE_SLOTS: list[tuple[int, str, str]] = [
-    (0x39, "7.asm", "Proto CNZ1"),
-    (0x3A, "8.asm", "Proto CNZ2"),
-    (0x3B, "11.asm", "Proto ICZ1"),
-    (0x3C, "12.asm", "Proto ICZ2"),
-    (0x3D, "13.asm", "Proto LBZ1"),
-    (0x3E, "14.asm", "Proto LBZ2"),
-]
+# $39–$3E no longer get ST*.asm imports: S3K_ApplySTProto retargets to campaign proto.
+ZONE_SLOTS: list[tuple[int, str, str]] = []
 
 SLOTS = MJ_SLOTS + ZONE_SLOTS
 

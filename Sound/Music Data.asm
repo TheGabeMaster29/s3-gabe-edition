@@ -149,18 +149,13 @@ Music37:	include "Sound/Music/Proto/SoundTest/ST37-31.asm"
 	even
 Music38:	include "Sound/Music/Proto/SoundTest/ST38-40.asm"
 	even
-Music39:	include "Sound/Music/Proto/SoundTest/ST39-7.asm"
-	even
-Music3A:	include "Sound/Music/Proto/SoundTest/ST3A-8.asm"
-	even
-Music3B:	include "Sound/Music/Proto/SoundTest/ST3B-11.asm"
-	even
-Music3C:	include "Sound/Music/Proto/SoundTest/ST3C-12.asm"
-	even
-Music3D:	include "Sound/Music/Proto/SoundTest/ST3D-13.asm"
-	even
-Music3E:	include "Sound/Music/Proto/SoundTest/ST3E-14.asm"
-	even
+; $39-$3E: metadata aliases; S3K_ApplySTProto plays campaign proto headers.
+Music39:		equ	Music07
+Music3A:		equ	Music08
+Music3B:		equ	Music0B
+Music3C:		equ	Music0C
+Music3D:		equ	Music0D
+Music3E:		equ	Music0E
 Music3F:	include "Sound/Music/Yellow Desert.asm"
 	even
 ; Sonic 3D Blast (Clownacy improved). Game Over, Act Clear, 1-up,

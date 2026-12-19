@@ -4110,13 +4110,15 @@ S3K_ApplyProto:
 	andi	#$FE,ccr
 	rts
 
-; Sound test $35,$37,$38: 0 = retail MJ, 1 = Clownacy proto. $36 = retail PresSega only.
+; Sound test $35-$38: MJ/proto table; $39-$3E = campaign zone proto (AltTable rows 8-13).
 S3K_ApplySTProto:
 	move.w	d0,-(sp)
 	cmpi.w	#$35,d0
 	blo.s	.stno
-	cmpi.w	#$39,d0
+	cmpi.w	#$3F,d0
 	bhs.s	.stno
+	cmpi.w	#$39,d0
+	bhs.s	.stzone
 	subi.w	#$35,d0
 	move.w	d0,d2
 	cmpi.w	#1,d2
@@ -4133,6 +4135,17 @@ S3K_ApplySTProto:
 	rts
 .stretail:
 	lea	(S3K_ST_RetailTable).l,a1
+	lsl.w	#2,d2
+	movea.l	(a1,d2.w),a4
+	move.w	(sp)+,d0
+	ori	#1,ccr
+	rts
+.stzone:
+	; $39 CNZ1 .. $3E LBZ2 → S3K_AltTable+8 .. +13
+	subi.w	#$39,d0
+	addi.w	#8,d0
+	move.w	d0,d2
+	lea	(S3K_AltTable).l,a1
 	lsl.w	#2,d2
 	movea.l	(a1,d2.w),a4
 	move.w	(sp)+,d0
