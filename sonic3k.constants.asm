@@ -340,7 +340,7 @@ Driver_PreResults_Budget = Driver_PreResults_FixedBytes+S3K_DriverScratchBytes
 ; $44 is the tail after Song_Kit_Table (kits are in-prefix, not in this budget).
 GameOptions_PadBudget = $44
 GameOptions_PadTailBytes = Song_Ver_SoftCount+S3D_OptCount+S3D_TrackCount+Jingle_Count
-; Each new S3K_Ver row past baseline reclaims one byte from tail slack (keep ds.b pad).
+; Each new S3K_Ver row past S3K_VerCount_Baseline grows S3K_VerShadowBytes (in $44 tail).
 GameOptions_PadBorrowForS3KVer = S3K_VerCount-S3K_VerCount_Baseline
 SRAM_s3d_track		ds.w 1
 SRAM_s3d_boss_mini	ds.w 1	; 0 S&K, 1 S3 Alone, 2 Boss 1, 3 Boss 2, 4 unused
@@ -490,7 +490,7 @@ Pos_table 			ds.b $100		;
 Pos_table_end =			*
 Competition_saved_data		ds.b $54		; saved data from Competition Mode
 Competition_saved_data_end =	*
-			ds.b $C				; unused
+			ds.b $A				; unused ($2 reclaimed for Options $44 tail even sizing)
 Save_pointer :=			*		; S3 uses a different address
 				ds.l 1			; pointer to the active save slot in 1 player mode
 			ds.w 1				; unused
@@ -524,14 +524,14 @@ Jingle_Kit_Table		ds.b Jingle_Count
 	if Sonic3_Complete
 S3K_Ver_Table			ds.b S3K_VerCount	; SRAM shadow in $44 tail (replaces slack)
 Special_ProtoSnare		ds.b 1
-	if GameOptions_PadTailBytes+S3K_VerShadowBytes+GameOptions_PadBorrowForS3KVer>GameOptions_PadBudget
-		fatal "Game Options pad: $\{GameOptions_PadTailBytes+S3K_VerShadowBytes+GameOptions_PadBorrowForS3KVer} exceeds $\{GameOptions_PadBudget}"
+	if GameOptions_PadTailBytes+S3K_VerShadowBytes>GameOptions_PadBudget
+		fatal "Game Options pad: $\{GameOptions_PadTailBytes+S3K_VerShadowBytes} exceeds $\{GameOptions_PadBudget}"
 	endif
 	if GameOptions_PadTailBytes>GameOptions_PadBudget
 		fatal "Game Options tail: $\{GameOptions_PadTailBytes} exceeds $\{GameOptions_PadBudget}"
 	endif
 	endif
-			ds.b (GameOptions_PadBudget-GameOptions_PadTailBytes-S3K_VerShadowBytes-GameOptions_PadBorrowForS3KVer)
+			ds.b (GameOptions_PadBudget-GameOptions_PadTailBytes-S3K_VerShadowBytes)
 	else
 			ds.b ($44-(4+SongKit_Count+4))
 	endif
@@ -1130,9 +1130,10 @@ RevFreq_SFX			ds.b 1
 	else
 			ds.b $23-4			; unused
 	endif
+			ds.b 1				; even-align Results_screen_2P (RAM ceiling)
 Results_screen_2P		ds.w 1			; left over from Sonic 2
 	if Sonic3_Complete
-	if RevFreq_MusicBits+12<>Results_screen_2P
+	if RevFreq_MusicBits+13<>Results_screen_2P
 		fatal "revfreq + S3K scratch moved Results_screen_2P"
 	endif
 	endif
