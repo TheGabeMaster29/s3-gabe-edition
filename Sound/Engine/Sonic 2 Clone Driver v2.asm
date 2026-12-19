@@ -254,7 +254,12 @@ DACUpdateSample:
 	; DAC_ApplyKit reads the menu's kit and may replace d2.
 	; It does not talk to the Z80, so a sample already streaming
 	; keeps playing until this new hit replaces it.
+	; S3A Mini-Boss claps and kicks stay on the retail samples on
+	; every kit, the same way the S&K Knuckles clap is left unmapped.
+	bsr.w	DAC_MinibossLock
+	beq.s	.minibosslocked
 	jsr	(DAC_ApplyKit).l
+.minibosslocked:
     endif
     if SMPS_Z80DACInterrupts
 	bsr.w	Z80DAC_Play
@@ -295,6 +300,49 @@ DAC_GadgetAlias:
 	move.b	#dGoGadgetTail,d2
 .done:
 	move.l	(sp)+,d0
+	rts
+
+; While the S3A Mini-Boss DAC (or the Inspector Gadget copy of it) is
+; playing, clap and kick hits keep the sample DAC_Remap.asm chose.
+; Other drums on that track still follow the kit. Other songs, and
+; the Knuckles themes, are unchanged. Returns with Z set to skip the kit.
+DAC_MinibossLock:
+	move.l	d0,-(sp)
+	move.l	SMPS_Track.DataPointer(a5),d0
+	andi.l	#$FFFFFF,d0
+	cmpi.l	#AudioPtr(Snd_S3_Miniboss_DAC),d0
+	blo.s	.gadget
+	cmpi.l	#AudioPtr(Snd_S3_Miniboss_DAC_End),d0
+	blo.s	.check
+.gadget:
+	cmpi.l	#AudioPtr(Snd_S3_InspectorGadget_DAC),d0
+	blo.s	.no
+	cmpi.l	#AudioPtr(Snd_S3_InspectorGadget_DAC_End),d0
+	bhs.s	.no
+.check:
+	cmpi.b	#dEchoedClapHit_S3,d2
+	beq.s	.yes
+	cmpi.b	#dLowerEchoedClapHit_S3,d2
+	beq.s	.yes
+	cmpi.b	#dHipHopHitKick,d2
+	beq.s	.yes
+	cmpi.b	#dHipHopHitPowerKick,d2
+	beq.s	.yes
+	cmpi.b	#dPowerKickHit,d2
+	beq.s	.yes
+	cmpi.b	#dLowPowerKickHit,d2
+	beq.s	.yes
+	cmpi.b	#dLowerPowerKickHit,d2
+	beq.s	.yes
+	cmpi.b	#dLowestPowerKickHit,d2
+	beq.s	.yes
+.no:
+	move.l	(sp)+,d0
+	moveq	#1,d0
+	rts
+.yes:
+	move.l	(sp)+,d0
+	moveq	#0,d0
 	rts
     endif
 
