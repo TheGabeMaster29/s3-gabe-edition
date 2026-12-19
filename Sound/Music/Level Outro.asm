@@ -19,15 +19,15 @@ Snd_Results_Proto_Header:
 	smpsHeaderVoiceUVBOrigins
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $25
-	smpsHeaderDAC       Snd_Results_Proto_DAC
-	smpsHeaderFM        Snd_Results_Proto_FM1,	$0C, $12
+	smpsHeaderDAC       Snd_Results_DAC
+	smpsHeaderFM        Snd_Results_FM1,	$0C, $12
 	smpsHeaderFM        Snd_Results_Proto_FM2,	$0C, $12
 	smpsHeaderFM        Snd_Results_Proto_FM3,	$0C, $12
 	smpsHeaderFM        Snd_Results_Proto_FM4,	$0C, $12
 	smpsHeaderFM        Snd_Results_Proto_FM5,	$0C, $22
 	smpsHeaderPSG       Snd_Results_Proto_PSG1,	$00, $06, $00, sTone_0C
 	smpsHeaderPSG       Snd_Results_Proto_PSG2,	$00, $06, $00, sTone_0C
-	smpsHeaderPSG       Snd_Results_Proto_PSG3,	$05, $05, $00, sTone_0C
+	smpsHeaderPSG       Snd_Results_PSG3,	$05, $05, $00, sTone_0C
 
 
 
@@ -67,6 +67,8 @@ Snd_Results_Jump00:
 Snd_Results_FM3:
 	smpsAlterNote       $FF
 	smpsSetvoice        $01
+
+Snd_Results_Jump02:
 	dc.b	nC3, $06, nC3, nC3, nB2, nRst, nB2, nRst, nD3, nRst, $06, nD3
 	dc.b	$06, nRst, $06, nCs3, $06, nRst, nCs3, $11, nRst, $01, nE3, $05
 	dc.b	nRst, $0D, nFs3, $05, nRst, $0D, nA3, $11, nRst, $01, nB3, $5F
