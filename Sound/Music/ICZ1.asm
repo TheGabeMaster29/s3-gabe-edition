@@ -15,6 +15,7 @@ Snd_ICZ1_Header:
 	smpsHeaderPSG       Snd_ICZ1_PSG3,	$00, $03, $00, sTone_02
 
 	include "Sound/Music/Proto/Clownacy/ICZ1-Proto-voices.asm"
+	include "Sound/Music/Proto/Clownacy/ICZ1-Origins-voices.asm"
 
 Snd_ICZ1_Proto_Header:
 	smpsHeaderStartSong 3
@@ -31,15 +32,15 @@ Snd_ICZ1_Proto_Header:
 	smpsHeaderPSG       Snd_ICZ1_Proto_PSG2,	$00, $05, $00, sTone_05
 	smpsHeaderPSG       Snd_ICZ1_Proto_PSG3,	$00, $01, $00, sTone_02
 
-; Origins ICZ1: ICZ2 proto voice ROM + Origins channel forks (setvoice → ICZ2 slots).
+; Origins ICZ1: proto ICZ1 channels + embedded full ICZ2 proto FM bank (local ROM).
 Snd_ICZ1_Origins_Header:
 	smpsHeaderStartSong 3
-	smpsHeaderVoice     Snd_ICZ2_Proto_Voices
+	smpsHeaderVoice     Snd_ICZ1_Origins_Voices
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $19
 	smpsHeaderDAC       Snd_ICZ1_Origins_DAC
 	smpsHeaderFM        Snd_ICZ1_Origins_FM1,	$18, $18
-	smpsHeaderFM        Snd_ICZ1_Origins_FM2,	$0C, $10
+	smpsHeaderFM        Snd_ICZ1_Origins_FM2,	$00, $0D
 	smpsHeaderFM        Snd_ICZ1_Origins_FM3,	$0C, $1E
 	smpsHeaderFM        Snd_ICZ1_Origins_FM4,	$0C, $1E
 	smpsHeaderFM        Snd_ICZ1_Origins_FM5,	$18, $1B

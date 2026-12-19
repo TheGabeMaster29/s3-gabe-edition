@@ -9,14 +9,14 @@ ROOT = Path(__file__).resolve().parents[1]
 PROTO = ROOT / "Sound/Music/Proto/Clownacy/ICZ1-Proto-cherry.asm"
 OUT = ROOT / "Sound/Music/Proto/Clownacy/ICZ1-Origins-cherry.asm"
 
-# ICZ1 proto index -> ICZ2 proto bank index (lead / bass / pad roles; Clownacy 11/12 aligned).
+# Proto ICZ1 setvoice $00/$01/$02 match ICZ2 proto bank slots (FM2 bass = $01).
 VOICE_REMAP = {0x00: 0x00, 0x01: 0x01, 0x02: 0x02}
 
 
 def main() -> None:
     lines_out = [
-        "; Origins ICZ1: proto ICZ1 channel layout + Snd_ICZ2_Proto_Voices (ICZ2.asm).",
-        "; setvoice remap: ICZ1 proto index -> ICZ2 bank index (lead $00, bass $01, pad $02).",
+        "; Origins ICZ1: proto ICZ1 channel layout + Snd_ICZ1_Origins_Voices (ICZ2 proto bank).",
+        "; setvoice indices unchanged vs proto ICZ1; voice ROM is full ICZ2 proto $00–$02.",
         "",
     ]
     for line in PROTO.read_text().splitlines():
