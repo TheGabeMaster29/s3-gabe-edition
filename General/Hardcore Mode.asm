@@ -44,6 +44,7 @@ Hardcore_PickSaveScreenMusic:
 
 ; Reload runtime flag from driver SRAM (magic $534B); leaves RAM alone if unset.
 Hardcore_RefreshFromSRAM:
+		movem.l	a0/d0,-(sp)
 		move.w	sr,-(sp)
 		ori.w	#$0700,sr
 		move.b	#1,(SRAM_access_flag).l
@@ -59,6 +60,7 @@ Hardcore_RefreshFromSRAM:
 .hc_ref_done:
 		clr.b	(SRAM_access_flag).l
 		move.w	(sp)+,sr
+		movem.l	(sp)+,a0/d0
 		rts
 
 Hardcore_ClampLives:
