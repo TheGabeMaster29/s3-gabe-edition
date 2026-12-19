@@ -319,7 +319,7 @@ S3K_VerCount = 19		; 0-7 campaign, 8-13 CNZ–LBZ, 14-17 MJ, 18 SSZ proto
 S3K_VerCount_Baseline = 18	; rows before SSZ; growth reclaims more Game Options pad
 RevFreq_MusicBitsBytes = 11
 Song_Ver_SoftCount = 5		; Song_Ver_ICZ1/2, Song_Ver_LBZ1, Song_Ver_SOZ1/2
-S3K_VerShadowBytes = S3K_VerCount+1	; S3K_Ver_Table + Special_ProtoSnare before Results_screen_2P
+S3K_VerShadowBytes = S3K_VerCount+1	; S3K_Ver_Table + Special_ProtoSnare in Options $44 tail
 Jingle_Count = 6		; kit/version tables: 1UP, Act Clear, Emerald, Drowning, Game Over, Invincibility
 ; On-screen rows after the 29 zones and before the S3D themes.
 ; Block 1 is the common jingles, alphabetical, including Continue, Knuckles, Title.
@@ -334,14 +334,14 @@ BonusBlock = 3			; Slots, Gumball, Glowing Spheres
 PickerExtra = JingleBlock+SlotBlock+BonusBlock
 SlotKit_Count = 12
 SlotKit_MainMenu = 10		; removed row; load and save store S3K
-S3K_DriverScratchBytes = S3K_VerCount+1+RevFreq_MusicBitsBytes+1
+S3K_DriverScratchBytes = RevFreq_MusicBitsBytes+1
 Driver_PreResults_FixedBytes = Jingle_Count+SlotKit_Count+4
 Driver_PreResults_Budget = Driver_PreResults_FixedBytes+S3K_DriverScratchBytes
 ; $44 is the tail after Song_Kit_Table (kits are in-prefix, not in this budget).
 GameOptions_PadBudget = $44
 GameOptions_PadTailBytes = Song_Ver_SoftCount+S3D_OptCount+S3D_TrackCount+Jingle_Count
-; S3K shadow and new soft-ver rows reclaim the old $44 tail (pad 0 today).
-GameOptions_PadBorrowForS3KVer = GameOptions_PadBudget-GameOptions_PadTailBytes
+; Each new S3K_Ver row past baseline reclaims one byte from tail slack (keep ds.b pad).
+GameOptions_PadBorrowForS3KVer = S3K_VerCount-S3K_VerCount_Baseline
 SRAM_s3d_track		ds.w 1
 SRAM_s3d_boss_mini	ds.w 1	; 0 S&K, 1 S3 Alone, 2 Boss 1, 3 Boss 2, 4 unused
 SRAM_s3d_boss_main	ds.w 1	; 0 retail, 1 Boss 1, 2 Boss 2, 3 unused
@@ -469,7 +469,7 @@ Shield				ds.b object_size
 Invincibility_stars		ds.b object_size*4
 Wave_Splash			ds.b object_size	; Obj_HCZWaveSplash is loaded here
 Object_RAM_end =		*
-			ds.b $14			; unused
+			ds.b $C				; unused (trimmed $8 for S3K Options pad)
 Conveyor_belt_load_array	ds.b $E			; each subtype of hcz conveyor belt uses a different byte to check if it's already loaded. Since they're so wide, the object loader may try loading them multiple times
 Object_RAM_end2 =		*
 
@@ -490,7 +490,7 @@ Pos_table 			ds.b $100		;
 Pos_table_end =			*
 Competition_saved_data		ds.b $54		; saved data from Competition Mode
 Competition_saved_data_end =	*
-			ds.b $9				; unused (trimmed $3 for S3K proto shadow)
+			ds.b $C				; unused
 Save_pointer :=			*		; S3 uses a different address
 				ds.l 1			; pointer to the active save slot in 1 player mode
 			ds.w 1				; unused
@@ -522,14 +522,16 @@ S3D_CompMenu			ds.b 1	; $2D Competition menu (SRAM in kit-hole byte 0)
 S3D_Kit_Table			ds.b S3D_TrackCount
 Jingle_Kit_Table		ds.b Jingle_Count
 	if Sonic3_Complete
+S3K_Ver_Table			ds.b S3K_VerCount	; SRAM shadow in $44 tail (replaces slack)
+Special_ProtoSnare		ds.b 1
+	if GameOptions_PadTailBytes+S3K_VerShadowBytes+GameOptions_PadBorrowForS3KVer>GameOptions_PadBudget
+		fatal "Game Options pad: $\{GameOptions_PadTailBytes+S3K_VerShadowBytes+GameOptions_PadBorrowForS3KVer} exceeds $\{GameOptions_PadBudget}"
+	endif
 	if GameOptions_PadTailBytes>GameOptions_PadBudget
 		fatal "Game Options tail: $\{GameOptions_PadTailBytes} exceeds $\{GameOptions_PadBudget}"
 	endif
-	if GameOptions_PadTailBytes+GameOptions_PadBorrowForS3KVer>GameOptions_PadBudget
-		fatal "Game Options pad: $\{GameOptions_PadTailBytes+GameOptions_PadBorrowForS3KVer} exceeds $\{GameOptions_PadBudget}; S3K_VerCount needs more slack"
 	endif
-	endif
-			ds.b (GameOptions_PadBudget-GameOptions_PadTailBytes-GameOptions_PadBorrowForS3KVer)
+			ds.b (GameOptions_PadBudget-GameOptions_PadTailBytes-S3K_VerShadowBytes-GameOptions_PadBorrowForS3KVer)
 	else
 			ds.b ($44-(4+SongKit_Count+4))
 	endif
@@ -1122,8 +1124,6 @@ Sound_playing_event		ds.b 1
 Sound_kit_hold			ds.b 1
 Sound_kit_backup		ds.b 1
 Sound_event_backup		ds.b 1
-S3K_Ver_Table			ds.b S3K_VerCount	; campaign S3 proto Versions (SRAM shadow)
-Special_ProtoSnare		ds.b 1	; Blue Sphere proto snare remap while retail SMPS plays
 RevFreq_MusicBits		ds.b RevFreq_MusicBitsBytes
 RevFreq_SFX			ds.b 1
 			ds.b (Driver_PreResults_Budget-Driver_PreResults_FixedBytes-S3K_DriverScratchBytes)
@@ -1243,7 +1243,6 @@ P1_character :=			*		; S3 uses a different address
 				ds.b 1			; 0 = Sonic, 1 = Tails, 2 = Knuckles
 P2_character :=			*		; S3 uses a different address
 				ds.b 1
-			ds.l 1				; unused
 
 CrossResetRAM_End :=		*		; S3 uses a different address
 
