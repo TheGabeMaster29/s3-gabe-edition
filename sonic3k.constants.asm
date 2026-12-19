@@ -316,9 +316,10 @@ S12_TrackCount = 22
 S12_HPTrack = 16		; S2 Hidden Palace — session kit only (no SRAM row)
 S12_VerCount = 15		; S1/S2 rows; slot 14 = S1 SYZ proto bass tail
 S3K_VerCount = 19		; 0-7 campaign, 8-13 CNZ–LBZ, 14-17 MJ, 18 SSZ proto
-S3K_VerCount_Baseline = 18	; rows before SSZ; growth reclaims Game Options pad slack
+S3K_VerCount_Baseline = 18	; rows before SSZ; growth reclaims more Game Options pad
 RevFreq_MusicBitsBytes = 11
 Song_Ver_SoftCount = 5		; Song_Ver_ICZ1/2, Song_Ver_LBZ1, Song_Ver_SOZ1/2
+S3K_VerShadowBytes = S3K_VerCount+1	; S3K_Ver_Table + Special_ProtoSnare before Results_screen_2P
 Jingle_Count = 6		; kit/version tables: 1UP, Act Clear, Emerald, Drowning, Game Over, Invincibility
 ; On-screen rows after the 29 zones and before the S3D themes.
 ; Block 1 is the common jingles, alphabetical, including Continue, Knuckles, Title.
@@ -339,8 +340,8 @@ Driver_PreResults_Budget = Driver_PreResults_FixedBytes+S3K_DriverScratchBytes
 ; $44 is the tail after Song_Kit_Table (kits are in-prefix, not in this budget).
 GameOptions_PadBudget = $44
 GameOptions_PadTailBytes = Song_Ver_SoftCount+S3D_OptCount+S3D_TrackCount+Jingle_Count
-; Each new S3K_Ver_Table row grows PreResults; borrow the same bytes from tail slack.
-GameOptions_PadBorrowForS3KVer = S3K_VerCount-S3K_VerCount_Baseline
+; S3K shadow and new soft-ver rows reclaim the old $44 tail (pad 0 today).
+GameOptions_PadBorrowForS3KVer = GameOptions_PadBudget-GameOptions_PadTailBytes
 SRAM_s3d_track		ds.w 1
 SRAM_s3d_boss_mini	ds.w 1	; 0 S&K, 1 S3 Alone, 2 Boss 1, 3 Boss 2, 4 unused
 SRAM_s3d_boss_main	ds.w 1	; 0 retail, 1 Boss 1, 2 Boss 2, 3 unused
@@ -489,7 +490,7 @@ Pos_table 			ds.b $100		;
 Pos_table_end =			*
 Competition_saved_data		ds.b $54		; saved data from Competition Mode
 Competition_saved_data_end =	*
-			ds.b $C				; unused
+			ds.b $9				; unused (trimmed $3 for S3K proto shadow)
 Save_pointer :=			*		; S3 uses a different address
 				ds.l 1			; pointer to the active save slot in 1 player mode
 			ds.w 1				; unused
@@ -1113,7 +1114,6 @@ RevFreq_MusicLatchBak		= RevFreq_SFXLatch+1
 	endif
 	if RevFreq_MusicLatchBak+1<>SegaCD_Mode
 		fatal "rev freq latches must end immediately before SegaCD_Mode"
-	endif
 	endif
 ; Which picker row is actually playing ($FF = none). Sound_kit_hold tells
 ; the next BGM start to keep the kit the menu just chose. The backup pair

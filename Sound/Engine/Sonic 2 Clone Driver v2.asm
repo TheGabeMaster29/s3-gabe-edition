@@ -4149,9 +4149,9 @@ S3K_ApplySTProto:
 	cmpi.w	#mus_SSZ,d0
 	beq.s	.stssz
 	cmpi.w	#$35,d0
-	blo.s	.stno
+	blo	.stno
 	cmpi.w	#$3F,d0
-	bhs.s	.stno
+	bhs	.stno
 	cmpi.w	#$39,d0
 	bhs.s	.stzone
 	; $35/$37/$38 → AltTable 14/16/17 (shared MJ protos). $36 → retail ending.
