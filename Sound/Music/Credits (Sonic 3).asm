@@ -323,3 +323,5 @@ Snd_S3Credits_Voices:
 	smpsVcReleaseRate   $07, $05, $08, $08
 	smpsVcTotalLevel    $00, $1D, $1F, $1E
 
+	include "Sound/Music/Proto/Clownacy/S3-Credits-Proto.asm"
+

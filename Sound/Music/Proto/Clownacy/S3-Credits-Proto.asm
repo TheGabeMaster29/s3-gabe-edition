@@ -1,30 +1,30 @@
-; Sound Test $35 — Proto Credits (pre-MJ)
+; Clownacy Sonic 3 (prototype)/music/32.asm — pre-MJ credits (S3K Ver row 14) — Proto Credits (pre-MJ)
 ; Clownacy: Sonic 3 (prototype)/music/32.asm
 
-Snd_S3PST35_Header:
+Snd_S3Credits_Proto_Header:
 	smpsHeaderStartSong 3, 1
-	smpsHeaderVoice     Snd_S3PST35_Voices
+	smpsHeaderVoice     Snd_S3Credits_Proto_Voices
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $00
 
-	smpsHeaderDAC       Snd_S3PST35_DAC
-	smpsHeaderFM        Snd_S3PST35_FM1,	$00, $15
-	smpsHeaderFM        Snd_S3PST35_FM2,	$00, $0B
-	smpsHeaderFM        Snd_S3PST35_FM3,	$00, $15
-	smpsHeaderFM        Snd_S3PST35_FM4,	$00, $15
-	smpsHeaderFM        Snd_S3PST35_FM5,	$00, $19
-	smpsHeaderPSG       Snd_S3PST35_PSG1,	$E8, $04, $00, $00
-	smpsHeaderPSG       Snd_S3PST35_PSG2,	$E8, $02, $00, $00
-	smpsHeaderPSG       Snd_S3PST35_PSG3,	$E8, $02, $00, $00
+	smpsHeaderDAC       Snd_S3Credits_Proto_DAC
+	smpsHeaderFM        Snd_S3Credits_Proto_FM1,	$00, $15
+	smpsHeaderFM        Snd_S3Credits_Proto_FM2,	$00, $0B
+	smpsHeaderFM        Snd_S3Credits_Proto_FM3,	$00, $15
+	smpsHeaderFM        Snd_S3Credits_Proto_FM4,	$00, $15
+	smpsHeaderFM        Snd_S3Credits_Proto_FM5,	$00, $19
+	smpsHeaderPSG       Snd_S3Credits_Proto_PSG1,	$E8, $04, $00, $00
+	smpsHeaderPSG       Snd_S3Credits_Proto_PSG2,	$E8, $02, $00, $00
+	smpsHeaderPSG       Snd_S3Credits_Proto_PSG3,	$E8, $02, $00, $00
 
 ; FM1 Data
-Snd_S3PST35_FM1:
+Snd_S3Credits_Proto_FM1:
 	smpsPan             panCenter, $00
 	smpsSetvoice        $00
 	smpsModSet          $0D, $01, $02, $06
 	dc.b	nC4, $08, nF4, nG4, nF4, nG4, nC5, nG4, nC5, nD5, nF5, $18
 
-Snd_S3PST35_Jump01:
+Snd_S3Credits_Proto_Jump01:
 	dc.b	nRst, $60, nRst, nRst, nRst
 	smpsSetvoice        $04
 	dc.b	nRst, $18, nG5, $30, nC5, $06, nRst, $12, nRst, $54, nG5, $06
@@ -69,18 +69,18 @@ Snd_S3PST35_Jump01:
 	dc.b	$3C, nE5, $0C, nC5, nA4, nE5, $06, nRst, nRst, $0C, nD5, $08
 	dc.b	nRst, $28, nC5, $06, nRst, nC5, nRst, nC5, nRst
 	smpsFMAlterVol      $FD
-	smpsJump            Snd_S3PST35_Jump01
+	smpsJump            Snd_S3Credits_Proto_Jump01
 
 ; FM2 Data
-Snd_S3PST35_FM2:
+Snd_S3Credits_Proto_FM2:
 	smpsSetvoice        $01
 	smpsModSet          $0D, $01, $02, $06
 	dc.b	nC2, $48, nC2, $06, nC2, nC2, nC2
 
-Snd_S3PST35_Loop08:
+Snd_S3Credits_Proto_Loop08:
 	dc.b	nC2, $06, nRst, nC2, nRst, nC2, nRst, nC2, nC2, $05, nRst, $07
 	dc.b	nC2, $06, nG2, nC2, nC2, $05, nRst, $07, nC2, $06, nC2
-	smpsLoop            $00, $0C, Snd_S3PST35_Loop08
+	smpsLoop            $00, $0C, Snd_S3Credits_Proto_Loop08
 	dc.b	nC2, $06, nRst, nC2, nRst, nC2, nRst, nC2, nC2, $05, nRst, $07
 	dc.b	nC2, $03, nRst, nC2, $0C, nC2, nC2, nC2, $06, nC2, nC2, nRst
 	dc.b	nC2, nRst, nC2, nC2, $05, nRst, $07, nC2, $05, nRst, $07, nC2
@@ -89,10 +89,10 @@ Snd_S3PST35_Loop08:
 	dc.b	nC3, $01, nRst, $0B, nC2, $12, nC2, $05, nRst, $0D, nC2, $05
 	dc.b	nRst, $07, nC2, $06, nC3, nC2, nC2
 
-Snd_S3PST35_Loop09:
+Snd_S3Credits_Proto_Loop09:
 	dc.b	nC2, $06, nRst, nC2, nRst, nC2, nRst, nC2, nC2, $05, nRst, $07
 	dc.b	nC2, $06, nG2, nC2, nC2, $05, nRst, $07, nC2, $06, nC2
-	smpsLoop            $00, $04, Snd_S3PST35_Loop09
+	smpsLoop            $00, $04, Snd_S3Credits_Proto_Loop09
 	dc.b	nC2, $06, nRst, nC2, nRst, nC2, nRst, nC2, nC2, $05, nRst, $07
 	dc.b	nC2, $03, nRst, nC2, $0C, nC2, nC2, nC2, $06, nC2, nC2, nRst
 	dc.b	nC2, nRst, nC2, nC2, $05, nRst, $07, nC2, $05, nRst, $07, nC2
@@ -101,21 +101,21 @@ Snd_S3PST35_Loop09:
 	dc.b	nC3, $01, nRst, $0B, nC2, $12, nC2, $06, nC2, $0C, nC2, $05
 	dc.b	nRst, $13
 
-Snd_S3PST35_Loop0A:
+Snd_S3Credits_Proto_Loop0A:
 	dc.b	nC2, $18, nC2, $0C, nC2, nC2, nC2, nC2, nC2
-	smpsLoop            $00, $08, Snd_S3PST35_Loop0A
+	smpsLoop            $00, $08, Snd_S3Credits_Proto_Loop0A
 	dc.b	nC2, $18, nC2, $0C, nC2, nC2, $06, nG2, $02, nRst, $04, nC3
 	dc.b	$0C, nG2, nE2, nC2, nRst, nC2, $06, nRst, $12, nC2, $06, nC2
 	dc.b	nC2, $0C, nC2, nG2, nC2
-	smpsJump            Snd_S3PST35_Loop08
+	smpsJump            Snd_S3Credits_Proto_Loop08
 
 ; FM3 Data
-Snd_S3PST35_FM3:
+Snd_S3Credits_Proto_FM3:
 	smpsSetvoice        $04
 	smpsModSet          $0D, $01, $02, $06
 	dc.b	nRst, $18, nF5, $30, nE4, $06, nG4, nC5, nE5
 
-Snd_S3PST35_Loop07:
+Snd_S3Credits_Proto_Loop07:
 	smpsSetvoice        $02
 	dc.b	nF4, $06, nRst, $0C, nF4, $06, nRst, $0C, nE4, $06, nRst, $12
 	dc.b	nE4, $06, nRst, nE4, nRst, nE4, nRst, nD4, nRst, $0C, nD4, $06
@@ -124,7 +124,7 @@ Snd_S3PST35_Loop07:
 	dc.b	nE4, $06, nRst, nE4, nRst, nE4, nRst, nD4, nRst, $0C, nD4, $06
 	dc.b	nRst, $0C, nC4, $06, nRst, $12, nC4, $06, nRst, nC4, nRst, nC4
 	dc.b	nRst
-	smpsLoop            $00, $03, Snd_S3PST35_Loop07
+	smpsLoop            $00, $03, Snd_S3Credits_Proto_Loop07
 	smpsSetvoice        $04
 	dc.b	nRst, $0C, nG4, $08, nRst, $0A, nG4, $06, nRst, $0C, nG4, $08
 	dc.b	nRst, $0A, nG4, $08, nRst, $0A, nG4, $20, nG4, $0C, nRst, $10
@@ -155,15 +155,15 @@ Snd_S3PST35_Loop07:
 	smpsSetvoice        $02
 	dc.b	nRst, $3C, nC4, $06, nRst, nC4, nRst, nC4, nRst
 	smpsFMAlterVol      $03
-	smpsJump            Snd_S3PST35_Loop07
+	smpsJump            Snd_S3Credits_Proto_Loop07
 
 ; FM4 Data
-Snd_S3PST35_FM4:
+Snd_S3Credits_Proto_FM4:
 	smpsSetvoice        $04
 	smpsModSet          $0D, $01, $02, $06
 	dc.b	nRst, $18, nG5, $30, nC5, $06, nRst, $12
 
-Snd_S3PST35_Loop06:
+Snd_S3Credits_Proto_Loop06:
 	smpsSetvoice        $02
 	dc.b	nC4, $06, nRst, $0C, nC4, $06, nRst, $0C, nC4, $06, nRst, $12
 	dc.b	nC4, $06, nRst, nC4, nRst, nC4, nRst, nC4, nRst, $0C, nC4, $06
@@ -172,7 +172,7 @@ Snd_S3PST35_Loop06:
 	dc.b	nC4, $06, nRst, nC4, nRst, nC4, nRst, nC4, nRst, $0C, nC4, $06
 	dc.b	nRst, $0C, nG3, $06, nRst, $12, nG3, $06, nRst, nG3, nRst, nG3
 	dc.b	nRst
-	smpsLoop            $00, $03, Snd_S3PST35_Loop06
+	smpsLoop            $00, $03, Snd_S3Credits_Proto_Loop06
 	smpsSetvoice        $04
 	dc.b	nRst, $0C, nF4, $08, nRst, $0A, nF4, $06, nRst, $0C, nF4, $08
 	dc.b	nRst, $0A, nF4, $08, nRst, $0A, nE4, $20, nE4, $0C, nRst, $10
@@ -199,16 +199,16 @@ Snd_S3PST35_Loop06:
 	dc.b	$3C
 	smpsSetvoice        $02
 	dc.b	nG3, $06, nRst, nG3, nRst, nG3, nRst
-	smpsJump            Snd_S3PST35_Loop06
+	smpsJump            Snd_S3Credits_Proto_Loop06
 
 ; FM5 Data
-Snd_S3PST35_FM5:
+Snd_S3Credits_Proto_FM5:
 	dc.b	nRst, $0E
 	smpsSetvoice        $00
 	smpsModSet          $0D, $01, $02, $06
 	dc.b	nC4, $08, nF4, nG4, nF4, nG4, nC5, nG4, nC5, nD5, nF5, $18
 
-Snd_S3PST35_Jump00:
+Snd_S3Credits_Proto_Jump00:
 	dc.b	nRst, $60, nRst, nRst, nRst
 	smpsSetvoice        $04
 	dc.b	nRst, $18, nG5, $30, nC5, $06, nRst, $12, nRst, $54, nG5, $06
@@ -253,43 +253,43 @@ Snd_S3PST35_Jump00:
 	dc.b	$3C, nE5, $0C, nC5, nA4, nE5, $06, nRst, nRst, $0C, nD5, $08
 	dc.b	nRst, $28, nC5, $06, nRst, nC5, nRst, nC5, nRst
 	smpsFMAlterVol      $FD
-	smpsJump            Snd_S3PST35_Jump00
+	smpsJump            Snd_S3Credits_Proto_Jump00
 
 ; DAC Data
-Snd_S3PST35_DAC:
+Snd_S3Credits_Proto_DAC:
 	dc.b	dSnareS3, $18, dKickS3, dKickS3, dSnareS3, $06, dSnareS3, dSnareS3, dSnareS3
 
-Snd_S3PST35_Loop00:
+Snd_S3Credits_Proto_Loop00:
 	dc.b	dKickS3, $18, dSnareS3, $12, dKickS3, dKickS3, $0C, dSnareS3, dKickS3
-	smpsLoop            $00, $03, Snd_S3PST35_Loop00
+	smpsLoop            $00, $03, Snd_S3Credits_Proto_Loop00
 	dc.b	dKickS3, $18, dSnareS3, $12, dKickS3, dKickS3, $0C, dSnareS3, $06, dKickS3, dSnareS3, dSnareS3
 	dc.b	dKickS3, $0C, dKickS3, $06, dKickS3, dSnareS3, $12, dKickS3, dKickS3, $0C, dSnareS3, dKickS3
 
-Snd_S3PST35_Loop01:
+Snd_S3Credits_Proto_Loop01:
 	dc.b	dKickS3, $18, dSnareS3, $12, dKickS3, dKickS3, $0C, dSnareS3, dKickS3
-	smpsLoop            $00, $02, Snd_S3PST35_Loop01
+	smpsLoop            $00, $02, Snd_S3Credits_Proto_Loop01
 	dc.b	dKickS3, $18, dSnareS3, $12, dKickS3, $0C, dSnareS3, $06, dKickS3, $0C, dSnareS3, dKickS3
 
-Snd_S3PST35_Loop02:
+Snd_S3Credits_Proto_Loop02:
 	dc.b	dKickS3, $18, dSnareS3, $12, dKickS3, dKickS3, $0C, dSnareS3, dKickS3
-	smpsLoop            $00, $03, Snd_S3PST35_Loop02
+	smpsLoop            $00, $03, Snd_S3Credits_Proto_Loop02
 	dc.b	dKickS3, $18, dSnareS3, $12, dKickS3, dSnareS3, $0C, dSnareS3, dSnareS3, $06, dSnareS3
 
-Snd_S3PST35_Loop03:
+Snd_S3Credits_Proto_Loop03:
 	dc.b	dKickS3, $18, dSnareS3, $12, dKickS3, dKickS3, $0C, dSnareS3, dKickS3
-	smpsLoop            $00, $02, Snd_S3PST35_Loop03
+	smpsLoop            $00, $02, Snd_S3Credits_Proto_Loop03
 	dc.b	dKickS3, $18, dSnareS3, $12, dKickS3, dKickS3, $0C, dSnareS3, $06, dSnareS3, dSnareS3, $0C
 	dc.b	dKickS3, dSnareS3, dSnareS3, dSnareS3, $06, dSnareS3, dKickS3, dSnareS3, $0C, dSnareS3, $06, dSnareS3
 	dc.b	dSnareS3, dKickS3, dSnareS3
 
-Snd_S3PST35_Loop04:
+Snd_S3Credits_Proto_Loop04:
 	dc.b	dKickS3, $18, dSnareS3, $12, dKickS3, dKickS3, $0C, dSnareS3, dKickS3
-	smpsLoop            $00, $03, Snd_S3PST35_Loop04
+	smpsLoop            $00, $03, Snd_S3Credits_Proto_Loop04
 	dc.b	dKickS3, $18, dSnareS3, $12, dKickS3, dSnareS3, $0C, dSnareS3, dSnareS3, $06, dSnareS3
 
-Snd_S3PST35_Loop05:
+Snd_S3Credits_Proto_Loop05:
 	dc.b	dKickS3, $18, dSnareS3, $12, dKickS3, dKickS3, $0C, dSnareS3, dKickS3
-	smpsLoop            $00, $02, Snd_S3PST35_Loop05
+	smpsLoop            $00, $02, Snd_S3Credits_Proto_Loop05
 	dc.b	dKickS3, $18, dSnareS3, $12, dKickS3, dKickS3, $0C, dSnareS3, $06, dSnareS3, dSnareS3, $0C
 	dc.b	dKickS3, dSnareS3, $06, dSnareS3, dSnareS3, $18, dSnareS3, $0C, dSnareS3, $06, dSnareS3, dSnareS3
 	dc.b	dSnareS3, dSnareS3, dSnareS3, dKickS3, $0C, dKickS3, dSnareS3, $18, dKickS3, $0C, dKickS3, dSnareS3
@@ -301,16 +301,16 @@ Snd_S3PST35_Loop05:
 	dc.b	dKickS3, $0C, dSnareS3, $06, dSnareS3, dSnareS3, $0C, dKickS3, dKickS3, dSnareS3, $18, dKickS3
 	dc.b	$0C, dKickS3, dSnareS3, dSnareS3, dKickS3, dSnareS3, dSnareS3, dKickS3, dSnareS3, dKickS3, dSnareS3, dSnareS3
 	dc.b	$06, dSnareS3
-	smpsJump            Snd_S3PST35_Loop00
+	smpsJump            Snd_S3Credits_Proto_Loop00
 
 ; PSG1 Data
-Snd_S3PST35_PSG1:
+Snd_S3Credits_Proto_PSG1:
 	smpsModSet          $0D, $01, $02, $06
 	dc.b	nRst, $12, nD5, $01, nE5, nF5, nG5, nA5, nB5, nC6, $30, nF5
 	dc.b	$06, nE5, $02, nD5, nC5, nB4, $01, nA4, nG4, nF4, nE4, nD4
 	dc.b	nC4, nB3, nA3, nG3, nF3, nE3
 
-Snd_S3PST35_Jump02:
+Snd_S3Credits_Proto_Jump02:
 	dc.b	nRst, $3C, nG4, $06, nRst, nC5, nRst, nG4, nRst, nD5, nRst, nG4
 	dc.b	nD5, nRst, nC5, nRst, nE5, nRst, $30, nRst, $3C, nG4, $06, nRst
 	dc.b	nC5, nRst, nG4, nRst, nD5, nRst, nG4, nD5, nRst, nC5, nRst, nC5
@@ -351,17 +351,17 @@ Snd_S3PST35_Jump02:
 	dc.b	$1E, nRst, $06, nFs4, nRst, nFs4, nRst, nG4, $0C, nRst, nA4, $06
 	dc.b	nRst, nA4, $3C, nE5, $0C, nRst, $18, nG4, $06, nRst, nRst, $0C
 	dc.b	nG4, $08, nRst, $28, nG4, $06, nRst, nG4, nRst, nG4, nRst
-	smpsJump            Snd_S3PST35_Jump02
+	smpsJump            Snd_S3Credits_Proto_Jump02
 
 ; PSG2 Data
-Snd_S3PST35_PSG2:
+Snd_S3Credits_Proto_PSG2:
 	smpsStop
 
 ; PSG3 Data
-Snd_S3PST35_PSG3:
+Snd_S3Credits_Proto_PSG3:
 	smpsStop
 
-Snd_S3PST35_Voices:
+Snd_S3Credits_Proto_Voices:
 ;	Voice $00
 ;	$3C
 ;	$44, $31, $12, $61, 	$1F, $1F, $1F, $1F, 	$0A, $08, $0B, $01

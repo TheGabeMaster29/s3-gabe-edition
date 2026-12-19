@@ -4023,6 +4023,7 @@ SongVersion_Retarget:
 	bsr.w	S3D_Apply
 	bcs.w	.keep
 	bsr.w	S3K_ApplyProto
+	bsr.w	S3K_ApplyMJVer
 	; ICZ1 Song_Ver must override S3K proto table (Origins/Default vs stale row bits).
 	bsr.w	S3K_ApplySTProto
 	bcs.w	.keep
@@ -4107,6 +4108,37 @@ S3K_ApplyProto:
 	rts
 .pno:
 	move.w	(sp)+,d0
+	andi	#$FE,ccr
+	rts
+
+; Credits / Comp Menu / Knux: S3K_Ver_Table rows 14/16/17 (Options extra rows).
+S3K_ApplyMJVer:
+	cmpi.w	#mus_CreditsK,d0
+	beq.s	.mj14
+	cmpi.w	#mus_CompetitionMenu,d0
+	beq.s	.mj16
+	cmpi.w	#mus_Knuckles,d0
+	beq.s	.mj17
+	andi	#$FE,ccr
+	rts
+.mj14:
+	moveq	#14,d2
+	bra.s	.mjpick
+.mj16:
+	moveq	#16,d2
+	bra.s	.mjpick
+.mj17:
+	moveq	#17,d2
+.mjpick:
+	lea	(S3K_Ver_Table).w,a1
+	move.b	(a1,d2.w),d1
+	beq.s	.mjno
+	lea	(S3K_AltTable).l,a1
+	lsl.w	#2,d2
+	movea.l	(a1,d2.w),a4
+	ori	#1,ccr
+	rts
+.mjno:
 	andi	#$FE,ccr
 	rts
 
@@ -4400,10 +4432,10 @@ S3K_AltTable:
 	dc.l	AudioPtr(Snd_ICZ2_Proto_Header)
 	dc.l	AudioPtr(Snd_LBZ1_Proto_Header)
 	dc.l	AudioPtr(Snd_LBZ2_Proto_Header)
-	dc.l	AudioPtr(Snd_S3PST35_Header)
+	dc.l	AudioPtr(Snd_S3Credits_Proto_Header)
 	dc.l	AudioPtr(Snd_S3_PresSega_Header)
-	dc.l	AudioPtr(Snd_S3PST37_Header)
-	dc.l	AudioPtr(Snd_S3PST38_Header)
+	dc.l	AudioPtr(Snd_S3Proto_CompMenu_Header)
+	dc.l	AudioPtr(Snd_S3_Knux_Proto_Header)
 S3K_ST_RetailTable:
 	dc.l	AudioPtr(Snd_S3Credits_Header)
 	dc.l	AudioPtr(Snd_S3_PresSega_Header)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Import Clownacy Sonic 3 prototype music/*.asm into Sound Test slots."""
+"""Import Clownacy Sonic 3 prototype music/*.asm into shared proto slots (not ST copies)."""
 from __future__ import annotations
 
 import re
@@ -11,17 +11,17 @@ CLOWNACY_MUSIC = Path(
     "/agent/repos/Clownacy-Sonic-2-Clone-Driver-v2/extra/SMPS2ASM files/"
     "Sonic 3 (prototype)/music"
 )
-OUT_DIR = ROOT / "Sound/Music/Proto/SoundTest"
+CLOWNACY_OUT = ROOT / "Sound/Music/Proto/Clownacy"
 
-# MJ-replaced protos ($35,$37,$38). $36 = retail PresSega (Music32); no proto ending import.
-MJ_SLOTS: list[tuple[int, str, str]] = [
-    (0x35, "32.asm", "Proto Credits (pre-MJ)"),
-    (0x37, "31.asm", "Proto Competition Menu"),
-    (0x38, "40.asm", "Proto Knuckles theme"),
+# MJ picker / sound-test $35,$37,$38 → canonical Snd_*_Proto bodies in campaign .asm includes.
+MJ_SLOTS: list[tuple[int, str, str, str, str]] = [
+    (0x35, "32.asm", "S3-Credits-Proto.asm", "Snd_S3Credits_Proto", "pre-MJ credits (Ver row 14)"),
+    (0x37, "31.asm", "S3-CompMenu-Proto.asm", "Snd_S3Proto_CompMenu", "proto competition menu (Ver row 16)"),
+    (0x38, "40.asm", "S3-Knux-Proto.asm", "Snd_S3_Knux_Proto", "proto Knuckles theme (Ver row 17)"),
 ]
 
-# $39–$3E no longer get ST*.asm imports: S3K_ApplySTProto retargets to campaign proto.
-ZONE_SLOTS: list[tuple[int, str, str]] = []
+# $39–$3E: no imports; driver retargets to campaign zone proto headers.
+ZONE_SLOTS: list[tuple[int, str, str, str, str]] = []
 
 SLOTS = MJ_SLOTS + ZONE_SLOTS
 
@@ -40,31 +40,26 @@ def rename_prefix(text: str, src: str, dst: str) -> str:
     return text
 
 
-def import_slot(sound_id: int, clownacy_file: str, label: str) -> Path:
+def import_slot(clownacy_file: str, out_name: str, dst_prefix: str, label: str) -> Path:
     src_path = CLOWNACY_MUSIC / clownacy_file
     if not src_path.is_file():
         raise FileNotFoundError(src_path)
     raw = src_path.read_text()
     c_pre = clownacy_prefix(raw)
-    out_pre = f"Snd_S3PST{sound_id:02X}"
-    body = rename_prefix(raw, c_pre, out_pre)
+    body = rename_prefix(raw, c_pre, dst_prefix)
     header = (
-        f"; Sound Test ${sound_id:02X} — {label}\n"
-        f"; Clownacy: Sonic 3 (prototype)/music/{clownacy_file}\n\n"
+        f"; Clownacy Sonic 3 (prototype)/music/{clownacy_file} — {label}\n\n"
     )
-    out_name = f"ST{sound_id:02X}-{clownacy_file.replace('.asm', '')}.asm"
-    out_path = OUT_DIR / out_name
+    out_path = CLOWNACY_OUT / out_name
     out_path.write_text(header + body)
     return out_path
 
 
 def main() -> int:
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    for old in OUT_DIR.glob("ST*.asm"):
-        old.unlink()
-    for sid, cf, lab in SLOTS:
-        import_slot(sid, cf, lab)
-    print(f"Wrote {len(SLOTS)} files under {OUT_DIR.relative_to(ROOT)}")
+    CLOWNACY_OUT.mkdir(parents=True, exist_ok=True)
+    for _, cf, out_name, dst_pre, lab in SLOTS:
+        import_slot(cf, out_name, dst_pre, lab)
+    print(f"Wrote {len(SLOTS)} files under {CLOWNACY_OUT.relative_to(ROOT)}")
     return 0
 
 

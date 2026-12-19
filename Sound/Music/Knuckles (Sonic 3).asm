@@ -153,3 +153,5 @@ Snd_S3_Knux_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $02
 	smpsVcTotalLevel    $00, $02, $00, $03
 
+	include "Sound/Music/Proto/Clownacy/S3-Knux-Proto.asm"
+

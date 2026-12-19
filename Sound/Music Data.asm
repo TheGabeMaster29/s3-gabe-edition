@@ -143,11 +143,10 @@ Music32:	include "Sound/Music/Game Complete (Sonic & Knuckles).asm"
 Music33:	include "Sound/Music/Credits (Sonic & Knuckles).asm"
 	even
 	if Sonic3_Complete
-Music35:	include "Sound/Music/Proto/SoundTest/ST35-32.asm"
-	even
-Music37:	include "Sound/Music/Proto/SoundTest/ST37-31.asm"
-	even
-Music38:	include "Sound/Music/Proto/SoundTest/ST38-40.asm"
+; $35-$38: metadata aliases; S3K_ApplySTProto / S3K_ApplyMJVer use shared proto headers.
+Music35:		equ	Music26
+Music37:		equ	Music2D
+Music38:		equ	Music1F
 	even
 ; $39-$3E: metadata aliases; S3K_ApplySTProto plays campaign proto headers.
 Music39:		equ	Music07
