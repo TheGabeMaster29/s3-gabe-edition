@@ -17,20 +17,16 @@ Hardcore_RemapMonitorSubtype:
 locret_HcMonRemap:
 		rts
 
+; Nudge menu-BG colors on line 2 toward red without swapping channels (portrait line stays retail).
 Hardcore_TintSavePalette:
 		tst.b	(Hardcore_Mode).w
 		beq.s	locret_HcTint
-		lea	(Target_palette).w,a0
-		moveq	#bytesToWcnt(Target_palette_line_2-Target_palette)-1,d0
+		lea	(Target_palette_line_2).w,a0
+		moveq	#$10-1,d0
 .tint:
 		move.w	(a0),d1
-		move.w	d1,d2
-		andi.w	#$E,d2
-		lsl.w	#2,d2
-		andi.w	#$0E0,d1
-		lsr.w	#2,d1
-		or.w	d2,d1
-		ori.w	#$200,d1
+		andi.w	#$EEE,d1
+		addi.w	#$110,d1
 		andi.w	#$EEE,d1
 		move.w	d1,(a0)+
 		dbf	d0,.tint

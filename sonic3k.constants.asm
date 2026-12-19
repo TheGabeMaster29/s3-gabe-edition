@@ -1165,7 +1165,6 @@ Kos_decomp_module_end =		*
 
 _unkFF7C			ds.w 1
 _unkFF7E			ds.w 1
-Hardcore_Mode			= _unkFF7E			; byte 0 off, 1 on. SRAM $2003FD
 Level_select_repeat		ds.w 1			; delay counter for repeating the button press. Allows the menu move even when up/down is held down
 Level_select_option		ds.w 1			; the current selected option in the level select
 Sound_test_sound		ds.w 1
@@ -1189,6 +1188,7 @@ _tempFF98		ds.w 1				; this is used in Sonic 3 Alone, but unused in Sonic & Knuc
 Saved_apparent_zone_and_act	ds.w 1
 Saved2_apparent_zone_and_act	ds.w 1
 Comp_TitleCard			ds.b 1			; 0 off, 1 on. Competition title cards. Default off; SRAM copy
+Hardcore_Mode			ds.b 1			; 0 off, 1 on. Driver SRAM $2003FD
 
 Blue_spheres_header_flag	ds.b 1			; 0 = SEGA GENESIS, 1 = SEGA MEGA DRIVE
 Blue_spheres_mode		ds.b 1			; 0 = single stage, 1 = full game
