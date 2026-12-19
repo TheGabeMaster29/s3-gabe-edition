@@ -14,6 +14,8 @@ Snd_ICZ1_Header:
 	smpsHeaderPSG       Snd_ICZ1_PSG2_Retail,	$E8, $02, $00, sTone_06
 	smpsHeaderPSG       Snd_ICZ1_PSG3,	$00, $03, $00, sTone_02
 
+	include "Sound/Music/Proto/Clownacy/ICZ1-Proto-voices.asm"
+
 Snd_ICZ1_Proto_Header:
 	smpsHeaderStartSong 3
 	smpsHeaderVoice     Snd_ICZ1_Proto_Voices
@@ -44,8 +46,6 @@ Snd_ICZ1_Origins_Header:
 	smpsHeaderPSG       Snd_ICZ1_Origins_PSG1,	$00, $03, $00, sTone_05
 	smpsHeaderPSG       Snd_ICZ1_Origins_PSG2,	$00, $05, $00, sTone_05
 	smpsHeaderPSG       Snd_ICZ1_Origins_PSG3,	$00, $01, $00, sTone_02
-
-	include "Sound/Music/Proto/Clownacy/ICZ1-Proto-voices.asm"
 
 ; FM1 Data
 Snd_ICZ1_FM1:

@@ -4023,20 +4023,34 @@ SongVersion_Retarget:
 	bsr.w	S3D_Apply
 	bcs.s	.keep
 	bsr.w	S3K_ApplyProto
-	bcs.s	.keep
+	; ICZ1 Song_Ver must override S3K proto table (Origins/Default vs stale row bits).
 	bsr.w	S3K_ApplySTProto
 	bcs.s	.keep
 	cmpi.w	#mus_ICZ1,d0
 	bne.s	.not_icz1
-	cmpi.b	#4,(Song_Ver_ICZ1).w
+	moveq	#0,d1
+	move.b	(Song_Ver_ICZ1).w,d1
+	cmpi.b	#4,d1
 	beq.s	.icz1_origins
-	cmpi.b	#1,(Song_Ver_ICZ1).w
-	bne.s	.keep
-	movea.l	#AudioPtr(Snd_ICZ1_FlintHeader),a4
-	rts
+	cmpi.b	#2,d1
+	beq.s	.icz1_proto
+	cmpi.b	#1,d1
+	beq.s	.icz1_flint
+	tst.b	d1
+	beq.s	.icz1_retail
+	bra.s	.keep
 .icz1_origins:
 	movea.l	#AudioPtr(Snd_ICZ1_Origins_Header),a4
-	rts
+	bra.s	.keep
+.icz1_proto:
+	movea.l	#AudioPtr(Snd_ICZ1_Proto_Header),a4
+	bra.s	.keep
+.icz1_flint:
+	movea.l	#AudioPtr(Snd_ICZ1_FlintHeader),a4
+	bra.s	.keep
+.icz1_retail:
+	movea.l	#AudioPtr(Snd_ICZ1_Header),a4
+	bra.s	.keep
 .not_icz1:
 	cmpi.w	#mus_ICZ2,d0
 	bne.s	.not_icz2
