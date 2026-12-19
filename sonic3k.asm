@@ -5537,6 +5537,9 @@ loc_3FF0:
 		move.w	#15*50,(Demo_timer).w		; Set to wait 15 seconds (750 frames in PAL)
 
 loc_4040:
+	if SoundOptionsMenu_Enable
+		jsr	(DriverOptions_Load).l		; restore Hardcore + driver options after soft reset
+	endif
 		lea	(ArtKos_S3TitleSonic8).l,a1
 		lea	(RAM_start).l,a2
 		jsr	(Queue_Kos).l				; Queue frame 8 of data into a2 since frame 1 is already in VRAM
@@ -14624,6 +14627,7 @@ sub_C104:
 ; ---------------------------------------------------------------------------
 
 Set_Lives_and_Continues:
+		jsr	(Hardcore_RefreshFromSRAM).l
 		clr.w	(Competition_mode).w
 
 loc_C110:
@@ -14649,7 +14653,7 @@ loc_C110_LivesDone:
 		move.b	d0,(Continue_count).w
 		move.l	#5000,(Next_extra_life_score).w
 		move.l	#5000,(Next_extra_life_score_P2).w
-		rts
+		jmp	(Hardcore_ClampLives).l
 ; End of function sub_C104
 
 
@@ -15812,6 +15816,7 @@ locret_C56E:
 ; ---------------------------------------------------------------------------
 
 SaveScreen:
+		jsr	(Hardcore_RefreshFromSRAM).l
 		jsr	(Pal_FadeToBlack).l
 		move	#$2700,sr
 		move.w	(VDP_reg_1_command).w,d0
@@ -16815,6 +16820,7 @@ loc_D5CE:
 loc_D5DE:
 		move.b	8(a1),(Life_count).w
 		move.b	9(a1),(Continue_count).w
+		jsr	(Hardcore_ClampLives).l
 		st	(SRAM_mask_interrupts_flag).w
 		jsr	Write_SaveGame(pc)
 		move.b	#GameMode_Level,(Game_mode).w
@@ -37881,7 +37887,7 @@ locret_1BC5E:
 
 Get_LevelSizeStart:
 		clr.b	(Deform_lock).w
-		clr.b	(_unkEE08).w
+		; _unkEE08 is Hardcore_Mode — do not clear between acts
 		clr.b	(Scroll_lock).w
 		clr.b	(Scroll_lock_P2).w
 		clr.b	(Fast_V_scroll_flag).w
@@ -61474,6 +61480,8 @@ sub_2D028:
 		move.w	a0,$3E(a1)
 		cmpi.w	#20,(Ring_count).w
 		blo.s	loc_2D0D0
+		tst.b	(Hardcore_Mode).w
+		bne.s	loc_2D0D0
 		bsr.w	sub_2D3C8
 
 loc_2D0D0:

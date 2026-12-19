@@ -1,5 +1,5 @@
 ; Hardcore Mode — retail gameplay except: slight Data Select tint, DEZ2 music there,
-; 1UP/shield monitors -> rings, one life (no gains), starposts skip bonus stages.
+; 1UP/shield monitors -> rings, one life (no gains), starposts save silently (no sparkles, no bonus).
 
 Hardcore_RemapMonitorSubtype:
 		tst.b	(Hardcore_Mode).w
@@ -40,4 +40,32 @@ Hardcore_PickSaveScreenMusic:
 		rts
 .hc_mus_retail:
 		moveq	#signextendB(mus_DataSelect),d0
+		rts
+
+; Reload runtime flag from driver SRAM (magic $534B); leaves RAM alone if unset.
+Hardcore_RefreshFromSRAM:
+		move.w	sr,-(sp)
+		ori.w	#$0700,sr
+		move.b	#1,(SRAM_access_flag).l
+		lea	(SRAM_driver_magic).l,a0
+		movep.w	0(a0),d0
+		cmpi.w	#$534B,d0
+		bne.w	.hc_ref_done
+		lea	(SRAM_driver_hardcore).l,a0
+		movep.w	0(a0),d0
+		cmpi.b	#1,d0
+		bhi.w	.hc_ref_done
+		move.b	d0,(Hardcore_Mode).w
+.hc_ref_done:
+		clr.b	(SRAM_access_flag).l
+		move.w	(sp)+,sr
+		rts
+
+Hardcore_ClampLives:
+		tst.b	(Hardcore_Mode).w
+		beq.s	locret_HcClamp
+		move.b	#1,(Life_count).w
+		clr.b	(Life_count_P2).w
+		move.b	#1,(Update_HUD_life_count).w
+locret_HcClamp:
 		rts

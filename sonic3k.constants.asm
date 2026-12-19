@@ -550,6 +550,7 @@ V_scroll_amount			ds.w 1			; number of pixels camera scrolled vertically in the 
 H_scroll_amount_P2		ds.w 1
 V_scroll_amount_P2		ds.w 1
 _unkEE08			ds.b 1			; this is actually unused
+Hardcore_Mode			= _unkEE08			; runtime mirror; driver SRAM $2003FD
 			ds.b 1				; unused
 Scroll_lock			ds.b 1			; if this is set scrolling routines aren't called
 Scroll_lock_P2			ds.b 1
@@ -1188,7 +1189,6 @@ _tempFF98		ds.w 1				; this is used in Sonic 3 Alone, but unused in Sonic & Knuc
 Saved_apparent_zone_and_act	ds.w 1
 Saved2_apparent_zone_and_act	ds.w 1
 Comp_TitleCard			ds.b 1			; 0 off, 1 on. Competition title cards. Default off; SRAM copy
-Hardcore_Mode			ds.b 1			; 0 off, 1 on. Driver SRAM $2003FD
 
 Blue_spheres_header_flag	ds.b 1			; 0 = SEGA GENESIS, 1 = SEGA MEGA DRIVE
 Blue_spheres_mode		ds.b 1			; 0 = single stage, 1 = full game
