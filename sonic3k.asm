@@ -14778,6 +14778,7 @@ DriverOptions_Load:
 .s3kvdef:
 		clr.b	(a1)+
 		dbf	d1,.s3kvdef
+		clr.b	(Special_ProtoSnare).w
 	endif
 		lea	(SRAM_driver_magic).l,a0
 		movep.w	0(a0),d0
@@ -14949,8 +14950,9 @@ DriverOptions_Load:
 		dbf	d1,.jkit
 		bra.s	.slotkits
 ; Indexed by d1 as it counts down. d1=12 is the $34 track, d1=0 is Comp. menu.
+; d1=2 is Knuckles: 0 default, 1 S3, 2 proto.
 .s3dmax:
-		dc.b	3, 5, 1, 5, 2, 2, 3, 3, 2, 4, 6, 8, S3D_TrackCount-1
+		dc.b	3, 5, 2, 5, 2, 2, 3, 3, 2, 4, 6, 8, S3D_TrackCount-1
 		even
 .slotkits:
 		lea	(SRAM_slot_kits).l,a0
@@ -15108,6 +15110,13 @@ JingleVer_LoadFromSRAM:
 		moveq	#0,d1
 .load:
 		move.b	(a0),d0
+		cmpi.w	#1,d1
+		bne.s	.clearok
+		; Old Act Clear saves used 4 for proto. 1 and 2 were the same S1/S2 jingle.
+		cmpi.b	#4,d0
+		bne.s	.clearok
+		moveq	#3,d0
+.clearok:
 		cmp.b	JingleVer_LoadMax(pc,d1.w),d0
 		bls.s	.ok
 		moveq	#0,d0
@@ -15122,7 +15131,7 @@ JingleVer_LoadFromSRAM:
 		movem.l	(sp)+,d0-d1/a0-a1
 		rts
 JingleVer_LoadMax:
-		dc.b	3, 4, 0, 1, 1, 0
+		dc.b	3, 3, 0, 1, 1, 0
 		even
 
 
@@ -15262,7 +15271,7 @@ DriverOptions_Save:
 		blo.s	.jver
 		bra.s	.slotkits
 .s3dmax:
-		dc.b	3, 5, 1, 5, 2, 2, 3, 3, 2, 4, 6, 8, S3D_TrackCount-1
+		dc.b	3, 5, 2, 5, 2, 2, 3, 3, 2, 4, 6, 8, S3D_TrackCount-1
 .jvermax:
 		dc.b	3, 3, 0, 1, 1, 0
 		even

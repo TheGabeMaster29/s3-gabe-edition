@@ -20,6 +20,7 @@ Snd_FBZ2_Proto_Voice00:
 	smpsVcReleaseRate   $08, $08, $08, $08
 	smpsVcTotalLevel    $88, $24, $25, $32
 
+	even
 Snd_FBZ2_Proto_VoicePtrs:
 	dc.l	Snd_FBZ2_Proto_Voice00
 	dc.l	Snd_FBZ2_Voices+25

@@ -4028,7 +4028,10 @@ SongVersion_Retarget:
 	bsr.w	S3K_ApplySTProto
 	bcs.w	.keep
 	cmpi.w	#mus_ICZ1,d0
+	beq.s	.icz1_pick
+	cmpi.w	#$3B,d0
 	bne.s	.not_icz1
+.icz1_pick:
 	moveq	#0,d1
 	move.b	(Song_Ver_ICZ1).w,d1
 	cmpi.b	#4,d1
@@ -4074,11 +4077,24 @@ SongVersion_Retarget:
 	movea.l	#AudioPtr(YellowDesert_Header),a4
 .keep:
 	cmpi.w	#mus_LBZ1,d0
+	beq.s	.lbz1_pick
+	cmpi.w	#$3D,d0
 	bne.s	.keep_rts
+.lbz1_pick:
 	cmpi.b	#4,(Song_Ver_LBZ1).w
 	beq.s	.lbz_origins
 	cmpi.b	#3,(Song_Ver_LBZ1).w
+	beq.s	.lbz_cursed
+	cmpi.w	#$3D,d0
 	bne.s	.keep_rts
+	cmpi.b	#2,(Song_Ver_LBZ1).w
+	beq.s	.lbz_proto
+	tst.b	(Song_Ver_LBZ1).w
+	bne.s	.keep_rts
+.lbz_proto:
+	movea.l	#AudioPtr(Snd_LBZ1_Proto_Header),a4
+	bra.s	.keep_rts
+.lbz_cursed:
 	movea.l	#AudioPtr(Snd_LBZ1_Cursed_Header),a4
 	bra.s	.keep_rts
 .lbz_origins:
@@ -4117,8 +4133,6 @@ S3K_ApplyMJVer:
 	beq.s	.mj14
 	cmpi.w	#mus_CompetitionMenu,d0
 	beq.s	.mj16
-	cmpi.w	#mus_Knuckles,d0
-	beq.s	.mj17
 	andi	#$FE,ccr
 	rts
 .mj14:
@@ -4126,9 +4140,6 @@ S3K_ApplyMJVer:
 	bra.s	.mjpick
 .mj16:
 	moveq	#16,d2
-	bra.s	.mjpick
-.mj17:
-	moveq	#17,d2
 .mjpick:
 	lea	(S3K_Ver_Table).w,a1
 	move.b	(a1,d2.w),d1
@@ -4147,13 +4158,13 @@ S3K_ApplyMJVer:
 S3K_ApplySTProto:
 	move.w	d0,-(sp)
 	cmpi.w	#mus_SSZ,d0
-	beq.s	.stssz
+	beq.w	.stssz
 	cmpi.w	#$35,d0
 	blo	.stno
 	cmpi.w	#$3F,d0
 	bhs	.stno
 	cmpi.w	#$39,d0
-	bhs.s	.stzone
+	bhs.w	.stzone
 	; $35/$37/$38 → AltTable 14/16/17 (shared MJ protos). $36 → retail ending.
 	subi.w	#$35,d0
 	move.w	d0,d2
@@ -4185,6 +4196,11 @@ S3K_ApplySTProto:
 	ori	#1,ccr
 	rts
 .stzone:
+	; $3B / $3D follow the ICZ1 / LBZ1 music option (Origins, proto, Cursed).
+	cmpi.w	#$3B,d0
+	beq.w	.stno
+	cmpi.w	#$3D,d0
+	beq.w	.stno
 	; $39 CNZ1 .. $3E LBZ2 → S3K_AltTable+8 .. +13
 	subi.w	#$39,d0
 	addi.w	#8,d0
@@ -4351,18 +4367,12 @@ S3D_Apply:
     endif
 	driverPick	Jingle_Ver_Table,S12_OneUpTable,3
 .actclear:
-	driverPick	Jingle_Ver_Table+1,S12_ClearTable,4
+	driverPick	Jingle_Ver_Table+1,S12_ClearTable,3
 .gameover:
 	driverPick	Jingle_Ver_Table+4,S12_GameOverTable,1
 .drown:
 	driverPick	Jingle_Ver_Table+3,S12_DrownTable,1
 .special:
-	clr.b	(Special_ProtoSnare).w
-	move.b	(S3D_Special).w,d2
-	cmpi.b	#4,d2
-	bne.s	.specialpick
-	move.b	#1,(Special_ProtoSnare).w
-.specialpick:
 	driverPick	S3D_Special,S12_SpecialTable,5
 .datamenu:
 	driverPick	S3D_Menu,S12_MenuTable,3
@@ -4378,9 +4388,14 @@ S3D_Apply:
 .invinc:
 	driverPick	S3_Invinc,S12_InvincTable,5
 .knuckles:
-	tst.b	(S3_Knuckles).w
+	move.b	(S3_Knuckles).w,d1
 	beq.w	.no
+	cmpi.b	#2,d1
+	beq.s	.knuxproto
 	movea.l	#AudioPtr(Snd_S3_Knux_Header),a4
+	bra.w	.yes
+.knuxproto:
+	movea.l	#AudioPtr(Snd_S3_Knux_Proto_Header),a4
 	bra.w	.yes
 .load:
 	andi.w	#$FF,d1
@@ -4519,7 +4534,6 @@ S12_OneUpTable:
 	dc.l	AudioPtr(Snd_S3_1UP_Header)
 S12_ClearTable:
 	dc.l	AudioPtr(S1_GotThrough_Header)
-	dc.l	AudioPtr(S2_Clr_End_of_level_Header)
 	dc.l	AudioPtr(SW_Clr_Mus_ActClear_Header)
 	dc.l	AudioPtr(Snd_Results_Proto_Header)
 S12_GameOverTable:
@@ -4530,7 +4544,7 @@ S12_SpecialTable:
 	dc.l	AudioPtr(S1_SpecStg_Mus89_Special_Stage_Header)
 	dc.l	AudioPtr(SW_SpecStg_Mus_SpecStg_Header)
 	dc.l	AudioPtr(S2_SpecStg_SpecStg_Header)
-	dc.l	AudioPtr(Snd_SpecialS_Header)
+	dc.l	AudioPtr(Snd_SpecialS_Proto_Header)
 	dc.l	AudioPtr(S3D_Snd_SpecialS_Header)
 S12_MenuTable:
 	dc.l	AudioPtr(SW_LvlSel_Mus_LevelSel_Header)

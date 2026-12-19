@@ -1,6 +1,7 @@
 ; Clownacy Sonic 3 (prototype)/music/32.asm — pre-MJ credits (S3K Ver row 14) — Proto Credits (pre-MJ)
 ; Clownacy: Sonic 3 (prototype)/music/32.asm
 
+	even
 Snd_S3Credits_Proto_Header:
 	smpsHeaderStartSong 3, 1
 	smpsHeaderVoice     Snd_S3Credits_Proto_Voices
@@ -361,6 +362,7 @@ Snd_S3Credits_Proto_PSG2:
 Snd_S3Credits_Proto_PSG3:
 	smpsStop
 
+	even
 Snd_S3Credits_Proto_Voices:
 ;	Voice $00
 ;	$3C

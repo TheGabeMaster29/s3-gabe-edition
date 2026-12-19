@@ -16,6 +16,7 @@ Snd_MHZ1_Proto_Voice01:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $81, $1F, $13, $2C
 
+	even
 Snd_MHZ1_Proto_VoicePtrs:
 	dc.l	Snd_MHZ1_Voices
 	dc.l	Snd_MHZ1_Proto_Voice01

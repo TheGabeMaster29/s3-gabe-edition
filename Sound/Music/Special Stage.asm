@@ -578,3 +578,6 @@ Snd_SpecialS_Voices:
 	smpsVcReleaseRate   $0A, $0A, $0A, $05
 	smpsVcTotalLevel    $00, $00, $00, $1B
 
+	even
+	include "Sound/Music/Proto/Clownacy/SpecialS-Proto.asm"
+
