@@ -4021,11 +4021,11 @@ driverPick macro var,tbl,cnt
 
 SongVersion_Retarget:
 	bsr.w	S3D_Apply
-	bcs.s	.keep
+	bcs.w	.keep
 	bsr.w	S3K_ApplyProto
 	; ICZ1 Song_Ver must override S3K proto table (Origins/Default vs stale row bits).
 	bsr.w	S3K_ApplySTProto
-	bcs.s	.keep
+	bcs.w	.keep
 	cmpi.w	#mus_ICZ1,d0
 	bne.s	.not_icz1
 	moveq	#0,d1
@@ -4038,38 +4038,38 @@ SongVersion_Retarget:
 	beq.s	.icz1_flint
 	tst.b	d1
 	beq.s	.icz1_retail
-	bra.s	.keep
+	bra.w	.keep
 .icz1_origins:
 	movea.l	#AudioPtr(Snd_ICZ1_Origins_Header),a4
-	bra.s	.keep
+	bra.w	.keep
 .icz1_proto:
 	movea.l	#AudioPtr(Snd_ICZ1_Proto_Header),a4
-	bra.s	.keep
+	bra.w	.keep
 .icz1_flint:
 	movea.l	#AudioPtr(Snd_ICZ1_FlintHeader),a4
-	bra.s	.keep
+	bra.w	.keep
 .icz1_retail:
 	movea.l	#AudioPtr(Snd_ICZ1_Header),a4
-	bra.s	.keep
+	bra.w	.keep
 .not_icz1:
 	cmpi.w	#mus_ICZ2,d0
 	bne.s	.not_icz2
 	cmpi.b	#1,(Song_Ver_ICZ2).w
-	bne.s	.keep
+	bne.w	.keep
 	movea.l	#AudioPtr(Snd_ICZ2_FlintHeader),a4
 	rts
 .not_icz2:
 	cmpi.w	#mus_SOZ1,d0
 	bne.s	.not_soz1
 	cmpi.b	#1,(Song_Ver_SOZ1).w
-	bne.s	.keep
+	bne.w	.keep
 	movea.l	#AudioPtr(YellowDesert_Header),a4
 	rts
 .not_soz1:
 	cmpi.w	#mus_SOZ2,d0
-	bne.s	.keep
+	bne.w	.keep
 	cmpi.b	#1,(Song_Ver_SOZ2).w
-	bne.s	.keep
+	bne.w	.keep
 	movea.l	#AudioPtr(YellowDesert_Header),a4
 .keep:
 	cmpi.w	#mus_LBZ1,d0
