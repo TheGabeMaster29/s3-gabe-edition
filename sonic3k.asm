@@ -122887,6 +122887,7 @@ loc_5C454:
 
 loc_5C48A:
 		move.b	#GameMode_Level,(Game_mode).w
+		jsr	(Hardcore_PrepareContinueLevel).l
 		move.b	#3,(Life_count).w
 		move.b	#3,(Life_count_P2).w
 		moveq	#0,d0

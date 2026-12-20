@@ -1,6 +1,6 @@
 ; Hardcore Mode — retail gameplay except: red Data Select tint, DEZ2 music there,
 ; 1UP/shield monitors -> rings, one life (no gains), starposts save silently (no sparkles, no bonus),
-; and higher hit counts on selected act bosses / mini-bosses only.
+; Continue restarts the current zone at Act 1, higher hit counts on selected bosses only.
 
 Hardcore_RemapMonitorSubtype:
 		tst.b	(Hardcore_Mode).w
@@ -59,12 +59,42 @@ Hardcore_PickSaveScreenMusic:
 		rts
 
 Hardcore_ClampLives:
+		tst.b	(Hardcore_Continue_load).w
+		beq.s	loc_HcClampSkipContinue
+		clr.b	(Hardcore_Continue_load).w
+		rts
+loc_HcClampSkipContinue:
 		tst.b	(Hardcore_Mode).w
 		beq.s	locret_HcClamp
 		move.b	#1,(Life_count).w
 		clr.b	(Life_count_P2).w
 		move.b	#1,(Update_HUD_life_count).w
 locret_HcClamp:
+		rts
+
+; Hardcore Continue: Act 1 of the current zone, no starpost resume (retail costs unchanged).
+Hardcore_PrepareContinueLevel:
+		tst.b	(Hardcore_Mode).w
+		beq.s	locret_HcContPrep
+		moveq	#0,d0
+		move.b	d0,(Last_star_post_hit).w
+		move.b	d0,(Saved_last_star_post_hit).w
+		move.b	d0,(Saved2_last_star_post_hit).w
+		move.b	d0,(Respawn_table_keep).w
+		move.b	d0,(Current_act).w
+		move.b	d0,(Apparent_act).w
+		move.w	d0,(Saved_X_pos).w
+		move.w	d0,(Saved_Y_pos).w
+		move.w	d0,(Saved2_X_pos).w
+		move.w	d0,(Saved2_Y_pos).w
+		move.w	d0,(Saved_camera_X_pos).w
+		move.w	d0,(Saved_camera_Y_pos).w
+		move.w	d0,(Saved2_camera_X_pos).w
+		move.w	d0,(Saved2_camera_Y_pos).w
+		move.w	(Current_zone_and_act).w,(Saved_zone_and_act).w
+		move.w	(Apparent_zone_and_act).w,(Saved_apparent_zone_and_act).w
+		move.b	#1,(Hardcore_Continue_load).w
+locret_HcContPrep:
 		rts
 
 ; Retail 6 hits; 8 when Hardcore is on. Call at init for gated mini-bosses only.
