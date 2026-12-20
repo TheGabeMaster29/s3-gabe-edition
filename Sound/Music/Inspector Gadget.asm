@@ -232,10 +232,13 @@ Snd_S3_InspectorGadget_FM3:
 	dc.b	nRst, $18, nEb4, $05, nRst, $07, nEb4, $05, nRst, $07, nEb4
 	dc.b	$05, nRst, $07, nA4, $05, nRst, $07, nF4, $05, nRst, $07, nAb4
 	dc.b	nFs4, $05, nRst, $18, nEb4, $05, nRst, $07, nEb4, $05, nRst, $07
-	dc.b	nEb4, $05, nRst, $07, nEb4, nFs4, $05, nAb4, $07, nFs4, $05, nEb4
+	dc.b	nEb4, $05, nRst, $06, nEb4, $07, nFs4, $05, nAb4, $07, nFs4, $05, nEb4
 	dc.b	$07, nFs4, $05, nAb4, $07, nFs4, $05, nEb4, $05, nRst, $02, nF4, $05
-	dc.b	nFs4, $05, nRst, $01, nAb4, $06, nBb4, $05, nRst, $07, nEb5, $05, nRst, $07, nCs5
-	dc.b	nEb4, $05, nRst, $1F, nEb4, $04, nRst, $01
+	dc.b	nFs4, $05, nRst, $01, nAb4, $06, nBb4, $05, nRst, $07, nEb5, $05, nRst, $07
+	smpsModOff
+	dc.b	nCs5, $07
+	smpsModSet          $01, $01, $01, $05
+	dc.b	nEb4, $05, nRst, $20, nEb4, $04, nRst, $01
 	smpsCall            Snd_S3_InspectorGadget_Call01
 	dc.b	nRst, $5B, nEb4, $03, nRst, $02
 	smpsCall            Snd_S3_InspectorGadget_Call01b
@@ -245,8 +248,12 @@ Snd_S3_InspectorGadget_Loop00:
 	smpsCall            Snd_S3_InspectorGadget_Call01
 	smpsLoop            $00, $02, Snd_S3_InspectorGadget_Loop00
 	smpsCall            Snd_S3_InspectorGadget_Call02
-	dc.b	nRst, $60, nRst, $2B, nEb4, $05, nF4, nRst, $07, nFs4, $05, nRst
-	dc.b	$07, nAb4, nBb4, $05, nEb5, $07, nCs5, $05, nRst, $60
+	dc.b	nRst, $60, nRst, $29, nEb4, $05, nF4, nRst, $07, nFs4, $05, nRst
+	dc.b	$07, nAb4, nBb4, $05, nEb5, $07
+	smpsModOff
+	dc.b	nCs5, $05
+	smpsModSet          $01, $01, $01, $05
+	dc.b	nRst, $62
 	smpsCall            Snd_S3_InspectorGadget_Call02
 	smpsCall            Snd_S3_InspectorGadget_Call00
 	smpsAlterPitch      $0C
@@ -400,10 +407,13 @@ Snd_S3_InspectorGadget_PSG1:
 	dc.b	nRst, $18, nEb4, $05, nRst, $07, nEb4, $05, nRst, $07, nEb4
 	dc.b	$05, nRst, $07, nA4, $05, nRst, $07, nF4, $05, nRst, $07, nAb4
 	dc.b	nFs4, $05, nRst, $18, nEb4, $05, nRst, $07, nEb4, $05, nRst, $07
-	dc.b	nEb4, $05, nRst, $07, nEb4, nFs4, $05, nAb4, $07, nFs4, $05, nEb4
+	dc.b	nEb4, $05, nRst, $06, nEb4, $07, nFs4, $05, nAb4, $07, nFs4, $05, nEb4
 	dc.b	$07, nFs4, $05, nAb4, $07, nFs4, $05, nEb4, $05, nRst, $02, nF4, $05
-	dc.b	nFs4, $05, nRst, $01, nAb4, $06, nBb4, $05, nRst, $07, nEb5, $05, nRst, $07, nCs5
-	dc.b	nEb4, $05, nRst, $1F, nEb4, $04, nRst, $01
+	dc.b	nFs4, $05, nRst, $01, nAb4, $06, nBb4, $05, nRst, $07, nEb5, $05, nRst, $07
+	smpsModChange       $00
+	dc.b	nCs5, $07
+	smpsModChange       $04
+	dc.b	nEb4, $05, nRst, $20, nEb4, $04, nRst, $01
 	smpsCall            Snd_S3_InspectorGadget_Call01
 	dc.b	nRst, $5B, nEb4, $03, nRst, $02
 	smpsCall            Snd_S3_InspectorGadget_Call01b
@@ -413,8 +423,12 @@ Snd_S3_InspectorGadget_Loop06:
 	smpsCall            Snd_S3_InspectorGadget_Call01
 	smpsLoop            $00, $02, Snd_S3_InspectorGadget_Loop06
 	smpsCall            Snd_S3_InspectorGadget_Call02
-	dc.b	nRst, $60, nRst, $2B, nEb4, $05, nF4, nRst, $07, nFs4, $05, nRst
-	dc.b	$07, nAb4, nBb4, $05, nEb5, $07, nCs5, $05, nRst, $60
+	dc.b	nRst, $60, nRst, $29, nEb4, $05, nF4, nRst, $07, nFs4, $05, nRst
+	dc.b	$07, nAb4, nBb4, $05, nEb5, $07
+	smpsModChange       $00
+	dc.b	nCs5, $05
+	smpsModChange       $04
+	dc.b	nRst, $62
 	smpsCall            Snd_S3_InspectorGadget_Call02
 	smpsCall            Snd_S3_InspectorGadget_Call00
 	smpsAlterPitch      $0C
@@ -501,7 +515,7 @@ Snd_S3_InspectorGadget_DAC:
 	dc.b	dLowerEchoedClapHit_S3, $04, $0C, $0C, $08, $04, dEchoedClapHit_S3, $18, dHipHopHitKick, $07, $05, dHipHopHitPowerKick
 	dc.b	$0C, dPowerKickHit, dLowPowerKickHit, dLowerPowerKickHit, dLowPowerKickHit, dComeOn, dHipHopHitPowerKick, dHipHopHitKick, $0C, dLowerEchoedClapHit_S3, dEchoedClapHit_S3, $08
 	dc.b	dLowerEchoedClapHit_S3, $04, $0C, $0C, $08, $04, dEchoedClapHit_S3, $18, nRst, $0C, dLowerEchoedClapHit_S3, dWoo
-	dc.b	$08, nRst, $04, dLowerEchoedClapHit_S3, $0C, $14, $04, dEchoedClapHit_S3, $0C, dBassHey, nRst, $0C
+	dc.b	$08, nRst, $04, dLowerEchoedClapHit_S3, $0C, $14, $04, dEchoedClapHit_S3, $0C, dComeOn, nRst, $0C
 	dc.b	dLowerEchoedClapHit_S3, dEchoedClapHit_S3, $08, dLowerEchoedClapHit_S3, $04, $0C, $0C, $08, $04, dEchoedClapHit_S3, $18, nRst
 	dc.b	$0C, dLowerEchoedClapHit_S3, dEchoedClapHit_S3, $08, $04, $0C, dHipHopHitKick, dHipHopHitKick, dComeOn, dHipHopHitKick, dHipHopHitKick, $0C
 	dc.b	dLowerEchoedClapHit_S3, dEchoedClapHit_S3, $08, dLowerEchoedClapHit_S3, $04, $0C, $0C, $08, $04, dEchoedClapHit_S3, $18, nRst
