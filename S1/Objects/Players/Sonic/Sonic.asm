@@ -1354,10 +1354,18 @@ Player_LevelBound:
 		add.w	(Camera_min_X_pos).w,d0
 		cmp.w	d1,d0								; has Sonic/Knux touched the left boundary?
 		bgt.s	Player_Boundary_Sides						; if yes, branch
+		tst.b	(Level_results_flag).w						; act clear run-off?
+		beq.s	.checkright
+		tst.b	(Ctrl_1_locked).w
+		bne.s	.skipright							; let Sonic and Tails run off the right side
+
+.checkright
 		move.w	(Camera_max_X_pos).w,d0
 		addi.w	#screen_width-24,d0
 		cmp.w	d1,d0
 		blt.s	Player_Boundary_Sides
+
+.skipright
 
 	if LevelBoundCheckTop
 

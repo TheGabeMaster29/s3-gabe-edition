@@ -211,12 +211,23 @@ Obj_Signpost:
 		lea	(Player_1).l,a1							; a1=character
 		btst	#status.player.in_air,status(a1)
 		bne.s	.draw2								; if player is not standing on the ground, wait until he is
-		move.l	#.signafter,code_addr(a0)
+		move.l	#.signrun,code_addr(a0)
 		st	(Ctrl_1_locked).w						; lock player input
 		move.w	#makeWord(btnR,btnR),(Ctrl_1_logical).w				; Sonic 1 runs right as the act clear starts
+		bra.s	.signrun
+; ---------------------------------------------------------------------------
+
+.signrun
+		move.w	#makeWord(btnR,btnR),(Ctrl_1_logical).w				; keep running right
+		move.w	(Player_1+x_pos).w,d0
+		move.w	(Camera_max_X_pos).w,d1
+		addi.w	#screen_width-24,d1
+		cmp.w	d1,d0
+		blo.s	.draw2								; Sonic 1 shows the tally once Sonic reaches the right side
 		jsr	(Create_New_Object).l
 		bne.s	.draw2
 		move.l	#Obj_LevelResults,code_addr(a1)
+		move.l	#.signafter,code_addr(a0)
 		bra.s	.draw2
 ; ---------------------------------------------------------------------------
 
@@ -225,7 +236,6 @@ Obj_Signpost:
 		clr.w	y_vel(a0)							; clear vertical velocity
 		out_of_xrange.s	.offscreen						; check for whether signpost goes out of range
 		out_of_yrange.s	.offscreen
-		jsr	(Check_TailsEndPose).l
 
 .draw2
 		lea	PLCPtr_Signpost(pc),a2
