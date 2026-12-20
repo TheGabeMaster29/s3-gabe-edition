@@ -137233,7 +137233,7 @@ AIZMiniboss_Index:
 loc_68A46:
 		lea	ObjDat_AIZMiniboss(pc),a1
 		jsr	(SetUp_ObjAttributes).l
-		move.b	#6,collision_property(a0)
+		jsr	(Hardcore_SetMinibossHits).l
 		move.b	#1,(Boss_flag).w
 		moveq	#PLCID_5A,d0
 		jsr	(Load_PLC).l
@@ -138058,7 +138058,7 @@ AIZ_EndBossIndex:
 Obj_AIZEndBossInit:
 		lea	ObjDat_AIZEndBoss(pc),a1
 		jsr	(SetUp_ObjAttributes).l
-		move.b	#8,collision_property(a0)	; 8 hits defeats it
+		jsr	(Hardcore_SetBossHits).l
 		bset	#0,render_flags(a0)
 		lea	(Child1_MakeRoboShip).l,a2
 		jsr	(CreateChild1_Normal).l
@@ -139307,7 +139307,7 @@ HCZ_MinibossLoop_Index:
 loc_69FAA:
 		lea	ObjDat_HCZMiniboss_Loop(pc),a1
 		jsr	(SetUp_ObjAttributes).l
-		move.b	#6,collision_property(a0)
+		jsr	(Hardcore_SetMinibossHits).l
 		move.b	#$28,y_radius(a0)
 		bset	#3,$38(a0)
 		move.w	#$100,y_vel(a0)
@@ -140819,7 +140819,7 @@ off_6AF24:
 loc_6AF32:
 		lea	ObjDat_HCZEndBoss(pc),a1
 		jsr	(SetUp_ObjAttributes).l
-		move.b	#8,collision_property(a0)
+		jsr	(Hardcore_SetBossHits).l
 		move.w	#$80,y_vel(a0)
 		move.w	#$EF,$2E(a0)
 		move.l	#loc_6AF80,$34(a0)
@@ -142738,7 +142738,7 @@ loc_6C354:
 		jsr	(SetUp_ObjAttributes).l
 		bset	#7,art_tile(a0)
 		st	$46(a0)
-		move.b	#8,collision_property(a0)
+		jsr	(Hardcore_SetBossHits).l
 		move.b	#1,(Boss_flag).w
 		move.b	#$1C,y_radius(a0)
 		move.w	#$C,angle(a0)
@@ -143035,7 +143035,7 @@ loc_6C72A:
 		lea	ObjDat_MGZDrillBoss(pc),a1
 		jsr	(SetUp_ObjAttributes).l
 		st	$46(a0)
-		move.b	#8,collision_property(a0)
+		jsr	(Hardcore_SetBossHits).l
 		move.b	#$1C,y_radius(a0)
 		move.w	#$C,angle(a0)
 		move.b	#2,subtype(a0)
@@ -145834,7 +145834,7 @@ off_6E4E2:
 loc_6E4F2:
 		lea	ObjDat_CNZEndBoss(pc),a1
 		jsr	(SetUp_ObjAttributes).l
-		move.b	#8,collision_property(a0)
+		jsr	(Hardcore_SetBossHits).l
 		move.w	y_pos(a0),$3A(a0)
 		move.w	#$7F,$2E(a0)
 		move.l	#loc_6E55E,$34(a0)
@@ -148731,7 +148731,7 @@ FBZEndBoss_Index:
 loc_7065C:
 		lea	ObjDat_FBZEndBoss(pc),a1
 		jsr	(SetUp_ObjAttributes).l
-		move.b	#8,collision_property(a0)
+		jsr	(Hardcore_SetBossHits).l
 		move.b	#$80,$3C(a0)
 		move.w	(Camera_X_pos_copy).w,d0
 		addi.w	#$A0,d0
@@ -149694,7 +149694,7 @@ off_711D6:
 loc_711EC:
 		lea	ObjDat3_71960(pc),a1
 		jsr	(SetUp_ObjAttributes).l
-		move.b	#6,collision_property(a0)
+		jsr	(Hardcore_SetMinibossHits).l
 		move.w	#$200,$3E(a0)
 		move.w	#$80,y_vel(a0)
 		move.w	#$BF,$2E(a0)
@@ -155633,7 +155633,7 @@ loc_75220:
 		move.w	(Camera_Y_pos).w,d0
 		subi.w	#$78,d0
 		move.w	d0,y_pos(a0)
-		move.b	#6,collision_property(a0)
+		jsr	(Hardcore_SetMinibossHits).l
 		move.w	a0,(_unkFAA4).w
 		move.b	#5,$42(a0)
 		move.l	(V_int_run_count).w,(RNG_seed).w
@@ -156941,7 +156941,7 @@ off_75FF4:
 
 loc_76004:
 		move.b	#$F,collision_flags(a0)
-		move.b	#9,collision_property(a0)
+		jsr	(Hardcore_SetBossHits).l
 		move.b	collision_flags(a0),$25(a0)
 		clr.b	(_unkFA88).w
 
@@ -158794,7 +158794,7 @@ SOZEndBoss_Index:
 loc_7767C:
 		lea	ObjDat_SOZEndBoss(pc),a1
 		jsr	(SetUp_ObjAttributes).l
-		move.b	#8,collision_property(a0)
+		jsr	(Hardcore_SetBossHits).l
 		move.w	y_pos(a0),$3A(a0)
 		move.w	#$C0,(_unkFA82).w
 		lea	(ArtKosM_SOZEndBoss).l,a1
@@ -171636,7 +171636,7 @@ loc_804F0:
 		move.l	#loc_80512,(a0)
 		move.w	#$6C,$42(a0)
 		move.w	#8,$44(a0)
-		move.b	#8,collision_property(a0)
+		jsr	(Hardcore_SetBossHits).l
 
 loc_80512:
 		tst.b	(_unkFAA9).w
@@ -184862,7 +184862,7 @@ word_8859C:
 loc_885A4:
 		lea	ObjDat_Tunnelbot(pc),a1
 		jsr	SetUp_ObjAttributes(pc)
-		move.b	#6,collision_property(a0)
+		jsr	(Hardcore_SetMinibossHits).l
 		move.b	#$28,y_radius(a0)
 		move.w	#$2E00,(Camera_max_X_pos).w
 		move.w	#$E10,(Camera_target_max_Y_pos).w

@@ -1,5 +1,6 @@
 ; Hardcore Mode — retail gameplay except: red Data Select tint, DEZ2 music there,
-; 1UP/shield monitors -> rings, one life (no gains), starposts save silently (no sparkles, no bonus).
+; 1UP/shield monitors -> rings, one life (no gains), starposts save silently (no sparkles, no bonus),
+; and higher hit counts on selected act bosses / mini-bosses only.
 
 Hardcore_RemapMonitorSubtype:
 		tst.b	(Hardcore_Mode).w
@@ -64,4 +65,23 @@ Hardcore_ClampLives:
 		clr.b	(Life_count_P2).w
 		move.b	#1,(Update_HUD_life_count).w
 locret_HcClamp:
+		rts
+
+; Retail 6 hits; 8 when Hardcore is on. Call at init for gated mini-bosses only.
+Hardcore_SetMinibossHits:
+		moveq	#6,d0
+		tst.b	(Hardcore_Mode).w
+		beq.s	loc_HcStoreBossHits
+		addq.b	#2,d0
+		bra.s	loc_HcStoreBossHits
+
+; Retail 8 hits; 12 when Hardcore is on. Call at init for gated act bosses only.
+Hardcore_SetBossHits:
+		moveq	#8,d0
+		tst.b	(Hardcore_Mode).w
+		beq.s	loc_HcStoreBossHits
+		addq.b	#4,d0
+
+loc_HcStoreBossHits:
+		move.b	d0,collision_property(a0)
 		rts
