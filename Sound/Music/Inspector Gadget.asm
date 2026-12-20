@@ -239,8 +239,8 @@ Snd_S3_InspectorGadget_FM3:
 	dc.b	nEb4, $05, nRst, $07, nEb4, $07, nFs4, $05, nAb4, $07, nFs4, $05, nEb4
 	dc.b	$07, nFs4, $05, nAb4, $07, nFs4, $05, nEb4, $05, nRst, $01, nF4, $05
 	dc.b	nRst, $01, nFs4, $05, nRst, $01, nAb4, $05, nBb4, $05, nRst, $07, nEb5, $05, nRst, $08
-	smpsModSet          $03, $01, $DA, $20
-	dc.b	nCs5, $04, nRst, $15
+	smpsModSet          $04, $01, $98, $14
+	dc.b	nCs5, $0C, nRst, $0D
 	smpsModSet          $01, $01, $28, $08
 	dc.b	nEb4, $02, nRst, $10
 	smpsModSet          $01, $01, $F6, $08
@@ -305,7 +305,7 @@ Snd_S3_InspectorGadget_Call02:
 	smpsModOff
 	dc.b	nF4, $07
 	smpsModChange       $00
-	smpsPSGvoice        sTone_0D
+	smpsPSGvoice        sTone_0A
 	dc.b	nAb4, $0B, nAb4, $06
 	smpsPSGvoice        sTone_22
 	smpsModOff
@@ -398,10 +398,8 @@ Snd_S3_InspectorGadget_PSG1:
 	dc.b	nEb3, $05, nRst, $02, nF3, $05, nFs3, $06, nAb3, $05, nBb3, $06, nRst, $06
 	smpsModChange       $00
 	dc.b	nEb4, $05, nRst, $08
-	smpsPSGvoice        sTone_0D
 	smpsModSet          $04, $01, $0A, $14
 	dc.b	nCs4, $0C
-	smpsPSGvoice        sTone_22
 	smpsModChange       $04
 	dc.b	nRst, $24, nEb3, $05, nRst, $02, nF3, $05
 	dc.b	nFs3, $07, nAb3, $05, nBb3, $07, nRst, $05
@@ -423,8 +421,8 @@ Snd_S3_InspectorGadget_PSG1:
 	dc.b	nEb4, $05, nRst, $07, nEb4, $07, nFs4, $05, nAb4, $07, nFs4, $05, nEb4
 	dc.b	$07, nFs4, $05, nAb4, $07, nFs4, $05, nEb4, $05, nRst, $01, nF4, $05
 	dc.b	nRst, $01, nFs4, $05, nRst, $01, nAb4, $05, nBb4, $05, nRst, $07, nEb5, $05, nRst, $08
-	smpsModSet          $03, $01, $06, $20
-	dc.b	nCs5, $04, nRst, $15
+	smpsModSet          $04, $01, $0A, $14
+	dc.b	nCs5, $0C, nRst, $0D
 	smpsModSet          $01, $01, $F8, $08
 	dc.b	nEb4, $02, nRst, $10
 	smpsModSet          $01, $01, $02, $08
