@@ -492,10 +492,11 @@ Init_AudioMapper:
 		rts
 
 ; New Data Select playthrough. Overlay assembled at $080000, stored at $400000.
-; Pages 8-10 cover the Clean Engine image. Addresses from that overlay build.
-SCE_Overlay_Entry =	$0AC560
-SCE_Overlay_VInt =	$0B3046
-SCE_Overlay_HInt =	$0B34F4
+; Pages 8-10 cover the Clean Engine image. The trampoline sits at $080200,
+; right after the overlay header, so these addresses stay fixed.
+SCE_Overlay_Entry =	$080200
+SCE_Overlay_VInt =	$080206
+SCE_Overlay_HInt =	$08020C
 
 SCE_BootGHZ1:
 		move	#$2700,sr

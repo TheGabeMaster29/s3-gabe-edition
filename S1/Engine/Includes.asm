@@ -15,6 +15,16 @@
 		include "Engine/Header.asm"
 
 ; ---------------------------------------------------------------------------
+; Fixed boot trampoline. Bank 1 shows this at $080200 after the header.
+; The S3&K stub jumps here, so later overlay shifts cannot stale the entry.
+; ---------------------------------------------------------------------------
+
+SCE_FixedBoot:
+		jmp	(EntryPoint).l
+		jmp	(VInt).l
+		jmp	(HInt).l
+
+; ---------------------------------------------------------------------------
 ; VDP modules
 ; ---------------------------------------------------------------------------
 
