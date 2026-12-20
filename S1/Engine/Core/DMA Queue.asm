@@ -369,7 +369,7 @@ Process_DMA_Queue:
 	set	.c,1
 	rept QueueSlotCount
 		lea	(VDP_control_port).l,a5
-		lea	(DMA_queue).l,a1
+		lea	(DMA_queue).w,a1
 		if .c<>QueueSlotCount
 			bra.w	.jump0 - .c*8
 		endif
@@ -394,7 +394,7 @@ Process_DMA_Queue:
 ; =============== S U B R O U T I N E =======================================
 
 Init_DMA_Queue:
-	lea	(DMA_queue).l,a0
+	lea	(DMA_queue).w,a0
 	moveq	#signextendB($94),d0									; fast-store $94 (sign-extended) in d0
 	move.l	#$93979695,d1
 
