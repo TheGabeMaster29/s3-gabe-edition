@@ -6,6 +6,21 @@
 
 local common = require "build_tools.lua.common"
 
+-- Clean Engine overlay (TheBlad768, Clone-Driver-v2). Assembled at $080000
+-- and included at $400000 by sonic3k.asm.
+do
+	local asl = "build_tools/Linux-x86_64/asl"
+	local p2bin = "build_tools/Linux-x86_64/p2bin"
+	os.execute("cd S1 && ../" .. asl .. " -xx -n -q -A -L -U -E -i . overlay.asm")
+	local overlay_p = io.open("S1/overlay.p", "rb")
+	if overlay_p == nil then
+		print("S1 overlay did not assemble")
+		os.exit(false, true)
+	end
+	overlay_p:close()
+	os.execute("build_tools/Linux-x86_64/p2bin -p=FF S1/overlay.p S1/overlay.bin")
+end
+
 local message, abort = common.build_rom("sonic3k", "sonic3k", "-D Sonic3_Complete=1 -D AudioMapper=1", "-p=FF", false, "https://github.com/sonicretro/skdisasm")
 
 if message then

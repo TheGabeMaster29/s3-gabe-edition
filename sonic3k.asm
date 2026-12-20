@@ -135,6 +135,9 @@ Country_Code:	dc.b "JUE             "
 
 EntryPoint:
 		lea	(System_stack).w,sp
+	if AudioMapper
+		jsr	(Init_AudioMapper).l	; bank 0: soft reset must restore pages before high ROM runs
+	endif
 		tst.l	(HW_Port_1_Control-1).l
 		bne.s	+
 		tst.w	(HW_Expansion_Control-1).l
@@ -470,6 +473,46 @@ SonicAndKnucklesStartup:
 		jsr	(Init_AudioMapper).l
 	endif
 		move.b	#GameMode_SegaScreen,(Game_mode).w
+		bra.w	GameLoop
+
+	if AudioMapper
+; Banks 1-6 stay pages 1-6. Bank 7 stays page 7, the music bank.
+; Lives in bank 0 so a soft reset can restore the map after the S1 overlay
+; has switched banks 1-3. $A130F1 stays the save latch.
+; Kept above GameLoop so GameModes stays inside the PC-relative reach.
+Init_AudioMapper:
+		move.b	#0,($A130F1).l
+		move.b	#1,($A130F3).l
+		move.b	#2,($A130F5).l
+		move.b	#3,($A130F7).l
+		move.b	#4,($A130F9).l
+		move.b	#5,($A130FB).l
+		move.b	#6,($A130FD).l
+		move.b	#AudioMapper_Page,($A130FF).l
+		rts
+
+; New Data Select playthrough. Overlay assembled at $080000, stored at $400000.
+; Pages 8-10 cover the Clean Engine image. Addresses from that overlay build.
+SCE_Overlay_Entry =	$0AC560
+SCE_Overlay_VInt =	$0B3046
+SCE_Overlay_HInt =	$0B34F4
+
+SCE_BootGHZ1:
+		move	#$2700,sr
+		move.b	#0,($A130F1).l
+		move.w	#$100,($A11100).l
+.z80:		btst	#0,($A11100).l
+		bne.s	.z80
+		move.b	#8,($A130F5).l		; bank 1 <- file page 8, CPU $080000
+		move.b	#9,($A130F7).l		; bank 2 <- page 9
+		move.b	#10,($A130F9).l		; bank 3 <- page 10
+		move.w	#$4EF9,(V_int_jump).w
+		move.l	#SCE_Overlay_VInt,(V_int_addr).w
+		move.w	#$4EF9,(H_int_jump).w
+		move.l	#SCE_Overlay_HInt,(H_int_addr).w
+		lea	(System_stack).w,sp
+		jmp	(SCE_Overlay_Entry).l
+	endif
 
 GameLoop:
 		move.b	(Game_mode).w,d0
@@ -16557,6 +16600,9 @@ Obj_SaveScreen_NoSave_Slot:
 		move.b	(Ctrl_1_pressed).w,d0
 		andi.w	#button_A_mask|button_C_mask|button_start_mask,d0
 		beq.s	loc_D376
+	if AudioMapper
+		jmp	(SCE_BootGHZ1).l
+	endif
 		move.b	#GameMode_Level,(Game_mode).w
 		move.w	(Dataselect_nosave_player).w,(Player_option).w
 		clr.w	(Current_zone_and_act).w
@@ -16807,6 +16853,9 @@ loc_D5FE:
 		move.b	(Ctrl_1_pressed).w,d0
 		andi.w	#button_A_mask|button_C_mask|button_start_mask,d0
 		beq.s	loc_D67A
+	if AudioMapper
+		jmp	(SCE_BootGHZ1).l
+	endif
 		move.b	#GameMode_Level,(Game_mode).w
 		clr.l	(a1)
 		clr.l	4(a1)
@@ -203420,21 +203469,6 @@ SSLayoutData2_Kos:
 		even
 	endif
 
-	if AudioMapper
-; Banks 1-6 stay pages 1-6. Bank 7 stays page 7, which is where the
-; songs and SFX are assembled. Nothing writes these registers again.
-; $A130F1 is still the save latch.
-Init_AudioMapper:
-		move.b	#1,($A130F3).l
-		move.b	#2,($A130F5).l
-		move.b	#3,($A130F7).l
-		move.b	#4,($A130F9).l
-		move.b	#5,($A130FB).l
-		move.b	#6,($A130FD).l
-		move.b	#AudioMapper_Page,($A130FF).l
-		rts
-	endif
-
 ; end of 'ROM'
 EndOfROM:
 	if AudioMapper
@@ -203443,6 +203477,13 @@ EndOfROM:
 		org	AudioMapper_PageFile
 		include "Sound/Music Data.asm"
 		include "Sound/SFX Data.asm"
+		if * > $400000
+			fatal "Music bank crossed into the S1 overlay bank"
+		endif
+		; Page 8, immediately after the music bank. Shown at $080000
+		; when a new Data Select playthrough boots the Clean Engine.
+		org	$400000
+		binclude "S1/overlay.bin"
 	endif
 
 		END

@@ -1,6 +1,10 @@
 My personal fork of Clone Driver v2 with several fixes and new settings.
 New settings default to Sonic 3-faithful selections.
 
+Sonic 1 Clean Engine overlay (GHZ1 boot proof) is from TheBlad768 / Red Miso Studios,
+[Sonic-1-in-Sonic-3-S.C.E.-](https://github.com/TheBlad768/Sonic-1-in-Sonic-3-S.C.E.-) branch Clone-Driver-v2.
+A new Data Select playthrough maps that overlay and starts GHZ1.
+
 # DISCLAIMER
 
 Any and all content presented in this repository is presented for informational and educational purposes only.
