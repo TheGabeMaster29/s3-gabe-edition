@@ -5,7 +5,7 @@
 ; Rows: Music Event: <name>, Version, Drum Kit (per shared picker index),
 ;       REV FREQ (that same index), Enable FM6, Z80 No Attack,
 ;       Delay First Frame, Z80 DAC Interrupts, SFX REV FREQ,
-;       Comp Title Card, Sound Test, Back.
+;       Comp Title Card, Hardcore Mode, Sound Test, Back.
 ; Campaign + 2P share one picker. Kits: Song_Kit_Table ↔ FeRAM.
 ; ---------------------------------------------------------------------------
 
@@ -20,15 +20,17 @@ SoundOpt_Delay = 6
 SoundOpt_DACInt = 7
 SoundOpt_SFXRev = 8
 SoundOpt_TitleCard = 9
-SoundOpt_SoundTest = 10
-SoundOpt_Back = 11
-SoundOpt_Rows = 12
+SoundOpt_Hardcore = 10
+SoundOpt_SoundTest = 11
+SoundOpt_Back = 12
+SoundOpt_Rows = 13
     else
 SoundOpt_SFXRev = 7
 SoundOpt_TitleCard = 8
-SoundOpt_SoundTest = 9
-SoundOpt_Back = 10
-SoundOpt_Rows = 11
+SoundOpt_Hardcore = 9
+SoundOpt_SoundTest = 10
+SoundOpt_Back = 11
+SoundOpt_Rows = 12
     endif
 
 ; Each row is centered on the 40-column plane: start = (40 - width) / 2.
@@ -47,6 +49,9 @@ SoundOpt_PlaneWidth = 40
 	endif
 	if strlen("COMP TITLE CARD:")+1+3>SoundOpt_PlaneWidth
 		fatal "Comp Title Card does not fit the plane"
+	endif
+	if strlen("HARDCORE MODE:")+1+3>SoundOpt_PlaneWidth
+		fatal "Hardcore Mode does not fit the plane"
 	endif
 	if strlen("MUSIC TRACK: ")+strlen("LAVA REEF 2 * HPZ")>SoundOpt_PlaneWidth
 		fatal "Music Track row does not fit the plane"
@@ -243,7 +248,14 @@ SoundOptions_Exit:
 		jsr	(DriverOptions_Save).l
 		cmpi.b	#1,(Sound_options_source).w
 		bne.s	.sega
-		move.b	#2,(Sound_options_source).w
+		moveq	#2,d0
+		cmpi.w	#signextendB(mus_DataSelect),(Current_music).w
+		bne.s	.setsrc
+		cmpi.b	#$FF,(Sound_playing_event).w
+		beq.s	.setsrc
+		moveq	#3,d0
+.setsrc:
+		move.b	d0,(Sound_options_source).w
 		move.b	#GameMode_LevelSelect,(Game_mode).w
 		rts
 ; ---------------------------------------------------------------------------
@@ -562,6 +574,9 @@ SoundOptions_Adjust:
 		lea	(Comp_TitleCard).w,a1
 		cmpi.b	#SoundOpt_TitleCard,d0
 		beq.s	SoundOptions_Flip
+		lea	(Hardcore_Mode).w,a1
+		cmpi.b	#SoundOpt_Hardcore,d0
+		beq.s	SoundOptions_Flip
 
 SoundOptions_AdjustDone:
 		rts
@@ -572,6 +587,10 @@ SoundOptions_Flip:
 		andi.b	#button_left_mask|button_right_mask,d1
 		beq.s	.done
 		eori.b	#1,(a1)
+		lea	(Hardcore_Mode).w,a2
+		cmpa.l	a2,a1
+		bne.s	.done
+		jsr	(DriverOptions_Save).l
 
 .done:
 		rts
@@ -1827,6 +1846,10 @@ SoundOptions_SoundTest:
 		move.w	d0,d1
 		bsr.w	SoundOptions_ApplySoundTestKit
 		move.b	d1,d0
+		cmpi.b	#signextendB(mus_DataSelect),d0
+		bne.s	.storeplay
+		clr.b	(Sound_playing_event).w
+.storeplay:
 		jsr	(Play_Music).l
 
 .done:
@@ -1943,6 +1966,17 @@ SoundOptions_StampValues:
 		lea	(OnOff_Names).l,a0
 		lea	(a0,d0.w),a0
 		moveq	#SoundOpt_TitleCard,d0
+		moveq	#3,d1
+		bsr.w	SoundOptions_PlaceRow
+		bsr.w	SoundOptions_Copy3
+		; Hardcore Mode
+		moveq	#0,d0
+		move.b	(Hardcore_Mode).w,d0
+		andi.b	#1,d0
+		bsr.w	SoundOptions_NameOff
+		lea	(OnOff_Names).l,a0
+		lea	(a0,d0.w),a0
+		moveq	#SoundOpt_Hardcore,d0
 		moveq	#3,d1
 		bsr.w	SoundOptions_PlaceRow
 		bsr.w	SoundOptions_Copy3
@@ -2368,6 +2402,7 @@ SoundOptions_Text:
     endif
 		levselstr "SFX REV FREQ:"
 		levselstr "COMP TITLE CARD:"
+		levselstr "HARDCORE MODE:"
 		levselstr "SOUND TEST"
 		levselstr "BACK"
 
