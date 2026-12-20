@@ -8,17 +8,53 @@ local common = require "build_tools.lua.common"
 
 -- Clean Engine overlay (TheBlad768, Clone-Driver-v2). Assembled at $080000
 -- and included at $400000 by sonic3k.asm.
+-- Run from the repo root. Windows cmd treats a command that starts with
+-- ../ as the command "..", so do not cd into S1 and call a parent path.
 do
-	local asl = "build_tools/Linux-x86_64/asl"
-	local p2bin = "build_tools/Linux-x86_64/p2bin"
-	os.execute("cd S1 && ../" .. asl .. " -xx -n -q -A -L -U -E -i . overlay.asm")
+	local windows = package.config:sub(1, 1) == "\\"
+	local asl, p2bin
+	if windows then
+		local arch = os.getenv("PROCESSOR_ARCHITEW6432") or os.getenv("PROCESSOR_ARCHITECTURE") or ""
+		local folder = (arch:lower() == "amd64" or arch:lower() == "x86_64") and "Windows-x86_64" or "Windows-x86"
+		asl = "build_tools\\" .. folder .. "\\asw.exe"
+		p2bin = "build_tools\\" .. folder .. "\\p2bin.exe"
+		local probe = io.open(asl, "rb")
+		if probe == nil then
+			folder = "Windows-x86"
+			asl = "build_tools\\" .. folder .. "\\asw.exe"
+			p2bin = "build_tools\\" .. folder .. "\\p2bin.exe"
+		else
+			probe:close()
+		end
+	else
+		local machine = io.popen("uname -m"):read("*l") or ""
+		local folder = "Linux-x86_64"
+		if machine == "aarch64" or machine == "arm64" then
+			folder = "Linux-aarch64"
+		elseif machine == "i686" or machine == "i386" then
+			folder = "Linux-x86"
+		end
+		asl = "build_tools/" .. folder .. "/asl"
+		p2bin = "build_tools/" .. folder .. "/p2bin"
+	end
+
+	os.remove("S1/overlay.p")
+	os.remove("S1/overlay.bin")
+	-- -i S1 keeps the overlay includes rooted at S1 without changing directory.
+	os.execute(asl .. " -xx -n -q -A -L -U -E -i S1 S1/overlay.asm")
 	local overlay_p = io.open("S1/overlay.p", "rb")
 	if overlay_p == nil then
 		print("S1 overlay did not assemble")
 		os.exit(false, true)
 	end
 	overlay_p:close()
-	os.execute("build_tools/Linux-x86_64/p2bin -p=FF S1/overlay.p S1/overlay.bin")
+	os.execute(p2bin .. " -p=FF S1/overlay.p S1/overlay.bin")
+	local overlay_bin = io.open("S1/overlay.bin", "rb")
+	if overlay_bin == nil then
+		print("S1 overlay did not convert")
+		os.exit(false, true)
+	end
+	overlay_bin:close()
 end
 
 local message, abort = common.build_rom("sonic3k", "sonic3k", "-D Sonic3_Complete=1 -D AudioMapper=1", "-p=FF", false, "https://github.com/sonicretro/skdisasm")
