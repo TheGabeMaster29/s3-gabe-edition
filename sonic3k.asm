@@ -494,11 +494,12 @@ Init_AudioMapper:
 ; New Data Select playthrough. Overlay assembled at $080000, stored at $400000.
 ; Pages 8-10 cover the Clean Engine image. The trampoline sits at $080200,
 ; right after the overlay header, so these addresses stay fixed.
+; Clean Engine then runs its own SEGA and title boot.
 SCE_Overlay_Entry =	$080200
 SCE_Overlay_VInt =	$080206
 SCE_Overlay_HInt =	$08020C
 
-SCE_BootGHZ1:
+SCE_BootEngine:
 		move	#$2700,sr
 		move.b	#0,($A130F1).l
 		move.w	#$100,($A11100).l
@@ -16602,7 +16603,7 @@ Obj_SaveScreen_NoSave_Slot:
 		andi.w	#button_A_mask|button_C_mask|button_start_mask,d0
 		beq.s	loc_D376
 	if AudioMapper
-		jmp	(SCE_BootGHZ1).l
+		jmp	(SCE_BootEngine).l
 	endif
 		move.b	#GameMode_Level,(Game_mode).w
 		move.w	(Dataselect_nosave_player).w,(Player_option).w
@@ -16855,7 +16856,7 @@ loc_D5FE:
 		andi.w	#button_A_mask|button_C_mask|button_start_mask,d0
 		beq.s	loc_D67A
 	if AudioMapper
-		jmp	(SCE_BootGHZ1).l
+		jmp	(SCE_BootEngine).l
 	endif
 		move.b	#GameMode_Level,(Game_mode).w
 		clr.l	(a1)

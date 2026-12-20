@@ -120,34 +120,19 @@ Obj_Signpost:
 		tst.w	(Debug_placement_mode).w					; is debug mode on?
 		bne.w	.draw								; if yes, branch
 
-		; check player ypos
-		move.w	(Player_1+y_pos).w,d0
-		sub.w	y_pos(a0),d0
-		blo.w	.draw								; branch, if a player is on the up side
-		moveq	#24,d1								; set range
-		cmp.w	d1,d0
-		bhs.w	.draw
-
-		; check player xpos
+		; Sonic 1 starts the spin when Sonic reaches the post, even in the air.
+		; A Y check let a jump skip the signpost, and the old launch sent it upward.
 		move.w	(Player_1+x_pos).w,d0
-		sub.w	x_pos(a0),d0
-		blo.w	.draw								; branch, if the player is on the left side
-		cmp.w	d1,d0
-		bhs.w	.draw
+		cmp.w	x_pos(a0),d0
+		blo.w	.draw								; still left of the post
 
-		; bounce
 		sfx	sfx_SignpostRotation
 		bset	#1,state_flags(a0)						; signpost active flag
-		move.w	#-$380,y_vel(a0)
-		move.l	#.bounce,code_addr(a0)
-
-.bounce
-
-		; we must avoid "Signpost_CheckPlayerHit" the first time we touch signpost
-		tst.w	y_vel(a0)							; is signpost falling down?
-		bmi.s	.sparkle							; if not, branch
-		move.l	#.signfall,code_addr(a0)
-		bra.s	.signfall
+		clr.w	y_vel(a0)
+		move.l	#.signlanded,code_addr(a0)
+		bset	#0,state_flags(a0)						; spin in place
+		move.w	#(1*60)+4,wait_timer(a0)
+		bra.w	.signlanded
 ; ---------------------------------------------------------------------------
 
 .normal
@@ -227,8 +212,8 @@ Obj_Signpost:
 		btst	#status.player.in_air,status(a1)
 		bne.s	.draw2								; if player is not standing on the ground, wait until he is
 		move.l	#.signafter,code_addr(a0)
-		st	(Ctrl_1_locked).w						; null Sonic's input
-		jsr	(Set_PlayerEndingPose).l
+		st	(Ctrl_1_locked).w						; lock player input
+		move.w	#makeWord(btnR,btnR),(Ctrl_1_logical).w				; Sonic 1 runs right as the act clear starts
 		jsr	(Create_New_Object).l
 		bne.s	.draw2
 		move.l	#Obj_LevelResults,code_addr(a1)
@@ -236,6 +221,7 @@ Obj_Signpost:
 ; ---------------------------------------------------------------------------
 
 .signafter
+		move.w	#makeWord(btnR,btnR),(Ctrl_1_logical).w				; keep running off screen
 		clr.w	y_vel(a0)							; clear vertical velocity
 		out_of_xrange.s	.offscreen						; check for whether signpost goes out of range
 		out_of_yrange.s	.offscreen

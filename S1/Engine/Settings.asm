@@ -39,7 +39,7 @@ MZ1Deform =						1				; if 1, enable alternative deformation
 
 ; level main options
 ZoneCount =						6				; set discrete zones are: GHZ, MZ, SYZ, LZ, SLZ, SBZ
-HUDScroll =						1				; if 1, enable HUD scrolling movement on level start/finish
+HUDScroll =						0				; if 1, enable HUD scrolling movement on level start/finish
 HUDCentiseconds =					1				; if 1, enable centiseconds in the HUD
 
 ; level misc options

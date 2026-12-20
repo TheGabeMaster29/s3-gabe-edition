@@ -59,19 +59,7 @@ Game_Program:
 		jsr	(SoundDriverLoad).l
 		bsr.w	Init_Controllers
 
-		; GHZ1 boot proof: skip the S1 Sega, title, and options screens.
-		move.w	#PlayerModeID_Sonic,(Player_option).w
-		move.w	#PlayerModeID_Sonic,(Player_mode).w
-		move.b	#3,(Life_count).w
-		move.l	#5000,(Next_extra_life_score).w
-		moveq	#0,d0
-		move.w	d0,(Ring_count).w
-		move.l	d0,(Timer).w
-		move.l	d0,(Score).w
-		move.b	d0,(Continue_count).w
-		move.w	d0,(Current_zone_and_act).w					; GHZ1
-		move.w	d0,(Apparent_zone_and_act).w
-		move.b	#GameModeID_LevelScreen,(Game_mode).w				; start GHZ1
+		move.b	#GameModeID_SegaScreen,(Game_mode).w				; Clean Engine SEGA / title boot
 
 .loop
 		moveq	#$7C,d0								; limit Game Mode value to $7C max
