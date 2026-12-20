@@ -17,3 +17,7 @@ sonic3k.lst
 sonic3k.p
 tools/__pycache__/
 as.deb
+S1/overlay.bin
+S1/overlay.log
+S1/overlay.lst
+S1/overlay.p
