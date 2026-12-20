@@ -81,6 +81,14 @@ Hardcore_SetBossHits:
 		tst.b	(Hardcore_Mode).w
 		beq.s	loc_HcStoreBossHits
 		addq.b	#4,d0
+		bra.s	loc_HcStoreBossHits
+
+; Retail 9 hits; 12 when Hardcore is on (MHZ Act 2 main body only).
+Hardcore_SetBossHitsFrom9:
+		moveq	#9,d0
+		tst.b	(Hardcore_Mode).w
+		beq.s	loc_HcStoreBossHits
+		moveq	#12,d0
 
 loc_HcStoreBossHits:
 		move.b	d0,collision_property(a0)

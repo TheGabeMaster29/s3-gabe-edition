@@ -151946,7 +151946,14 @@ LBZFinalBoss1_Index:
 loc_729DE:
 		lea	ObjDat_LBZFinalBoss1(pc),a1
 		jsr	(SetUp_ObjAttributes).l
-		move.b	#9,collision_property(a0)
+		moveq	#9,d0
+		cmpi.b	#2,(Player_1+character_id).w
+		bne.s	loc_729F0
+		tst.b	(Hardcore_Mode).w
+		beq.s	loc_729F0
+		moveq	#12,d0
+loc_729F0:
+		move.b	d0,collision_property(a0)
 		move.b	#1,(Boss_flag).w
 		move.l	#loc_72A5A,$34(a0)
 		cmpi.b	#2,(Player_1+character_id).w
@@ -156941,7 +156948,7 @@ off_75FF4:
 
 loc_76004:
 		move.b	#$F,collision_flags(a0)
-		jsr	(Hardcore_SetBossHits).l
+		jsr	(Hardcore_SetBossHitsFrom9).l
 		move.b	collision_flags(a0),$25(a0)
 		clr.b	(_unkFA88).w
 
@@ -171636,7 +171643,7 @@ loc_804F0:
 		move.l	#loc_80512,(a0)
 		move.w	#$6C,$42(a0)
 		move.w	#8,$44(a0)
-		jsr	(Hardcore_SetBossHits).l
+		move.b	#8,collision_property(a0)
 
 loc_80512:
 		tst.b	(_unkFAA9).w
