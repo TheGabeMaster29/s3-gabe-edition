@@ -214,8 +214,12 @@ Snd_S3_InspectorGadget_FM3:
 	dc.b	nAb3, $0C
 	smpsModSet          $01, $01, $01, $06
 	dc.b	nEb3, $05, nRst, $02, nF3, $05, nFs3, $06, nAb3, $05, nBb3, $06, nRst, $06
+	smpsModSet          $01, $01, $EA, $20
+	dc.b	nEb4, $05, nRst, $08
+	smpsModSet          $04, $01, $DA, $20
+	dc.b	nCs4, $05
 	smpsModOff
-	dc.b	nEb4, $05, nRst, $08, nCs4, $05, nRst, $2B, nEb3, $05, nRst, $02, nF3, $05
+	dc.b	nRst, $2B, nEb3, $05, nRst, $02, nF3, $05
 	dc.b	nFs3, $07, nAb3, $05, nBb3, $07, nRst, $05
 	dc.b	nFs3, nRst, $07, nA3, $05, nRst, $07, nF3, nRst, $05, nAb3, $07
 	dc.b	nRst, $05, nRst, $07, nF3, $05, nFs3, $07, nAb3, $05, nBb3, nRst
@@ -235,10 +239,13 @@ Snd_S3_InspectorGadget_FM3:
 	dc.b	nEb4, $05, nRst, $07, nEb4, $07, nFs4, $05, nAb4, $07, nFs4, $05, nEb4
 	dc.b	$07, nFs4, $05, nAb4, $07, nFs4, $05, nEb4, $05, nRst, $01, nF4, $05
 	dc.b	nRst, $01, nFs4, $05, nRst, $01, nAb4, $05, nBb4, $05, nRst, $07, nEb5, $05, nRst, $08
-	smpsModOff
-	dc.b	nCs5, $07, nRst, $12
+	smpsModSet          $03, $01, $DA, $20
+	dc.b	nCs5, $04, nRst, $15
+	smpsModSet          $01, $01, $28, $08
+	dc.b	nEb4, $02, nRst, $10
+	smpsModSet          $01, $01, $F6, $08
+	dc.b	nEb4, $05
 	smpsModSet          $01, $01, $01, $05
-	dc.b	nEb4, $05, nRst, $0D, nEb4, $04, nRst, $01
 	smpsCall            Snd_S3_InspectorGadget_Call01
 	dc.b	nRst, $5B, nEb4, $03, nRst, $02
 	smpsCall            Snd_S3_InspectorGadget_Call01b
@@ -387,8 +394,10 @@ Snd_S3_InspectorGadget_PSG1:
 	dc.b	nAb3, $0C
 	smpsModChange       $04
 	dc.b	nEb3, $05, nRst, $02, nF3, $05, nFs3, $06, nAb3, $05, nBb3, $06, nRst, $06
-	smpsModChange       $00
-	dc.b	nEb4, $05, nRst, $08, nCs4, $05
+	smpsModSet          $01, $01, $03, $20
+	dc.b	nEb4, $05, nRst, $08
+	smpsModSet          $04, $01, $06, $20
+	dc.b	nCs4, $05
 	smpsModChange       $04
 	dc.b	nRst, $2B, nEb3, $05, nRst, $02, nF3, $05
 	dc.b	nFs3, $07, nAb3, $05, nBb3, $07, nRst, $05
@@ -410,10 +419,13 @@ Snd_S3_InspectorGadget_PSG1:
 	dc.b	nEb4, $05, nRst, $07, nEb4, $07, nFs4, $05, nAb4, $07, nFs4, $05, nEb4
 	dc.b	$07, nFs4, $05, nAb4, $07, nFs4, $05, nEb4, $05, nRst, $01, nF4, $05
 	dc.b	nRst, $01, nFs4, $05, nRst, $01, nAb4, $05, nBb4, $05, nRst, $07, nEb5, $05, nRst, $08
-	smpsModChange       $00
-	dc.b	nCs5, $07, nRst, $12
+	smpsModSet          $03, $01, $06, $20
+	dc.b	nCs5, $04, nRst, $15
+	smpsModSet          $01, $01, $F8, $08
+	dc.b	nEb4, $02, nRst, $10
+	smpsModSet          $01, $01, $02, $08
+	dc.b	nEb4, $05
 	smpsModChange       $04
-	dc.b	nEb4, $05, nRst, $0D, nEb4, $04, nRst, $01
 	smpsCall            Snd_S3_InspectorGadget_Call01
 	dc.b	nRst, $5B, nEb4, $03, nRst, $02
 	smpsCall            Snd_S3_InspectorGadget_Call01b
