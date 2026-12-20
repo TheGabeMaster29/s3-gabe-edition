@@ -292,7 +292,7 @@ SRAM_driver_uvb		ds.w 2			; low byte is UVB option (Origins/1103/Retail/Default)
 SRAM_driver_dacint	ds.w 2			; low byte is Z80 DAC interrupts (0 off, 1 on)
 		ds.w 2
 SRAM_driver_titlecard	ds.w 2			; $2003F9: 0 unset, 1 off, 2 on
-		ds.w 2				; $2003FD and $2003FF, still unused
+SRAM_driver_hardcore	ds.w 2			; $2003FD: low byte hardcore mode (0 off, 1 on)
 ; Per-level kits: one odd byte each, after the retail FeRAM end ($2003FF).
 ; Retail competition / S3 / S&K blocks untouched.
 SongKit_Count = 30			; 29 picker rows + Yellow Desert ($3F), not a row
@@ -303,17 +303,23 @@ SRAM_driver_ver_icz1	ds.w 1
 SRAM_driver_ver_icz2	ds.w 1
 SRAM_driver_ver_soz1	ds.w 1
 SRAM_driver_ver_soz2	ds.w 1
+SRAM_driver_ver_lbz1	ds.w 1
 	if Sonic3_Complete
 ; S3D options. 0 = the retail header. Appended after the version bytes.
 ; The title-card word at $2003F9 shifts this whole tail by $10 from the
 ; layout that started kits at $2003F1. Relative order is unchanged.
 S3D_TrackCount = 14		; zone/act themes on dummy id $34
-S3D_OptCount = 12
+S3D_OptCount = 13
 ; Sonic 1 / Sonic 2 zone themes: S3D_Track values S3D_TrackCount and up,
 ; listed in the picker just before the S3D rows.
 S12_TrackCount = 22
 S12_HPTrack = 16		; S2 Hidden Palace — session kit only (no SRAM row)
-S12_VerCount = 14		; S1/S2 rows that have Simon Wai prototype Versions
+S12_VerCount = 15		; S1/S2 rows; slot 14 = S1 SYZ proto bass tail
+S3K_VerCount = 19		; 0-7 campaign, 8-13 CNZ–LBZ, 14-17 MJ, 18 SSZ proto
+S3K_VerCount_Baseline = 18	; rows before SSZ; growth reclaims more Game Options pad
+RevFreq_MusicBitsBytes = 11
+Song_Ver_SoftCount = 5		; Song_Ver_ICZ1/2, Song_Ver_LBZ1, Song_Ver_SOZ1/2
+S3K_VerShadowBytes = S3K_VerCount+1	; S3K_Ver_Table + Special_ProtoSnare in Options $44 tail
 Jingle_Count = 6		; kit/version tables: 1UP, Act Clear, Emerald, Drowning, Game Over, Invincibility
 ; On-screen rows after the 29 zones and before the S3D themes.
 ; Block 1 is the common jingles, alphabetical, including Continue, Knuckles, Title.
@@ -328,13 +334,22 @@ BonusBlock = 3			; Slots, Gumball, Glowing Spheres
 PickerExtra = JingleBlock+SlotBlock+BonusBlock
 SlotKit_Count = 12
 SlotKit_MainMenu = 10		; removed row; load and save store S3K
+S3K_DriverScratchBytes = RevFreq_MusicBitsBytes+1
+Driver_PreResults_FixedBytes = Jingle_Count+SlotKit_Count+4
+Driver_PreResults_Budget = Driver_PreResults_FixedBytes+S3K_DriverScratchBytes
+; $44 is the tail after Song_Kit_Table (kits are in-prefix, not in this budget).
+GameOptions_PadBudget = $44
+GameOptions_PadTailBytes = Song_Ver_SoftCount+S3D_OptCount+S3D_TrackCount+Jingle_Count
+; Each new S3K_Ver row past S3K_VerCount_Baseline grows S3K_VerShadowBytes (in $44 tail).
+GameOptions_PadBorrowForS3KVer = S3K_VerCount-S3K_VerCount_Baseline
 SRAM_s3d_track		ds.w 1
 SRAM_s3d_boss_mini	ds.w 1	; 0 S&K, 1 S3 Alone, 2 Boss 1, 3 Boss 2, 4 unused
 SRAM_s3d_boss_main	ds.w 1	; 0 retail, 1 Boss 1, 2 Boss 2, 3 unused
 SRAM_s3d_final		ds.w 1
 SRAM_s3d_credits	ds.w 1	; 0 S&K, 1 S3 Alone, 2 S3D
 SRAM_s3d_ending		ds.w 1	; 0 S&K, 1 S3 Alone, 2 S3D
-SRAM_s3d_menu		ds.w 1	; 0 retail, 1 S3D menu. Level select (old 2) is not a choice.
+SRAM_s3d_menu		ds.w 1	; Data Select: 0 retail, 1–2 S12_MenuTable, 3 S3D menu
+SRAM_s3d_comp_menu	= SRAM_s3d_kits	; Comp. menu ver. lives in kit-hole byte 0
 SRAM_s3_title		ds.w 1
 SRAM_s3_continue	ds.w 1
 SRAM_s3_invinc		ds.w 1
@@ -348,10 +363,11 @@ SRAM_s3d_special	ds.w 1	; 0 retail special stage, 1 S3D
 ; Old saves may still have kit ids here. Load and save ignore them.
 SRAM_s3d_kits		ds.w S3D_TrackCount	; unused hole, 14 odd bytes
 SRAM_jingle_kits	ds.w Jingle_Count
-SRAM_jingle_ver		ds.w Jingle_Count	; 1UP may be 1 (Sonic 3 Alone). The other five stay 0.
+SRAM_jingle_ver		ds.w Jingle_Count	; 1UP: 0 S&K, 1 S1, 2 proto, 3 S3; Act Clear: 1 S1*S2, 2 SW, 3 proto
 SRAM_slot_kits		ds.w SlotKit_Count	; appended; 0 = S3K. Old saves still line up.
 SRAM_s12_kits		ds.w S12_TrackCount	; appended; 0 = unset (S2 kit), else kit+1
 SRAM_s12_ver		ds.w S12_VerCount	; appended; 0 = retail song, else prototype Version
+SRAM_s3k_ver		ds.w S3K_VerCount	; S3K rows: 0=retail, 1=proto (S3 Nov '93)
 SRAM_bonus_kits		ds.w BonusBlock	; appended; Slots, Gumball, Glowing Spheres kits (0 = S3K)
 ; Reversed frequency, appended. Earlier fields stay put, including magic $534B.
 ; $2004F7 is the global SFX toggle. $2004F9-$2005A1 are one odd byte per
@@ -359,37 +375,37 @@ SRAM_bonus_kits		ds.w BonusBlock	; appended; Slots, Gumball, Glowing Spheres kit
 RevFreq_PickerCount = 29+PickerExtra+S12_TrackCount+S3D_TrackCount
 SRAM_revfreq_sfx	ds.w 1
 SRAM_revfreq_music	ds.w RevFreq_PickerCount
-	if SRAM_revfreq_sfx<>($2004A9+((S12_TrackCount+S12_VerCount+BonusBlock)*2))
-		fatal "SFX rev freq must stay at the old SRAM tail"
+	if SRAM_revfreq_sfx<>SRAM_bonus_kits+BonusBlock*2
+		fatal "SFX rev freq must follow S1/S2 + S3K proto SRAM words"
 	endif
-	if SRAM_revfreq_sfx<>$2004F7
-		fatal "SFX rev freq must stay at $2004F7"
+	if SRAM_s3d_ending<>SRAM_s3d_credits+2
+		fatal "S3D ending version must follow credits"
 	endif
-	if SRAM_revfreq_music<>$2004F9
-		fatal "music rev freq must start at $2004F9"
-	endif
-	if SRAM_revfreq_music+((RevFreq_PickerCount-1)*2)<>$2005A1
-		fatal "music rev freq must end at $2005A1"
-	endif
-	if SRAM_s3d_ending<>$20044F
-		fatal "Ending version must stay at $20044F"
-	endif
-	if SRAM_s3d_kits<>$20045D
-		fatal "S3D kit hole must stay at $20045D"
+	if SRAM_s3d_kits<>SRAM_s3d_special+2
+		fatal "S3D kit hole must follow special-stage version"
 	endif
 	if SRAM_s3d_kits+(S3D_TrackCount*2)<>SRAM_jingle_kits
 		fatal "S3D kit hole must stay 14 odd bytes"
 	endif
-	if SRAM_jingle_kits<>$200479
-		fatal "jingle kits must stay at $200479"
+	if SRAM_jingle_kits<>SRAM_s3d_kits+S3D_TrackCount*2
+		fatal "jingle kits must follow S3D kit hole"
 	endif
-	if SRAM_slot_kits<>$200491
-		fatal "slot kits must stay at $200491"
+	if SRAM_jingle_ver<>SRAM_jingle_kits+Jingle_Count*2
+		fatal "jingle versions must follow jingle kits"
 	endif
+	if SRAM_slot_kits<>SRAM_jingle_ver+Jingle_Count*2
+		fatal "slot kits must follow jingle versions"
+	endif
+SRAM_hardcore_size = $54	; 8 slots + magic + checksum, same layout as retail SK saves
+SRAM_hardcore		ds.w SRAM_hardcore_size/2
+SRAM_hardcore_backup	ds.w SRAM_hardcore_size/2
 	endif
 SRAM_end	=		*
 	if SRAM_driver_titlecard<>$2003F9
 		fatal "SRAM_driver_titlecard must stay at $2003F9"
+	endif
+	if SRAM_driver_hardcore<>$2003FD
+		fatal "SRAM_driver_hardcore must stay at $2003FD"
 	endif
 	if SRAM_driver_dacint<>$2003F1
 		fatal "SRAM_driver_dacint must stay at $2003F1"
@@ -401,11 +417,8 @@ SRAM_end	=		*
 		fatal "SRAM_driver_kits must extend past the retail FeRAM window"
 	endif
 	if Sonic3_Complete
-	if SRAM_end<>($2004A9+((S12_TrackCount+S12_VerCount+BonusBlock)*2)+((1+RevFreq_PickerCount)*2))
-		fatal "SRAM_end must include the reversed-frequency bytes after the S1/S2 tail; the S3D kit hole is not compacted"
-	endif
-	if SRAM_end<>$2005A3
-		fatal "SRAM_end must stay at $2005A3"
+	if SRAM_end<>SRAM_hardcore_backup+SRAM_hardcore_size
+		fatal "SRAM_end must include hardcore save block after revfreq tail"
 	endif
 	endif
 	dephase
@@ -462,9 +475,8 @@ Shield				ds.b object_size
 Invincibility_stars		ds.b object_size*4
 Wave_Splash			ds.b object_size	; Obj_HCZWaveSplash is loaded here
 Object_RAM_end =		*
-			ds.b $14			; unused
+			ds.b $C				; unused (trimmed $8 for S3K Options pad)
 Conveyor_belt_load_array	ds.b $E			; each subtype of hcz conveyor belt uses a different byte to check if it's already loaded. Since they're so wide, the object loader may try loading them multiple times
-			ds.b $12			; unused
 Object_RAM_end2 =		*
 
 ; sound variables
@@ -484,7 +496,7 @@ Pos_table 			ds.b $100		;
 Pos_table_end =			*
 Competition_saved_data		ds.b $54		; saved data from Competition Mode
 Competition_saved_data_end =	*
-			ds.b $C				; unused
+			ds.b $A				; unused ($2 reclaimed for Options $44 tail even sizing)
 Save_pointer :=			*		; S3 uses a different address
 				ds.l 1			; pointer to the active save slot in 1 player mode
 			ds.w 1				; unused
@@ -496,6 +508,7 @@ Game_options_remembered_act	ds.b 1
 Song_Kit_Table			ds.b SongKit_Count
 Song_Ver_ICZ1			ds.b 1
 Song_Ver_ICZ2			ds.b 1
+Song_Ver_LBZ1			ds.b 1
 Song_Ver_SOZ1			ds.b 1
 Song_Ver_SOZ2			ds.b 1
 	if Sonic3_Complete
@@ -505,15 +518,26 @@ S3D_BossMain			ds.b 1	; $19
 S3D_Final			ds.b 1	; $30
 S3D_Credits			ds.b 1	; $33
 S3D_Ending			ds.b 1	; $32
-S3D_Menu			ds.b 1	; $2F
+S3D_Menu			ds.b 1	; $2F Data Select
 S3_Title			ds.b 1	; $25
 S3_Continue			ds.b 1	; $28
 S3_Invinc			ds.b 1	; $2C: 0 retail, 1 Sonic 3, 2 S3D
 S3_Knuckles			ds.b 1	; $1F
-S3D_Special			ds.b 1	; $1C special stage: 0 retail, 1 S3D
+S3D_Special			ds.b 1	; $1C: 0 retail, 1–5 S12_SpecialTable (4 = S3 PROTO, 5 = S3D)
+S3D_CompMenu			ds.b 1	; $2D Competition menu (SRAM in kit-hole byte 0)
 S3D_Kit_Table			ds.b S3D_TrackCount
 Jingle_Kit_Table		ds.b Jingle_Count
-			ds.b ($44-(2+SongKit_Count+4+S3D_OptCount+S3D_TrackCount+Jingle_Count))
+	if Sonic3_Complete
+S3K_Ver_Table			ds.b S3K_VerCount	; SRAM shadow in $44 tail (replaces slack)
+Special_ProtoSnare		ds.b 1
+	if GameOptions_PadTailBytes+S3K_VerShadowBytes>GameOptions_PadBudget
+		fatal "Game Options pad: $\{GameOptions_PadTailBytes+S3K_VerShadowBytes} exceeds $\{GameOptions_PadBudget}"
+	endif
+	if GameOptions_PadTailBytes>GameOptions_PadBudget
+		fatal "Game Options tail: $\{GameOptions_PadTailBytes} exceeds $\{GameOptions_PadBudget}"
+	endif
+	endif
+			ds.b (GameOptions_PadBudget-GameOptions_PadTailBytes-S3K_VerShadowBytes)
 	else
 			ds.b ($44-(4+SongKit_Count+4))
 	endif
@@ -647,7 +671,10 @@ _unkEEFA			ds.w 1			; used exclusively in SSZ background events code
 			ds.b 4
 Camera_RAM_end =		*
 
-			ds.b $3A			; used in some instances (see above)
+Hardcore_Mode			ds.b 1			; outside Camera_RAM; survives title clear. Driver SRAM $2003FD
+Dataselect_entry_retail		ds.b 1			; last Data Select highlight, regular mode; soft RAM only
+Dataselect_entry_hardcore	ds.b 1			; last Data Select highlight, Hardcore mode; soft RAM only
+			ds.b $37			; used in some instances (see above)
 
 Spritemask_flag			ds.w 1			; when set, indicates that special sprites are used for sprite masking
 
@@ -1088,18 +1115,16 @@ Bonus_Kit_Table			= S12_Ver_Table+S12_VerCount
 	if Bonus_Kit_Table+BonusBlock>SegaCD_Mode
 		fatal "S12 tables overlap SegaCD_Mode"
 	endif
-; Latches live in the four free bytes after the S12 tables ($407–$40A).
-; $40A stays unused. SegaCD_Mode stays at $40B. The 85-bit working copy
-; does not fit here; it sits in front of Results_screen_2P.
-RevFreq_MusicLatch		= Snd_driver_RAM+$407
-RevFreq_SFXLatch		= Snd_driver_RAM+$408
-RevFreq_MusicLatchBak		= Snd_driver_RAM+$409
-	if Bonus_Kit_Table+BonusBlock<>RevFreq_MusicLatch
-		fatal "rev freq latches must start where the S12 tables end"
+; Three latch bytes immediately after Bonus_Kit_Table; SegaCD_Mode at $40B.
+; The 85-bit RevFreq working copy lives before Results_screen_2P.
+RevFreq_MusicLatch		= Bonus_Kit_Table+BonusBlock
+RevFreq_SFXLatch		= RevFreq_MusicLatch+1
+RevFreq_MusicLatchBak		= RevFreq_SFXLatch+1
+	if RevFreq_MusicLatch<>Snd_driver_RAM+$408
+		fatal "rev freq latches must follow Bonus_Kit_Table at $408"
 	endif
-	if RevFreq_MusicLatchBak+2<>SegaCD_Mode
-		fatal "rev freq latches must leave $40A free and stop before SegaCD_Mode"
-	endif
+	if RevFreq_MusicLatchBak+1<>SegaCD_Mode
+		fatal "rev freq latches must end immediately before SegaCD_Mode"
 	endif
 ; Which picker row is actually playing ($FF = none). Sound_kit_hold tells
 ; the next BGM start to keep the kit the menu just chose. The backup pair
@@ -1108,23 +1133,17 @@ Sound_playing_event		ds.b 1
 Sound_kit_hold			ds.b 1
 Sound_kit_backup		ds.b 1
 Sound_event_backup		ds.b 1
-	if Sonic3_Complete
-; 85 music bits plus the SFX working copy. 11 bytes hold 88 bits; the
-; last three bits stay clear. One byte of this pad stays unused so
-; Results_screen_2P does not move.
-	if ($23-Jingle_Count-SlotKit_Count-4)<12
-		fatal "rev freq working copy does not fit in front of Results_screen_2P"
-	endif
-RevFreq_MusicBits		ds.b 11
+RevFreq_MusicBits		ds.b RevFreq_MusicBitsBytes
 RevFreq_SFX			ds.b 1
-			ds.b ($23-Jingle_Count-SlotKit_Count-4-12)
+			ds.b (Driver_PreResults_Budget-Driver_PreResults_FixedBytes-S3K_DriverScratchBytes)
 	else
 			ds.b $23-4			; unused
 	endif
+			ds.b 1				; even-align Results_screen_2P (RAM ceiling)
 Results_screen_2P		ds.w 1			; left over from Sonic 2
 	if Sonic3_Complete
 	if RevFreq_MusicBits+13<>Results_screen_2P
-		fatal "rev freq pad moved Results_screen_2P"
+		fatal "revfreq + S3K scratch moved Results_screen_2P"
 	endif
 	endif
 Perfect_rings_left		ds.w 1			; left over from Sonic 2
@@ -1159,7 +1178,7 @@ Title_screen_option		ds.b 1
 DAC_DrumKit			ds.b 1			; live drum kit (DACKit_S3K .. DACKit__Last). Soft-reset; mirrors the active song's kit
 _tempFF88		ds.w 1				; S3 Alone phases its own variables here. S&K uses the two bytes below
 Sound_options_cursor :=		_tempFF88		; byte ; selected Game Options row
-Sound_options_source :=		_tempFF88+1		; byte ; 0 title, 1 level select, 2 return to level select without restarting music
+Sound_options_source :=		_tempFF88+1		; byte ; 0 title, 1 level select, 2 return (restart Data Select BGM), 3 return (keep BGM)
 Competition_settings =		*			; both items and game type
 Competition_items		ds.b 1			; 0 = Enabled, FF = Disabled.
 Competition_type		ds.b 1			; 0 = grand prix, 3 = match race, -1 = time attack
@@ -1234,7 +1253,6 @@ P1_character :=			*		; S3 uses a different address
 				ds.b 1			; 0 = Sonic, 1 = Tails, 2 = Knuckles
 P2_character :=			*		; S3 uses a different address
 				ds.b 1
-			ds.l 1				; unused
 
 CrossResetRAM_End :=		*		; S3 uses a different address
 

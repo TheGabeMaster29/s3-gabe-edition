@@ -14,6 +14,25 @@ Snd_LRZ2_Header:
 	smpsHeaderPSG       Snd_LRZ2_PSG2,	$F4, $03, $00, sTone_0C
 	smpsHeaderPSG       Snd_LRZ2_PSG3,	$00, $02, $00, sTone_0C
 
+Snd_LRZ2_Proto_Header:
+	smpsHeaderStartSong 3
+	smpsHeaderVoiceUVB1103
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $01, $33
+	smpsHeaderDAC       Snd_LRZ2_DAC
+	smpsHeaderFM        Snd_LRZ2_FM4,	$0C, $16
+	smpsHeaderFM        Snd_LRZ2_FM5,	$0C, $1B
+	smpsHeaderFM        Snd_LRZ2_FM1,	$00, $16
+	smpsHeaderFM        Snd_LRZ2_FM2,	$00, $14
+	smpsHeaderFM        Snd_LRZ2_FM3,	$00, $19
+	smpsHeaderPSG       Snd_LRZ2_PSG1,	$F4, $05, $00, sTone_0C
+	smpsHeaderPSG       Snd_LRZ2_PSG2,	$F4, $04, $00, sTone_0C
+	smpsHeaderPSG       Snd_LRZ2_PSG3,	$00, $02, $00, sTone_0C
+
+
+
+
+
 ; DAC Data
 Snd_LRZ2_DAC:
 	dc.b	nRst, $18, nRst, $0C
@@ -617,4 +636,3 @@ Snd_LRZ2_Jump06:
 	smpsPSGvoice        sTone_08
 	dc.b	nMaxPSG1, $0C
 	smpsJump            Snd_LRZ2_Jump06
-

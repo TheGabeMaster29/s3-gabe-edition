@@ -51,14 +51,22 @@ FixBugs = 1
 AlwaysEnableCheats = 0
 ; If 1, the level-select and debug cheats are on from the title screen.
 ; The retail title code that would enter them is still dummied out (it returns
-; immediately). When SMPS_SoundOptionsMenu is on, the S3 title menu always
-; has SOUND after Competition. SOUND is the left half of the Sound Test
-; button art and opens the driver options menu. Sound Test stays under it,
-; and only while the level select flag is set; both lines stay on screen
-; together. With the menu off, the third choice is Sound Test and it stays
-; cheat-gated. Hold A and press Start on the S&K title to open level select
-; from either of the first two choices. Debug mode is available in a level
-; (press B).
+; immediately). The S3 title menu matches retail (1 PLAYER, COMPETITION,
+; Sound Test when level select is enabled). The driver Game Options menu
+; opens from the level-select sound-test list, not from the title screen.
+; Hold A and press Start on the S&K title to open level select from either
+; of the first two choices when level select is enabled. Debug mode is not enabled until level
+; load: if Debug_cheat_flag is set, hold button A on controller 1 while the
+; level loads (Ctrl_1 held, see level-init VDP setup). In a level, press B
+; to enter object placement (hold C with B for animation cycling).
+
+StartingContinues = 0
+; 0 = retail (zero continues at new game / new save setup).
+; 1 = start with one continue.
+; 2 = start with the maximum storable continue count (99).
+	if StartingContinues>2
+		fatal "StartingContinues must be 0, 1, or 2"
+	endif
 
 S3ATitleScreen = 1
 ; If 1, the S3 title leaves out "& Knuckles" and uses the Sonic 3 Alone
@@ -465,6 +473,9 @@ SonicAndKnucklesStartup:
 		bsr.w	SoundDriverLoad
 		bsr.w	Init_Controllers
 		clr.b	(Comp_TitleCard).w		; default off. SRAM 0/unset keeps this; 1 is off, 2 is on
+		clr.b	(Hardcore_Mode).w
+		move.b	#1,(Dataselect_entry_retail).w
+		move.b	#1,(Dataselect_entry_hardcore).w
 		jsr	(SRAM_Load).l
 	if AudioMapper
 		jsr	(Init_AudioMapper).l
@@ -5446,17 +5457,12 @@ Title_Screen:
 		move.w	#(6*60)-1,(Demo_timer).w		; Wait on title screen for six seconds
 		clr.w	(DMA_queue).w
 		move.l	#DMA_queue,(DMA_queue_slot).w	; Clear DMA queue
+		move.w	#$101,(Level_select_flag).w
 	if AlwaysEnableCheats
 		; Sonic 2 Beta 4 reveals that these were the original instructions.
 		; The original source code may have been able to produce debug builds with this enabled.
-		move.w	#$101,(Level_select_flag).w
-		move.w	#$101,(Debug_mode_flag).w
 		move.w	#$101,(Debug_cheat_flag).w
 	else
-		nop
-		nop
-		nop
-		nop
 		nop
 		nop
 	endif
@@ -5536,6 +5542,9 @@ loc_3FF0:
 		move.w	#15*50,(Demo_timer).w		; Set to wait 15 seconds (750 frames in PAL)
 
 loc_4040:
+	if SoundOptionsMenu_Enable
+		jsr	(DriverOptions_Load).l		; restore Hardcore + driver options after soft reset
+	endif
 		lea	(ArtKos_S3TitleSonic8).l,a1
 		lea	(RAM_start).l,a2
 		jsr	(Queue_Kos).l				; Queue frame 8 of data into a2 since frame 1 is already in VRAM
@@ -5653,6 +5662,7 @@ loc_41D4:
 		move.l	d0,(Timer_P2).w
 		move.l	d0,(Score_P2).w
 		move.b	d0,(Continue_count).w
+		jsr	(Apply_Starting_Continues).l
 		move.l	#5000,(Next_extra_life_score).w
 		move.l	#5000,(Next_extra_life_score_P2).w
 		moveq	#signextendB(mus_FadeOut),d0
@@ -5672,18 +5682,7 @@ loc_4264:
 ; ---------------------------------------------------------------------------
 
 loc_4270:
-	if SoundOptionsMenu_Enable
-		subq.b	#1,d0
-		bne.s	Title_OpenLevelSelect
-		clr.b	(Sound_options_cursor).w
-		clr.b	(Sound_options_source).w	; back out returns through the Sega logo
-		move.b	#GameMode_SoundOptions,(Game_mode).w	; option 2 is SOUND
-		rts
-; ---------------------------------------------------------------------------
-
-Title_OpenLevelSelect:
-	endif
-		move.b	#GameMode_LevelSelect,(Game_mode).w		; Sound Test. With the menu on, this is option 3
+		move.b	#GameMode_LevelSelect,(Game_mode).w		; Game Mode 28 is the level select
 		rts
 ; ---------------------------------------------------------------------------
 
@@ -6199,92 +6198,39 @@ Obj_TitleSelection:
 		move.w	#$140,y_pos(a0)
 		move.l	#Map_TitleScreenText,mappings(a0)
 		move.w	#make_art_tile(ArtTile_Title_Menu,2,1),art_tile(a0)	; Start at $D000 VRAM
-	if SoundOptionsMenu_Enable
-		; 1 PLAYER and Competition are kept. With the cheat, SOUND and
-		; Sound Test come back on 1 PLAYER. Without it, SOUND is still a
-		; choice and only Sound Test is dropped.
-		move.b	(Title_screen_option).w,d0
-		tst.b	(Level_select_flag).w
-		beq.s	Title_SelectionNoCheat
-		cmpi.b	#2,d0
-		blo.s	Title_SelectionInitFrame
-		clr.b	(Title_screen_option).w
-		bra.s	Title_SelectionInitFrame
-
-Title_SelectionNoCheat:
-		cmpi.b	#3,d0
-		blo.s	Title_SelectionInitFrame
-		clr.b	(Title_screen_option).w
-
-Title_SelectionInitFrame:
-		move.b	(Title_screen_option).w,d0
-		move.b	d0,mapping_frame(a0)
-		cmpi.b	#2,d0
-		blo.s	Title_SelectionInitSet
-		bne.s	Title_SelectionInitTest
-		tst.b	(Level_select_flag).w
-		bne.s	Title_SelectionInitSet		; SOUND highlighted, Sound Test under it
-		move.b	#5,mapping_frame(a0)		; SOUND alone
-		bra.s	Title_SelectionInitSet
-
-Title_SelectionInitTest:
-		move.b	#4,mapping_frame(a0)		; Sound Test, under SOUND
-
-Title_SelectionInitSet:
-	else
 		andi.b	#1,(Title_screen_option).w
 		move.b	(Title_screen_option).w,mapping_frame(a0)
-	endif
 		move.l	#Obj_TitleSelection_Main,(a0)
 
 Obj_TitleSelection_Main:
 		moveq	#0,d2
 		move.b	(Title_screen_option).w,d2
-	if SoundOptionsMenu_Enable
-		moveq	#2,d1				; SOUND is always reachable
-		tst.b	(Level_select_flag).w
-		beq.s	Title_SelectionLimit
-		moveq	#3,d1				; Sound Test stays cheat-gated
-	else
-		moveq	#1,d1
-		tst.b	(Level_select_flag).w
-		beq.s	Title_SelectionLimit
-		moveq	#2,d1				; Sound Test
-	endif
-
-Title_SelectionLimit:
 		move.b	(Ctrl_1_pressed).w,d0
 		or.b	(Ctrl_2_pressed).w,d0
 		btst	#button_up,d0
 		beq.s	loc_4AAE
 		subq.b	#1,d2
 		bcc.s	loc_4AAE
-		move.b	d1,d2				; wrap to the last open choice
+		move.b	#2,d2
+		tst.b	(Level_select_flag).w		; If level select is on, maximum choices are 3
+		bne.s	loc_4AAE
+		move.b	#1,d2
 
 loc_4AAE:
 		btst	#button_down,d0
 		beq.s	loc_4AC8
 		addq.b	#1,d2
-		cmp.b	d1,d2
-		bls.s	loc_4AC8
+		tst.b	(Level_select_flag).w		; See above
+		bne.s	loc_4AC0
+		andi.b	#1,d2
+
+loc_4AC0:
+		cmpi.b	#3,d2
+		blo.s	loc_4AC8
 		moveq	#0,d2
 
 loc_4AC8:
 		move.b	d2,mapping_frame(a0)
-	if SoundOptionsMenu_Enable
-		cmpi.b	#2,d2
-		blo.s	Title_SelectionFrame
-		bne.s	Title_SelectionTestFrame
-		tst.b	(Level_select_flag).w
-		bne.s	Title_SelectionFrame		; SOUND highlighted, Sound Test under it
-		move.b	#5,mapping_frame(a0)		; SOUND alone
-		bra.s	Title_SelectionFrame
-
-Title_SelectionTestFrame:
-		move.b	#4,mapping_frame(a0)		; Sound Test highlighted, SOUND above it
-
-Title_SelectionFrame:
-	endif
 		move.b	d2,(Title_screen_option).w
 		andi.b	#3,d0
 		beq.s	loc_4ADE
@@ -6518,6 +6464,7 @@ loc_6034:
 		move.w	(Saved2_apparent_zone_and_act).w,(Apparent_zone_and_act).w
 
 loc_6040:
+		jsr	(Hardcore_ClampLives).l
 		move.w	(Current_zone_and_act).w,d0
 
 		; Useless code. Player_mode has not been set yet, and level $D00 has the same PLCs as level 0
@@ -8881,6 +8828,8 @@ LevelSelect_S2Options:
 	if SoundOptionsMenu_Enable
 		cmpi.b	#2,(Sound_options_source).w
 		beq.w	LevelSelect_QuickReturn
+		cmpi.b	#3,(Sound_options_source).w
+		beq.w	LevelSelect_QuickReturn
 	endif
 		clr.w	(Current_zone_and_act).w
 		bsr.w	Pal_FadeToBlack
@@ -9023,8 +8972,15 @@ LevelSelect_BuildNames:
 		bsr.w	LevelSelect_DrawSoundNumber
 	if SoundOptionsMenu_Enable
 		cmpi.b	#2,(Sound_options_source).w
+		beq.s	LevelSelect_ReturnRestartMusic
+		cmpi.b	#3,(Sound_options_source).w
 		bne.s	LevelSelect_FullSetup
 		clr.b	(Sound_options_source).w
+		bra.w	LevelSelect_FadeIn
+LevelSelect_ReturnRestartMusic:
+		clr.b	(Sound_options_source).w
+		moveq	#signextendB(mus_DataSelect),d0
+		jsr	(Play_Music).l
 		bra.w	LevelSelect_FadeIn
 	endif
 
@@ -9061,7 +9017,9 @@ loc_7BE4:
 	if SoundOptionsMenu_Enable
 		bra.s	LevelSelect_MusicDone
 LevelSelect_KeepMusic:
-		clr.b	(Sound_options_source).w	; came back from sound options; leave the track running
+		clr.b	(Sound_options_source).w
+		moveq	#signextendB(mus_DataSelect),d0
+		jsr	(Play_Music).l
 LevelSelect_MusicDone:
 	endif
 		move.w	#(30*60)-1,(Demo_timer).w
@@ -9076,16 +9034,7 @@ LevelSelect_MusicDone:
 	if AlwaysEnableCheats
 		; Sonic 2 Beta 4 reveals that these were the original instructions.
 		; The original source code may have been able to produce debug builds with this enabled.
-		move.w	#$101,(Level_select_flag).w
-		move.w	#$101,(Debug_mode_flag).w
 		move.w	#$101,(Debug_cheat_flag).w
-	else
-		nop
-		nop
-		nop
-		nop
-		nop
-		nop
 	endif
 		clr.w	(Level_select_cheat_counter).w
 		clr.w	(Debug_mode_cheat_counter).w
@@ -9216,8 +9165,14 @@ LevelSelect_Return:
 
 	if SoundOptionsMenu_Enable
 LevelSelect_OpenSoundOptions:
+		cmpi.w	#signextendB(mus_DataSelect),(Current_music).w
+		beq.s	LevelSelect_OpenSoundOptions_Enter
+		move.b	#$FF,(Sound_playing_event).w
+		moveq	#signextendB(mus_FadeOut),d0
+		jsr	(Play_Music).l
+LevelSelect_OpenSoundOptions_Enter:
 		clr.b	(Sound_options_cursor).w
-		move.b	#1,(Sound_options_source).w	; back out returns here, and the track keeps playing
+		move.b	#1,(Sound_options_source).w	; SoundOptions_Exit sets 2 before return
 		move.b	#GameMode_SoundOptions,(Game_mode).w
 		rts
 ; ---------------------------------------------------------------------------
@@ -9295,6 +9250,7 @@ LevelSelect_StartZone:
 		move.l	d0,(Timer_P2).w
 		move.l	d0,(Score_P2).w
 		move.b	d0,(Continue_count).w
+		jsr	(Apply_Starting_Continues).l
 		move.w	d0,(Demo_mode_flag).w
 		move.l	#5000,(Next_extra_life_score).w
 		move.l	#5000,(Next_extra_life_score_P2).w
@@ -11309,6 +11265,8 @@ loc_987E:
 		bne.s	loc_98A6
 
 loc_98A0:
+		tst.b	(Hardcore_Mode).w
+		bne.s	loc_98A6
 		addq.b	#1,(Life_count).w
 		moveq	#signextendB(sfx_RingLoss),d0
 
@@ -14620,12 +14578,31 @@ sub_C104:
 		bra.s	loc_C110
 ; ---------------------------------------------------------------------------
 
+Apply_Starting_Continues:
+	if StartingContinues=0
+		rts
+	elseif StartingContinues=1
+		move.b	#1,(Continue_count).w
+		rts
+	else
+		move.b	#99,(Continue_count).w
+		rts
+	endif
+
 Set_Lives_and_Continues:
 		clr.w	(Competition_mode).w
 
 loc_C110:
+		tst.b	(Hardcore_Mode).w
+		beq.s	loc_C110_RetailLives
+		move.b	#1,(Life_count).w
+		clr.b	(Life_count_P2).w
+		move.b	#1,(Update_HUD_life_count).w
+		bra.s	loc_C110_LivesDone
+loc_C110_RetailLives:
 		move.b	#3,(Life_count).w
 		move.b	#3,(Life_count_P2).w
+loc_C110_LivesDone:
 		moveq	#0,d0
 		move.b	d0,(Last_star_post_hit).w
 		move.b	d0,(Special_bonus_entry_flag).w
@@ -14636,9 +14613,10 @@ loc_C110:
 		move.l	d0,(Timer_P2).w
 		move.l	d0,(Score_P2).w
 		move.b	d0,(Continue_count).w
+		jsr	(Apply_Starting_Continues).l
 		move.l	#5000,(Next_extra_life_score).w
 		move.l	#5000,(Next_extra_life_score_P2).w
-		rts
+		jmp	(Hardcore_ClampLives).l
 ; End of function sub_C104
 
 
@@ -14743,6 +14721,7 @@ loc_C256:
 		move.b	#1,(Dataselect_entry).w
 	if SoundOptionsMenu_Enable
 		bsr.w	DriverOptions_Load
+		jsr	(Hardcore_LoadSaves).l
 	endif
 
 locret_C260:
@@ -14773,6 +14752,12 @@ DriverOptions_Load:
 .s12vdef:
 		clr.b	(a1)+
 		dbf	d1,.s12vdef
+		lea	(S3K_Ver_Table).w,a1
+		moveq	#S3K_VerCount-1,d1
+.s3kvdef:
+		clr.b	(a1)+
+		dbf	d1,.s3kvdef
+		clr.b	(Special_ProtoSnare).w
 	endif
 		lea	(SRAM_driver_magic).l,a0
 		movep.w	0(a0),d0
@@ -14827,8 +14812,15 @@ DriverOptions_Load:
 		movep.w	0(a0),d0
 		subq.b	#1,d0
 		cmpi.b	#1,d0
-		bhi.s	.kits
+		bhi.s	.hardcore
 		move.b	d0,(Comp_TitleCard).w
+
+.hardcore:
+		lea	(SRAM_driver_hardcore).l,a0
+		movep.w	0(a0),d0
+		cmpi.b	#1,d0
+		bhi.s	.kits
+		move.b	d0,(Hardcore_Mode).w
 
 .kits:
 		lea	(SRAM_driver_kits).l,a0
@@ -14847,9 +14839,23 @@ DriverOptions_Load:
 
 		lea	(SRAM_driver_ver_icz1).l,a0
 		lea	(Song_Ver_ICZ1).w,a1
-		moveq	#4-1,d1
+		moveq	#5-1,d1
 .verloop:
 		move.b	(a0),d0
+		cmpi.w	#4,d1
+		beq.s	.lbzclip
+		cmpi.w	#2,d1
+		blo.s	.sozclip
+		cmpi.b	#2,d0
+		bls.s	.verok
+		moveq	#0,d0
+		bra.s	.verok
+.lbzclip:
+		cmpi.b	#3,d0
+		bls.s	.verok
+		moveq	#0,d0
+		bra.s	.verok
+.sozclip:
 		cmpi.b	#1,d0
 		bls.s	.verok
 		moveq	#0,d0
@@ -14863,8 +14869,16 @@ DriverOptions_Load:
 		lea	(S3D_Track).w,a1
 		moveq	#S3D_OptCount-1,d1
 .s3dopt:
+		cmpi.w	#0,d1
+		bne.s	.s3dfromsram
+		lea	(SRAM_s3d_comp_menu).l,a2
+		move.b	(a2),d0
+		bra.s	.s3dclip
+.s3dfromsram:
 		move.b	(a0),d0
-		cmpi.w	#3,d1
+		addq.w	#2,a0
+.s3dclip:
+		cmpi.w	#4,d1
 		bne.s	.noremapcont
 		tst.b	d0
 		beq.s	.noremapcont
@@ -14900,7 +14914,6 @@ DriverOptions_Load:
 		moveq	#0,d0
 .s3dok:
 		move.b	d0,(a1)+
-		addq.w	#2,a0
 		dbf	d1,.s3dopt
 		; SRAM_s3d_kits is a hole. S3D zone kits stay in S3D_Kit_Table
 		; for this session and are not loaded. Boot clears that table.
@@ -14922,9 +14935,10 @@ DriverOptions_Load:
 		addq.w	#2,a0
 		dbf	d1,.jkit
 		bra.s	.slotkits
-; Indexed by d1 as it counts down. d1=11 is the $34 track, d1=0 is Special Stage.
+; Indexed by d1 as it counts down. d1=12 is the $34 track, d1=0 is Comp. menu.
+; d1=2 is Knuckles: 0 default, 1 S3, 2 proto.
 .s3dmax:
-		dc.b	4, 1, 5, 2, 1, 3, 3, 2, 4, 6, 8, S3D_TrackCount-1
+		dc.b	3, 5, 2, 5, 2, 2, 3, 3, 2, 4, 6, 8, S3D_TrackCount-1
 		even
 .slotkits:
 		lea	(SRAM_slot_kits).l,a0
@@ -14960,6 +14974,37 @@ DriverOptions_Load:
 		addq.w	#1,d1
 		cmpi.w	#S12_VerCount,d1
 		blo.s	.s12ver
+		lea	(SRAM_s3k_ver).l,a0
+		lea	(S3K_Ver_Table).w,a1
+		moveq	#S3K_VerCount-1,d1
+.s3kver:
+		move.b	(a0),d0
+		cmpi.b	#1,d0
+		bls.s	.s3kverok
+		moveq	#0,d0
+.s3kverok:
+		move.b	d0,(a1)+
+		addq.w	#2,a0
+		dbf	d1,.s3kver
+		tst.b	(S3K_Ver_Table+10).w
+		beq.s	.icz1mig
+		tst.b	(Song_Ver_ICZ1).w
+		bne.s	.icz1mig
+		move.b	#2,(Song_Ver_ICZ1).w
+.icz1mig:
+		tst.b	(S3K_Ver_Table+11).w
+		beq.s	.icz2mig
+		tst.b	(Song_Ver_ICZ2).w
+		bne.s	.icz2mig
+		move.b	#2,(Song_Ver_ICZ2).w
+.icz2mig:
+		tst.b	(S3K_Ver_Table+12).w
+		beq.s	.lbz1mig
+		tst.b	(Song_Ver_LBZ1).w
+		bne.s	.lbz1mig
+		move.b	#2,(Song_Ver_LBZ1).w
+.lbz1mig:
+		bsr.w	DriverOptions_SyncICZS3KBoth
 		lea	(SRAM_bonus_kits).l,a0
 		lea	(Bonus_Kit_Table).w,a1
 		moveq	#BonusBlock-1,d1
@@ -15001,6 +15046,44 @@ DriverOptions_Load:
 ; End of function DriverOptions_Load
 
 
+; Keep ICZ S3K proto rows aligned with Song_Ver_ICZ* (2 = proto).
+DriverOptions_SyncICZS3KBoth:
+		lea	(Song_Ver_ICZ1).w,a0
+		lea	(S3K_Ver_Table+10).w,a1
+		moveq	#0,d0
+		move.b	(a0),d0
+		moveq	#0,d2
+		cmpi.b	#2,d0
+		bne.s	.icz1s
+		moveq	#1,d2
+.icz1s:
+		move.b	d2,(a1)
+		lea	(Song_Ver_ICZ2).w,a0
+		lea	(S3K_Ver_Table+11).w,a1
+		moveq	#0,d0
+		move.b	(a0),d0
+		moveq	#0,d2
+		cmpi.b	#2,d0
+		bne.s	.icz2s
+		moveq	#1,d2
+.icz2s:
+		move.b	d2,(a1)
+		lea	(Song_Ver_LBZ1).w,a0
+		lea	(S3K_Ver_Table+12).w,a1
+		moveq	#0,d0
+		move.b	(a0),d0
+		moveq	#0,d2
+		cmpi.b	#2,d0
+		beq.s	.lbz1p
+		cmpi.b	#3,d0
+		bne.s	.lbz1s
+.lbz1p:
+		moveq	#1,d2
+.lbz1s:
+		move.b	d2,(a1)
+		rts
+
+
 ; Copy SRAM_jingle_ver[] into Jingle_Ver_Table[] with per-row limits.
 ; Called on every DriverOptions_Load exit and when a 1UP jingle starts.
 JingleVer_LoadFromSRAM:
@@ -15013,19 +15096,13 @@ JingleVer_LoadFromSRAM:
 		moveq	#0,d1
 .load:
 		move.b	(a0),d0
-		tst.w	d1
-		bne.s	.noremap1up
-		tst.b	d0
-		beq.s	.noremap1up
-		cmpi.b	#1,d0
-		bls.s	.noremap1up
-		cmpi.b	#2,d0
-		beq.s	.remap12
-		subq.b	#1,d0
-		bra.s	.noremap1up
-.remap12:
-		moveq	#1,d0
-.noremap1up:
+		cmpi.w	#1,d1
+		bne.s	.clearok
+		; Old Act Clear saves used 4 for proto. 1 and 2 were the same S1/S2 jingle.
+		cmpi.b	#4,d0
+		bne.s	.clearok
+		moveq	#3,d0
+.clearok:
 		cmp.b	JingleVer_LoadMax(pc,d1.w),d0
 		bls.s	.ok
 		moveq	#0,d0
@@ -15040,7 +15117,7 @@ JingleVer_LoadFromSRAM:
 		movem.l	(sp)+,d0-d1/a0-a1
 		rts
 JingleVer_LoadMax:
-		dc.b	2, 2, 0, 1, 1, 0
+		dc.b	3, 3, 0, 1, 1, 0
 		even
 
 
@@ -15084,6 +15161,10 @@ DriverOptions_Save:
 		addq.b	#1,d0				; RAM 0/1 becomes SRAM 1/2 at $2003F9
 		lea	(SRAM_driver_titlecard).l,a0
 		movep.w	d0,0(a0)
+		moveq	#0,d0
+		move.b	(Hardcore_Mode).w,d0
+		lea	(SRAM_driver_hardcore).l,a0
+		movep.w	d0,0(a0)
 		lea	(SRAM_driver_kits).l,a0
 		lea	(Song_Kit_Table).w,a1
 		moveq	#SongKit_Count-1,d1
@@ -15099,9 +15180,23 @@ DriverOptions_Save:
 		dbf	d1,.kitloop
 		lea	(SRAM_driver_ver_icz1).l,a0
 		lea	(Song_Ver_ICZ1).w,a1
-		moveq	#4-1,d1
+		moveq	#5-1,d1
 .verloop:
 		move.b	(a1)+,d0
+		cmpi.w	#4,d1
+		beq.s	.lbzclip
+		cmpi.w	#2,d1
+		blo.s	.sozclip
+		cmpi.b	#2,d0
+		bls.s	.verok
+		moveq	#0,d0
+		bra.s	.verok
+.lbzclip:
+		cmpi.b	#3,d0
+		bls.s	.verok
+		moveq	#0,d0
+		bra.s	.verok
+.sozclip:
 		cmpi.b	#1,d0
 		bls.s	.verok
 		moveq	#0,d0
@@ -15110,6 +15205,7 @@ DriverOptions_Save:
 		addq.w	#2,a0
 		dbf	d1,.verloop
 	if Sonic3_Complete
+		bsr.w	DriverOptions_SyncICZS3KBoth
 		lea	(SRAM_s3d_track).l,a0
 		lea	(S3D_Track).w,a1
 		moveq	#S3D_OptCount-1,d1
@@ -15120,10 +15216,17 @@ DriverOptions_Save:
 		bls.s	.s3dok
 		moveq	#0,d0
 .s3dok:
+		cmpi.w	#0,d1
+		bne.s	.s3dtosram
+		lea	(SRAM_s3d_comp_menu).l,a2
+		move.b	d0,(a2)
+		bra.s	.s3dcont
+.s3dtosram:
 		move.b	d0,(a0)
 		addq.w	#2,a0
+.s3dcont:
 		dbf	d1,.s3dopt
-		; Do not write SRAM_s3d_kits. A later save leaves whatever was
+		; Do not write SRAM_s3d_kits past comp byte. A later save leaves whatever was
 		; already there (old kit ids, or the empty fill).
 		lea	(SRAM_jingle_kits).l,a0
 		lea	(Jingle_Kit_Table).w,a1
@@ -15158,9 +15261,9 @@ DriverOptions_Save:
 		blo.s	.jver
 		bra.s	.slotkits
 .s3dmax:
-		dc.b	4, 1, 5, 2, 1, 3, 3, 2, 4, 6, 8, S3D_TrackCount-1
+		dc.b	3, 5, 2, 5, 2, 2, 3, 3, 2, 4, 6, 8, S3D_TrackCount-1
 .jvermax:
-		dc.b	2, 2, 0, 1, 1, 0
+		dc.b	3, 3, 0, 1, 1, 0
 		even
 .slotkits:
 		lea	(SRAM_slot_kits).l,a0
@@ -15207,6 +15310,18 @@ DriverOptions_Save:
 		move.b	d0,(a0)
 		addq.w	#2,a0
 		dbf	d1,.s12versave
+		lea	(SRAM_s3k_ver).l,a0
+		lea	(S3K_Ver_Table).w,a1
+		moveq	#S3K_VerCount-1,d1
+.s3kversave:
+		move.b	(a1)+,d0
+		cmpi.b	#1,d0
+		bls.s	.s3kvsok
+		moveq	#0,d0
+.s3kvsok:
+		move.b	d0,(a0)
+		addq.w	#2,a0
+		dbf	d1,.s3kversave
 		lea	(SRAM_bonus_kits).l,a0
 		lea	(Bonus_Kit_Table).w,a1
 		moveq	#BonusBlock-1,d1
@@ -15465,6 +15580,10 @@ Write_SaveGeneral2:
 
 
 Write_SaveGame:
+		tst.b	(Hardcore_Mode).w
+		beq.s	.retail_sk_save
+		jmp	(Write_HardcoreSaveGame).l
+.retail_sk_save:
 		move.l	a0,-(sp)
 		move.w	d7,-(sp)
 		lea	(SRAM_SKgame).l,a0		; Save game SRAM
@@ -15749,6 +15868,9 @@ loc_C71C:
 
 		move.l	(a0)+,(a1)+
 		dbf	d0,loc_C71C
+		jsr	(Hardcore_LoadSaves).l
+		jsr	(Hardcore_RestoreDataSelectEntry).l
+		jsr	(Hardcore_TintSavePalette).l
 		lea	(Object_RAM).w,a0
 		lea	ObjDat_SaveScreen(pc),a1
 		moveq	#$C-1,d0
@@ -15797,7 +15919,7 @@ loc_C7A4:
 loc_C7CC:
 		move.l	(a0)+,(a1)+
 		dbf	d0,loc_C7CC
-		moveq	#signextendB(mus_DataSelect),d0
+		jsr	(Hardcore_PickSaveScreenMusic).l
 		jsr	(Play_Music).l
 		move.l	#loc_C890,(_unkEF44_1).w
 		move.b	#VInt_ID_1E,(V_int_routine).w
@@ -15842,6 +15964,7 @@ loc_C84E:
 loc_C856:
 		cmpi.b	#GameMode_SaveScreen,(Game_mode).w	; are we still in the savescreen mode?
 		beq.s	SaveScreen_MainLoop	; if so, loop
+		jsr	(Hardcore_RememberDataSelectEntry).l
 		moveq	#signextendB(sfx_EnterSS),d0
 		jmp	(Play_SFX).l
 
@@ -16667,6 +16790,7 @@ loc_D5CE:
 loc_D5DE:
 		move.b	8(a1),(Life_count).w
 		move.b	9(a1),(Continue_count).w
+		jsr	(Hardcore_ClampLives).l
 		st	(SRAM_mask_interrupts_flag).w
 		jsr	Write_SaveGame(pc)
 		move.b	#GameMode_Level,(Game_mode).w
@@ -17313,6 +17437,8 @@ HUD_AddToScore:
 		cmp.l	(Next_extra_life_score).w,d0	; If score is greater than next 50000 point increment
 		blo.s	.end
 		addi.l	#5000,(Next_extra_life_score).w
+		tst.b	(Hardcore_Mode).w
+		bne.s	.end
 		addq.b	#1,(Life_count).w	; Give an additional extra life
 		addq.b	#1,(Update_HUD_life_count).w
 		move.w	#mus_ExtraLife,d0				; Play the 1up song
@@ -35135,6 +35261,8 @@ GiveRing_1P:
 		bne.s	JmpTo_Play_SFX			; if it was set before, play the ring sound
 
 loc_1A5D8:
+		tst.b	(Hardcore_Mode).w
+		bne.w	JmpTo_Play_SFX
 		addq.b	#1,(Life_count).w		; add 1 to the life count
 		addq.b	#1,(Update_HUD_life_count).w	; add 1 to the displayed life count
 		moveq	#signextendB(mus_ExtraLife),d0	; prepare to play the extra life jingle
@@ -40142,7 +40270,9 @@ Obj_MonitorInit:
 
 	.notbroken:
 		move.b	#$46,collision_flags(a0)
-		move.b	subtype(a0),anim(a0)	; Subtype determines what powerup is inside
+		move.b	subtype(a0),d0
+		jsr	(Hardcore_RemapMonitorSubtype).l
+		move.b	d0,anim(a0)	; Subtype sets contents (1UP/shields -> rings in Hardcore)
 
 Obj_MonitorMain:
 		bsr.s	Obj_MonitorFall
@@ -40434,11 +40564,20 @@ Monitor_Give_Eggman:
 
 Monitor_Give_1up:
 		addq.w	#1,(Monitors_broken).w
+		tst.b	(Hardcore_Mode).w
+		bne.s	Monitor_Give_1up_Rings
 		addq.b	#1,(Life_count).w
 		addq.b	#1,(Update_HUD_life_count).w
 		moveq	#signextendB(mus_ExtraLife),d0
 		jmp	(Play_Music).l
 ; ---------------------------------------------------------------------------
+
+Monitor_Give_1up_Rings:
+		lea	(Ring_count).w,a2
+		lea	(Update_HUD_ring_count).w,a3
+		lea	(Extra_life_flags).w,a4
+		lea	(Total_ring_count).w,a5
+		bra.w	Monitor_Give_Rings_Ten
 
 Monitor_Give_Rings:
 		addq.w	#1,(a2)
@@ -40446,6 +40585,8 @@ Monitor_Give_Rings:
 		lea	(Update_HUD_ring_count).w,a3
 		lea	(Extra_life_flags).w,a4
 		lea	(Total_ring_count).w,a5
+
+Monitor_Give_Rings_Ten:
 		addi.w	#10,(a5)
 		cmpi.w	#999,(a5)
 		blo.s	loc_1D8CC
@@ -61309,6 +61450,8 @@ sub_2D028:
 		move.w	a0,$3E(a1)
 		cmpi.w	#20,(Ring_count).w
 		blo.s	loc_2D0D0
+		tst.b	(Hardcore_Mode).w
+		bne.s	loc_2D0D0
 		bsr.w	sub_2D3C8
 
 loc_2D0D0:
@@ -61562,7 +61705,9 @@ loc_2D47E:
 		move.b	collision_property(a0),d0
 		beq.w	loc_2D50A
 		andi.b	#1,d0
-		beq.s	loc_2D506
+		beq.w	loc_2D506
+		tst.b	(Hardcore_Mode).w
+		bne.w	loc_2D506
 		move.b	#2,(Special_bonus_entry_flag).w
 		move.w	#$1500,d1
 		move.w	(Saved_ring_count).w,d0
@@ -122703,8 +122848,20 @@ loc_5C454:
 
 loc_5C48A:
 		move.b	#GameMode_Level,(Game_mode).w
+		jsr	(Hardcore_PrepareContinueLevel).l
+		tst.b	(Hardcore_Mode).w
+		bne.s	loc_5C49E
 		move.b	#3,(Life_count).w
 		move.b	#3,(Life_count_P2).w
+		bra.s	loc_5C4AA
+; ---------------------------------------------------------------------------
+
+loc_5C49E:
+		move.b	#1,(Life_count).w
+		clr.b	(Life_count_P2).w
+		move.b	#1,(Update_HUD_life_count).w
+
+loc_5C4AA:
 		moveq	#0,d0
 		move.w	d0,(Ring_count).w
 		move.l	d0,(Timer).w
@@ -137049,7 +137206,7 @@ AIZMiniboss_Index:
 loc_68A46:
 		lea	ObjDat_AIZMiniboss(pc),a1
 		jsr	(SetUp_ObjAttributes).l
-		move.b	#6,collision_property(a0)
+		jsr	(Hardcore_SetMinibossHits).l
 		move.b	#1,(Boss_flag).w
 		moveq	#PLCID_5A,d0
 		jsr	(Load_PLC).l
@@ -137874,7 +138031,7 @@ AIZ_EndBossIndex:
 Obj_AIZEndBossInit:
 		lea	ObjDat_AIZEndBoss(pc),a1
 		jsr	(SetUp_ObjAttributes).l
-		move.b	#8,collision_property(a0)	; 8 hits defeats it
+		jsr	(Hardcore_SetBossHits).l
 		bset	#0,render_flags(a0)
 		lea	(Child1_MakeRoboShip).l,a2
 		jsr	(CreateChild1_Normal).l
@@ -139123,7 +139280,7 @@ HCZ_MinibossLoop_Index:
 loc_69FAA:
 		lea	ObjDat_HCZMiniboss_Loop(pc),a1
 		jsr	(SetUp_ObjAttributes).l
-		move.b	#6,collision_property(a0)
+		jsr	(Hardcore_SetMinibossHits).l
 		move.b	#$28,y_radius(a0)
 		bset	#3,$38(a0)
 		move.w	#$100,y_vel(a0)
@@ -140635,7 +140792,7 @@ off_6AF24:
 loc_6AF32:
 		lea	ObjDat_HCZEndBoss(pc),a1
 		jsr	(SetUp_ObjAttributes).l
-		move.b	#8,collision_property(a0)
+		jsr	(Hardcore_SetBossHits).l
 		move.w	#$80,y_vel(a0)
 		move.w	#$EF,$2E(a0)
 		move.l	#loc_6AF80,$34(a0)
@@ -142554,7 +142711,7 @@ loc_6C354:
 		jsr	(SetUp_ObjAttributes).l
 		bset	#7,art_tile(a0)
 		st	$46(a0)
-		move.b	#8,collision_property(a0)
+		jsr	(Hardcore_SetBossHits).l
 		move.b	#1,(Boss_flag).w
 		move.b	#$1C,y_radius(a0)
 		move.w	#$C,angle(a0)
@@ -142851,7 +143008,7 @@ loc_6C72A:
 		lea	ObjDat_MGZDrillBoss(pc),a1
 		jsr	(SetUp_ObjAttributes).l
 		st	$46(a0)
-		move.b	#8,collision_property(a0)
+		jsr	(Hardcore_SetBossHits).l
 		move.b	#$1C,y_radius(a0)
 		move.w	#$C,angle(a0)
 		move.b	#2,subtype(a0)
@@ -145650,7 +145807,7 @@ off_6E4E2:
 loc_6E4F2:
 		lea	ObjDat_CNZEndBoss(pc),a1
 		jsr	(SetUp_ObjAttributes).l
-		move.b	#8,collision_property(a0)
+		jsr	(Hardcore_SetBossHits).l
 		move.w	y_pos(a0),$3A(a0)
 		move.w	#$7F,$2E(a0)
 		move.l	#loc_6E55E,$34(a0)
@@ -148547,7 +148704,7 @@ FBZEndBoss_Index:
 loc_7065C:
 		lea	ObjDat_FBZEndBoss(pc),a1
 		jsr	(SetUp_ObjAttributes).l
-		move.b	#8,collision_property(a0)
+		jsr	(Hardcore_SetBossHits).l
 		move.b	#$80,$3C(a0)
 		move.w	(Camera_X_pos_copy).w,d0
 		addi.w	#$A0,d0
@@ -149510,7 +149667,7 @@ off_711D6:
 loc_711EC:
 		lea	ObjDat3_71960(pc),a1
 		jsr	(SetUp_ObjAttributes).l
-		move.b	#6,collision_property(a0)
+		jsr	(Hardcore_SetMinibossHits).l
 		move.w	#$200,$3E(a0)
 		move.w	#$80,y_vel(a0)
 		move.w	#$BF,$2E(a0)
@@ -154077,7 +154234,14 @@ LBZFinalBoss2_Index:
 loc_742A8:
 		lea	ObjDat_LBZFinalBoss2(pc),a1
 		jsr	(SetUp_ObjAttributes).l
-		move.b	#8,collision_property(a0)
+		moveq	#8,d0
+		cmpi.b	#2,(Player_1+character_id).w
+		beq.s	loc_742BC
+		tst.b	(Hardcore_Mode).w
+		beq.s	loc_742BC
+		moveq	#12,d0
+loc_742BC:
+		move.b	d0,collision_property(a0)
 		bset	#3,$38(a0)
 		st	(Disable_death_plane).w
 		move.w	(Camera_X_pos).w,d0
@@ -155449,7 +155613,7 @@ loc_75220:
 		move.w	(Camera_Y_pos).w,d0
 		subi.w	#$78,d0
 		move.w	d0,y_pos(a0)
-		move.b	#6,collision_property(a0)
+		jsr	(Hardcore_SetMinibossHits).l
 		move.w	a0,(_unkFAA4).w
 		move.b	#5,$42(a0)
 		move.l	(V_int_run_count).w,(RNG_seed).w
@@ -156757,7 +156921,7 @@ off_75FF4:
 
 loc_76004:
 		move.b	#$F,collision_flags(a0)
-		move.b	#9,collision_property(a0)
+		jsr	(Hardcore_SetBossHitsFrom9).l
 		move.b	collision_flags(a0),$25(a0)
 		clr.b	(_unkFA88).w
 
@@ -158610,7 +158774,7 @@ SOZEndBoss_Index:
 loc_7767C:
 		lea	ObjDat_SOZEndBoss(pc),a1
 		jsr	(SetUp_ObjAttributes).l
-		move.b	#8,collision_property(a0)
+		jsr	(Hardcore_SetBossHits).l
 		move.w	y_pos(a0),$3A(a0)
 		move.w	#$C0,(_unkFA82).w
 		lea	(ArtKosM_SOZEndBoss).l,a1
@@ -175909,6 +176073,8 @@ loc_8375A:
 ; ---------------------------------------------------------------------------
 
 loc_83760:
+		tst.b	(Hardcore_Mode).w
+		bne.w	loc_8375A
 		bclr	#0,$38(a1)			; If signpost has landed and is in range
 		move.l	#Obj_Monitor,(a0)	; make this object a monitor
 		move.b	#2,routine(a0)
@@ -184676,7 +184842,7 @@ word_8859C:
 loc_885A4:
 		lea	ObjDat_Tunnelbot(pc),a1
 		jsr	SetUp_ObjAttributes(pc)
-		move.b	#6,collision_property(a0)
+		jsr	(Hardcore_SetMinibossHits).l
 		move.b	#$28,y_radius(a0)
 		move.w	#$2E00,(Camera_max_X_pos).w
 		move.w	#$E10,(Camera_target_max_Y_pos).w
@@ -203259,6 +203425,8 @@ SSLayoutData2_Kos:
 
 	even						; Mega PCM 2.2 blob size change (#180)
 	if SoundOptionsMenu_Enable
+		include "General/Hardcore Mode.asm"
+		include "General/Hardcore Save.asm"
 		include "General/Sound Options.asm"
 	endif
 		include "Sound/Engine/Sonic 2 Clone Driver v2.asm"

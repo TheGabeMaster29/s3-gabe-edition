@@ -49,6 +49,7 @@ Music13:	include "Sound/Music/LRZ1.asm"
 Music14:	include "Sound/Music/LRZ2.asm"
 	even
 	if SonicDriverVer==3
+; mus_SSZ ($15): S3K_Ver_Table+18 / S3K_ApplySTProto retargets to Snd_SSZ_Proto_Header (UVB1103).
 Music15:	include "Sound/Music/SSZ (Sonic 3).asm"
 	else
 Music15:	include "Sound/Music/SSZ (Sonic & Knuckles).asm"
@@ -143,6 +144,20 @@ Music32:	include "Sound/Music/Game Complete (Sonic & Knuckles).asm"
 Music33:	include "Sound/Music/Credits (Sonic & Knuckles).asm"
 	even
 	if Sonic3_Complete
+; $35-$38: metadata aliases (retail bodies for tempo); S3K_ApplySTProto swaps headers.
+; $35/$37/$38 → S3K_AltTable 14/16/17; $36 → Snd_S3_PresSega_Header (retail ending).
+Music35:		equ	Music26
+Music36:		equ	Music32
+Music37:		equ	Music2D
+Music38:		equ	Music1F
+	even
+; $39-$3E: metadata aliases; S3K_ApplySTProto plays campaign proto headers.
+Music39:		equ	Music07
+Music3A:		equ	Music08
+Music3B:		equ	Music0B
+Music3C:		equ	Music0C
+Music3D:		equ	Music0D
+Music3E:		equ	Music0E
 Music3F:	include "Sound/Music/Yellow Desert.asm"
 	even
 ; Sonic 3D Blast (Clownacy improved). Game Over, Act Clear, 1-up,
@@ -302,6 +317,8 @@ S12_S1SpecialStage:	include "Sound/Music/S1/SpecialStage.asm"
 S12_S2GameOver:	include "Sound/Music/S2/GameOver.asm"
 	even
 S12_S1Continue:	include "Sound/Music/S1/Continue.asm"
+	even
+S12_S1GotThrough:	include "Sound/Music/S1/GotThrough.asm"
 	even
 S12_S2ActClear:	include "Sound/Music/S2/ActClear.asm"
 	even

@@ -499,3 +499,5 @@ Snd_2PMenu_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $00, $94, $1E, $15
 
+	include "Sound/Music/Proto/Clownacy/S3-CompMenu-Proto.asm"
+

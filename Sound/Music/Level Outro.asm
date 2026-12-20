@@ -14,6 +14,23 @@ Snd_Results_Header:
 	smpsHeaderPSG       Snd_Results_PSG2,	$00, $03, $00, sTone_0C
 	smpsHeaderPSG       Snd_Results_PSG3,	$00, $05, $00, sTone_0C
 
+Snd_Results_Proto_Header:
+	smpsHeaderStartSong 3
+	smpsHeaderVoiceUVBOrigins
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $01, $25
+	smpsHeaderDAC       Snd_Results_DAC
+	smpsHeaderFM        Snd_Results_FM1,	$0C, $12
+	smpsHeaderFM        Snd_Results_Proto_FM2,	$0C, $12
+	smpsHeaderFM        Snd_Results_Proto_FM3,	$0C, $12
+	smpsHeaderFM        Snd_Results_Proto_FM4,	$0C, $12
+	smpsHeaderFM        Snd_Results_Proto_FM5,	$0C, $22
+	smpsHeaderPSG       Snd_Results_Proto_PSG1,	$00, $06, $00, sTone_0C
+	smpsHeaderPSG       Snd_Results_Proto_PSG2,	$00, $06, $00, sTone_0C
+	smpsHeaderPSG       Snd_Results_PSG3,	$05, $05, $00, sTone_0C
+
+
+
 ; DAC Data
 Snd_Results_DAC:
 	dc.b	dSnareS3, $06, dKickS3, dKickS3, dSnareS3, dKickS3, dKickS3, dSnareS3, dKickS3, dSnareS3, dKickS3, dKickS3
@@ -50,6 +67,8 @@ Snd_Results_Jump00:
 Snd_Results_FM3:
 	smpsAlterNote       $FF
 	smpsSetvoice        $01
+
+Snd_Results_Jump02:
 	dc.b	nC3, $06, nC3, nC3, nB2, nRst, nB2, nRst, nD3, nRst, $06, nD3
 	dc.b	$06, nRst, $06, nCs3, $06, nRst, nCs3, $11, nRst, $01, nE3, $05
 	dc.b	nRst, $0D, nFs3, $05, nRst, $0D, nA3, $11, nRst, $01, nB3, $5F
@@ -99,3 +118,4 @@ Snd_Results_PSG3:
 	dc.b	nMaxPSG2, $11, nRst, $01, nMaxPSG2, $5F, nRst, $01
 	smpsStop
 
+	include "Sound/Music/Proto/Clownacy/Results-Proto-cherry.asm"

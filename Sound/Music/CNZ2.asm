@@ -14,6 +14,21 @@ Snd_CNZ2_Header:
 	smpsHeaderPSG       Snd_CNZ2_PSG2,	$F4, $04, $00, $00
 	smpsHeaderPSG       Snd_CNZ2_PSG3,	$23, $02, $00, $00
 
+Snd_CNZ2_Proto_Header:
+	smpsHeaderStartSong 3
+	smpsHeaderVoiceUVB1103
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $01, $25
+	smpsHeaderDAC       Snd_CNZ2_Proto_DAC
+	smpsHeaderFM        Snd_CNZ2_Proto_FM1,	$0C, $13
+	smpsHeaderFM        Snd_CNZ2_Proto_FM2,	$0C, $13
+	smpsHeaderFM        Snd_CNZ2_Proto_FM3,	$18, $18
+	smpsHeaderFM        Snd_CNZ2_Proto_FM4,	$18, $0C
+	smpsHeaderFM        Snd_CNZ2_Proto_FM5,	$0C, $18
+	smpsHeaderPSG       Snd_CNZ2_Proto_PSG1,	$F4, $05, $00, sTone_0C
+	smpsHeaderPSG       Snd_CNZ2_Proto_PSG2,	$F4, $05, $00, sTone_0C
+	smpsHeaderPSG       Snd_CNZ2_Proto_PSG3,	$00, $03, $00, sTone_0C
+
 ; FM1 Data
 Snd_CNZ2_FM1:
 	smpsModSet          $02, $01, $05, $04
@@ -484,3 +499,4 @@ Snd_CNZ2_Voices:
 	smpsVcReleaseRate   $0B, $0F, $0F, $0F
 	smpsVcTotalLevel    $04, $1C, $18, $0F
 
+	include "Sound/Music/Proto/Clownacy/CNZ2-Proto-cherry.asm"
