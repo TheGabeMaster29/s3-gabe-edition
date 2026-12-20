@@ -709,6 +709,8 @@ SoundOptions_CycleVersion:
 		beq.w	.lbzcycle
 		cmpi.b	#25,d2
 		beq.w	.knuxcycle
+		cmpi.b	#14,d2
+		beq.w	.finalcycle
 		cmpi.b	#2,d2
 		bhs.w	.multi
 		move.b	(a1),d0
@@ -833,6 +835,49 @@ SoundOptions_CycleVersion:
 		bsr.w	SoundOptions_SyncICZS3K
 		bra.w	SoundOptions_PlayIfC
 
+; FINAL BOSS: S1, SW, S2, Default, S3D (left → right).
+.finalcycle:
+		move.b	(a1),d0
+		cmpi.b	#4,d0
+		beq.s	.finalat4
+		tst.b	d0
+		beq.s	.finalat3
+		cmpi.b	#1,d0
+		beq.s	.finalat0
+		cmpi.b	#2,d0
+		beq.s	.finalat1
+		moveq	#2,d0
+		bra.s	.finalstep
+.finalat0:
+		moveq	#0,d0
+		bra.s	.finalstep
+.finalat1:
+		moveq	#1,d0
+		bra.s	.finalstep
+.finalat4:
+		moveq	#4,d0
+		bra.s	.finalstep
+.finalat3:
+		moveq	#3,d0
+.finalstep:
+		btst	#button_left,d1
+		beq.s	.finalup
+		subq.b	#1,d0
+		bpl.s	.finalpick
+		moveq	#4,d0
+		bra.s	.finalpick
+.finalup:
+		addq.b	#1,d0
+		cmpi.b	#5,d0
+		blo.s	.finalpick
+		moveq	#0,d0
+.finalpick:
+		lea	(SoundOptions_FinalVerOrder).l,a2
+		move.b	(a2,d0.w),d0
+		move.b	d0,(a1)
+		bsr.w	SoundOptions_SyncICZS3K
+		bra.w	SoundOptions_PlayIfC
+
 ; KNUCKLES: S3 proto, S3, Default (left → right).
 .knuxcycle:
 		move.b	(a1),d0
@@ -927,6 +972,9 @@ SoundOptions_ICZ2VerOrder:
 		even
 SoundOptions_LBZVerOrder:
 		dc.b	4, 2, 0, 3
+		even
+SoundOptions_FinalVerOrder:
+		dc.b	1, 2, 3, 0, 4
 		even
 SoundOptions_KnuxVerOrder:
 		dc.b	2, 1, 0
@@ -1492,7 +1540,7 @@ SoundOptions_StampVersion:
 		cmpi.b	#3,d0
 		beq.w	.s2name
 		cmpi.b	#4,d0
-		beq.w	.s3protodisp
+		beq.w	.s3donly
 		bra.w	.s3donly
 .mode15:
 		tst.b	d0
