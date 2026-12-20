@@ -59,11 +59,6 @@ Hardcore_PickSaveScreenMusic:
 		rts
 
 Hardcore_ClampLives:
-		tst.b	(Hardcore_Continue_load).w
-		beq.s	loc_HcClampSkipContinue
-		clr.b	(Hardcore_Continue_load).w
-		rts
-loc_HcClampSkipContinue:
 		tst.b	(Hardcore_Mode).w
 		beq.s	locret_HcClamp
 		move.b	#1,(Life_count).w
@@ -93,7 +88,6 @@ Hardcore_PrepareContinueLevel:
 		move.w	d0,(Saved2_camera_Y_pos).w
 		move.w	(Current_zone_and_act).w,(Saved_zone_and_act).w
 		move.w	(Apparent_zone_and_act).w,(Saved_apparent_zone_and_act).w
-		move.b	#1,(Hardcore_Continue_load).w
 locret_HcContPrep:
 		rts
 
@@ -113,12 +107,12 @@ Hardcore_SetBossHits:
 		addq.b	#4,d0
 		bra.s	loc_HcStoreBossHits
 
-; Retail 9 hits; 12 when Hardcore is on (MHZ Act 2 main body only).
+; Retail 9 hits; 13 when Hardcore is on (MHZ Act 2: 12 hits before ending hold at 2).
 Hardcore_SetBossHitsFrom9:
 		moveq	#9,d0
 		tst.b	(Hardcore_Mode).w
 		beq.s	loc_HcStoreBossHits
-		moveq	#12,d0
+		moveq	#13,d0
 
 loc_HcStoreBossHits:
 		move.b	d0,collision_property(a0)

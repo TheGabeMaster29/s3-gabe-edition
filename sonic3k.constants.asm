@@ -674,8 +674,7 @@ Camera_RAM_end =		*
 Hardcore_Mode			ds.b 1			; outside Camera_RAM; survives title clear. Driver SRAM $2003FD
 Dataselect_entry_retail		ds.b 1			; last Data Select highlight, regular mode; soft RAM only
 Dataselect_entry_hardcore	ds.b 1			; last Data Select highlight, Hardcore mode; soft RAM only
-Hardcore_Continue_load		ds.b 1			; set when Continue reloads the level; skips one-life clamp
-			ds.b $36			; used in some instances (see above)
+			ds.b $37			; used in some instances (see above)
 
 Spritemask_flag			ds.w 1			; when set, indicates that special sprites are used for sprite masking
 

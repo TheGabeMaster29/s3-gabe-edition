@@ -122888,8 +122888,19 @@ loc_5C454:
 loc_5C48A:
 		move.b	#GameMode_Level,(Game_mode).w
 		jsr	(Hardcore_PrepareContinueLevel).l
+		tst.b	(Hardcore_Mode).w
+		bne.s	loc_5C49E
 		move.b	#3,(Life_count).w
 		move.b	#3,(Life_count_P2).w
+		bra.s	loc_5C4AA
+; ---------------------------------------------------------------------------
+
+loc_5C49E:
+		move.b	#1,(Life_count).w
+		clr.b	(Life_count_P2).w
+		move.b	#1,(Update_HUD_life_count).w
+
+loc_5C4AA:
 		moveq	#0,d0
 		move.w	d0,(Ring_count).w
 		move.l	d0,(Timer).w
