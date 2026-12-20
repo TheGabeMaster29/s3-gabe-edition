@@ -57,8 +57,18 @@ AlwaysEnableCheats = 0
 ; and only while the level select flag is set; both lines stay on screen
 ; together. With the menu off, the third choice is Sound Test and it stays
 ; cheat-gated. Hold A and press Start on the S&K title to open level select
-; from either of the first two choices. Debug mode is available in a level
-; (press B).
+; from either of the first two choices. Debug mode is not enabled until level
+; load: if Debug_cheat_flag is set, hold button A on controller 1 while the
+; level loads (Ctrl_1 held, see level-init VDP setup). In a level, press B
+; to enter object placement (hold C with B for animation cycling).
+
+StartingContinues = 0
+; 0 = retail (zero continues at new game / new save setup).
+; 1 = start with one continue.
+; 2 = start with the maximum storable continue count (99).
+	if StartingContinues>2
+		fatal "StartingContinues must be 0, 1, or 2"
+	endif
 
 S3ATitleScreen = 1
 ; If 1, the S3 title leaves out "& Knuckles" and uses the Sonic 3 Alone
@@ -5453,11 +5463,8 @@ Title_Screen:
 		; Sonic 2 Beta 4 reveals that these were the original instructions.
 		; The original source code may have been able to produce debug builds with this enabled.
 		move.w	#$101,(Level_select_flag).w
-		move.w	#$101,(Debug_mode_flag).w
 		move.w	#$101,(Debug_cheat_flag).w
 	else
-		nop
-		nop
 		nop
 		nop
 		nop
@@ -5659,6 +5666,7 @@ loc_41D4:
 		move.l	d0,(Timer_P2).w
 		move.l	d0,(Score_P2).w
 		move.b	d0,(Continue_count).w
+		jsr	(Apply_Starting_Continues).l
 		move.l	#5000,(Next_extra_life_score).w
 		move.l	#5000,(Next_extra_life_score_P2).w
 		moveq	#signextendB(mus_FadeOut),d0
@@ -9084,11 +9092,8 @@ LevelSelect_MusicDone:
 		; Sonic 2 Beta 4 reveals that these were the original instructions.
 		; The original source code may have been able to produce debug builds with this enabled.
 		move.w	#$101,(Level_select_flag).w
-		move.w	#$101,(Debug_mode_flag).w
 		move.w	#$101,(Debug_cheat_flag).w
 	else
-		nop
-		nop
 		nop
 		nop
 		nop
@@ -9302,6 +9307,7 @@ LevelSelect_StartZone:
 		move.l	d0,(Timer_P2).w
 		move.l	d0,(Score_P2).w
 		move.b	d0,(Continue_count).w
+		jsr	(Apply_Starting_Continues).l
 		move.w	d0,(Demo_mode_flag).w
 		move.l	#5000,(Next_extra_life_score).w
 		move.l	#5000,(Next_extra_life_score_P2).w
@@ -14629,6 +14635,17 @@ sub_C104:
 		bra.s	loc_C110
 ; ---------------------------------------------------------------------------
 
+Apply_Starting_Continues:
+	if StartingContinues=0
+		rts
+	elseif StartingContinues=1
+		move.b	#1,(Continue_count).w
+		rts
+	else
+		move.b	#99,(Continue_count).w
+		rts
+	endif
+
 Set_Lives_and_Continues:
 		clr.w	(Competition_mode).w
 
@@ -14653,6 +14670,7 @@ loc_C110_LivesDone:
 		move.l	d0,(Timer_P2).w
 		move.l	d0,(Score_P2).w
 		move.b	d0,(Continue_count).w
+		jsr	(Apply_Starting_Continues).l
 		move.l	#5000,(Next_extra_life_score).w
 		move.l	#5000,(Next_extra_life_score_P2).w
 		jmp	(Hardcore_ClampLives).l
