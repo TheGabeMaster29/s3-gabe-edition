@@ -8972,6 +8972,8 @@ LevelSelect_BuildNames:
 		cmpi.b	#2,(Sound_options_source).w
 		bne.s	LevelSelect_FullSetup
 		clr.b	(Sound_options_source).w
+		moveq	#signextendB(mus_DataSelect),d0
+		jsr	(Play_Music).l
 		bra.w	LevelSelect_FadeIn
 	endif
 
