@@ -15,7 +15,7 @@ Snd_S3Proto_CompMenu_Header:
 	smpsHeaderFM        Snd_S3Proto_CompMenu_FM5,	$0C, $19
 	smpsHeaderPSG       Snd_S3Proto_CompMenu_PSG1,	$F4, $04, $00, sTone_0C
 	smpsHeaderPSG       Snd_S3Proto_CompMenu_PSG2,	$F4, $04, $00, sTone_0C
-	smpsHeaderPSG       Snd_S3Proto_CompMenu_PSG3,	$00, $04, $00, sTone_02
+	smpsHeaderPSG       Snd_S3Proto_CompMenu_PSG3,	$00, $04, $00, sTone_0C
 
 ; DAC Data
 Snd_S3Proto_CompMenu_DAC:
@@ -313,7 +313,6 @@ Snd_S3Proto_CompMenu_PSG1:
 	dc.b	nRst, $30
 
 Snd_S3Proto_CompMenu_Jump06:
-	smpsPSGvoice        sTone_0C
 	dc.b	nC4, $06, nRst, nC5, nC4, nRst, $1E, nC4, $06, nRst, nC5, nC4
 	dc.b	$0C, nC5, nC4, $06, nRst, nC5, nC4, nRst, $1E, nC4, $06, nRst
 	dc.b	nC5, nC4, $0C, nC5, nC4, $06, nRst, nC5, nC4, nRst, $1E, nC4
@@ -383,82 +382,9 @@ Snd_S3Proto_CompMenu_Jump06:
 
 ; PSG2 Data
 Snd_S3Proto_CompMenu_PSG2:
-	smpsCall            Snd_S3Proto_CompMenu_PSG2_Lead
-	smpsJump            Snd_S3Proto_CompMenu_Jump06_PSG2
-
-Snd_S3Proto_CompMenu_PSG2_Lead:
 	dc.b	nRst, $4F, nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst
 	dc.b	nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst, $72
-	smpsReturn
-
-Snd_S3Proto_CompMenu_Jump06_PSG2:
-	smpsPSGvoice        sTone_0C
-	dc.b	nC4, $06, nRst, nC5, nC4, nRst, $1E, nC4, $06, nRst, nC5, nC4
-	dc.b	$0C, nC5, nC4, $06, nRst, nC5, nC4, nRst, $1E, nC4, $06, nRst
-	dc.b	nC5, nC4, $0C, nC5, nC4, $06, nRst, nC5, nC4, nRst, $1E, nC4
-	dc.b	$06, nRst, nC5, nC4, $0C, nC5, nC4, $06, nRst, nC5, nC4, nRst
-	dc.b	$1E, nC4, $06, nRst, nC5, nC4, $0C, nC5, nC5, $04, nRst, $08
-	dc.b	nD5, $04, nRst, $08, nEb5, $04, nRst, $08, nD5, $04, nRst, $02
-	dc.b	nEb5, $04, nRst, $08, nC5, $04, nRst, $02, nD5, $04, nRst, $08
-	dc.b	nEb5, $04, nRst, $08, nD5, $04, nRst, $08, nC5, $04, nRst, $08
-	dc.b	nEb5, $04, nRst, $0E, nEb5, $04, nRst, $02, nD5, $04, nRst, $02
-	dc.b	nEb5, $04, nRst, $08, nC5, $04, nRst, $02, nD5, $04, nRst, $08
-	dc.b	nEb5, $04, nRst, $08, nD5, $04, nRst, $08, nC5, $04, nRst, $08
-	dc.b	nD5, $04, nRst, $08, nEb5, $04, nRst, $08, nD5, $04, nRst, $02
-	dc.b	nEb5, $04, nRst, $08, nC5, $04, nRst, $02, nD5, $04, nRst, $08
-	dc.b	nEb5, $04, nRst, $08, nD5, $04, nRst, $08, nC5, $04, nRst, $08
-	dc.b	nEb5, $04, nRst, $0E, nEb5, $04, nRst, $02, nD5, $04, nRst, $02
-	dc.b	nEb5, $04, nRst, $08, nC5, $04, nRst, $02, nD5, $04, nRst, $08
-	dc.b	nEb5, $04, nRst, $08, nD5, $04, nRst, $08, nC5, $04, nRst, $08
-	dc.b	nD5, $04, nRst, $08, nEb5, $04, nRst, $08, nD5, $04, nRst, $02
-	dc.b	nEb5, $04, nRst, $08, nC5, $04, nRst, $02, nD5, $04, nRst, $08
-	dc.b	nEb5, $04, nRst, $08, nD5, $04, nRst, $08, nC5, $04, nRst, $08
-	dc.b	nEb5, $04, nRst, $0E, nEb5, $04, nRst, $02, nD5, $04, nRst, $02
-	dc.b	nEb5, $04, nRst, $08, nC5, $04, nRst, $02, nD5, $04, nRst, $08
-	dc.b	nEb5, $04, nRst, $08, nD5, $04, nRst, $08, nC5, $04, nRst, $08
-	dc.b	nD5, $04, nRst, $08, nEb5, $04, nRst, $08, nD5, $04, nRst, $02
-	dc.b	nEb5, $04, nRst, $08, nC5, $04, nRst, $02, nD5, $04, nRst, $08
-	dc.b	nEb5, $04, nRst, $08, nD5, $04, nRst, $3E, nG4, $06, nBb4, nD5
-	dc.b	nBb4, nG4, nEb4, nBb3, nBb4, $10, nRst, $02, nBb4, $04, nRst, $0E
-	dc.b	nG4, $10, nRst, $02, nEb5, $04, nRst, $02, nG5, $04, nRst, $08
-	dc.b	nF5, $04, nRst, $02, nEb5, $0E, nRst, $04, nG4, $10, nRst, $02
-	dc.b	nG4, $04, nRst, $0E, nEb4, $10, nRst, $02, nC5, $04, nRst, $02
-	dc.b	nEb5, $04, nRst, $08, nD5, $06, nC5, $12, nD4, $10, nRst, $02
-	dc.b	nD4, $04, nRst, $0E, nC4, $10, nRst, $02, nF5, $04, nRst, $02
-	dc.b	nBb5, $04, nRst, $08, nAb5, $04, nRst, $02, nG5, $10, nRst, $02
-	dc.b	nBb3, $10, nRst, $02, nBb3, $04, nRst, $0E, nBb3, $10, nRst, $02
-	dc.b	nBb4, $04, nRst, $02, nF5, $04, nRst, $08, nEb5, $04, nRst, $02
-	dc.b	nC5, $0C, nRst, $06, nEb4, $04, nRst, $08, nEb4, $04, nRst, $08
-	dc.b	nEb4, $04, nRst, $02, nEb5, $04, nRst, $08, nEb4, $04, nRst, $02
-	dc.b	nEb5, $04, nRst, $08, nEb4, $04, nRst, $02, nEb5, $04, nRst, $08
-	dc.b	nEb4, $04, nRst, $02, nEb4, $04, nRst, $02, nEb5, $04, nRst, $02
-	dc.b	nG4, $04, nRst, $08, nG4, $04, nRst, $08, nG4, $04, nRst, $02
-	dc.b	nG5, $04, nRst, $08, nG4, $04, nRst, $02, nG5, $04, nRst, $08
-	dc.b	nG4, $04, nRst, $02, nG5, $04, nRst, $08, nG4, $04, nRst, $02
-	dc.b	nG4, $04, nRst, $02, nG5, $04, nRst, $02, nEb4, $04, nRst, $08
-	dc.b	nEb4, $04, nRst, $08, nEb4, $04, nRst, $02, nEb5, $04, nRst, $08
-	dc.b	nEb4, $04, nRst, $02, nEb5, $04, nRst, $08, nEb4, $04, nRst, $02
-	dc.b	nEb5, $04, nRst, $08, nEb4, $04, nRst, $02, nEb4, $04, nRst, $02
-	dc.b	nEb5, $04, nRst, $02, nG4, $04, nRst, $08, nG4, $04, nRst, $08
-	dc.b	nG4, $04, nRst, $02, nG5, $04, nRst, $08, nG4, $04, nRst, $02
-	dc.b	nG5, $04, nRst, $08, nG4, $04, nRst, $02, nG5, $04, nRst, $08
-	dc.b	nG4, $04, nRst, $02, nG4, $04, nRst, $02, nG5, $04, nRst, $02
-	dc.b	nEb4, $04, nRst, $08, nEb4, $04, nRst, $08, nEb4, $04, nRst, $02
-	dc.b	nEb5, $04, nRst, $08, nEb4, $04, nRst, $02, nEb5, $04, nRst, $08
-	dc.b	nEb4, $04, nRst, $02, nEb5, $04, nRst, $08, nEb4, $04, nRst, $02
-	dc.b	nEb4, $04, nRst, $02, nEb5, $04, nRst, $02, nG4, $04, nRst, $08
-	dc.b	nG4, $04, nRst, $08, nG4, $04, nRst, $02, nG5, $04, nRst, $08
-	dc.b	nG4, $04, nRst, $02, nG5, $04, nRst, $08, nG4, $04, nRst, $02
-	dc.b	nG5, $04, nRst, $08, nG4, $04, nRst, $02, nG4, $04, nRst, $02
-	dc.b	nG5, $04, nRst, $02, nF4, $04, nRst, $08, nF4, $04, nRst, $08
-	dc.b	nF4, $04, nRst, $02, nF5, $04, nRst, $08, nF4, $04, nRst, $02
-	dc.b	nF5, $04, nRst, $08, nF4, $04, nRst, $02, nF5, $04, nRst, $08
-	dc.b	nF4, $04, nRst, $02, nF4, $04, nRst, $02, nF5, $04, nRst, $02
-	dc.b	nG4, $04, nRst, $08, nG4, $04, nRst, $08, nG4, $04, nRst, $02
-	dc.b	nG5, $04, nRst, $08, nG4, $04, nRst, $02, nG5, $04, nRst, $08
-	dc.b	nG4, $04, nRst, $02, nG5, $04, nRst, $08, nG4, $04, nRst, $02
-	dc.b	nG4, $04, nRst, $02, nG5, $04, nRst, $02
-	smpsJump            Snd_S3Proto_CompMenu_Jump06_PSG2
+	smpsJump            Snd_S3Proto_CompMenu_Jump06
 
 ; PSG3 Data
 Snd_S3Proto_CompMenu_PSG3:
@@ -467,8 +393,6 @@ Snd_S3Proto_CompMenu_PSG3:
 	dc.b	nRst, $30
 
 Snd_S3Proto_CompMenu_Jump05:
-	smpsPSGvoice        sTone_02
-	smpsPSGform         $E7
 	dc.b	nMaxPSG1, $06, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1
 	dc.b	nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1
 	dc.b	nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1
