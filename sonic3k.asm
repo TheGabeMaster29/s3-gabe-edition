@@ -503,9 +503,9 @@ SCE_BootGHZ1:
 		move.w	#$100,($A11100).l
 .z80:		btst	#0,($A11100).l
 		bne.s	.z80
-		move.b	#8,($A130F5).l		; bank 1 <- file page 8, CPU $080000
-		move.b	#9,($A130F7).l		; bank 2 <- page 9
-		move.b	#10,($A130F9).l		; bank 3 <- page 10
+		move.b	#8,($A130F3).l		; bank 1 $080000 <- file page 8
+		move.b	#9,($A130F5).l		; bank 2 $100000 <- page 9
+		move.b	#10,($A130F7).l		; bank 3 $180000 <- page 10
 		move.w	#$4EF9,(V_int_jump).w
 		move.l	#SCE_Overlay_VInt,(V_int_addr).w
 		move.w	#$4EF9,(H_int_jump).w
