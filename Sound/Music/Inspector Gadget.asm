@@ -253,7 +253,7 @@ Snd_S3_InspectorGadget_Loop00:
 	smpsModOff
 	dc.b	nCs5, $05
 	smpsModSet          $01, $01, $01, $05
-	dc.b	nEb5, $07, nRst, $05, nEb4, $05, nEb4, $05, nRst, $4A
+	dc.b	nEb5, $07, nRst, $59
 	smpsCall            Snd_S3_InspectorGadget_Call02
 	smpsCall            Snd_S3_InspectorGadget_Call00
 	smpsAlterPitch      $0C
@@ -428,7 +428,7 @@ Snd_S3_InspectorGadget_Loop06:
 	smpsModChange       $00
 	dc.b	nCs5, $05
 	smpsModChange       $04
-	dc.b	nEb5, $07, nRst, $05, nEb4, $05, nEb4, $05, nRst, $4A
+	dc.b	nEb5, $07, nRst, $59
 	smpsCall            Snd_S3_InspectorGadget_Call02
 	smpsCall            Snd_S3_InspectorGadget_Call00
 	smpsAlterPitch      $0C
