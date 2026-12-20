@@ -15,7 +15,7 @@ Snd_S3Proto_CompMenu_Header:
 	smpsHeaderFM        Snd_S3Proto_CompMenu_FM5,	$0C, $19
 	smpsHeaderPSG       Snd_S3Proto_CompMenu_PSG1,	$F4, $04, $00, sTone_0C
 	smpsHeaderPSG       Snd_S3Proto_CompMenu_PSG2,	$F4, $04, $00, sTone_0C
-	smpsHeaderPSG       Snd_S3Proto_CompMenu_PSG3,	$00, $04, $00, sTone_0C
+	smpsHeaderPSG       Snd_S3Proto_CompMenu_PSG3,	$00, $04, $00, sTone_02
 
 ; DAC Data
 Snd_S3Proto_CompMenu_DAC:
@@ -379,12 +379,17 @@ Snd_S3Proto_CompMenu_Jump06:
 	dc.b	nG5, $04, nRst, $08, nG4, $04, nRst, $02, nG5, $04, nRst, $08
 	dc.b	nG4, $04, nRst, $02, nG5, $04, nRst, $08, nG4, $04, nRst, $02
 	dc.b	nG4, $04, nRst, $02, nG5, $04, nRst, $02
-	smpsJump            Snd_S3Proto_CompMenu_PSG1
+	smpsJump            Snd_S3Proto_CompMenu_Jump06
 
 ; PSG2 Data
 Snd_S3Proto_CompMenu_PSG2:
-	dc.b	nRst, $30
+	smpsCall            Snd_S3Proto_CompMenu_PSG2_Lead
 	smpsJump            Snd_S3Proto_CompMenu_Jump06_PSG2
+
+Snd_S3Proto_CompMenu_PSG2_Lead:
+	dc.b	nRst, $4F, nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst
+	dc.b	nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst, $72
+	smpsReturn
 
 Snd_S3Proto_CompMenu_Jump06_PSG2:
 	smpsPSGvoice        sTone_0C
@@ -453,7 +458,7 @@ Snd_S3Proto_CompMenu_Jump06_PSG2:
 	dc.b	nG5, $04, nRst, $08, nG4, $04, nRst, $02, nG5, $04, nRst, $08
 	dc.b	nG4, $04, nRst, $02, nG5, $04, nRst, $08, nG4, $04, nRst, $02
 	dc.b	nG4, $04, nRst, $02, nG5, $04, nRst, $02
-	smpsJump            Snd_S3Proto_CompMenu_PSG2
+	smpsJump            Snd_S3Proto_CompMenu_Jump06_PSG2
 
 ; PSG3 Data
 Snd_S3Proto_CompMenu_PSG3:
@@ -497,7 +502,7 @@ Snd_S3Proto_CompMenu_Jump05:
 	dc.b	nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1
 	dc.b	nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1
 	dc.b	nMaxPSG1, nMaxPSG1, nMaxPSG1, nRst, $60
-	smpsJump            Snd_S3Proto_CompMenu_PSG3
+	smpsJump            Snd_S3Proto_CompMenu_Jump05
 
 Snd_S3Proto_CompMenu_Voices:
 ;	Voice $00
