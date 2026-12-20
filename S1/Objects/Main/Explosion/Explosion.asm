@@ -1,0 +1,143 @@
+; ---------------------------------------------------------------------------
+; Explosion (Object)
+; ---------------------------------------------------------------------------
+
+; dynamic object variables
+
+	dsset animations_addr								; pretend we're in the RAM
+
+explosion.bonus_counter			ds.w 1						; (2 bytes)
+
+	dsreset										; stop pretending and reset the program counter
+
+; =============== S U B R O U T I N E =======================================
+
+Obj_Explosion:
+
+		; create animal
+		jsr	(Create_New_Object_3).l						; find new object slot
+		bne.s	.skipanimal							; branch, if there are no free object slots here
+		move.l	#Obj_Animal,code_addr(a1)
+		move.w	x_pos(a0),x_pos(a1)
+		move.w	y_pos(a0),y_pos(a1)
+		move.w	explosion.bonus_counter(a0),animal.bonus_counter(a1)		; copy chain bonus counter
+
+.skipanimal
+		sfx	sfx_Break
+
+.skipsound
+
+		; init
+		move.l	#.main,code_addr(a0)
+		move.l	#Map_Explosion,mappings_addr(a0)
+		move.w	art_tile(a0),d0
+		andi.w	#high_priority,d0
+		ori.w	#ArtTile_Explosion,d0						; VRAM
+		move.w	d0,art_tile(a0)
+		move.b	#bit2mask(render_flags.level),render_flags(a0)			; use screen coordinates
+		clr.b	collision_type(a0)						; remove collision
+		move.l	#makeLongBW(24/2,24/2,priority_1),height_pixels(a0)		; set height, width and priority
+		move.b	#3,anim_frame_timer(a0)
+		clr.b	mapping_frame(a0)
+
+.main
+
+		; wait
+		subq.b	#1,anim_frame_timer(a0)						; decrement timer
+		bpl.s	.draw								; if time remains, branch
+		addq.b	#7+1,anim_frame_timer(a0)					; reset timer to 7 frames
+
+		; next frame
+		addq.b	#1,mapping_frame(a0)
+		cmpi.b	#5,mapping_frame(a0)
+		beq.w	Obj_TensionBridge_Explosion.delete
+
+.draw
+		jmp	(Draw_Sprite).l
+
+; ---------------------------------------------------------------------------
+; FireShield dissipate (Object)
+; ---------------------------------------------------------------------------
+
+; dynamic object variables
+
+; =============== S U B R O U T I N E =======================================
+
+Obj_FireShield_Dissipate:
+
+		; init
+		movem.l	ObjDat_FireShield_Dissipate(pc),d0-d3				; copy data to d0-d3
+		movem.l	d0-d3,code_addr(a0)						; set data from d0-d3 to current object
+		move.b	#3,anim_frame_timer(a0)
+		move.b	#1,mapping_frame(a0)
+
+.main
+		jsr	(MoveSprite2).l
+
+		; wait
+		subq.b	#1,anim_frame_timer(a0)						; decrement timer
+		bpl.s	.draw								; if time remains, branch
+		addq.b	#3+1,anim_frame_timer(a0)					; reset timer to 3 frames
+
+		; next frame
+		addq.b	#1,mapping_frame(a0)
+		cmpi.b	#5,mapping_frame(a0)
+		beq.s	Obj_TensionBridge_Explosion.delete
+
+.draw
+		jmp	(Draw_Sprite).l
+
+; ---------------------------------------------------------------------------
+; Tension Bridge explosion (Object)
+; ---------------------------------------------------------------------------
+
+; dynamic object variables
+
+; =============== S U B R O U T I N E =======================================
+
+Obj_TensionBridge_Explosion:
+
+		; init
+		movem.l	ObjDat_TensionBridge_Explosion(pc),d0-d3			; copy data to d0-d3
+		movem.l	d0-d3,code_addr(a0)						; set data from d0-d3 to current object
+		clr.b	mapping_frame(a0)
+
+.wait
+		subq.b	#1,anim_frame_timer(a0)
+		bmi.s	.set
+		rts
+; ---------------------------------------------------------------------------
+
+.set
+		move.b	#3,anim_frame_timer(a0)
+		move.l	#.main,code_addr(a0)
+
+.main
+		jsr	(MoveSprite2).l
+
+		; wait
+		subq.b	#1,anim_frame_timer(a0)						; decrement timer
+		bpl.s	.draw								; if time remains, branch
+		addq.b	#7+1,anim_frame_timer(a0)					; reset timer to 7 frames
+
+		; next frame
+		addq.b	#1,mapping_frame(a0)
+		cmpi.b	#5,mapping_frame(a0)
+		beq.s	.delete
+
+.draw
+		jmp	(Draw_Sprite).l
+; ---------------------------------------------------------------------------
+
+.delete
+		jmp	(Delete_Current_Object).l
+
+; =============== S U B R O U T I N E =======================================
+
+; init
+ObjDat_FireShield_Dissipate:		subObjMainData Obj_FireShield_Dissipate.main, bit2mask(render_flags.level), 0, 24, 24, 5, ArtTile_Explosion, 0, FALSE, Map_Explosion
+ObjDat_TensionBridge_Explosion:		subObjMainData Obj_TensionBridge_Explosion.wait, bit2mask(render_flags.level), 0, 24, 24, 2, ArtTile_Explosion, 0, TRUE, Map_Explosion
+; ---------------------------------------------------------------------------
+
+		; mappings
+		include "Objects/Main/Explosion/Object Data/Map - Explosion.asm"

@@ -1,0 +1,484 @@
+; ---------------------------------------------------------------------------
+; Create Signpost (Object)
+; ---------------------------------------------------------------------------
+
+; dynamic object variables
+
+; =============== S U B R O U T I N E =======================================
+
+Obj_Signpost_Control:
+		st	(Level_results_flag).w						; end of level is in effect
+		move.w	#(2*60)-1,wait_timer(a0)
+		move.l	#.create,wait_addr(a0)
+		move.l	#Obj_Wait,code_addr(a0)
+
+.return
+		rts
+; ---------------------------------------------------------------------------
+
+.create
+		clr.b	(Boss_flag).w							; clear boss flag
+		move.l	#Signpost_Control_AwaitStart,code_addr(a0)
+
+		; create signpost
+		lea	Child6_Signpost(pc),a2
+		jsr	(CreateChild6_Simple).l
+
+AfterBoss_Cleanup:
+
+		; check after boss
+		move.l	(Level_data_addr_RAM.AfterBoss).w,d0
+		beq.s	Obj_Signpost_Control.return
+		movea.l	d0,a1
+		jmp	(a1)
+; ---------------------------------------------------------------------------
+
+Signpost_Control_AwaitStart:
+
+		; check level results flag
+		tst.b	(Level_results_flag).w						; is level over?
+		bne.s	Obj_Signpost_Control.return					; if yes, branch
+		move.l	#.check,code_addr(a0)
+
+		; restore control
+		clr.w	(Ctrl_1_locked).w						; unlock control 1 and control 2
+		jsr	(Restore_PlayerControl).l
+		lea	(Player_2).l,a1							; a1=character
+		jmp	(Restore_PlayerControl2).l
+; ---------------------------------------------------------------------------
+
+.check
+
+		; check end level flag
+		tst.b	(End_of_level_flag).w						; wait for title card to finish
+		beq.s	Obj_Signpost_Control.return
+
+		; exit
+		jsr	(Change_ActSizes).l						; set level size
+		jmp	(Delete_Current_Object).l
+
+; ---------------------------------------------------------------------------
+; Signpost (Object)
+; ---------------------------------------------------------------------------
+
+; dynamic object variables
+
+	dsset anim									; pretend we're in the RAM
+
+signpost.timer				ds.b 1						; delay while check the next hit (1 byte)
+
+	dsreset										; stop pretending and reset the program counter
+
+; =============== S U B R O U T I N E =======================================
+
+Obj_Signpost:
+
+.artsize	:= (ArtUnc_SignpostStub_end-ArtUnc_SignpostStub)&$FFFF
+
+		; load stub art
+		QueueStaticDMA ArtUnc_SignpostStub,.artsize,tiles_to_bytes($492)
+
+		; init
+		lea	ObjSlot_Signpost(pc),a1
+		jsr	(SetUp_ObjAttributesSlotted).l
+
+		; check priority
+		btst	#high_priority_bit,(Player_1+art_tile).w			; is Sonic has high priority?
+		beq.s	.nothighpriority						; if not, branch
+		bset	#high_priority_bit,art_tile(a0)					; signs have same priority as Sonic (high priority)
+
+.nothighpriority
+		move.w	a0,(Signpost_addr).w						; put RAM address here for use by hidden monitor object
+		move.w	#makeWord(60/2,48/2),y_radius(a0)				; set y_radius and x_radius
+		move.l	#AniRaw_Signpost1,d0
+		cmpi.w	#PlayerModeID_Knuckles,(Player_mode).w
+		blo.s	.notKnux
+		move.l	#AniRaw_Signpost2,d0
+
+.notKnux
+		move.l	d0,animations_addr(a0)
+
+		; create stub
+		lea	Child1_Signpost_Stub(pc),a2					; make the little stub at the bottom of the signpost
+		jsr	(CreateChild1_Normal).l
+
+		; check
+		tst.b	subtype.byte(a0)
+		beq.s	.normal
+		move.l	#.touch,code_addr(a0)						; set the standing signpost
+
+		; set frame
+		moveq	#3,d0								; set Robotnik frame
+		cmpi.w	#PlayerModeID_Knuckles,(Player_mode).w
+		blo.s	.setframe2
+		addq.b	#1,d0								; set Egg Robo frame
+
+.setframe2
+		move.b	d0,mapping_frame(a0)
+
+.touch
+		tst.w	(Debug_placement_mode).w					; is debug mode on?
+		bne.w	.draw								; if yes, branch
+
+		; Sonic 1 starts the spin when Sonic reaches the post, even in the air.
+		; A Y check let a jump skip the signpost, and the old launch sent it upward.
+		move.w	(Player_1+x_pos).w,d0
+		cmp.w	x_pos(a0),d0
+		blo.w	.draw								; still left of the post
+
+		sfx	sfx_SignpostRotation
+		bset	#1,state_flags(a0)						; signpost active flag
+		clr.w	y_vel(a0)
+		move.l	#.signlanded,code_addr(a0)
+		bset	#0,state_flags(a0)						; spin in place
+		move.w	#(1*60)+4,wait_timer(a0)
+		bra.w	.signlanded
+; ---------------------------------------------------------------------------
+
+.normal
+		moveq	#-32,d0
+		add.w	(Camera_Y_pos).w,d0
+		move.w	d0,y_pos(a0)							; place vertical position at top of screen
+		sfx	sfx_Signpost
+		bset	#1,state_flags(a0)						; signpost active flag
+		move.l	#.signfall,code_addr(a0)
+
+.signfall
+		bsr.w	Signpost_CheckPlayerHit
+
+.sparkle
+		moveq	#3,d0
+		and.b	(V_int_run_count.byte).w,d0
+		bne.s	.skip
+		lea	Child6_Signpost_Sparkle(pc),a2					; create a signpost sparkle every 4 frames
+		jsr	(CreateChild6_Simple).l
+
+.skip
+		MoveSprite , $C								; move downward
+		bsr.w	Signpost_CheckWall
+		jsr	(Animate_Raw).l
+		moveq	#80,d0
+		add.w	(Camera_Y_pos).w,d0
+		cmp.w	y_pos(a0),d0
+		bhi.s	.draw								; ensure that signpost can't land if too far up the screen itself
+		tst.w	y_vel(a0)
+		bmi.s	.draw								; and also when the signpost is still moving up
+		jsr	(ObjCheckFloorDist).l
+		tst.w	d1
+		bpl.s	.draw
+		add.w	d1,y_pos(a0)
+		move.l	#.signlanded,code_addr(a0)
+		bset	#0,state_flags(a0)						; signpost landed flag
+		move.w	#(1*60)+4,wait_timer(a0)
+
+.draw
+		lea	PLCPtr_Signpost(pc),a2
+		jsr	(Perform_DPLC).l
+		jmp	(Draw_Sprite).l
+; ---------------------------------------------------------------------------
+
+.signlanded
+		btst	#0,state_flags(a0)
+		beq.s	.hmon								; if signpost hasn't landed, branch
+		jsr	(Animate_Raw).l
+		subq.w	#1,wait_timer(a0)						; keep animating while landing for X amount of frames
+		bmi.s	.endtime
+		bra.s	.draw
+; ---------------------------------------------------------------------------
+
+.endtime
+		move.l	#.signresults,code_addr(a0)
+		clr.l	x_vel(a0)							; clear velocity
+
+		; set frame
+		move.w	(Player_mode).w,d0						; get current character "mode"
+		move.b	.framearray(pc,d0.w),mapping_frame(a0)
+		bra.s	.draw
+; ---------------------------------------------------------------------------
+
+.hmon
+		move.l	#.signfall,code_addr(a0)					; if a hidden monitor was hit, bounce ths signpost again
+		move.b	#32,signpost.timer(a0)						; set delay for when it checks for the next hit
+		move.w	#-$200,y_vel(a0)
+		bra.s	.draw
+; ---------------------------------------------------------------------------
+
+.framearray	dc.b 0, 0, 1, 2, 2
+	even
+; ---------------------------------------------------------------------------
+
+.signresults
+		lea	(Player_1).l,a1							; a1=character
+		btst	#status.player.in_air,status(a1)
+		bne.s	.draw2								; if player is not standing on the ground, wait until he is
+		move.l	#.signrun,code_addr(a0)
+		st	(Ctrl_1_locked).w						; lock player input
+		move.w	#makeWord(btnR,btnR),(Ctrl_1_logical).w				; Sonic 1 runs right as the act clear starts
+		bra.s	.signrun
+; ---------------------------------------------------------------------------
+
+.signrun
+		move.w	#makeWord(btnR,btnR),(Ctrl_1_logical).w				; keep running right
+		move.w	(Player_1+x_pos).w,d0
+		move.w	(Camera_max_X_pos).w,d1
+		addi.w	#screen_width-24,d1
+		cmp.w	d1,d0
+		blo.s	.draw2								; Sonic 1 shows the tally once Sonic reaches the right side
+		jsr	(Create_New_Object).l
+		bne.s	.draw2
+		move.l	#Obj_LevelResults,code_addr(a1)
+		move.l	#.signafter,code_addr(a0)
+		bra.s	.draw2
+; ---------------------------------------------------------------------------
+
+.signafter
+		move.w	#makeWord(btnR,btnR),(Ctrl_1_logical).w				; keep running off screen
+		clr.w	y_vel(a0)							; clear vertical velocity
+		out_of_xrange.s	.offscreen						; check for whether signpost goes out of range
+		out_of_yrange.s	.offscreen
+
+.draw2
+		lea	PLCPtr_Signpost(pc),a2
+		jsr	(Perform_DPLC).l
+		jmp	(Draw_Sprite).l
+; ---------------------------------------------------------------------------
+
+.offscreen
+
+		; load main secondary art
+		lea	(PLC_Main_Secondary).l,a5
+		cmpi.w	#PlayerModeID_Knuckles,(Player_mode).w
+		blo.s	.notKnux2
+
+		; Macro AS hack: if you use subtraction directly in lea it will slow down the assembly several times
+		; so we will use :=/set
+
+.kplc2		:= PLC_Main_Knux_Secondary-PLC_Main_Secondary
+
+		lea	(.kplc2)(a5),a5
+
+.notKnux2
+		jsr	(LoadPLC_Raw_KosPlusM).l
+
+		; exit from dplc slot
+		jsr	(Remove_From_TrackingSlot).l
+
+		; delete
+		clr.w	(Signpost_addr).w						; clear RAM address
+		jmp	(Go_Delete_Object).l
+
+; ---------------------------------------------------------------------------
+; Signpost (Sparkle)
+; ---------------------------------------------------------------------------
+
+; dynamic object variables
+
+	dsset animations_addr								; pretend we're in the RAM
+
+signpost_sparkle.origX			ds.w 1						; original x-axis position (2 bytes)
+
+	dsreset										; stop pretending and reset the program counter
+
+; =============== S U B R O U T I N E =======================================
+
+Obj_Signpost_Sparkle:
+
+		; init
+		lea	ObjDat_Signpost_Sparkle(pc),a1
+		jsr	(SetUp_ObjAttributes).l
+
+		; check priority
+		btst	#high_priority_bit,(Player_1+art_tile).w			; is Sonic has high priority?
+		beq.s	.nothighpriority						; if not, branch
+		bset	#high_priority_bit,art_tile(a0)					; sparkles have same priority as Sonic (high priority)
+
+.nothighpriority
+		move.l	#.main,code_addr(a0)
+		jsr	(Random_Number).l
+		andi.w	#$1F,d0
+		subi.w	#$10,d0
+		add.w	d0,y_pos(a0)							; random vertical position
+		move.w	x_pos(a0),signpost_sparkle.origX(a0)
+		move.w	#$1000,x_vel(a0)
+		move.w	#32,wait_timer(a0)
+		move.l	#Go_Delete_Object,wait_addr(a0)
+
+.main
+		move.w	#$400,d0							; right
+		move.w	x_pos(a0),d1
+		cmp.w	signpost_sparkle.origX(a0),d1
+		blo.s	.skip
+		neg.w	d0								; left
+
+.skip
+		move.w	#priority_5,d1							; high priority
+		add.w	d0,x_vel(a0)							; do rotation around sign
+		bpl.s	.priority
+		move.w	#priority_7,d1							; low priority
+
+.priority
+		move.w	d1,priority(a0)							; set priority
+		jsr	(MoveSprite2).l
+		lea	AniRaw_Signpost_Sparkle(pc),a1
+		jsr	(Animate_RawNoSST).l
+		jsr	(Obj_Wait).l
+		jmp	(Draw_Sprite).l
+
+; ---------------------------------------------------------------------------
+; Signpost (Stub)
+; ---------------------------------------------------------------------------
+
+; dynamic object variables
+
+; =============== S U B R O U T I N E =======================================
+
+Obj_Signpost_Stub:
+
+		; init
+		lea	ObjDat_Signpost_Stub(pc),a1
+		jsr	(SetUp_ObjAttributes).l
+		bset	#render_flags.static_mappings,render_flags(a0)			; set flag to "static mappings flag"
+		move.l	#.main,code_addr(a0)
+
+		; check priority
+		btst	#high_priority_bit,(Player_1+art_tile).w			; is Sonic has high priority?
+		beq.s	.main								; if not, branch
+		bset	#high_priority_bit,art_tile(a0)					; stub have same priority as Sonic (high priority)
+
+.main
+		jsr	(Refresh_ChildPosition).l
+		jsr	(Child_GetPriority).l
+		jmp	(Child_Draw_Sprite).l
+
+; =============== S U B R O U T I N E =======================================
+
+Signpost_CheckPlayerHit:
+
+		; wait
+		tst.b	signpost.timer(a0)						; is timer over?
+		bne.s	.subtime							; if not, branch
+
+		; check player hit
+		lea	Signpost_Range(pc),a1
+		jsr	(Check_PlayerInRange).l
+		tst.l	d0								; check Tails and Sonic address
+		beq.s	.return								; if neither player is in range, don't do anything
+		tst.w	d0								; is Sonic?
+		beq.s	.notp1								; if it's not Sonic, branch
+		move.l	d0,-(sp)							; save players address
+		bsr.s	.checkhit
+		move.l	(sp)+,d0							; restore players address
+
+.notp1
+		swap	d0								; get Tails address
+		tst.w	d0								; is Tails?
+		beq.s	.return								; if not, branch
+
+.checkhit
+		movea.w	d0,a1								; this can be done up to twice depending on who hit the signpost
+		cmpi.b	#AniIDSonAni_Roll,anim(a1)
+		bne.s	.return								; only go on if player is currently jumping
+		tst.w	y_vel(a1)
+		bpl.s	.return								; and if he's actually moving upwards
+		move.b	#32,signpost.timer(a0)						; set delay for when it checks for the next hit
+		move.w	x_pos(a0),d0
+		sub.w	x_pos(a1),d0							; get velocity
+		bne.s	.notzero
+		moveq	#8,d0								; set velocity
+
+.notzero
+		asl.w	#4,d0								; calc velocity
+		move.w	d0,x_vel(a0)							; modify strength of X velocity based on how far to the left/right player is
+		move.w	#-$200,y_vel(a0)						; new vertical velocity is always the same
+		sfx	sfx_Signpost							; play signpost sound
+
+		; create and add score
+		lea	Child6_EnemyScore(pc),a2
+		jsr	(CreateChild6_Simple).l
+		moveq	#10,d0
+		jmp	(HUD_AddToScore).l						; add 100 points whenever hit
+; ---------------------------------------------------------------------------
+
+.subtime
+		subq.b	#1,signpost.timer(a0)						; decrement timer
+
+.return
+		rts
+; ---------------------------------------------------------------------------
+
+Signpost_Range:
+		dc.w -32, 64	; xpos
+		dc.w -24, 48	; ypos
+
+; =============== S U B R O U T I N E =======================================
+
+Signpost_CheckWall:
+
+		; check move
+		move.w	(Camera_X_pos).w,d0
+		tst.w	x_vel(a0)							; check x velocity
+		bmi.s	.leftside							; left move
+
+		; check right side
+		addi.w	#screen_width-24,d0
+		cmp.w	x_pos(a0),d0
+		blo.s	.negx
+
+		; check right wall
+		moveq	#64/2,d3
+		jsr	(ObjCheckRightWallDist).l
+		tst.w	d1
+		bmi.s	.negx
+		rts
+; ---------------------------------------------------------------------------
+
+.leftside
+
+		; check left side
+		addi.w	#24,d0
+		cmp.w	x_pos(a0),d0
+		bhi.s	.negx
+
+		; check left wall
+		moveq	#-(64/2),d3
+		jsr	(ObjCheckLeftWallDist).l
+		tst.w	d1
+		bpl.s	.return
+
+.negx
+		neg.w	x_vel(a0)
+
+.return
+		rts
+
+; =============== S U B R O U T I N E =======================================
+
+; init
+ObjSlot_Signpost:		subObjSlotData 1-1, $494, 0, FALSE, $18, 0, Map_Signpost, 32, 48, 6, 0, collision_type.npc.none, 0, 0
+ObjDat_Signpost_Stub:		subObjData Map_Signpost_Stub, $492, 0, FALSE, 16, 8, 6, 0, collision_type.npc.none, 0, 0
+ObjDat_Signpost_Sparkle:	subObjData Map_Ring, ArtTile_Ring, 1, FALSE, 16, 16, 5, 4, collision_type.npc.none, 0, 0
+
+; dplc
+PLCPtr_Signpost:		DPLCEntry ArtUnc_Signpost, DPLC_Signpost
+
+Child6_Signpost:
+		dc.w 1-1
+		dc.l Obj_Signpost
+Child1_Signpost_Stub:
+		dc.w 1-1
+		dc.l Obj_Signpost_Stub
+		dc.b 0, 24
+Child6_Signpost_Sparkle:
+		dc.w 1-1
+		dc.l Obj_Signpost_Sparkle
+
+AniRaw_Signpost1:		dc.b 1, 0, 5, 6, 7, 1, 5, 6, 7, 3, 5, 6, 7, arfEnd	; Sonic
+AniRaw_Signpost2:		dc.b 1, 1, 5, 6, 7, 2, 5, 6, 7, 4, 5, 6, 7, arfEnd	; Knuckles
+AniRaw_Signpost_Sparkle:	dc.b 1, 1, 2, 3, 4, arfEnd				; ring sparkle
+	even
+; ---------------------------------------------------------------------------
+
+		; mappings
+		include "Objects/Main/Signpost/Object Data/Map - Signpost.asm"
+		include "Objects/Main/Signpost/Object Data/DPLC - Signpost.asm"
+		include "Objects/Main/Signpost/Object Data/Map - Signpost Stub.asm"
