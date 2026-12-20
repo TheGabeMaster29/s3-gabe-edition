@@ -313,6 +313,7 @@ Snd_S3Proto_CompMenu_PSG1:
 	dc.b	nRst, $30
 
 Snd_S3Proto_CompMenu_Jump06:
+	smpsPSGvoice        sTone_0C
 	dc.b	nC4, $06, nRst, nC5, nC4, nRst, $1E, nC4, $06, nRst, nC5, nC4
 	dc.b	$0C, nC5, nC4, $06, nRst, nC5, nC4, nRst, $1E, nC4, $06, nRst
 	dc.b	nC5, nC4, $0C, nC5, nC4, $06, nRst, nC5, nC4, nRst, $1E, nC4
@@ -382,9 +383,13 @@ Snd_S3Proto_CompMenu_Jump06:
 
 ; PSG2 Data
 Snd_S3Proto_CompMenu_PSG2:
+	smpsCall            Snd_S3Proto_CompMenu_PSG2_Lead
+	smpsJump            Snd_S3Proto_CompMenu_Jump06
+
+Snd_S3Proto_CompMenu_PSG2_Lead:
 	dc.b	nRst, $4F, nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst
 	dc.b	nRst, nRst, nRst, nRst, nRst, nRst, nRst, nRst, $72
-	smpsJump            Snd_S3Proto_CompMenu_Jump06
+	smpsReturn
 
 ; PSG3 Data
 Snd_S3Proto_CompMenu_PSG3:
@@ -393,6 +398,8 @@ Snd_S3Proto_CompMenu_PSG3:
 	dc.b	nRst, $30
 
 Snd_S3Proto_CompMenu_Jump05:
+	smpsPSGvoice        sTone_02
+	smpsPSGform         $E7
 	dc.b	nMaxPSG1, $06, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1
 	dc.b	nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1
 	dc.b	nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1, nMaxPSG1
