@@ -299,15 +299,15 @@ Snd_S3_InspectorGadget_Call02:
 	smpsModChange       $06
 	dc.b	nBb4, $0C
 	smpsModOff
-	dc.b	nAb4, $07, nRst, $05
+	dc.b	nAb4, $07, nAb4, $05
 	smpsModChange       $06
 	dc.b	nFs4, $0C
 	smpsModOff
-	dc.b	nF4, $07, nAb4, $05
+	dc.b	nF4, $07, nAb4, $05, nRst, $07
 	smpsModChange       $06
-	dc.b	nAb4, $0C
+	dc.b	nAb4, $05
 	smpsModOff
-	dc.b	nFs4, $07, nRst, $05
+	dc.b	nFs4, $07, nFs4, $05
 	smpsModChange       $06
 	dc.b	nF4, $0C
 	smpsModOff
