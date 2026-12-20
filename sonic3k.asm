@@ -51,13 +51,11 @@ FixBugs = 1
 AlwaysEnableCheats = 0
 ; If 1, the level-select and debug cheats are on from the title screen.
 ; The retail title code that would enter them is still dummied out (it returns
-; immediately). When SMPS_SoundOptionsMenu is on, the S3 title menu always
-; has SOUND after Competition. SOUND is the left half of the Sound Test
-; button art and opens the driver options menu. Sound Test stays under it,
-; and only while the level select flag is set; both lines stay on screen
-; together. With the menu off, the third choice is Sound Test and it stays
-; cheat-gated. Hold A and press Start on the S&K title to open level select
-; from either of the first two choices. Debug mode is not enabled until level
+; immediately). The S3 title menu matches retail (1 PLAYER, COMPETITION,
+; Sound Test when level select is enabled). The driver Game Options menu
+; opens from the level-select sound-test list, not from the title screen.
+; Hold A and press Start on the S&K title to open level select from either
+; of the first two choices when level select is enabled. Debug mode is not enabled until level
 ; load: if Debug_cheat_flag is set, hold button A on controller 1 while the
 ; level loads (Ctrl_1 held, see level-init VDP setup). In a level, press B
 ; to enter object placement (hold C with B for animation cycling).
@@ -5459,14 +5457,12 @@ Title_Screen:
 		move.w	#(6*60)-1,(Demo_timer).w		; Wait on title screen for six seconds
 		clr.w	(DMA_queue).w
 		move.l	#DMA_queue,(DMA_queue_slot).w	; Clear DMA queue
+		move.w	#$101,(Level_select_flag).w
 	if AlwaysEnableCheats
 		; Sonic 2 Beta 4 reveals that these were the original instructions.
 		; The original source code may have been able to produce debug builds with this enabled.
-		move.w	#$101,(Level_select_flag).w
 		move.w	#$101,(Debug_cheat_flag).w
 	else
-		nop
-		nop
 		nop
 		nop
 	endif
@@ -5686,18 +5682,7 @@ loc_4264:
 ; ---------------------------------------------------------------------------
 
 loc_4270:
-	if SoundOptionsMenu_Enable
-		subq.b	#1,d0
-		bne.s	Title_OpenLevelSelect
-		clr.b	(Sound_options_cursor).w
-		clr.b	(Sound_options_source).w	; back out returns through the Sega logo
-		move.b	#GameMode_SoundOptions,(Game_mode).w	; option 2 is SOUND
-		rts
-; ---------------------------------------------------------------------------
-
-Title_OpenLevelSelect:
-	endif
-		move.b	#GameMode_LevelSelect,(Game_mode).w		; Sound Test. With the menu on, this is option 3
+		move.b	#GameMode_LevelSelect,(Game_mode).w		; Game Mode 28 is the level select
 		rts
 ; ---------------------------------------------------------------------------
 
@@ -6213,92 +6198,39 @@ Obj_TitleSelection:
 		move.w	#$140,y_pos(a0)
 		move.l	#Map_TitleScreenText,mappings(a0)
 		move.w	#make_art_tile(ArtTile_Title_Menu,2,1),art_tile(a0)	; Start at $D000 VRAM
-	if SoundOptionsMenu_Enable
-		; 1 PLAYER and Competition are kept. With the cheat, SOUND and
-		; Sound Test come back on 1 PLAYER. Without it, SOUND is still a
-		; choice and only Sound Test is dropped.
-		move.b	(Title_screen_option).w,d0
-		tst.b	(Level_select_flag).w
-		beq.s	Title_SelectionNoCheat
-		cmpi.b	#2,d0
-		blo.s	Title_SelectionInitFrame
-		clr.b	(Title_screen_option).w
-		bra.s	Title_SelectionInitFrame
-
-Title_SelectionNoCheat:
-		cmpi.b	#3,d0
-		blo.s	Title_SelectionInitFrame
-		clr.b	(Title_screen_option).w
-
-Title_SelectionInitFrame:
-		move.b	(Title_screen_option).w,d0
-		move.b	d0,mapping_frame(a0)
-		cmpi.b	#2,d0
-		blo.s	Title_SelectionInitSet
-		bne.s	Title_SelectionInitTest
-		tst.b	(Level_select_flag).w
-		bne.s	Title_SelectionInitSet		; SOUND highlighted, Sound Test under it
-		move.b	#5,mapping_frame(a0)		; SOUND alone
-		bra.s	Title_SelectionInitSet
-
-Title_SelectionInitTest:
-		move.b	#4,mapping_frame(a0)		; Sound Test, under SOUND
-
-Title_SelectionInitSet:
-	else
 		andi.b	#1,(Title_screen_option).w
 		move.b	(Title_screen_option).w,mapping_frame(a0)
-	endif
 		move.l	#Obj_TitleSelection_Main,(a0)
 
 Obj_TitleSelection_Main:
 		moveq	#0,d2
 		move.b	(Title_screen_option).w,d2
-	if SoundOptionsMenu_Enable
-		moveq	#2,d1				; SOUND is always reachable
-		tst.b	(Level_select_flag).w
-		beq.s	Title_SelectionLimit
-		moveq	#3,d1				; Sound Test stays cheat-gated
-	else
-		moveq	#1,d1
-		tst.b	(Level_select_flag).w
-		beq.s	Title_SelectionLimit
-		moveq	#2,d1				; Sound Test
-	endif
-
-Title_SelectionLimit:
 		move.b	(Ctrl_1_pressed).w,d0
 		or.b	(Ctrl_2_pressed).w,d0
 		btst	#button_up,d0
 		beq.s	loc_4AAE
 		subq.b	#1,d2
 		bcc.s	loc_4AAE
-		move.b	d1,d2				; wrap to the last open choice
+		move.b	#2,d2
+		tst.b	(Level_select_flag).w		; If level select is on, maximum choices are 3
+		bne.s	loc_4AAE
+		move.b	#1,d2
 
 loc_4AAE:
 		btst	#button_down,d0
 		beq.s	loc_4AC8
 		addq.b	#1,d2
-		cmp.b	d1,d2
-		bls.s	loc_4AC8
+		tst.b	(Level_select_flag).w		; See above
+		bne.s	loc_4AC0
+		andi.b	#1,d2
+
+loc_4AC0:
+		cmpi.b	#3,d2
+		blo.s	loc_4AC8
 		moveq	#0,d2
 
 loc_4AC8:
 		move.b	d2,mapping_frame(a0)
-	if SoundOptionsMenu_Enable
-		cmpi.b	#2,d2
-		blo.s	Title_SelectionFrame
-		bne.s	Title_SelectionTestFrame
-		tst.b	(Level_select_flag).w
-		bne.s	Title_SelectionFrame		; SOUND highlighted, Sound Test under it
-		move.b	#5,mapping_frame(a0)		; SOUND alone
-		bra.s	Title_SelectionFrame
-
-Title_SelectionTestFrame:
-		move.b	#4,mapping_frame(a0)		; Sound Test highlighted, SOUND above it
-
-Title_SelectionFrame:
-	endif
 		move.b	d2,(Title_screen_option).w
 		andi.b	#3,d0
 		beq.s	loc_4ADE
@@ -9091,13 +9023,7 @@ LevelSelect_MusicDone:
 	if AlwaysEnableCheats
 		; Sonic 2 Beta 4 reveals that these were the original instructions.
 		; The original source code may have been able to produce debug builds with this enabled.
-		move.w	#$101,(Level_select_flag).w
 		move.w	#$101,(Debug_cheat_flag).w
-	else
-		nop
-		nop
-		nop
-		nop
 	endif
 		clr.w	(Level_select_cheat_counter).w
 		clr.w	(Debug_mode_cheat_counter).w
