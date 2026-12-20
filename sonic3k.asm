@@ -8828,6 +8828,8 @@ LevelSelect_S2Options:
 	if SoundOptionsMenu_Enable
 		cmpi.b	#2,(Sound_options_source).w
 		beq.w	LevelSelect_QuickReturn
+		cmpi.b	#3,(Sound_options_source).w
+		beq.w	LevelSelect_QuickReturn
 	endif
 		clr.w	(Current_zone_and_act).w
 		bsr.w	Pal_FadeToBlack
@@ -8970,7 +8972,12 @@ LevelSelect_BuildNames:
 		bsr.w	LevelSelect_DrawSoundNumber
 	if SoundOptionsMenu_Enable
 		cmpi.b	#2,(Sound_options_source).w
+		beq.s	LevelSelect_ReturnRestartMusic
+		cmpi.b	#3,(Sound_options_source).w
 		bne.s	LevelSelect_FullSetup
+		clr.b	(Sound_options_source).w
+		bra.w	LevelSelect_FadeIn
+LevelSelect_ReturnRestartMusic:
 		clr.b	(Sound_options_source).w
 		moveq	#signextendB(mus_DataSelect),d0
 		jsr	(Play_Music).l
@@ -9010,7 +9017,7 @@ loc_7BE4:
 	if SoundOptionsMenu_Enable
 		bra.s	LevelSelect_MusicDone
 LevelSelect_KeepMusic:
-		clr.b	(Sound_options_source).w	; returned from Game Options; restart BGM after fade-out
+		clr.b	(Sound_options_source).w
 		moveq	#signextendB(mus_DataSelect),d0
 		jsr	(Play_Music).l
 LevelSelect_MusicDone:
@@ -9158,10 +9165,14 @@ LevelSelect_Return:
 
 	if SoundOptionsMenu_Enable
 LevelSelect_OpenSoundOptions:
+		cmpi.w	#signextendB(mus_DataSelect),(Current_music).w
+		beq.s	LevelSelect_OpenSoundOptions_Enter
+		move.b	#$FF,(Sound_playing_event).w
 		moveq	#signextendB(mus_FadeOut),d0
-		jsr	(Play_Music).l			; match title-screen Game Options entry
+		jsr	(Play_Music).l
+LevelSelect_OpenSoundOptions_Enter:
 		clr.b	(Sound_options_cursor).w
-		move.b	#1,(Sound_options_source).w	; back out returns to level select (quick reload)
+		move.b	#1,(Sound_options_source).w	; SoundOptions_Exit sets 2 before return
 		move.b	#GameMode_SoundOptions,(Game_mode).w
 		rts
 ; ---------------------------------------------------------------------------

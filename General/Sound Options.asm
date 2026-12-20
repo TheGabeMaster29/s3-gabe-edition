@@ -248,7 +248,14 @@ SoundOptions_Exit:
 		jsr	(DriverOptions_Save).l
 		cmpi.b	#1,(Sound_options_source).w
 		bne.s	.sega
-		move.b	#2,(Sound_options_source).w
+		moveq	#2,d0
+		cmpi.w	#signextendB(mus_DataSelect),(Current_music).w
+		bne.s	.setsrc
+		cmpi.b	#$FF,(Sound_playing_event).w
+		beq.s	.setsrc
+		moveq	#3,d0
+.setsrc:
+		move.b	d0,(Sound_options_source).w
 		move.b	#GameMode_LevelSelect,(Game_mode).w
 		rts
 ; ---------------------------------------------------------------------------
@@ -1839,6 +1846,10 @@ SoundOptions_SoundTest:
 		move.w	d0,d1
 		bsr.w	SoundOptions_ApplySoundTestKit
 		move.b	d1,d0
+		cmpi.b	#signextendB(mus_DataSelect),d0
+		bne.s	.storeplay
+		clr.b	(Sound_playing_event).w
+.storeplay:
 		jsr	(Play_Music).l
 
 .done:

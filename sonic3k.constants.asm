@@ -1178,7 +1178,7 @@ Title_screen_option		ds.b 1
 DAC_DrumKit			ds.b 1			; live drum kit (DACKit_S3K .. DACKit__Last). Soft-reset; mirrors the active song's kit
 _tempFF88		ds.w 1				; S3 Alone phases its own variables here. S&K uses the two bytes below
 Sound_options_cursor :=		_tempFF88		; byte ; selected Game Options row
-Sound_options_source :=		_tempFF88+1		; byte ; 0 title, 1 level select, 2 return to level select without restarting music
+Sound_options_source :=		_tempFF88+1		; byte ; 0 title, 1 level select, 2 return (restart Data Select BGM), 3 return (keep BGM)
 Competition_settings =		*			; both items and game type
 Competition_items		ds.b 1			; 0 = Enabled, FF = Disabled.
 Competition_type		ds.b 1			; 0 = grand prix, 3 = match race, -1 = time attack
