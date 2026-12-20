@@ -216,7 +216,7 @@ Snd_S3_InspectorGadget_FM3:
 	dc.b	nEb3, $05, nRst, $02, nF3, $05, nFs3, $06, nAb3, $05, nBb3, $06, nRst, $06
 	smpsModOff
 	dc.b	nEb4, $05, nRst, $08
-	smpsModSet          $04, $01, $98, $14
+	smpsModSet          $04, $01, $90, $40
 	dc.b	nCs4, $0C
 	smpsModOff
 	dc.b	nRst, $24, nEb3, $05, nRst, $02, nF3, $05
@@ -239,7 +239,7 @@ Snd_S3_InspectorGadget_FM3:
 	dc.b	nEb4, $05, nRst, $07, nEb4, $07, nFs4, $05, nAb4, $07, nFs4, $05, nEb4
 	dc.b	$07, nFs4, $05, nAb4, $07, nFs4, $05, nEb4, $05, nRst, $01, nF4, $05
 	dc.b	nRst, $01, nFs4, $05, nRst, $01, nAb4, $05, nBb4, $05, nRst, $07, nEb5, $05, nRst, $08
-	smpsModSet          $04, $01, $98, $14
+	smpsModSet          $04, $01, $90, $40
 	dc.b	nCs5, $0C, nRst, $0D
 	smpsModSet          $01, $01, $28, $08
 	dc.b	nEb4, $02, nRst, $10
@@ -255,6 +255,12 @@ Snd_S3_InspectorGadget_Loop00:
 	smpsCall            Snd_S3_InspectorGadget_Call01
 	smpsLoop            $00, $02, Snd_S3_InspectorGadget_Loop00
 	smpsCall            Snd_S3_InspectorGadget_Call02
+	smpsSetvoice        $06
+	smpsFMAlterVol      $F4
+	dc.b	nAb4, $0B, nAb4, $06
+	smpsFMAlterVol      $0C
+	smpsSetvoice        $02
+	smpsCall            Snd_S3_InspectorGadget_Call02b
 	dc.b	nRst, $60, nRst, $2B, nEb4, $05, nF4, nRst, $07, nFs4, $05, nRst
 	dc.b	$07, nAb4, nBb4, $05, nEb5, $07
 	smpsModOff
@@ -262,6 +268,12 @@ Snd_S3_InspectorGadget_Loop00:
 	smpsModSet          $01, $01, $01, $05
 	dc.b	nEb5, $07, nRst, $59
 	smpsCall            Snd_S3_InspectorGadget_Call02
+	smpsSetvoice        $06
+	smpsFMAlterVol      $F4
+	dc.b	nAb4, $0B, nAb4, $06
+	smpsFMAlterVol      $0C
+	smpsSetvoice        $02
+	smpsCall            Snd_S3_InspectorGadget_Call02b
 	smpsCall            Snd_S3_InspectorGadget_Call00
 	smpsAlterPitch      $0C
 	smpsJump            Snd_S3_InspectorGadget_FM3
@@ -305,9 +317,9 @@ Snd_S3_InspectorGadget_Call02:
 	smpsModOff
 	dc.b	nF4, $07
 	smpsModChange       $00
-	smpsPSGvoice        sTone_0A
-	dc.b	nAb4, $0B, nAb4, $06
-	smpsPSGvoice        sTone_22
+	smpsReturn
+
+Snd_S3_InspectorGadget_Call02b:
 	smpsModOff
 	dc.b	nFs4, $07, nFs4, $05
 	smpsModChange       $06
@@ -398,7 +410,7 @@ Snd_S3_InspectorGadget_PSG1:
 	dc.b	nEb3, $05, nRst, $02, nF3, $05, nFs3, $06, nAb3, $05, nBb3, $06, nRst, $06
 	smpsModChange       $00
 	dc.b	nEb4, $05, nRst, $08
-	smpsModSet          $04, $01, $0A, $14
+	smpsModSet          $04, $01, $0B, $40
 	dc.b	nCs4, $0C
 	smpsModChange       $04
 	dc.b	nRst, $24, nEb3, $05, nRst, $02, nF3, $05
@@ -421,7 +433,7 @@ Snd_S3_InspectorGadget_PSG1:
 	dc.b	nEb4, $05, nRst, $07, nEb4, $07, nFs4, $05, nAb4, $07, nFs4, $05, nEb4
 	dc.b	$07, nFs4, $05, nAb4, $07, nFs4, $05, nEb4, $05, nRst, $01, nF4, $05
 	dc.b	nRst, $01, nFs4, $05, nRst, $01, nAb4, $05, nBb4, $05, nRst, $07, nEb5, $05, nRst, $08
-	smpsModSet          $04, $01, $0A, $14
+	smpsModSet          $04, $01, $0B, $40
 	dc.b	nCs5, $0C, nRst, $0D
 	smpsModSet          $01, $01, $F8, $08
 	dc.b	nEb4, $02, nRst, $10
@@ -437,6 +449,8 @@ Snd_S3_InspectorGadget_Loop06:
 	smpsCall            Snd_S3_InspectorGadget_Call01
 	smpsLoop            $00, $02, Snd_S3_InspectorGadget_Loop06
 	smpsCall            Snd_S3_InspectorGadget_Call02
+	dc.b	nRst, $11
+	smpsCall            Snd_S3_InspectorGadget_Call02b
 	dc.b	nRst, $60, nRst, $2B, nEb4, $05, nF4, nRst, $07, nFs4, $05, nRst
 	dc.b	$07, nAb4, nBb4, $05, nEb5, $07
 	smpsModChange       $00
@@ -444,6 +458,8 @@ Snd_S3_InspectorGadget_Loop06:
 	smpsModChange       $04
 	dc.b	nEb5, $07, nRst, $59
 	smpsCall            Snd_S3_InspectorGadget_Call02
+	dc.b	nRst, $11
+	smpsCall            Snd_S3_InspectorGadget_Call02b
 	smpsCall            Snd_S3_InspectorGadget_Call00
 	smpsAlterPitch      $0C
 	smpsJump            Snd_S3_InspectorGadget_PSG1
@@ -653,3 +669,18 @@ Snd_S3_InspectorGadget_Voices:
 	smpsVcDecayLevel    $07, $09, $00, $00
 	smpsVcReleaseRate   $0F, $0F, $0F, $02
 	smpsVcTotalLevel    $00, $02, $00, $03
+
+; Voice $06: lead voice $02 with the decaying carrier held, for the 0:43 hold
+	smpsVcAlgorithm     $05
+	smpsVcFeedback      $02
+	smpsVcUnusedBits    $00
+	smpsVcDetune        $00, $00, $00, $00
+	smpsVcCoarseFreq    $06, $06, $05, $01
+	smpsVcRateScale     $03, $03, $03, $02
+	smpsVcAttackRate    $1F, $1F, $1F, $1F
+	smpsVcAmpMod        $00, $00, $00, $00
+	smpsVcDecayRate1    $00, $00, $00, $00
+	smpsVcDecayRate2    $00, $00, $00, $00
+	smpsVcDecayLevel    $0C, $0C, $0C, $04
+	smpsVcReleaseRate   $0F, $0F, $0F, $00
+	smpsVcTotalLevel    $20, $10, $10, $09
