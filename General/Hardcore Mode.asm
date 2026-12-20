@@ -67,7 +67,7 @@ Hardcore_ClampLives:
 locret_HcClamp:
 		rts
 
-; Hardcore Continue: Act 1 of the current zone, no starpost resume (retail costs unchanged).
+; Hardcore Continue: Act 1 of the current zone (with boss-stage remaps), no starpost resume.
 Hardcore_PrepareContinueLevel:
 		tst.b	(Hardcore_Mode).w
 		beq.s	locret_HcContPrep
@@ -76,8 +76,6 @@ Hardcore_PrepareContinueLevel:
 		move.b	d0,(Saved_last_star_post_hit).w
 		move.b	d0,(Saved2_last_star_post_hit).w
 		move.b	d0,(Respawn_table_keep).w
-		move.b	d0,(Current_act).w
-		move.b	d0,(Apparent_act).w
 		move.w	d0,(Saved_X_pos).w
 		move.w	d0,(Saved_Y_pos).w
 		move.w	d0,(Saved2_X_pos).w
@@ -86,6 +84,28 @@ Hardcore_PrepareContinueLevel:
 		move.w	d0,(Saved_camera_Y_pos).w
 		move.w	d0,(Saved2_camera_X_pos).w
 		move.w	d0,(Saved2_camera_Y_pos).w
+		move.w	(Current_zone_and_act).w,d1
+		cmpi.w	#$1700,d1
+		beq.s	loc_HcContDEZ1
+		cmpi.w	#$1600,d1
+		beq.s	loc_HcContLRZ1
+		cmpi.w	#$1601,d1
+		beq.s	loc_HcContHPZ
+		move.b	d0,(Current_act).w
+		move.b	d0,(Apparent_act).w
+		bra.s	loc_HcContSaveZone
+loc_HcContDEZ1:
+		move.w	#$B00,d1
+		bra.s	loc_HcContApplyZone
+loc_HcContLRZ1:
+		move.w	#$900,d1
+		bra.s	loc_HcContApplyZone
+loc_HcContHPZ:
+		move.w	#$1601,d1
+loc_HcContApplyZone:
+		move.w	d1,(Current_zone_and_act).w
+		move.w	d1,(Apparent_zone_and_act).w
+loc_HcContSaveZone:
 		move.w	(Current_zone_and_act).w,(Saved_zone_and_act).w
 		move.w	(Apparent_zone_and_act).w,(Saved_apparent_zone_and_act).w
 locret_HcContPrep:
