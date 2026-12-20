@@ -1791,7 +1791,7 @@ SoundOptions_PlayLevelMusic:
 		lea	(SoundOptions_ExtraMusic).l,a0
 		move.b	(a0,d0.w),d0
 		andi.w	#$FF,d0
-		jmp	(Play_Music).l
+		bra.s	.play
 .s3dplay:
 		subi.b	#PickerExtra,d0
 		cmpi.b	#S12_TrackCount,d0
@@ -1803,11 +1803,15 @@ SoundOptions_PlayLevelMusic:
 .settrack:
 		move.b	d0,(S3D_Track).w
 		moveq	#$34,d0
-		jmp	(Play_Music).l
+		bra.s	.play
 .level:
 		lea	(SoundOptions_LevelMusic).l,a0
 		move.b	(a0,d0.w),d0
 		andi.w	#$FF,d0
+.play:
+		; Play_Music only queues the id. Level select return reads
+		; Current_music to decide whether Data Select can keep playing.
+		move.w	d0,(Current_music).w
 		jmp	(Play_Music).l
 
 ; ---------------------------------------------------------------------------
@@ -1845,8 +1849,17 @@ SoundOptions_SoundTest:
 		beq.s	.done
 		move.w	d0,d1
 		bsr.w	SoundOptions_ApplySoundTestKit
+		moveq	#0,d0
 		move.b	d1,d0
-		cmpi.b	#signextendB(mus_DataSelect),d0
+		; Sound effects leave the song alone. A BGM start has to land
+		; in Current_music or Game Options exit restarts Data Select.
+		cmpi.b	#mus__First,d0
+		blo.s	.played
+		cmpi.b	#mus__Last,d0
+		bhi.s	.played
+		move.w	d0,(Current_music).w
+.played:
+		cmpi.b	#mus_DataSelect,d0
 		bne.s	.storeplay
 		clr.b	(Sound_playing_event).w
 .storeplay:
