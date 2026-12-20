@@ -9008,7 +9008,9 @@ loc_7BE4:
 	if SoundOptionsMenu_Enable
 		bra.s	LevelSelect_MusicDone
 LevelSelect_KeepMusic:
-		clr.b	(Sound_options_source).w	; came back from sound options; leave the track running
+		clr.b	(Sound_options_source).w	; returned from Game Options; restart BGM after fade-out
+		moveq	#signextendB(mus_DataSelect),d0
+		jsr	(Play_Music).l
 LevelSelect_MusicDone:
 	endif
 		move.w	#(30*60)-1,(Demo_timer).w
@@ -9154,8 +9156,10 @@ LevelSelect_Return:
 
 	if SoundOptionsMenu_Enable
 LevelSelect_OpenSoundOptions:
+		moveq	#signextendB(mus_FadeOut),d0
+		jsr	(Play_Music).l			; match title-screen Game Options entry
 		clr.b	(Sound_options_cursor).w
-		move.b	#1,(Sound_options_source).w	; back out returns here, and the track keeps playing
+		move.b	#1,(Sound_options_source).w	; back out returns to level select (quick reload)
 		move.b	#GameMode_SoundOptions,(Game_mode).w
 		rts
 ; ---------------------------------------------------------------------------
