@@ -96,8 +96,15 @@ def parse_sp_patches(raw: str) -> list[tuple[str, dict[str, list[int]]]]:
 
 
 def _permute_sp_quad(vals: list[int]) -> list[int]:
-    """Reorder SMPS2ASM op1-4 quads for clone-driver smpsVc* (same as YM write order)."""
+    """Reorder spTotalLv op1-4 for smpsVcTotalLevel (maps to YM $40/$44/$48/$4C)."""
     return [vals[i] for i in (3, 1, 2, 0)]
+
+
+def _smp_wire_to_vc(vals: list[int]) -> list[int]:
+    """Map S1 SMP wire op1-4 bytes to smpsVc operator 1-4."""
+    if len(vals) != 4:
+        raise ValueError("expected four operator bytes")
+    return [vals[i] for i in (3, 2, 1, 0)]
 
 
 def voice_macros_from_sp(fields: dict[str, list[int]], patch_id: str) -> str:
@@ -165,11 +172,8 @@ def voice_macros_from_smp_bytes(
     def dt_cf(byte: int) -> tuple[int, int]:
         return byte >> 4, byte & 0x0F
 
-    def perm4(vals: list[int]) -> list[int]:
-        return [vals[i] for i in (3, 1, 2, 0)]
-
-    dtcf = bs[1:5]
-    ops = [dt_cf(dtcf[i]) for i in (3, 1, 2, 0)]
+    dt_permed = _smp_wire_to_vc(bs[1:5])
+    ops = [dt_cf(b) for b in dt_permed]
     dts, cfs = [p[0] for p in ops], [p[1] for p in ops]
 
     if total_level is not None:
@@ -177,12 +181,12 @@ def voice_macros_from_smp_bytes(
             raise SystemExit(f"patch ${patch_id}: spTotalLv must have 4 bytes")
         tl = _permute_sp_quad(total_level)
     else:
-        tl = perm4([bs[5 + i] & 0x7F for i in range(4)])
+        tl = _permute_sp_quad([bs[5 + i] & 0x7F for i in range(4)])
 
-    rsar = [(b >> 6, b & 0x3F) for b in perm4(bs[9:13])]
-    amd1 = [(b >> 7, b & 0x1F) for b in perm4(bs[13:17])]
-    d2r = perm4(bs[17:21])
-    dlrr = [(b >> 4, b & 0x0F) for b in perm4(bs[21:25])]
+    rsar = [(b >> 6, b & 0x3F) for b in _smp_wire_to_vc(bs[9:13])]
+    amd1 = [(b >> 7, b & 0x1F) for b in _smp_wire_to_vc(bs[13:17])]
+    d2r = _smp_wire_to_vc(bs[17:21])
+    dlrr = [(b >> 4, b & 0x0F) for b in _smp_wire_to_vc(bs[21:25])]
 
     def quad(vals: list[int]) -> str:
         return ", ".join(_hx(v) for v in vals)

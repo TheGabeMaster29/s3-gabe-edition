@@ -213,41 +213,41 @@ Snd_Nineko_GGBoss_Voices:
 	smpsVcFeedback      $04
 	smpsVcUnusedBits    $00
 	smpsVcDetune        $03, $03, $03, $03
-	smpsVcCoarseFreq    $01, $05, $00, $06
+	smpsVcCoarseFreq    $01, $00, $05, $06
 	smpsVcRateScale     $00, $00, $00, $00
-	smpsVcAttackRate    $06, $06, $09, $07
+	smpsVcAttackRate    $06, $09, $06, $07
 	smpsVcAmpMod        $00, $00, $00, $00
 	smpsVcDecayRate1    $08, $06, $06, $07
 	smpsVcDecayRate2    $F8, $10, $10, $20
-	smpsVcDecayLevel    $08, $03, $01, $01
-	smpsVcReleaseRate   $00, $07, $03, $09
+	smpsVcDecayLevel    $08, $01, $03, $01
+	smpsVcReleaseRate   $00, $03, $07, $09
 	smpsVcTotalLevel    $00, $13, $37, $19
 	; Voice $01
 	smpsVcAlgorithm     $03
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $04, $07, $06, $05
+	smpsVcDetune        $04, $06, $07, $05
 	smpsVcCoarseFreq    $01, $01, $01, $01
 	smpsVcRateScale     $00, $00, $00, $00
 	smpsVcAttackRate    $00, $01, $01, $05
 	smpsVcAmpMod        $00, $00, $00, $00
 	smpsVcDecayRate1    $01, $01, $01, $09
-	smpsVcDecayRate2    $87, $97, $27, $17
-	smpsVcDecayLevel    $07, $02, $01, $01
-	smpsVcReleaseRate   $0F, $02, $05, $0C
+	smpsVcDecayRate2    $87, $27, $97, $17
+	smpsVcDecayLevel    $07, $01, $02, $01
+	smpsVcReleaseRate   $0F, $05, $02, $0C
 	smpsVcTotalLevel    $7F, $15, $22, $1C
 	; Voice $02
 	smpsVcAlgorithm     $02
 	smpsVcFeedback      $04
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $00, $03, $00, $05
-	smpsVcCoarseFreq    $01, $01, $02, $04
+	smpsVcDetune        $00, $00, $03, $05
+	smpsVcCoarseFreq    $01, $02, $01, $04
 	smpsVcRateScale     $00, $00, $00, $00
-	smpsVcAttackRate    $08, $07, $03, $0A
+	smpsVcAttackRate    $08, $03, $07, $0A
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $08, $08, $06, $03
-	smpsVcDecayRate2    $39, $14, $34, $54
+	smpsVcDecayRate1    $08, $06, $08, $03
+	smpsVcDecayRate2    $39, $34, $14, $54
 	smpsVcDecayLevel    $07, $02, $02, $02
-	smpsVcReleaseRate   $0F, $03, $05, $01
+	smpsVcReleaseRate   $0F, $05, $03, $01
 	smpsVcTotalLevel    $7F, $25, $23, $21
 
