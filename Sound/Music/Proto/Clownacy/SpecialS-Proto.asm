@@ -1,7 +1,25 @@
 ; Clownacy Sonic 3 prototype music/28.asm — proto Special Stage / Blue Sphere.
 ; DAC uses dSnareS3 (regular snare), not retail dQuickLooseSnare; FM/PSG note data is retail.
+; Proto header lives here (after retail song bytes) so retail FM is not assembled under
+; SourceSMPS2ASM=1 from smpsHeaderStartSong 3,1.
 
 	even
+Snd_SpecialS_Proto_Header:
+	smpsHeaderStartSong 3, 1
+	smpsHeaderVoice     Snd_SpecialS_Proto_Voices
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $01, $25
+
+	smpsHeaderDAC       Snd_SpecialS_Proto_DAC
+	smpsHeaderFM        Snd_SpecialS_FM1,	$00, $1A
+	smpsHeaderFM        Snd_SpecialS_FM2,	$00, $12
+	smpsHeaderFM        Snd_SpecialS_FM3,	$00, $1A
+	smpsHeaderFM        Snd_SpecialS_FM4,	$00, $1A
+	smpsHeaderFM        Snd_SpecialS_FM5,	$00, $22
+	smpsHeaderPSG       Snd_SpecialS_PSG1,	$0C, $06, $00, sTone_0C
+	smpsHeaderPSG       Snd_SpecialS_PSG2,	$0C, $06, $00, sTone_0C
+	smpsHeaderPSG       Snd_SpecialS_PSG3,	$00, $05, $00, sTone_02
+
 Snd_SpecialS_Proto_DAC:
 	dc.b	dSnareS3, $06, dKickS3, $0C, dSnareS3, $06, dKickS3, $0C, dKickS3, dKickS3, dKickS3, dSnareS3
 	dc.b	dKickS3, dSnareS3, $06, dSnareS3, $0C, dSnareS3, $06, dKickS3, $0C, dSnareS3, $06, dSnareS3
