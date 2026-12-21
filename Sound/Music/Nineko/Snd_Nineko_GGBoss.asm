@@ -208,7 +208,7 @@ Snd_Nineko_GGBoss_Loop26:
 	smpsJump		Snd_Nineko_GGBoss_Jump2
 	even
 Snd_Nineko_GGBoss_Voices:
-	; Voice $00
+	; Voice $00 (Delta VGM init, alg $20)
 	smpsVcAlgorithm     $00
 	smpsVcFeedback      $04
 	smpsVcUnusedBits    $00
@@ -219,10 +219,10 @@ Snd_Nineko_GGBoss_Voices:
 	smpsVcAmpMod        $00, $00, $00, $00
 	smpsVcDecayRate1    $08, $06, $06, $07
 	smpsVcDecayRate2    $F8, $10, $10, $20
-	smpsVcDecayLevel    $08, $01, $03, $01
-	smpsVcReleaseRate   $00, $03, $07, $09
-	smpsVcTotalLevel    $00, $13, $37, $19
-	; Voice $01
+	smpsVcDecayLevel    $08, $03, $01, $01
+	smpsVcReleaseRate   $00, $07, $03, $09
+	smpsVcTotalLevel    $07, $13, $37, $19
+	; Voice $01 (Delta VGM init, alg $3B)
 	smpsVcAlgorithm     $03
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
@@ -233,10 +233,10 @@ Snd_Nineko_GGBoss_Voices:
 	smpsVcAmpMod        $00, $00, $00, $00
 	smpsVcDecayRate1    $01, $01, $01, $09
 	smpsVcDecayRate2    $87, $27, $97, $17
-	smpsVcDecayLevel    $07, $01, $02, $01
-	smpsVcReleaseRate   $0F, $05, $02, $0C
-	smpsVcTotalLevel    $7F, $15, $22, $1C
-	; Voice $02
+	smpsVcDecayLevel    $07, $02, $01, $01
+	smpsVcReleaseRate   $0F, $02, $05, $0C
+	smpsVcTotalLevel    $0F, $15, $22, $1C
+	; Voice $02 (Delta VGM init, alg $22)
 	smpsVcAlgorithm     $02
 	smpsVcFeedback      $04
 	smpsVcUnusedBits    $00
@@ -248,6 +248,6 @@ Snd_Nineko_GGBoss_Voices:
 	smpsVcDecayRate1    $08, $06, $08, $03
 	smpsVcDecayRate2    $39, $34, $14, $54
 	smpsVcDecayLevel    $07, $02, $02, $02
-	smpsVcReleaseRate   $0F, $05, $03, $01
-	smpsVcTotalLevel    $7F, $25, $23, $21
+	smpsVcReleaseRate   $0F, $03, $05, $01
+	smpsVcTotalLevel    $09, $25, $23, $21
 
