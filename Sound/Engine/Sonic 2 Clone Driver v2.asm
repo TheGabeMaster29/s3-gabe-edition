@@ -4314,10 +4314,24 @@ S3D_Apply:
 	movea.l	#AudioPtr(Snd_S3_Miniboss_Header),a4
 	bra.w	.yes
 .mininot3:
+	cmpi.b	#9,d1
+	beq.s	.miniidx3
+	cmpi.b	#10,d1
+	beq.s	.miniidx4
+	cmpi.b	#5,d1
 	blo.s	.miniold
+	cmpi.b	#8,d1
+	bhs.w	.no
 	subq.b	#5,d1
 	cmpi.b	#3,d1
 	bhs.w	.no
+	bra.s	.minibsstab
+.miniidx3:
+	moveq	#3,d1
+	bra.s	.minibsstab
+.miniidx4:
+	moveq	#4,d1
+.minibsstab:
 	lea	S3D_BossTable(pc),a1
 	bra.w	.load
 .miniold:
@@ -4330,7 +4344,7 @@ S3D_Apply:
 	cmpi.b	#4,d1
 	blo.s	.mainold
 	subq.b	#4,d1
-	cmpi.b	#3,d1
+	cmpi.b	#5,d1
 	bhs.w	.no
 	lea	S3D_BossTable(pc),a1
 	bra.w	.load
@@ -4568,6 +4582,8 @@ S3D_BossTable:
 	dc.l	AudioPtr(S3D_Snd_Boss1_Header)
 	dc.l	AudioPtr(S3D_Snd_Boss2_Header)
 	dc.l	AudioPtr(S3D_UnusedBoss_Header)
+	dc.l	AudioPtr(Snd_Nineko_SMSBoss_Header)
+	dc.l	AudioPtr(Snd_Nineko_GGBoss_Header)
 S3D_MenuTable:
 	dc.l	AudioPtr(S3D_Snd_Menu_Header)
     endif
