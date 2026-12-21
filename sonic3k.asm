@@ -181004,6 +181004,8 @@ loc_86132:
 ; ---------------------------------------------------------------------------
 
 loc_8613A:
+		tst.b	(Hardcore_Mode).w
+		bne.s	loc_86132
 		addq.w	#1,(Monitors_broken).w		; Add an extra life
 		addq.b	#1,(Life_count).w
 		addq.b	#1,(Update_HUD_life_count).w
