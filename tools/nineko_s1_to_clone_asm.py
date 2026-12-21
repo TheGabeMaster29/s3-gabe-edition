@@ -16,6 +16,7 @@ MACRO_MAP = [
     (r"\bspSustainLv\b", "smpsVcDecayLevel"),
     (r"\bspDecayRt\b", "smpsVcDecayRate2"),
     (r"\bspReleaseRt\b", "smpsVcReleaseRate"),
+    (r"\bspTotalLv\b", "smpsVcTotalLevel"),
     (r"\bsPatFM\b", "smpsSetvoice"),
     (r"\bsLoop\b", "smpsLoop"),
     (r"\bsJump\b", "smpsJump"),
@@ -60,88 +61,39 @@ def _hx(val: int) -> str:
     return f"${val:02X}"
 
 
-def voice_block_from_bytes(patch_id: str, data: list[int]) -> str:
-    b0 = data[0]
-    alg = b0 & 0x07
-    fb = (b0 >> 3) & 0x07
-    unused = (b0 >> 6) & 0x03
-
-    def dtcf(bs: list[int]) -> tuple[list[int], list[int]]:
-        dts, cfs = [], []
-        for b in bs:
-            dts.append(b >> 4)
-            cfs.append(b & 0x0F)
-        return dts, cfs
-
-    dt, cf = dtcf(data[1:5])
-    tl4, tl2, tl3, tl1 = data[5:9]
-
-    def rsar(bs: list[int]) -> tuple[list[int], list[int]]:
-        rs, ar = [], []
-        for b in bs:
-            rs.append(b >> 6)
-            ar.append(b & 0x3F)
-        return rs, ar
-
-    rs, ar = rsar(data[9:13])
-
-    def amd1r(bs: list[int]) -> tuple[list[int], list[int]]:
-        am, d1 = [], []
-        for b in bs:
-            am.append(b >> 7)
-            d1.append(b & 0x1F)
-        return am, d1
-
-    am, d1r = amd1r(data[13:17])
-    d2r = data[17:21]
-
-    def dlrr(bs: list[int]) -> tuple[list[int], list[int]]:
-        dl, rr = [], []
-        for b in bs:
-            dl.append(b >> 4)
-            rr.append(b & 0x0F)
-        return dl, rr
-
-    dl, rr = dlrr(data[21:25])
-
-    def quad(vals: list[int]) -> str:
-        return ", ".join(_hx(v) for v in vals)
-
-    lines = [
-        f"\n\t; Voice ${_hx(int(patch_id, 16))}",
-        f"\tsmpsVcAlgorithm     {_hx(alg)}",
-        f"\tsmpsVcFeedback      {_hx(fb)}",
-        f"\tsmpsVcUnusedBits    {_hx(unused)}",
-        f"\tsmpsVcDetune        {quad([dt[3], dt[1], dt[2], dt[0]])}",
-        f"\tsmpsVcCoarseFreq    {quad([cf[3], cf[1], cf[2], cf[0]])}",
-        f"\tsmpsVcRateScale     {quad(rs)}",
-        f"\tsmpsVcAttackRate    {quad(ar)}",
-        f"\tsmpsVcAmpMod        {quad(am)}",
-        f"\tsmpsVcDecayRate1    {quad(d1r)}",
-        f"\tsmpsVcDecayRate2    {quad(d2r)}",
-        f"\tsmpsVcDecayLevel    {quad(dl)}",
-        f"\tsmpsVcReleaseRate   {quad(rr)}",
-        f"\tsmpsVcTotalLevel    {_hx(tl1)}, {_hx(tl2)}, {_hx(tl3)}, {_hx(tl4)}",
-    ]
-    return "\n".join(lines) + "\n"
-
-
-def rebuild_voices_section(raw: str, prefix: str) -> str:
-    chunks = [f"{prefix}_Voices:\n"]
+def total_levels_from_comments(raw: str) -> list[str]:
+    """MDMusicPlayer spTotalLv order differs from the chip dump; use line-4 TL quartet."""
+    levels = []
     for m in PATCH_COMMENT_RE.finditer(raw):
-        patch = m.group("id")
-        data = (
-            [int(m.group("h"), 16)]
-            + _hex_bytes(m.group("l2"))
-            + _hex_bytes(m.group("l3"))
-            + _hex_bytes(m.group("l4"))
-        )
-        if len(data) != 25:
-            raise SystemExit(f"patch ${patch}: expected 25 bytes, got {len(data)}")
-        chunks.append(voice_block_from_bytes(patch, data))
-    if len(chunks) == 1:
-        raise SystemExit(f"no voice patches found in {prefix}")
-    return "".join(chunks)
+        parts = _hex_bytes(m.group("l4"))
+        if len(parts) != 8:
+            raise SystemExit(f"patch ${m.group('id')}: bad comment line 4")
+        tl = ", ".join(_hx(b) for b in parts[4:8])
+        levels.append(tl)
+    return levels
+
+
+def fix_voice_blocks(text: str, total_levels: list[str]) -> str:
+    idx = 0
+
+    def repl_total(match: re.Match) -> str:
+        nonlocal idx
+        if idx >= len(total_levels):
+            raise SystemExit("more smpsVcTotalLevel than comment patches")
+        line = f"\tsmpsVcTotalLevel    {total_levels[idx]}\n"
+        idx += 1
+        return line
+
+    text = re.sub(
+        r"^(\tsmpsVcFeedback\s+\$[0-9A-Fa-f]+)\s*$",
+        r"\1\n\tsmpsVcUnusedBits    $00",
+        text,
+        flags=re.MULTILINE,
+    )
+    text = re.sub(r"^\tsmpsVcTotalLevel\s+.*$", repl_total, text, flags=re.MULTILINE)
+    if idx != len(total_levels):
+        raise SystemExit(f"patched {idx} voices, expected {len(total_levels)}")
+    return text
 
 
 def psg_header_line(match_fm: re.Match) -> str:
@@ -188,6 +140,7 @@ def convert_header(text: str, prefix: str) -> str:
 
 
 def convert_body(text: str) -> str:
+    text = text.replace("_Patches:", "_Voices:")
     for pat, repl in MACRO_MAP:
         text = re.sub(pat, repl, text)
 
@@ -214,22 +167,15 @@ def convert_body(text: str) -> str:
     )
     for old, new in dac:
         text = re.sub(rf"\b{old}\b", new, text)
-    # Patches live at EOF; replace with rebuilt clone-driver voices.
-    text = re.sub(
-        r"^[A-Za-z0-9_]+_Patches:\s*\n(?:.*\n?)*\Z",
-        "",
-        text,
-        flags=re.MULTILINE,
-    )
     return text
 
 
 def convert(path_in: Path, path_out: Path, prefix: str) -> None:
     raw = path_in.read_text()
-    voices = rebuild_voices_section(raw, prefix)
+    totals = total_levels_from_comments(raw)
     text = convert_header(raw, prefix)
     text = convert_body(text)
-    text = text.rstrip() + "\n\n" + voices
+    text = fix_voice_blocks(text, totals)
     path_out.write_text(text)
 
 
