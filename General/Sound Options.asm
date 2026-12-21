@@ -707,6 +707,10 @@ SoundOptions_CycleVersion:
 		beq.w	.iczcycle
 		cmpi.b	#24,d2
 		beq.w	.lbzcycle
+		cmpi.b	#25,d2
+		beq.w	.knuxcycle
+		cmpi.b	#14,d2
+		beq.w	.finalcycle
 		cmpi.b	#2,d2
 		bhs.w	.multi
 		move.b	(a1),d0
@@ -831,6 +835,82 @@ SoundOptions_CycleVersion:
 		bsr.w	SoundOptions_SyncICZS3K
 		bra.w	SoundOptions_PlayIfC
 
+; FINAL BOSS: S1, SW, S2, Default, S3D (left → right).
+.finalcycle:
+		move.b	(a1),d0
+		cmpi.b	#4,d0
+		beq.s	.finalat4
+		tst.b	d0
+		beq.s	.finalat3
+		cmpi.b	#1,d0
+		beq.s	.finalat0
+		cmpi.b	#2,d0
+		beq.s	.finalat1
+		moveq	#2,d0
+		bra.s	.finalstep
+.finalat0:
+		moveq	#0,d0
+		bra.s	.finalstep
+.finalat1:
+		moveq	#1,d0
+		bra.s	.finalstep
+.finalat4:
+		moveq	#4,d0
+		bra.s	.finalstep
+.finalat3:
+		moveq	#3,d0
+.finalstep:
+		btst	#button_left,d1
+		beq.s	.finalup
+		subq.b	#1,d0
+		bpl.s	.finalpick
+		moveq	#4,d0
+		bra.s	.finalpick
+.finalup:
+		addq.b	#1,d0
+		cmpi.b	#5,d0
+		blo.s	.finalpick
+		moveq	#0,d0
+.finalpick:
+		lea	(SoundOptions_FinalVerOrder).l,a2
+		move.b	(a2,d0.w),d0
+		move.b	d0,(a1)
+		bsr.w	SoundOptions_SyncICZS3K
+		bra.w	SoundOptions_PlayIfC
+
+; KNUCKLES: S3 proto, S3, Default (left → right).
+.knuxcycle:
+		move.b	(a1),d0
+		cmpi.b	#2,d0
+		beq.s	.knuxat0
+		cmpi.b	#1,d0
+		beq.s	.knuxat1
+		moveq	#2,d0
+		bra.s	.knuxstep
+.knuxat0:
+		moveq	#0,d0
+		bra.s	.knuxstep
+.knuxat1:
+		moveq	#1,d0
+.knuxstep:
+		btst	#button_left,d1
+		beq.s	.knuxup
+		subq.b	#1,d0
+		bpl.s	.knuxpick
+		moveq	#2,d0
+		bra.s	.knuxpick
+.knuxup:
+		addq.b	#1,d0
+		cmpi.b	#3,d0
+		blo.s	.knuxpick
+		moveq	#0,d0
+.knuxpick:
+		lea	(SoundOptions_KnuxVerOrder).l,a2
+		move.b	(a2,d0.w),d0
+		move.b	d0,(a1)
+		bsr.w	SoundOptions_SyncICZS3K
+		bra.w	SoundOptions_PlayIfC
+
 .s3ktoggle:
 		move.b	(a1),d0
 		cmpi.b	#1,d0
@@ -893,6 +973,12 @@ SoundOptions_ICZ2VerOrder:
 SoundOptions_LBZVerOrder:
 		dc.b	4, 2, 0, 3
 		even
+SoundOptions_FinalVerOrder:
+		dc.b	1, 2, 3, 0, 4
+		even
+SoundOptions_KnuxVerOrder:
+		dc.b	2, 1, 0
+		even
 
 ; Song_Ver_ICZ* value 2; Song_Ver_LBZ1 values 2 or 3 → S3K proto bit on alt rows.
 SoundOptions_SyncICZS3K:
@@ -952,7 +1038,7 @@ SoundOptions_DefaultSlot:
 		dc.b	3				; mode 22 (1UP): DEFAULT after 1/2/3
 		dc.b	0				; mode 23 (ICZ): custom .iczcycle order
 		dc.b	0				; mode 24 (LBZ1): custom .lbzcycle order
-		dc.b	0				; mode 25 (Knuckles): DEFAULT, S3, S3 PROTO
+		dc.b	0				; mode 25 (Knuckles): .knuxcycle order
 SoundOptions_DefaultSlot_End:
 		even
 
@@ -1454,7 +1540,7 @@ SoundOptions_StampVersion:
 		cmpi.b	#3,d0
 		beq.w	.s2name
 		cmpi.b	#4,d0
-		beq.w	.s3protodisp
+		beq.w	.s3donly
 		bra.w	.s3donly
 .mode15:
 		tst.b	d0
