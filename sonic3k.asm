@@ -142950,7 +142950,7 @@ word_6C688:
 Obj_MGZEndBossKnux:
 		lea	word_6C688(pc),a1
 		jsr	(Check_CameraInRange).l
-		move.b	#mus_Miniboss,boss_saved_mus(a0)	; different song than other end bosses
+		move.b	#mus_EndBoss,boss_saved_mus(a0)
 		jsr	(sub_85D6A).l
 		move.l	#loc_6C6F4,(a0)
 		move.l	#loc_6C6FA,$34(a0)
