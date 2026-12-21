@@ -14845,21 +14845,29 @@ DriverOptions_Load:
 		moveq	#5-1,d1
 .verloop:
 		move.b	(a0),d0
+		; RAM order: ICZ1, ICZ2, LBZ1, SOZ1, SOZ2. d1 counts down from 4.
 		cmpi.w	#4,d1
-		beq.s	.lbzclip
+		beq.s	.icz1clip
+		cmpi.w	#3,d1
+		beq.s	.icz2clip
 		cmpi.w	#2,d1
-		blo.s	.sozclip
+		beq.s	.lbzclip
+		cmpi.b	#1,d0
+		bls.s	.verok
+		moveq	#0,d0
+		bra.s	.verok
+.icz1clip:
+		cmpi.b	#4,d0
+		bls.s	.verok
+		moveq	#0,d0
+		bra.s	.verok
+.icz2clip:
 		cmpi.b	#2,d0
 		bls.s	.verok
 		moveq	#0,d0
 		bra.s	.verok
 .lbzclip:
-		cmpi.b	#3,d0
-		bls.s	.verok
-		moveq	#0,d0
-		bra.s	.verok
-.sozclip:
-		cmpi.b	#1,d0
+		cmpi.b	#4,d0
 		bls.s	.verok
 		moveq	#0,d0
 .verok:
@@ -14881,36 +14889,7 @@ DriverOptions_Load:
 		move.b	(a0),d0
 		addq.w	#2,a0
 .s3dclip:
-		cmpi.w	#4,d1
-		bne.s	.noremapcont
-		tst.b	d0
-		beq.s	.noremapcont
-		cmpi.b	#1,d0
-		bls.s	.noremapcont
-		cmpi.b	#2,d0
-		beq.s	.remapcont12
-		subq.b	#1,d0
-		bra.s	.noremapcont
-.remapcont12:
-		moveq	#1,d0
-.noremapcont:
-		cmpi.w	#10,d1
-		bne.s	.noremapmini
-		tst.b	d0
-		beq.s	.noremapmini
-		cmpi.b	#7,d0
-		bhi.s	.noremapmini
-		addq.b	#1,d0
-		bra.s	.noremapmain
-.noremapmini:
-		cmpi.w	#9,d1
-		bne.s	.noremapmain
-		tst.b	d0
-		beq.s	.noremapmain
-		cmpi.b	#4,d0
-		bhi.s	.noremapmain
-		addq.b	#1,d0
-.noremapmain:
+		; SRAM stores the live picker indices, including Continue.
 		move.b	.s3dmax(pc,d1.w),d2
 		cmp.b	d2,d0
 		bls.s	.s3dok
@@ -14939,9 +14918,10 @@ DriverOptions_Load:
 		dbf	d1,.jkit
 		bra.s	.slotkits
 ; Indexed by d1 as it counts down. d1=12 is the $34 track, d1=0 is Comp. menu.
-; d1=2 is Knuckles: 0 default, 1 S3, 2 proto.
+; d1=12 includes S1/S2 zone themes after the S3D acts. d1=11 Mini-Boss max 10,
+; d1=10 Boss max 8. d1=2 is Knuckles: 0 default, 1 S3, 2 proto.
 .s3dmax:
-		dc.b	3, 5, 2, 5, 2, 2, 3, 3, 2, 4, 6, 5, S3D_TrackCount-1
+		dc.b	3, 5, 2, 5, 2, 2, 3, 3, 2, 4, 8, 10, S3D_TrackCount+S12_TrackCount-1
 		even
 .slotkits:
 		lea	(SRAM_slot_kits).l,a0
@@ -15186,21 +15166,29 @@ DriverOptions_Save:
 		moveq	#5-1,d1
 .verloop:
 		move.b	(a1)+,d0
+		; RAM order: ICZ1, ICZ2, LBZ1, SOZ1, SOZ2. d1 counts down from 4.
 		cmpi.w	#4,d1
-		beq.s	.lbzclip
+		beq.s	.icz1clip
+		cmpi.w	#3,d1
+		beq.s	.icz2clip
 		cmpi.w	#2,d1
-		blo.s	.sozclip
+		beq.s	.lbzclip
+		cmpi.b	#1,d0
+		bls.s	.verok
+		moveq	#0,d0
+		bra.s	.verok
+.icz1clip:
+		cmpi.b	#4,d0
+		bls.s	.verok
+		moveq	#0,d0
+		bra.s	.verok
+.icz2clip:
 		cmpi.b	#2,d0
 		bls.s	.verok
 		moveq	#0,d0
 		bra.s	.verok
 .lbzclip:
-		cmpi.b	#3,d0
-		bls.s	.verok
-		moveq	#0,d0
-		bra.s	.verok
-.sozclip:
-		cmpi.b	#1,d0
+		cmpi.b	#4,d0
 		bls.s	.verok
 		moveq	#0,d0
 .verok:
@@ -15264,7 +15252,7 @@ DriverOptions_Save:
 		blo.s	.jver
 		bra.s	.slotkits
 .s3dmax:
-		dc.b	3, 5, 2, 5, 2, 2, 3, 3, 2, 4, 6, 5, S3D_TrackCount-1
+		dc.b	3, 5, 2, 5, 2, 2, 3, 3, 2, 4, 8, 10, S3D_TrackCount+S12_TrackCount-1
 .jvermax:
 		dc.b	3, 3, 0, 1, 1, 0
 		even
