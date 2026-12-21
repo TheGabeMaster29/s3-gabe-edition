@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Extract GG boss FM voices from Sonic Delta VGM (smpsVc macros)."""
+"""Validate GG boss FM voices against the Sonic Delta VGM and S2GGBoss sp* rows."""
 import struct
 import sys
 from pathlib import Path
 
-VGM = Path("/cursor/stores/self/uploads/GG Sonic 2 Boss Sonic Delta Origins v0.79.vgm")
-# DL/RR nibbles when the VGM does not log $90-$9C during instrument load
-SMP_DLRR = {
-    0x20: [0x19, 0x37, 0x13, 0x80],
-    0x3B: [0x1C, 0x22, 0x15, 0x7F],
-    0x22: [0x21, 0x23, 0x25, 0x7F],
-}
+VGM_DEFAULT = Path("/cursor/stores/self/uploads/GG Sonic 2 Boss Sonic Delta Origins v0.79.vgm")
+SP_ASM_DEFAULT = Path("/tmp/mdmusic/music/S2GGBoss.asm")
+
+# FM header attenuation in Snd_Nineko_GGBoss_Header (matches track → voice use)
+TRACK_VOL = {0: 0x07, 1: 0x0A, 2: 0x10}  # FM1→v0, FM2→v2, FM3→v1
+VOICE_TRACK = {"00": 0, "02": 1, "01": 2}
+ALG_BY_VOICE = {"00": 0, "01": 3, "02": 2}
 
 
 def parse_vgm(path: Path) -> list[tuple[int, int, int, int]]:
@@ -57,85 +57,69 @@ def parse_vgm(path: Path) -> list[tuple[int, int, int, int]]:
     return ym
 
 
-def chip_ops(st: dict[int, int], ch: int, base: int) -> list[int]:
-    return [st[base + ch + op * 4] for op in range(4)]
+def reg_belongs(reg: int, ch: int) -> bool:
+    return 0x30 <= reg <= 0x9F and (reg - 0x30 - ch) % 4 == 0
 
 
-def chip_to_vc4(vals: list[int]) -> list[int]:
-    if any(v is None for v in vals):
-        raise ValueError(f"incomplete operator group: {vals}")
-    return [vals[3], vals[1], vals[2], vals[0]]
-
-
-def hx(val: int) -> str:
-    return f"${val:02X}"
-
-
-def voice_macros(ym: list[tuple[int, int, int, int]]) -> str:
-    by_alg: dict[int, tuple[int, dict[int, int]]] = {}
+def vgm_init_tl(ym: list[tuple[int, int, int, int]], alg: int) -> list[int]:
+    """Final $40-$4C TL for the last instrument load of this alg (~2.14s)."""
+    best: list[int] | None = None
     for i, (t, p, r, v) in enumerate(ym):
-        if p != 0 or not (93500 < t < 96500):
-            continue
-        if r not in (0xB0, 0xB1, 0xB2):
+        if p != 0 or r not in (0xB0, 0xB1, 0xB2) or v != alg or t < 93500:
             continue
         ch = r - 0xB0
-        st: dict[int, int] = {}
-        for t2, p2, r2, v2 in ym[i + 1 : i + 1500]:
-            if t2 - t > 15000:
+        tl: dict[int, int] = {}
+        for t2, p2, r2, v2 in ym[i + 1 : i + 400]:
+            if t2 - t > 8000:
                 break
-            if p2 == 0 and 0x30 <= r2 <= 0x9F:
-                st[r2] = v2
-        if v not in by_alg:
-            by_alg[v] = (ch, st)
+            if p2 != 0:
+                continue
+            if 0x40 <= r2 < 0x50 and reg_belongs(r2, ch):
+                tl[r2] = v2
+        if len(tl) == 4:
+            best = [tl[0x40 + ch + op * 4] for op in range(4)]
+    if best is None:
+        raise SystemExit(f"alg {alg:#x} TL not found in VGM")
+    return best
 
-    order = [(0x20, "00"), (0x3B, "01"), (0x22, "02")]
-    lines = ["\teven", "Snd_Nineko_GGBoss_Voices:"]
-    for alg, vid in order:
-        if alg not in by_alg:
-            raise SystemExit(f"alg {alg:#x} not found in VGM")
-        ch, st = by_alg[alg]
-        fb, una, al = (alg >> 3) & 7, (alg >> 6) & 3, alg & 7
-        dt = chip_ops(st, ch, 0x30)
-        tl = chip_ops(st, ch, 0x40)
-        rsar = chip_ops(st, ch, 0x60)
-        d1r = chip_ops(st, ch, 0x70)
-        d2r = chip_ops(st, ch, 0x80)
-        try:
-            dlrr = chip_ops(st, ch, 0x90)
-        except KeyError:
-            dlrr = SMP_DLRR[alg]
-        if any(x is None for x in dlrr):
-            dlrr = SMP_DLRR[alg]
 
-        dts, cfs = zip(*[(b >> 4, b & 0x0F) for b in chip_to_vc4(dt)])
-        rs, ar = zip(*[(b >> 6, b & 0x3F) for b in chip_to_vc4(rsar)])
-        am, d1 = zip(*[(b >> 7, b & 0x1F) for b in chip_to_vc4(d1r)])
-        d2 = list(chip_to_vc4(d2r))
-        dl, rr = zip(*[(b >> 4, b & 0x0F) for b in chip_to_vc4(dlrr)])
-        tl_vc = chip_to_vc4([b & 0x7F for b in tl])
+def tl_masks(alg: int) -> tuple[int, int, int, int]:
+    return (0x80, (0x80 if alg >= 5 else 0), (0x80 if alg >= 4 else 0), (0x80 if alg == 7 else 0))
 
-        lines += [
-            f"\t; Voice ${vid} (Delta VGM init, alg {hx(alg)})",
-            f"\tsmpsVcAlgorithm     {hx(al)}",
-            f"\tsmpsVcFeedback      {hx(fb)}",
-            f"\tsmpsVcUnusedBits    {hx(una)}",
-            f"\tsmpsVcDetune        {', '.join(hx(x) for x in dts)}",
-            f"\tsmpsVcCoarseFreq    {', '.join(hx(x) for x in cfs)}",
-            f"\tsmpsVcRateScale     {', '.join(hx(x) for x in rs)}",
-            f"\tsmpsVcAttackRate    {', '.join(hx(x) for x in ar)}",
-            f"\tsmpsVcAmpMod        {', '.join(hx(x) for x in am)}",
-            f"\tsmpsVcDecayRate1    {', '.join(hx(x) for x in d1)}",
-            f"\tsmpsVcDecayRate2    {', '.join(hx(x) for x in d2)}",
-            f"\tsmpsVcDecayLevel    {', '.join(hx(x) for x in dl)}",
-            f"\tsmpsVcReleaseRate   {', '.join(hx(x) for x in rr)}",
-            f"\tsmpsVcTotalLevel    {', '.join(hx(x) for x in tl_vc)}",
-        ]
-    return "\n".join(lines) + "\n"
+
+def clone_tl_on_chip(vc1: int, vc2: int, vc3: int, vc4: int, alg: int, vol: int) -> list[int]:
+    """Simulate SetVoice total-level bytes → YM $40-$4C (ops 1-4)."""
+    m1, m2, m3, m4 = tl_masks(alg)
+    rom = [vc4 | m4, vc2 | m2, vc3 | m3, vc1 | m1]
+    out: list[int] = []
+    for b in rom:
+        d1 = b & 0xFF
+        if d1 & 0x80:
+            d1 = (d1 + vol) & 0xFF
+        out.append(d1)
+    return out
 
 
 def main() -> None:
-    vgm = Path(sys.argv[1]) if len(sys.argv) > 1 else VGM
-    print(voice_macros(parse_vgm(vgm)), end="")
+    vgm = Path(sys.argv[1]) if len(sys.argv) > 1 else VGM_DEFAULT
+    ym = parse_vgm(vgm)
+    reloads = [(t, r - 0xB0, v) for t, p, r, v in ym if p == 0 and r in (0xB0, 0xB1, 0xB2) and t > 3 * 44100]
+    print("late FM voice reloads:", reloads or "none")
+
+    # Expected TL from GGBoss asm (chip order, carrier op uses $00 + mask + track vol)
+    # spTotalLv op1-4 → smpsVc op1-4 = permute (3,1,2,0); op4 uses $00 not $7F for carrier vol
+    sp_tlv = {
+        "00": (0x00, 0x13, 0x37, 0x19),
+        "01": (0x00, 0x15, 0x22, 0x1C),
+        "02": (0x00, 0x25, 0x23, 0x21),
+    }
+    alg_by = {"00": 0x20, "01": 0x3B, "02": 0x22}
+    for vid, (t1, t2, t3, t4) in sp_tlv.items():
+        alg = alg_by[vid]
+        want = vgm_init_tl(ym, alg)
+        got = clone_tl_on_chip(t1, t2, t3, t4, ALG_BY_VOICE[vid], TRACK_VOL[VOICE_TRACK[vid]])
+        ok = got == want
+        print(f"voice ${vid} TL VGM={''.join(f'{x:02X}' for x in want)} clone={''.join(f'{x:02X}' for x in got)} {'OK' if ok else 'DIFF'}")
 
 
 if __name__ == "__main__":
