@@ -99,7 +99,7 @@ SoundOpt_DefaultNameLen = 7
 SoundOpt_S3ProtoNameLen = 8
 SoundOpt_CursedProtoNameLen = 12
 SoundOpt_OriginsNameLen = 7
-SoundOpt_NinekoSMSBossNameLen = 19
+SoundOpt_NinekoSMSBossNameLen = 18
 SoundOpt_NinekoGGBossNameLen = 17
 
 GOCampaign_Count = 24
@@ -722,6 +722,8 @@ SoundOptions_CycleVersion:
 		beq.w	.spherecycle
 		cmpi.b	#14,d2
 		beq.w	.finalcycle
+		cmpi.b	#7,d2
+		beq.w	.minibosscycle
 		cmpi.b	#2,d2
 		bhs.w	.multi
 		move.b	(a1),d0
@@ -844,6 +846,35 @@ SoundOptions_CycleVersion:
 		move.b	(a2,d0.w),d0
 		move.b	d0,(a1)
 		bsr.w	SoundOptions_SyncICZS3K
+		bra.w	SoundOptions_PlayIfC
+
+; MINI BOSS version row (stored values, left → right).
+.minibosscycle:
+		move.b	(a1),d0
+		lea	(SoundOptions_MiniBossVerOrder).l,a2
+		moveq	#0,d5
+		moveq	#10,d4
+.mbfind:
+		cmp.b	(a2,d5.w),d0
+		beq.s	.mbstep
+		addq.w	#1,d5
+		dbf	d4,.mbfind
+		moveq	#4,d5
+.mbstep:
+		btst	#button_left,d1
+		beq.s	.mbup
+		subq.w	#1,d5
+		bpl.s	.mbpick
+		moveq	#10,d5
+		bra.s	.mbpick
+.mbup:
+		addq.w	#1,d5
+		cmpi.w	#11,d5
+		blo.s	.mbpick
+		moveq	#0,d5
+.mbpick:
+		move.b	(a2,d5.w),d0
+		move.b	d0,(a1)
 		bra.w	SoundOptions_PlayIfC
 
 ; BLUE SPHERE: S1, SW, S2, S3 proto, Default, S3D (left → right).
@@ -1039,6 +1070,10 @@ SoundOptions_SphereVerOrder:
 		even
 SoundOptions_KnuxVerOrder:
 		dc.b	2, 1, 0
+		even
+; MINI BOSS: S1, SW, S2, S3, Default, Boss1, Boss2, S4 EP1, Nineko SMS, Nineko GG, Gadget.
+SoundOptions_MiniBossVerOrder:
+		dc.b	1, 2, 3, 4, 0, 5, 6, 7, 9, 10, 8
 		even
 
 ; Song_Ver_ICZ* value 2; Song_Ver_LBZ1 values 2 or 3 → S3K proto bit on alt rows.

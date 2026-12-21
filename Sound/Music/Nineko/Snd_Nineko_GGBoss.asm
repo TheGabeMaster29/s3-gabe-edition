@@ -209,56 +209,47 @@ Snd_Nineko_GGBoss_Loop26:
 
 Snd_Nineko_GGBoss_Voices:
 
-	; Patch $00
-	; $20
-	; $36, $35, $30, $31,	$DF, $DF, $9F, $9F
-	; $07, $06, $09, $06,	$07, $06, $06, $08
-	; $20, $10, $10, $F8,	$19, $37, $13, $80
-	smpsVcAlgorithm	$00
-	smpsVcFeedback	$04
-	smpsVcDetune	$03, $03, $03, $03
-	smpsVcCoarseFreq	$06, $00, $05, $01
-	smpsVcRateScale	$03, $02, $03, $02
-	smpsVcAttackRate	$1F, $1F, $1F, $1F
-	smpsVcAmpMod	$00, $00, $00, $00
-	smpsVcDecayRate1	$07, $09, $06, $06
-	smpsVcDecayLevel	$02, $01, $01, $0F
-	smpsVcDecayRate2	$07, $06, $06, $08
-	smpsVcReleaseRate	$00, $00, $00, $08
-	smpsVcTotalLevel	$19, $13, $37, $00
+	; Voice $$00
+	smpsVcAlgorithm     $00
+	smpsVcFeedback      $04
+	smpsVcUnusedBits    $00
+	smpsVcDetune        $03, $03, $03, $03
+	smpsVcCoarseFreq    $01, $05, $00, $06
+	smpsVcRateScale     $00, $00, $00, $00
+	smpsVcAttackRate    $07, $06, $09, $06
+	smpsVcAmpMod        $00, $00, $00, $00
+	smpsVcDecayRate1    $07, $06, $06, $08
+	smpsVcDecayRate2    $20, $10, $10, $F8
+	smpsVcDecayLevel    $01, $03, $01, $08
+	smpsVcReleaseRate   $09, $07, $03, $00
+	smpsVcTotalLevel    $9F, $DF, $9F, $DF
 
-	; Patch $01
-	; $3B
-	; $51, $71, $61, $41,	$51, $16, $18, $1A
-	; $05, $01, $01, $00,	$09, $01, $01, $01
-	; $17, $97, $27, $87,	$1C, $22, $15, $7F
-	smpsVcAlgorithm	$03
-	smpsVcFeedback	$07
-	smpsVcDetune	$05, $06, $07, $04
-	smpsVcCoarseFreq	$01, $01, $01, $01
-	smpsVcRateScale	$01, $00, $00, $00
-	smpsVcAttackRate	$11, $18, $16, $1A
-	smpsVcAmpMod	$00, $00, $00, $00
-	smpsVcDecayRate1	$05, $01, $01, $00
-	smpsVcDecayLevel	$01, $02, $09, $08
-	smpsVcDecayRate2	$09, $01, $01, $01
-	smpsVcReleaseRate	$07, $07, $07, $07
-	smpsVcTotalLevel	$1C, $15, $22, $7F
+	; Voice $$01
+	smpsVcAlgorithm     $03
+	smpsVcFeedback      $07
+	smpsVcUnusedBits    $00
+	smpsVcDetune        $04, $07, $06, $05
+	smpsVcCoarseFreq    $01, $01, $01, $01
+	smpsVcRateScale     $00, $00, $00, $00
+	smpsVcAttackRate    $05, $01, $01, $00
+	smpsVcAmpMod        $00, $00, $00, $00
+	smpsVcDecayRate1    $09, $01, $01, $01
+	smpsVcDecayRate2    $17, $97, $27, $87
+	smpsVcDecayLevel    $01, $02, $01, $07
+	smpsVcReleaseRate   $0C, $02, $05, $0F
+	smpsVcTotalLevel    $1A, $16, $18, $51
 
-	; Patch $02
-	; $22
-	; $54, $31, $02, $01,	$9A, $97, $56, $59
-	; $0A, $07, $03, $08,	$03, $08, $06, $08
-	; $54, $14, $34, $39,	$21, $23, $25, $7F
-	smpsVcAlgorithm	$02
-	smpsVcFeedback	$04
-	smpsVcDetune	$05, $00, $03, $00
-	smpsVcCoarseFreq	$04, $02, $01, $01
-	smpsVcRateScale	$02, $01, $02, $01
-	smpsVcAttackRate	$1A, $16, $17, $19
-	smpsVcAmpMod	$00, $00, $00, $00
-	smpsVcDecayRate1	$0A, $03, $07, $08
-	smpsVcDecayLevel	$05, $03, $01, $03
-	smpsVcDecayRate2	$03, $06, $08, $08
-	smpsVcReleaseRate	$04, $04, $04, $09
-	smpsVcTotalLevel	$21, $25, $23, $7F
+	; Voice $$02
+	smpsVcAlgorithm     $02
+	smpsVcFeedback      $04
+	smpsVcUnusedBits    $00
+	smpsVcDetune        $00, $03, $00, $05
+	smpsVcCoarseFreq    $01, $01, $02, $04
+	smpsVcRateScale     $00, $00, $00, $00
+	smpsVcAttackRate    $0A, $07, $03, $08
+	smpsVcAmpMod        $00, $00, $00, $00
+	smpsVcDecayRate1    $03, $08, $06, $08
+	smpsVcDecayRate2    $54, $14, $34, $39
+	smpsVcDecayLevel    $02, $02, $02, $07
+	smpsVcReleaseRate   $01, $03, $05, $0F
+	smpsVcTotalLevel    $59, $97, $56, $9A
