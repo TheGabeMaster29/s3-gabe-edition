@@ -1,7 +1,7 @@
 Snd_Nineko_SMSBoss_Header:
 	smpsHeaderStartSong 1
 	smpsHeaderVoice     Snd_Nineko_SMSBoss_Voices
-	smpsHeaderChan      $06, $03
+	dc.b			$06, $03, $00, $01
 	smpsHeaderTempo     $02, $03
 
 	smpsHeaderDAC       Snd_Nineko_SMSBoss_DAC
@@ -12,7 +12,7 @@ Snd_Nineko_SMSBoss_Header:
 	smpsHeaderFM        Snd_Nineko_SMSBoss_FM5,	$00, $15
 	smpsHeaderPSG       Snd_Nineko_SMSBoss_PSG1,	$DC, $00, $00, fTone_05
 	smpsHeaderPSG       Snd_Nineko_SMSBoss_PSG2,	$DC, $00, $00, fTone_05
-	smpsHeaderPSG       Snd_Nineko_SMSBoss_PSG3,	$23, $00, $00, fTone_02
+	smpsHeaderPSG       Snd_Nineko_SMSBoss_PSG3,	$23, $00, $00, fTone_0B
 
 
 Snd_Nineko_SMSBoss_FM1:
@@ -233,40 +233,29 @@ Snd_Nineko_SMSBoss_Loop30:
 
 Snd_Nineko_SMSBoss_PSG3:
 	smpsPSGform	$E7
-	smpsPSGvoice fTone_02
+	smpsPSGvoice fTone_0B
 	dc.b nAb6, $02, $02, $02, $02
-	smpsPSGvoice fTone_01
-	dc.b $02, nRst, $02, $02, nAb6, $02
+	dc.b $08, nRst, $02, $02, nAb6, $02
 	smpsPSGform	$E7
 
 Snd_Nineko_SMSBoss_Jump2:
-	smpsPSGvoice fTone_02
+	smpsPSGvoice fTone_0B
 
 Snd_Nineko_SMSBoss_Loop31:
 	dc.b nAb6, $02, nAb6, nAb6, nAb6
-	smpsPSGvoice fTone_01
 	dc.b nAb6, nRst
-	smpsPSGvoice fTone_02
 	dc.b nAb6, nAb6, nAb6, nRst, nAb6, nRst
-	smpsPSGvoice fTone_01
 	dc.b nAb6
-	smpsPSGvoice fTone_02
 	dc.b nAb6, nAb6, nAb6
 	smpsLoop		$00, $18, Snd_Nineko_SMSBoss_Loop31
 
 Snd_Nineko_SMSBoss_Loop32:
-	smpsPSGvoice fTone_02
 	dc.b nAb6, nAb6
-	smpsPSGvoice fTone_01
 	dc.b nAb6, nRst
 	smpsLoop		$00, $0C, Snd_Nineko_SMSBoss_Loop32
-	smpsPSGvoice fTone_02
 	dc.b nAb6, nAb6, nAb6, nAb6, nAb6, nAb6, nAb6
-	smpsPSGvoice fTone_01
 	dc.b nAb6, nRst, nRst, nRst
-	smpsPSGvoice fTone_02
 	dc.b nAb6, nAb6, nAb6
-	smpsPSGvoice fTone_01
 	dc.b nAb6, nRst
 	smpsJump		Snd_Nineko_SMSBoss_Jump2
 

@@ -1,7 +1,7 @@
 Snd_Nineko_GGBoss_Header:
 	smpsHeaderStartSong 1
 	smpsHeaderVoice     Snd_Nineko_GGBoss_Voices
-	smpsHeaderChan      $06, $03
+	dc.b			$06, $03, $00, $01	; S3 PSG rest keeps noise pitch (matches S1/GG boss noise tail)
 	smpsHeaderTempo     $03, $26
 
 	smpsHeaderDAC       Snd_Nineko_GGBoss_DAC
@@ -12,7 +12,7 @@ Snd_Nineko_GGBoss_Header:
 	smpsHeaderFM        Snd_Nineko_GGBoss_FM5,	$00, $10
 	smpsHeaderPSG       Snd_Nineko_GGBoss_PSG1,	$DC, $00, $00, fTone_05
 	smpsHeaderPSG       Snd_Nineko_GGBoss_PSG2,	$DC, $00, $00, fTone_05
-	smpsHeaderPSG       Snd_Nineko_GGBoss_PSG3,	$23, $00, $00, fTone_02
+	smpsHeaderPSG       Snd_Nineko_GGBoss_PSG3,	$23, $00, $00, fTone_0B
 
 
 Snd_Nineko_GGBoss_FM1:
@@ -189,10 +189,9 @@ Snd_Nineko_GGBoss_PSG3:
 	dc.b nRst, $40
 
 Snd_Nineko_GGBoss_Jump1:
-	smpsPSGvoice fTone_02
+	smpsPSGvoice fTone_0B
 	dc.b nAb6, $02, $02
-	smpsPSGvoice fTone_01
-	dc.b $02, nRst
+	dc.b $08, nRst
 	smpsJump		Snd_Nineko_GGBoss_Jump1
 
 Snd_Nineko_GGBoss_DAC:
