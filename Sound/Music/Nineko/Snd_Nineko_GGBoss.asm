@@ -190,8 +190,9 @@ Snd_Nineko_GGBoss_PSG3:
 
 Snd_Nineko_GGBoss_Jump1:
 	smpsPSGvoice fTone_01
-	dc.b nMaxPSG, $02, $02
-	dc.b nMaxPSG, $10, nRst
+	dc.b nAb6, $02, $02
+	smpsPSGvoice fTone_01
+	dc.b $02, nRst
 	smpsJump		Snd_Nineko_GGBoss_Jump1
 
 Snd_Nineko_GGBoss_DAC:
