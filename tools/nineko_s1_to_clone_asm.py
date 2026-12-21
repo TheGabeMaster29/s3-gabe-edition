@@ -148,12 +148,16 @@ def voice_macros_from_sp(fields: dict[str, list[int]], patch_id: str) -> str:
     )
 
 
-def voice_macros_from_smp_bytes(bs: list[int], patch_id: str) -> str:
+def voice_macros_from_smp_bytes(
+    bs: list[int],
+    patch_id: str,
+    total_level: list[int] | None = None,
+) -> str:
     """Build smpsVc* macros from a 25-byte S1 SMP instrument.
 
-    The clone driver's SetVoice treats TL bytes with bit 7 set as signed and
-    adds extra attenuation (often clamping to silence). Pass 7-bit TL levels
-    through smpsVcTotalLevel so SourceDriver 1 restores algorithm mute bits.
+    Envelope fields come from the SMP wire bytes (with clone-driver operator
+    order). Use SMPS2ASM spTotalLv for total level (7-bit levels); raw TL
+    bytes with bit 7 set break clone SetVoice's signed TL path.
     """
     b0 = bs[0]
     alg, fb, unused = b0 & 0x07, (b0 >> 3) & 0x07, (b0 >> 6) & 0x03
@@ -161,15 +165,24 @@ def voice_macros_from_smp_bytes(bs: list[int], patch_id: str) -> str:
     def dt_cf(byte: int) -> tuple[int, int]:
         return byte >> 4, byte & 0x0F
 
+    def perm4(vals: list[int]) -> list[int]:
+        return [vals[i] for i in (3, 1, 2, 0)]
+
     dtcf = bs[1:5]
     ops = [dt_cf(dtcf[i]) for i in (3, 1, 2, 0)]
     dts, cfs = [p[0] for p in ops], [p[1] for p in ops]
 
-    tl = [bs[5 + i] & 0x7F for i in range(4)]
-    rsar = [(bs[9 + i] >> 6, bs[9 + i] & 0x3F) for i in range(4)]
-    amd1 = [(bs[13 + i] >> 7, bs[13 + i] & 0x1F) for i in range(4)]
-    d2r = bs[17:21]
-    dlrr = [(bs[21 + i] >> 4, bs[21 + i] & 0x0F) for i in range(4)]
+    if total_level is not None:
+        if len(total_level) != 4:
+            raise SystemExit(f"patch ${patch_id}: spTotalLv must have 4 bytes")
+        tl = _permute_sp_quad(total_level)
+    else:
+        tl = perm4([bs[5 + i] & 0x7F for i in range(4)])
+
+    rsar = [(b >> 6, b & 0x3F) for b in perm4(bs[9:13])]
+    amd1 = [(b >> 7, b & 0x1F) for b in perm4(bs[13:17])]
+    d2r = perm4(bs[17:21])
+    dlrr = [(b >> 4, b & 0x0F) for b in perm4(bs[21:25])]
 
     def quad(vals: list[int]) -> str:
         return ", ".join(_hx(v) for v in vals)
@@ -194,16 +207,15 @@ def voice_macros_from_smp_bytes(bs: list[int], patch_id: str) -> str:
 
 def voices_section(raw: str, prefix: str) -> str:
     chunks = [f"\n\teven\n{prefix}_Voices:\n"]
-    sp_patches = parse_sp_patches(raw)
-    if sp_patches:
-        for patch_id, fields in sp_patches:
-            chunks.append(voice_macros_from_sp(fields, patch_id))
-    else:
-        for m in PATCH_COMMENT_RE.finditer(raw):
-            bs = patch_bytes_from_match(m)
-            chunks.append(voice_macros_from_smp_bytes(bs, m.group("id")))
-    if len(chunks) == 1:
+    sp_by_id = {pid: fields for pid, fields in parse_sp_patches(raw)}
+    patches = list(PATCH_COMMENT_RE.finditer(raw))
+    if not patches:
         raise SystemExit(f"no patches found for {prefix}")
+    for m in patches:
+        patch_id = m.group("id")
+        bs = patch_bytes_from_match(m)
+        tlv = sp_by_id.get(patch_id, {}).get("spTotalLv")
+        chunks.append(voice_macros_from_smp_bytes(bs, patch_id, total_level=tlv))
     return "".join(chunks)
 
 
