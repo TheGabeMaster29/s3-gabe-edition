@@ -319,27 +319,27 @@ Snd_Nineko_SMSBoss_Voices:
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
 	smpsVcDetune        $04, $04, $04, $04
-	smpsVcCoarseFreq    $00, $01, $00, $0E
-	smpsVcRateScale     $00, $00, $00, $00
-	smpsVcAttackRate    $0F, $0E, $09, $09
+	smpsVcCoarseFreq    $00, $00, $01, $0E
+	smpsVcRateScale     $00, $00, $00, $02
+	smpsVcAttackRate    $1F, $1F, $1F, $1F
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $00, $00, $00, $00
-	smpsVcDecayRate2    $EF, $EF, $EF, $EF
-	smpsVcDecayLevel    $02, $01, $01, $07
-	smpsVcReleaseRate   $07, $08, $08, $0F
-	smpsVcTotalLevel    $1F, $1F, $1F, $1F
+	smpsVcDecayRate1    $09, $09, $0E, $0F
+	smpsVcDecayRate2    $00, $00, $00, $00
+	smpsVcDecayLevel    $0E, $0E, $0E, $0E
+	smpsVcReleaseRate   $0F, $0F, $0F, $0F
+	smpsVcTotalLevel    $7F, $18, $18, $27
 	; Voice $01
 	smpsVcAlgorithm     $03
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $04, $07, $06, $05
+	smpsVcDetune        $04, $06, $07, $05
 	smpsVcCoarseFreq    $01, $01, $01, $01
-	smpsVcRateScale     $00, $00, $00, $00
-	smpsVcAttackRate    $05, $01, $01, $00
+	smpsVcRateScale     $00, $00, $00, $01
+	smpsVcAttackRate    $1A, $18, $16, $11
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $09, $01, $01, $01
-	smpsVcDecayRate2    $17, $97, $27, $87
-	smpsVcDecayLevel    $01, $02, $01, $07
-	smpsVcReleaseRate   $0C, $02, $05, $0F
-	smpsVcTotalLevel    $51, $16, $18, $1A
+	smpsVcDecayRate1    $00, $01, $01, $05
+	smpsVcDecayRate2    $01, $01, $01, $09
+	smpsVcDecayLevel    $08, $02, $09, $01
+	smpsVcReleaseRate   $07, $07, $07, $07
+	smpsVcTotalLevel    $7F, $15, $22, $1C
 

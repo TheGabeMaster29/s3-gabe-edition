@@ -72,6 +72,79 @@ def _hx(val: int) -> str:
     return f"${val:02X}"
 
 
+def parse_sp_patches(raw: str) -> list[tuple[str, dict[str, list[int]]]]:
+    """Read SMPS2ASM sp* instrument macros from the _Patches block."""
+    patches: list[tuple[str, dict[str, list[int]]]] = []
+    lines = raw.splitlines()
+    i = 0
+    while i < len(lines):
+        m = re.match(r"\t; Patch \$(?P<id>[0-9A-Fa-f]+)", lines[i])
+        if not m:
+            i += 1
+            continue
+        patch_id = m.group("id")
+        fields: dict[str, list[int]] = {}
+        i += 1
+        while i < len(lines) and not re.match(r"\t; Patch \$", lines[i]):
+            sm = re.match(r"\t(sp\w+)\s+(.+)", lines[i])
+            if sm:
+                fields[sm.group(1)] = _hex_bytes(sm.group(2))
+            i += 1
+        if "spAlgorithm" in fields and "spTotalLv" in fields:
+            patches.append((patch_id, fields))
+    return patches
+
+
+def _permute_sp_quad(vals: list[int]) -> list[int]:
+    """Reorder SMPS2ASM op1-4 quads for clone-driver smpsVc* (same as YM write order)."""
+    return [vals[i] for i in (3, 1, 2, 0)]
+
+
+def voice_macros_from_sp(fields: dict[str, list[int]], patch_id: str) -> str:
+    """Map SMPS2ASM Type 1a sp* rows to clone-driver smpsVc* macros."""
+
+    def quad(key: str) -> str:
+        return ", ".join(_hx(v) for v in _permute_sp_quad(fields[key]))
+
+    def one(key: str) -> str:
+        return _hx(fields[key][0])
+
+    required = (
+        "spAlgorithm",
+        "spFeedback",
+        "spDetune",
+        "spMultiple",
+        "spRateScale",
+        "spAttackRt",
+        "spAmpMod",
+        "spSustainRt",
+        "spDecayRt",
+        "spSustainLv",
+        "spReleaseRt",
+        "spTotalLv",
+    )
+    missing = [k for k in required if k not in fields]
+    if missing:
+        raise SystemExit(f"patch ${patch_id}: missing sp fields: {', '.join(missing)}")
+
+    return (
+        f"\t; Voice ${patch_id}\n"
+        f"\tsmpsVcAlgorithm     {one('spAlgorithm')}\n"
+        f"\tsmpsVcFeedback      {one('spFeedback')}\n"
+        f"\tsmpsVcUnusedBits    $00\n"
+        f"\tsmpsVcDetune        {quad('spDetune')}\n"
+        f"\tsmpsVcCoarseFreq    {quad('spMultiple')}\n"
+        f"\tsmpsVcRateScale     {quad('spRateScale')}\n"
+        f"\tsmpsVcAttackRate    {quad('spAttackRt')}\n"
+        f"\tsmpsVcAmpMod        {quad('spAmpMod')}\n"
+        f"\tsmpsVcDecayRate1    {quad('spSustainRt')}\n"
+        f"\tsmpsVcDecayRate2    {quad('spDecayRt')}\n"
+        f"\tsmpsVcDecayLevel    {quad('spSustainLv')}\n"
+        f"\tsmpsVcReleaseRate   {quad('spReleaseRt')}\n"
+        f"\tsmpsVcTotalLevel    {quad('spTotalLv')}\n"
+    )
+
+
 def voice_macros_from_smp_bytes(bs: list[int], patch_id: str) -> str:
     """Build smpsVc* macros from a 25-byte S1 SMP instrument.
 
@@ -118,9 +191,14 @@ def voice_macros_from_smp_bytes(bs: list[int], patch_id: str) -> str:
 
 def voices_section(raw: str, prefix: str) -> str:
     chunks = [f"\n\teven\n{prefix}_Voices:\n"]
-    for m in PATCH_COMMENT_RE.finditer(raw):
-        bs = patch_bytes_from_match(m)
-        chunks.append(voice_macros_from_smp_bytes(bs, m.group("id")))
+    sp_patches = parse_sp_patches(raw)
+    if sp_patches:
+        for patch_id, fields in sp_patches:
+            chunks.append(voice_macros_from_sp(fields, patch_id))
+    else:
+        for m in PATCH_COMMENT_RE.finditer(raw):
+            bs = patch_bytes_from_match(m)
+            chunks.append(voice_macros_from_smp_bytes(bs, m.group("id")))
     if len(chunks) == 1:
         raise SystemExit(f"no patches found for {prefix}")
     return "".join(chunks)
