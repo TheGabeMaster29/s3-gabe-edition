@@ -5,18 +5,6 @@ import sys
 from pathlib import Path
 
 MACRO_MAP = [
-    (r"\bspAlgorithm\b", "smpsVcAlgorithm"),
-    (r"\bspFeedback\b", "smpsVcFeedback"),
-    (r"\bspDetune\b", "smpsVcDetune"),
-    (r"\bspMultiple\b", "smpsVcCoarseFreq"),
-    (r"\bspRateScale\b", "smpsVcRateScale"),
-    (r"\bspAttackRt\b", "smpsVcAttackRate"),
-    (r"\bspAmpMod\b", "smpsVcAmpMod"),
-    (r"\bspSustainRt\b", "smpsVcDecayRate1"),
-    (r"\bspSustainLv\b", "smpsVcDecayLevel"),
-    (r"\bspDecayRt\b", "smpsVcDecayRate2"),
-    (r"\bspReleaseRt\b", "smpsVcReleaseRate"),
-    (r"\bspTotalLv\b", "smpsVcTotalLevel"),
     (r"\bsPatFM\b", "smpsSetvoice"),
     (r"\bsLoop\b", "smpsLoop"),
     (r"\bsJump\b", "smpsJump"),
@@ -57,85 +45,38 @@ def _hex_bytes(line: str) -> list[int]:
     return [int(x.strip().lstrip("$"), 16) for x in line.split(",") if "$" in x]
 
 
-def _hx(val: int) -> str:
-    return f"${val:02X}"
-
-
-def total_levels_from_comments(raw: str) -> list[str]:
-    """MDMusicPlayer spTotalLv order differs from the chip dump; use line-4 TL quartet."""
-    levels = []
-    for m in PATCH_COMMENT_RE.finditer(raw):
-        parts = _hex_bytes(m.group("l4"))
-        if len(parts) != 8:
-            raise SystemExit(f"patch ${m.group('id')}: bad comment line 4")
-        tl = ", ".join(_hx(b) for b in parts[4:8])
-        levels.append(tl)
-    return levels
-
-
-def _dtcf_from_line2(line2: str) -> tuple[str, str]:
-    """Chip stores op4,2,3,1 in four bytes; macros use op1–op4."""
-    bs = _hex_bytes(line2)[:4]
-    dts, cfs = [], []
-    for b in (bs[3], bs[1], bs[2], bs[0]):
-        dts.append(b >> 4)
-        cfs.append(b & 0x0F)
-
-    def quad(vals: list[int]) -> str:
-        return ", ".join(_hx(v) for v in vals)
-
-    return (
-        f"\tsmpsVcDetune        {quad(dts)}\n",
-        f"\tsmpsVcCoarseFreq    {quad(cfs)}\n",
-    )
-
-
-def fix_voice_blocks(raw: str, text: str, total_levels: list[str]) -> str:
-    patches = list(PATCH_COMMENT_RE.finditer(raw))
-    idx = 0
-
-    def repl_total(match: re.Match) -> str:
-        nonlocal idx
-        if idx >= len(total_levels):
-            raise SystemExit("more smpsVcTotalLevel than comment patches")
-        line = f"\tsmpsVcTotalLevel    {total_levels[idx]}\n"
-        idx += 1
-        return line
-
-    text = re.sub(
-        r"^(\tsmpsVcFeedback\s+\$[0-9A-Fa-f]+)\s*$",
-        r"\1\n\tsmpsVcUnusedBits    $00",
+def strip_patch_section(text: str) -> str:
+    return re.sub(
+        r"^[A-Za-z0-9_]+_Patches:\s*\n(?:.*\n?)*\Z",
+        "",
         text,
         flags=re.MULTILINE,
-    )
-    # MDMusicPlayer lists SustainLv before DecayRt; clone-driver emits D2R before SL.
-    text = re.sub(
-        r"(\tsmpsVcDecayRate1\s+[^\n]+\n)"
-        r"(\tsmpsVcDecayLevel\s+[^\n]+\n)"
-        r"(\tsmpsVcDecayRate2\s+[^\n]+\n)",
-        lambda m: m.group(1) + m.group(3) + m.group(2),
-        text,
-        flags=re.MULTILINE,
-    )
-    text = re.sub(r"^\tsmpsVcTotalLevel\s+.*$", repl_total, text, flags=re.MULTILINE)
+    ).rstrip()
 
-    for i, m in enumerate(patches):
-        detune, coarse = _dtcf_from_line2(m.group("l2"))
-        block = re.search(
-            rf"(; Patch \${m.group('id')}.*?smpsVcUnusedBits\s+\$00\n)"
-            rf"\tsmpsVcDetune\s+[^\n]+\n"
-            rf"\tsmpsVcCoarseFreq\s+[^\n]+\n",
-            text,
-            flags=re.DOTALL,
+
+def patch_bytes_from_match(m: re.Match) -> list[int]:
+    data = (
+        [int(m.group("h"), 16)]
+        + _hex_bytes(m.group("l2"))
+        + _hex_bytes(m.group("l3"))
+        + _hex_bytes(m.group("l4"))
+    )
+    if len(data) != 25:
+        raise SystemExit(
+            f"patch ${m.group('id')}: expected 25 bytes in comments, got {len(data)}"
         )
-        if not block:
-            raise SystemExit(f"could not rewrite DT/CF for patch ${m.group('id')}")
-        replacement = block.group(1) + detune + coarse
-        text = text[: block.start()] + replacement + text[block.end() :]
+    return data
 
-    if idx != len(total_levels):
-        raise SystemExit(f"patched {idx} voices, expected {len(total_levels)}")
-    return text
+
+def voices_section(raw: str, prefix: str) -> str:
+    chunks = [f"\n{prefix}_Voices:\n"]
+    for m in PATCH_COMMENT_RE.finditer(raw):
+        bs = patch_bytes_from_match(m)
+        hexlist = ", ".join(f"${b:02X}" for b in bs)
+        chunks.append(f"\t; Patch ${m.group('id')} (SMP bytes)\n\tdc.b {hexlist}\n")
+    if len(chunks) == 1:
+        raise SystemExit(f"no patches found for {prefix}")
+    return "".join(chunks)
 
 
 def psg_header_line(match_fm: re.Match) -> str:
@@ -182,7 +123,6 @@ def convert_header(text: str, prefix: str) -> str:
 
 
 def convert_body(text: str) -> str:
-    text = text.replace("_Patches:", "_Voices:")
     for pat, repl in MACRO_MAP:
         text = re.sub(pat, repl, text)
 
@@ -214,11 +154,11 @@ def convert_body(text: str) -> str:
 
 def convert(path_in: Path, path_out: Path, prefix: str) -> None:
     raw = path_in.read_text()
-    totals = total_levels_from_comments(raw)
-    text = convert_header(raw, prefix)
+    tracks = strip_patch_section(raw)
+    text = convert_header(tracks, prefix)
     text = convert_body(text)
-    text = fix_voice_blocks(raw, text, totals)
-    path_out.write_text(text)
+    text = text.rstrip() + voices_section(raw, prefix)
+    path_out.write_text(text + "\n")
 
 
 def main() -> None:
