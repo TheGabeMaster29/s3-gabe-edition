@@ -68,12 +68,59 @@ def patch_bytes_from_match(m: re.Match) -> list[int]:
     return data
 
 
+def _hx(val: int) -> str:
+    return f"${val:02X}"
+
+
+def voice_macros_from_smp_bytes(bs: list[int], patch_id: str) -> str:
+    """Build smpsVc* macros from a 25-byte S1 SMP instrument.
+
+    The clone driver's SetVoice treats TL bytes with bit 7 set as signed and
+    adds extra attenuation (often clamping to silence). Pass 7-bit TL levels
+    through smpsVcTotalLevel so SourceDriver 1 restores algorithm mute bits.
+    """
+    b0 = bs[0]
+    alg, fb, unused = b0 & 0x07, (b0 >> 3) & 0x07, (b0 >> 6) & 0x03
+
+    def dt_cf(byte: int) -> tuple[int, int]:
+        return byte >> 4, byte & 0x0F
+
+    dtcf = bs[1:5]
+    ops = [dt_cf(dtcf[i]) for i in (3, 1, 2, 0)]
+    dts, cfs = [p[0] for p in ops], [p[1] for p in ops]
+
+    tl = [bs[5 + i] & 0x7F for i in range(4)]
+    rsar = [(bs[9 + i] >> 6, bs[9 + i] & 0x3F) for i in range(4)]
+    amd1 = [(bs[13 + i] >> 7, bs[13 + i] & 0x1F) for i in range(4)]
+    d2r = bs[17:21]
+    dlrr = [(bs[21 + i] >> 4, bs[21 + i] & 0x0F) for i in range(4)]
+
+    def quad(vals: list[int]) -> str:
+        return ", ".join(_hx(v) for v in vals)
+
+    return (
+        f"\t; Voice ${patch_id}\n"
+        f"\tsmpsVcAlgorithm     {_hx(alg)}\n"
+        f"\tsmpsVcFeedback      {_hx(fb)}\n"
+        f"\tsmpsVcUnusedBits    {_hx(unused)}\n"
+        f"\tsmpsVcDetune        {quad(dts)}\n"
+        f"\tsmpsVcCoarseFreq    {quad(cfs)}\n"
+        f"\tsmpsVcRateScale     {quad([r for r, _ in rsar])}\n"
+        f"\tsmpsVcAttackRate    {quad([a for _, a in rsar])}\n"
+        f"\tsmpsVcAmpMod        {quad([a for a, _ in amd1])}\n"
+        f"\tsmpsVcDecayRate1    {quad([d for _, d in amd1])}\n"
+        f"\tsmpsVcDecayRate2    {quad(d2r)}\n"
+        f"\tsmpsVcDecayLevel    {quad([d for d, _ in dlrr])}\n"
+        f"\tsmpsVcReleaseRate   {quad([r for _, r in dlrr])}\n"
+        f"\tsmpsVcTotalLevel    {quad(tl)}\n"
+    )
+
+
 def voices_section(raw: str, prefix: str) -> str:
-    chunks = [f"\n{prefix}_Voices:\n"]
+    chunks = [f"\n\teven\n{prefix}_Voices:\n"]
     for m in PATCH_COMMENT_RE.finditer(raw):
         bs = patch_bytes_from_match(m)
-        hexlist = ", ".join(f"${b:02X}" for b in bs)
-        chunks.append(f"\t; Patch ${m.group('id')} (SMP bytes)\n\tdc.b {hexlist}\n")
+        chunks.append(voice_macros_from_smp_bytes(bs, m.group("id")))
     if len(chunks) == 1:
         raise SystemExit(f"no patches found for {prefix}")
     return "".join(chunks)

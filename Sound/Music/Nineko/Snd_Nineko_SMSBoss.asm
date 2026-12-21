@@ -312,9 +312,34 @@ Snd_Nineko_SMSBoss_Jump3:
 	dc.b $02, dLowTimpani, $02, $02, dVLowTimpani, $02, $0C, dKick
 	dc.b $02, $02, dTimpani, $08, dKick, $0A
 	smpsJump		Snd_Nineko_SMSBoss_Jump3
+	even
 Snd_Nineko_SMSBoss_Voices:
-	; Patch $00 (SMP bytes)
-	dc.b $3B, $4E, $41, $40, $40, $9F, $1F, $1F, $1F, $0F, $0E, $09, $09, $00, $00, $00, $00, $EF, $EF, $EF, $EF, $27, $18, $18, $7F
-	; Patch $01 (SMP bytes)
-	dc.b $3B, $51, $71, $61, $41, $51, $16, $18, $1A, $05, $01, $01, $00, $09, $01, $01, $01, $17, $97, $27, $87, $1C, $22, $15, $7F
+	; Voice $00
+	smpsVcAlgorithm     $03
+	smpsVcFeedback      $07
+	smpsVcUnusedBits    $00
+	smpsVcDetune        $04, $04, $04, $04
+	smpsVcCoarseFreq    $00, $01, $00, $0E
+	smpsVcRateScale     $00, $00, $00, $00
+	smpsVcAttackRate    $0F, $0E, $09, $09
+	smpsVcAmpMod        $00, $00, $00, $00
+	smpsVcDecayRate1    $00, $00, $00, $00
+	smpsVcDecayRate2    $EF, $EF, $EF, $EF
+	smpsVcDecayLevel    $02, $01, $01, $07
+	smpsVcReleaseRate   $07, $08, $08, $0F
+	smpsVcTotalLevel    $1F, $1F, $1F, $1F
+	; Voice $01
+	smpsVcAlgorithm     $03
+	smpsVcFeedback      $07
+	smpsVcUnusedBits    $00
+	smpsVcDetune        $04, $07, $06, $05
+	smpsVcCoarseFreq    $01, $01, $01, $01
+	smpsVcRateScale     $00, $00, $00, $00
+	smpsVcAttackRate    $05, $01, $01, $00
+	smpsVcAmpMod        $00, $00, $00, $00
+	smpsVcDecayRate1    $09, $01, $01, $01
+	smpsVcDecayRate2    $17, $97, $27, $87
+	smpsVcDecayLevel    $01, $02, $01, $07
+	smpsVcReleaseRate   $0C, $02, $05, $0F
+	smpsVcTotalLevel    $51, $16, $18, $1A
 
