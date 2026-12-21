@@ -14894,23 +14894,7 @@ DriverOptions_Load:
 .remapcont12:
 		moveq	#1,d0
 .noremapcont:
-		cmpi.w	#10,d1
-		bne.s	.noremapmini
-		tst.b	d0
-		beq.s	.noremapmini
-		cmpi.b	#7,d0
-		bhi.s	.noremapmini
-		addq.b	#1,d0
-		bra.s	.noremapmain
-.noremapmini:
-		cmpi.w	#9,d1
-		bne.s	.noremapmain
-		tst.b	d0
-		beq.s	.noremapmain
-		cmpi.b	#4,d0
-		bhi.s	.noremapmain
-		addq.b	#1,d0
-.noremapmain:
+		; SRAM stores the live Boss / Mini-Boss picker indices.
 		move.b	.s3dmax(pc,d1.w),d2
 		cmp.b	d2,d0
 		bls.s	.s3dok
@@ -14939,9 +14923,9 @@ DriverOptions_Load:
 		dbf	d1,.jkit
 		bra.s	.slotkits
 ; Indexed by d1 as it counts down. d1=12 is the $34 track, d1=0 is Comp. menu.
-; d1=2 is Knuckles: 0 default, 1 S3, 2 proto.
+; d1=11 Mini-Boss max 10, d1=10 Boss max 8. d1=2 is Knuckles: 0 default, 1 S3, 2 proto.
 .s3dmax:
-		dc.b	3, 5, 2, 5, 2, 2, 3, 3, 2, 4, 6, 5, S3D_TrackCount-1
+		dc.b	3, 5, 2, 5, 2, 2, 3, 3, 2, 4, 8, 10, S3D_TrackCount-1
 		even
 .slotkits:
 		lea	(SRAM_slot_kits).l,a0
@@ -15264,7 +15248,7 @@ DriverOptions_Save:
 		blo.s	.jver
 		bra.s	.slotkits
 .s3dmax:
-		dc.b	3, 5, 2, 5, 2, 2, 3, 3, 2, 4, 6, 5, S3D_TrackCount-1
+		dc.b	3, 5, 2, 5, 2, 2, 3, 3, 2, 4, 8, 10, S3D_TrackCount-1
 .jvermax:
 		dc.b	3, 3, 0, 1, 1, 0
 		even

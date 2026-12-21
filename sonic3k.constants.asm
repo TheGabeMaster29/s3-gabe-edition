@@ -343,8 +343,8 @@ GameOptions_PadTailBytes = Song_Ver_SoftCount+S3D_OptCount+S3D_TrackCount+Jingle
 ; Each new S3K_Ver row past S3K_VerCount_Baseline grows S3K_VerShadowBytes (in $44 tail).
 GameOptions_PadBorrowForS3KVer = S3K_VerCount-S3K_VerCount_Baseline
 SRAM_s3d_track		ds.w 1
-SRAM_s3d_boss_mini	ds.w 1	; 0 S&K, 1 S3 Alone, 2 Boss 1, 3 Boss 2, 4 unused
-SRAM_s3d_boss_main	ds.w 1	; 0 retail, 1 Boss 1, 2 Boss 2, 3 unused
+SRAM_s3d_boss_mini	ds.w 1	; 0 Default, 1 S1, 2 SW, 3 S2, 4 S3, 5–7 S3D bosses, 8 Gadget, 9–10 Nineko
+SRAM_s3d_boss_main	ds.w 1	; 0 Default, 1 S1, 2 SW, 3 S2, 4–6 S3D bosses, 7–8 Nineko
 SRAM_s3d_final		ds.w 1
 SRAM_s3d_credits	ds.w 1	; 0 S&K, 1 S3 Alone, 2 S3D
 SRAM_s3d_ending		ds.w 1	; 0 S&K, 1 S3 Alone, 2 S3D
