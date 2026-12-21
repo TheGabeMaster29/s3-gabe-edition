@@ -104,6 +104,9 @@ def voice_macros_from_sp(fields: dict[str, list[int]], patch_id: str) -> str:
     """Map SMPS2ASM Type 1a sp* rows to clone-driver smpsVc* macros."""
 
     def quad(key: str) -> str:
+        return ", ".join(_hx(v) for v in fields[key])
+
+    def quad_tl(key: str) -> str:
         return ", ".join(_hx(v) for v in _permute_sp_quad(fields[key]))
 
     def one(key: str) -> str:
@@ -141,7 +144,7 @@ def voice_macros_from_sp(fields: dict[str, list[int]], patch_id: str) -> str:
         f"\tsmpsVcDecayRate2    {quad('spDecayRt')}\n"
         f"\tsmpsVcDecayLevel    {quad('spSustainLv')}\n"
         f"\tsmpsVcReleaseRate   {quad('spReleaseRt')}\n"
-        f"\tsmpsVcTotalLevel    {quad('spTotalLv')}\n"
+        f"\tsmpsVcTotalLevel    {quad_tl('spTotalLv')}\n"
     )
 
 
