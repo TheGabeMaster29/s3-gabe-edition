@@ -12,7 +12,7 @@ Snd_Nineko_SMSBoss_Header:
 	smpsHeaderFM        Snd_Nineko_SMSBoss_FM5,	$00, $15
 	smpsHeaderPSG       Snd_Nineko_SMSBoss_PSG1,	$DC, $00, $00, fTone_05
 	smpsHeaderPSG       Snd_Nineko_SMSBoss_PSG2,	$DC, $00, $00, fTone_05
-	smpsHeaderPSG       Snd_Nineko_SMSBoss_PSG3,	$23, $00, $00, fTone_01
+	smpsHeaderPSG       Snd_Nineko_SMSBoss_PSG3,	$23, $00, $00, sTone_0C
 
 
 Snd_Nineko_SMSBoss_FM1:
@@ -232,43 +232,50 @@ Snd_Nineko_SMSBoss_Loop30:
 	smpsJump		Snd_Nineko_SMSBoss_Jump1
 
 Snd_Nineko_SMSBoss_PSG3:
+	smpsJump		Snd_Nineko_SMSBoss_PSG3_Silent
+
+Snd_Nineko_SMSBoss_PSG3_Data:
 	smpsPSGform	$E7
-	smpsPSGvoice fTone_01
+	smpsPSGvoice sTone_02
 	dc.b nAb6, $02, $02, $02, $02
-	smpsPSGvoice fTone_01
+	smpsPSGvoice sTone_01
 	dc.b $02, nRst, $02, $02, nAb6, $02
 	smpsPSGform	$E7
 
 Snd_Nineko_SMSBoss_Jump2:
-	smpsPSGvoice fTone_01
+	smpsPSGvoice sTone_02
 
 Snd_Nineko_SMSBoss_Loop31:
 	dc.b nAb6, $02, nAb6, nAb6, nAb6
-	smpsPSGvoice fTone_01
+	smpsPSGvoice sTone_01
 	dc.b nAb6, nRst
-	smpsPSGvoice fTone_01
+	smpsPSGvoice sTone_02
 	dc.b nAb6, nAb6, nAb6, nRst, nAb6, nRst
-	smpsPSGvoice fTone_01
+	smpsPSGvoice sTone_01
 	dc.b nAb6
-	smpsPSGvoice fTone_01
+	smpsPSGvoice sTone_02
 	dc.b nAb6, nAb6, nAb6
 	smpsLoop		$00, $18, Snd_Nineko_SMSBoss_Loop31
 
 Snd_Nineko_SMSBoss_Loop32:
-	smpsPSGvoice fTone_01
+	smpsPSGvoice sTone_02
 	dc.b nAb6, nAb6
-	smpsPSGvoice fTone_01
+	smpsPSGvoice sTone_01
 	dc.b nAb6, nRst
 	smpsLoop		$00, $0C, Snd_Nineko_SMSBoss_Loop32
-	smpsPSGvoice fTone_01
+	smpsPSGvoice sTone_02
 	dc.b nAb6, nAb6, nAb6, nAb6, nAb6, nAb6, nAb6
-	smpsPSGvoice fTone_01
+	smpsPSGvoice sTone_01
 	dc.b nAb6, nRst, nRst, nRst
-	smpsPSGvoice fTone_01
+	smpsPSGvoice sTone_02
 	dc.b nAb6, nAb6, nAb6
-	smpsPSGvoice fTone_01
+	smpsPSGvoice sTone_01
 	dc.b nAb6, nRst
 	smpsJump		Snd_Nineko_SMSBoss_Jump2
+
+Snd_Nineko_SMSBoss_PSG3_Silent:
+	dc.b nRst, $40
+	smpsJump		Snd_Nineko_SMSBoss_PSG3_Silent
 
 Snd_Nineko_SMSBoss_DAC:
 	dc.b dHiTimpani, $02, dMidTimpani, dLowTimpani, dVLowTimpani, dTimpani, $06, dHiTimpani

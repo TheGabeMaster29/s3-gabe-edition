@@ -12,7 +12,7 @@ Snd_Nineko_GGBoss_Header:
 	smpsHeaderFM        Snd_Nineko_GGBoss_FM5,	$00, $10
 	smpsHeaderPSG       Snd_Nineko_GGBoss_PSG1,	$DC, $00, $00, fTone_05
 	smpsHeaderPSG       Snd_Nineko_GGBoss_PSG2,	$DC, $00, $00, fTone_05
-	smpsHeaderPSG       Snd_Nineko_GGBoss_PSG3,	$23, $00, $00, fTone_01
+	smpsHeaderPSG       Snd_Nineko_GGBoss_PSG3,	$23, $00, $00, sTone_0C
 
 
 Snd_Nineko_GGBoss_FM1:
@@ -185,15 +185,22 @@ Snd_Nineko_GGBoss_Loop25:
 	smpsJump		Snd_Nineko_GGBoss_Loop19
 
 Snd_Nineko_GGBoss_PSG3:
+	smpsJump		Snd_Nineko_GGBoss_PSG3_Silent
+
+Snd_Nineko_GGBoss_PSG3_Data:
 	smpsPSGform	$E7
 	dc.b nRst, $40
 
 Snd_Nineko_GGBoss_Jump1:
-	smpsPSGvoice fTone_01
+	smpsPSGvoice sTone_02
 	dc.b nAb6, $02, $02
-	smpsPSGvoice fTone_01
+	smpsPSGvoice sTone_01
 	dc.b $02, nRst
 	smpsJump		Snd_Nineko_GGBoss_Jump1
+
+Snd_Nineko_GGBoss_PSG3_Silent:
+	dc.b nRst, $40
+	smpsJump		Snd_Nineko_GGBoss_PSG3_Silent
 
 Snd_Nineko_GGBoss_DAC:
 	dc.b nRst, $40, $38
