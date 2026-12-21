@@ -4373,15 +4373,9 @@ S3D_Apply:
 .drown:
 	driverPick	Jingle_Ver_Table+3,S12_DrownTable,1
 .special:
-	move.b	(S3D_Special).w,d1
-	beq.s	.ssretail
-	subq.b	#1,d1
-	cmpi.b	#5,d1
-	bhs.w	.no
-	lea	S12_SpecialTable(pc),a1
-	lsl.w	#2,d1
-	movea.l	(a1,d1.w),a4
-	bra.w	.yes
+	tst.b	(S3D_Special).w
+	beq.w	.ssretail
+	driverPick	S3D_Special,S12_SpecialTable,5
 .ssretail:
 	movea.l	#AudioPtr(Snd_SpecialS_Header),a4
 	bra.w	.yes
