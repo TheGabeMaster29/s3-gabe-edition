@@ -11,7 +11,7 @@ MACRO_MAP = [
     (r"\bsCall\b", "smpsCall"),
     (r"\bsStop\b", "smpsStop"),
     (r"\bsNoisePSG\b", "smpsPSGform"),
-    (r"\bsVolEnvPSG\s+v(\w+)", r"smpsPSGvoice sTone_\1"),
+    (r"\bsVolEnvPSG\s+v(\w+)", r"smpsPSGvoice fTone_\1"),
     (r"\bsPan\s+spLeft\b", "smpsPan panLeft, $00"),
     (r"\bsPan\s+spRight\b", "smpsPan panRight, $00"),
     (r"\bsPan\s+spCenter\b", "smpsPan panCenter, $00"),
@@ -227,9 +227,13 @@ def psg_header_line(match_fm: re.Match) -> str:
     parts = match_fm.group(0).strip().split()
     loc, pitch, vol = parts[1].rstrip(","), parts[2].rstrip(","), parts[3].rstrip(",")
     vol_byte = vol if vol.startswith("$") else "$00"
-    voice = "sTone_0C"
+    voice = "fTone_05"
     if len(parts) >= 6 and parts[5].startswith("v"):
-        voice = "sTone_" + parts[5][1:].upper().replace("00", "0C")
+        vid = parts[5][1:].upper()
+        if vid == "00":
+            voice = "fTone_05"
+        else:
+            voice = "fTone_" + vid
     return f"\tsmpsHeaderPSG       {loc},\t{pitch}, {vol_byte}, $00, {voice}\n"
 
 

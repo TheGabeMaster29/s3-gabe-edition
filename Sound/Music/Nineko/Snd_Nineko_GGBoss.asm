@@ -10,9 +10,9 @@ Snd_Nineko_GGBoss_Header:
 	smpsHeaderFM        Snd_Nineko_GGBoss_FM3,	$00, $10
 	smpsHeaderFM        Snd_Nineko_GGBoss_FM4,	$00, $10
 	smpsHeaderFM        Snd_Nineko_GGBoss_FM5,	$00, $10
-	smpsHeaderPSG       Snd_Nineko_GGBoss_PSG1,	$DC, $00, $00, sTone_0C
-	smpsHeaderPSG       Snd_Nineko_GGBoss_PSG2,	$DC, $00, $00, sTone_0C
-	smpsHeaderPSG       Snd_Nineko_GGBoss_PSG3,	$23, $00, $00, sTone_0C
+	smpsHeaderPSG       Snd_Nineko_GGBoss_PSG1,	$DC, $00, $00, fTone_05
+	smpsHeaderPSG       Snd_Nineko_GGBoss_PSG2,	$DC, $00, $00, fTone_05
+	smpsHeaderPSG       Snd_Nineko_GGBoss_PSG3,	$23, $00, $00, fTone_02
 
 
 Snd_Nineko_GGBoss_FM1:
@@ -115,7 +115,7 @@ Snd_Nineko_GGBoss_Loop15:
 	smpsJump		Snd_Nineko_GGBoss_Loop15
 
 Snd_Nineko_GGBoss_PSG1:
-	smpsPSGvoice sTone_05
+	smpsPSGvoice fTone_05
 
 Snd_Nineko_GGBoss_Loop16:
 	dc.b nG5, $03, nRst, nG5, nRst, nFs5, nRst, nEb5
@@ -139,13 +139,13 @@ Snd_Nineko_GGBoss_Loop18:
 	smpsJump		Snd_Nineko_GGBoss_Loop16
 
 Snd_Nineko_GGBoss_PSG2:
-	smpsPSGvoice sTone_05
+	smpsPSGvoice fTone_05
 
 Snd_Nineko_GGBoss_Loop19:
 	dc.b nEb5, $03, nRst, nEb5, nRst, nEb5, nRst, nC5
 	dc.b nRst, nG4, nRst, $01, nC5, $03, nRst, $01
 	smpsLoop		$00, $04, Snd_Nineko_GGBoss_Loop19
-	smpsPSGvoice sTone_08
+	smpsPSGvoice fTone_08
 
 Snd_Nineko_GGBoss_Loop20:
 	dc.b nC5, $04
@@ -157,13 +157,13 @@ Snd_Nineko_GGBoss_Loop21:
 	smpsLoop		$00, $06, Snd_Nineko_GGBoss_Loop21
 	dc.b nG4, nRst, $10
 	smpsLoop		$01, $02, Snd_Nineko_GGBoss_PSG2
-	smpsPSGvoice sTone_05
+	smpsPSGvoice fTone_05
 
 Snd_Nineko_GGBoss_Loop22:
 	dc.b nEb5, $03, nRst, nEb5, nRst, nEb5, nRst, nC5
 	dc.b nRst, nG4, nRst, $01, nC5, $03, nRst, $01
 	smpsLoop		$00, $04, Snd_Nineko_GGBoss_Loop22
-	smpsPSGvoice sTone_08
+	smpsPSGvoice fTone_08
 
 Snd_Nineko_GGBoss_Loop23:
 	dc.b nCs5, $02, nC5, nCs5, nAb5, $06
@@ -176,7 +176,7 @@ Snd_Nineko_GGBoss_Loop24:
 	smpsLoop		$00, $04, Snd_Nineko_GGBoss_Loop24
 	dc.b nB4, nC5, nG5, $06, nRst, $04
 	smpsLoop		$01, $02, Snd_Nineko_GGBoss_Loop23
-	smpsPSGvoice sTone_05
+	smpsPSGvoice fTone_05
 
 Snd_Nineko_GGBoss_Loop25:
 	dc.b nD4, $03, nRst, nD4, nRst, nG4, nRst, nG4
@@ -189,9 +189,9 @@ Snd_Nineko_GGBoss_PSG3:
 	dc.b nRst, $40
 
 Snd_Nineko_GGBoss_Jump1:
-	smpsPSGvoice sTone_02
+	smpsPSGvoice fTone_02
 	dc.b nAb6, $02, $02
-	smpsPSGvoice sTone_01
+	smpsPSGvoice fTone_01
 	dc.b $02, nRst
 	smpsJump		Snd_Nineko_GGBoss_Jump1
 
