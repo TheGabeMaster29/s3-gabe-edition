@@ -19,7 +19,7 @@ Snd_HCZ2_Proto_Header:
 	smpsHeaderVoiceUVB1103
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $25
-	smpsHeaderDAC       Snd_HCZ2_DAC
+	smpsHeaderDAC       Snd_HCZ2_Proto_DAC
 	smpsHeaderFM        Snd_HCZ2_FM4,	$0C, $12
 	smpsHeaderFM        Snd_HCZ2_FM5,	$0C, $12
 	smpsHeaderFM        Snd_HCZ2_Proto_FM3,	$18, $18
@@ -27,7 +27,7 @@ Snd_HCZ2_Proto_Header:
 	smpsHeaderFM        Snd_HCZ2_Proto_FM5,	$18, $18
 	smpsHeaderPSG       Snd_HCZ2_PSG1,	$F4, $05, $00, sTone_0C
 	smpsHeaderPSG       Snd_HCZ2_PSG2,	$F4, $05, $00, sTone_0C
-	smpsHeaderPSG       Snd_HCZ2_PSG3,	$00, $03, $00, sTone_0C
+	smpsHeaderPSG       Snd_HCZ2_Proto_PSG3,	$00, $03, $00, sTone_0C
 
 
 
