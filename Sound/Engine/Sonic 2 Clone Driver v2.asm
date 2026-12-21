@@ -4314,10 +4314,24 @@ S3D_Apply:
 	movea.l	#AudioPtr(Snd_S3_Miniboss_Header),a4
 	bra.w	.yes
 .mininot3:
-	blo.s	.miniold
-	subq.b	#5,d1
+	cmpi.b	#9,d1
+	beq.s	.miniidx3
+	cmpi.b	#10,d1
+	beq.s	.miniidx4
 	cmpi.b	#5,d1
+	blo.s	.miniold
+	cmpi.b	#8,d1
 	bhs.w	.no
+	subq.b	#5,d1
+	cmpi.b	#3,d1
+	bhs.w	.no
+	bra.s	.minibsstab
+.miniidx3:
+	moveq	#3,d1
+	bra.s	.minibsstab
+.miniidx4:
+	moveq	#4,d1
+.minibsstab:
 	lea	S3D_BossTable(pc),a1
 	bra.w	.load
 .miniold:

@@ -73,7 +73,25 @@ def total_levels_from_comments(raw: str) -> list[str]:
     return levels
 
 
-def fix_voice_blocks(text: str, total_levels: list[str]) -> str:
+def _dtcf_from_line2(line2: str) -> tuple[str, str]:
+    """Chip stores op4,2,3,1 in four bytes; macros use op1–op4."""
+    bs = _hex_bytes(line2)[:4]
+    dts, cfs = [], []
+    for b in (bs[3], bs[1], bs[2], bs[0]):
+        dts.append(b >> 4)
+        cfs.append(b & 0x0F)
+
+    def quad(vals: list[int]) -> str:
+        return ", ".join(_hx(v) for v in vals)
+
+    return (
+        f"\tsmpsVcDetune        {quad(dts)}\n",
+        f"\tsmpsVcCoarseFreq    {quad(cfs)}\n",
+    )
+
+
+def fix_voice_blocks(raw: str, text: str, total_levels: list[str]) -> str:
+    patches = list(PATCH_COMMENT_RE.finditer(raw))
     idx = 0
 
     def repl_total(match: re.Match) -> str:
@@ -90,7 +108,31 @@ def fix_voice_blocks(text: str, total_levels: list[str]) -> str:
         text,
         flags=re.MULTILINE,
     )
+    # MDMusicPlayer lists SustainLv before DecayRt; clone-driver emits D2R before SL.
+    text = re.sub(
+        r"(\tsmpsVcDecayRate1\s+[^\n]+\n)"
+        r"(\tsmpsVcDecayLevel\s+[^\n]+\n)"
+        r"(\tsmpsVcDecayRate2\s+[^\n]+\n)",
+        lambda m: m.group(1) + m.group(3) + m.group(2),
+        text,
+        flags=re.MULTILINE,
+    )
     text = re.sub(r"^\tsmpsVcTotalLevel\s+.*$", repl_total, text, flags=re.MULTILINE)
+
+    for i, m in enumerate(patches):
+        detune, coarse = _dtcf_from_line2(m.group("l2"))
+        block = re.search(
+            rf"(; Patch \${m.group('id')}.*?smpsVcUnusedBits\s+\$00\n)"
+            rf"\tsmpsVcDetune\s+[^\n]+\n"
+            rf"\tsmpsVcCoarseFreq\s+[^\n]+\n",
+            text,
+            flags=re.DOTALL,
+        )
+        if not block:
+            raise SystemExit(f"could not rewrite DT/CF for patch ${m.group('id')}")
+        replacement = block.group(1) + detune + coarse
+        text = text[: block.start()] + replacement + text[block.end() :]
+
     if idx != len(total_levels):
         raise SystemExit(f"patched {idx} voices, expected {len(total_levels)}")
     return text
@@ -175,7 +217,7 @@ def convert(path_in: Path, path_out: Path, prefix: str) -> None:
     totals = total_levels_from_comments(raw)
     text = convert_header(raw, prefix)
     text = convert_body(text)
-    text = fix_voice_blocks(text, totals)
+    text = fix_voice_blocks(raw, text, totals)
     path_out.write_text(text)
 
 

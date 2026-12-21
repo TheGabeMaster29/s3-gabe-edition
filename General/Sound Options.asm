@@ -1575,17 +1575,33 @@ SoundOptions_StampVersion:
 		beq.w	.default
 		cmpi.b	#1,d0
 		beq.w	.s1name
-		cmpi.b	#8,d0
-		beq.s	.gadgetname
+		cmpi.b	#2,d0
+		beq.w	.swname
+		cmpi.b	#3,d0
+		beq.w	.s2name
 		cmpi.b	#4,d0
 		beq.w	.s3name
+		cmpi.b	#5,d0
+		beq.s	.miniboss1
+		cmpi.b	#6,d0
+		beq.s	.miniboss2
+		cmpi.b	#7,d0
+		beq.w	.unused
+		cmpi.b	#8,d0
+		beq.s	.gadgetname
 		cmpi.b	#9,d0
 		beq.w	.ninekosmsname
 		cmpi.b	#10,d0
 		beq.w	.ninekoggname
-		blo.w	.boss
-		subq.b	#1,d0
-		bra.w	.boss
+		bra.w	.default
+.miniboss1:
+		lea	(SoundOptions_Boss1Name).l,a0
+		moveq	#10-1,d1
+		bra.w	.copy
+.miniboss2:
+		lea	(SoundOptions_Boss2Name).l,a0
+		moveq	#10-1,d1
+		bra.w	.copy
 .gadgetname:
 		lea	(SoundOptions_GadgetName).l,a0
 		moveq	#16-1,d1
