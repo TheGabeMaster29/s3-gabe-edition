@@ -837,20 +837,20 @@ SoundOptions_CycleVersion:
 		bsr.w	SoundOptions_SyncICZS3K
 		bra.w	SoundOptions_PlayIfC
 
-; BLUE SPHERE: S3 proto, Default, S1, SW, S2, S3D (left → right).
+; BLUE SPHERE: S1, SW, S2, S3 proto, Default, S3D (left → right).
 .spherecycle:
 		move.b	(a1),d0
-		cmpi.b	#4,d0
-		beq.s	.sphereat0
+		cmpi.b	#5,d0
+		beq.s	.sphereat5
 		tst.b	d0
-		beq.s	.sphereat1
-		cmpi.b	#1,d0
-		beq.s	.sphereat2
-		cmpi.b	#2,d0
-		beq.s	.sphereat3
-		cmpi.b	#3,d0
 		beq.s	.sphereat4
-		moveq	#5,d0
+		cmpi.b	#1,d0
+		beq.s	.sphereat0
+		cmpi.b	#2,d0
+		beq.s	.sphereat1
+		cmpi.b	#3,d0
+		beq.s	.sphereat2
+		moveq	#3,d0
 		bra.s	.spherestep
 .sphereat0:
 		moveq	#0,d0
@@ -861,11 +861,11 @@ SoundOptions_CycleVersion:
 .sphereat2:
 		moveq	#2,d0
 		bra.s	.spherestep
-.sphereat3:
-		moveq	#3,d0
-		bra.s	.spherestep
 .sphereat4:
 		moveq	#4,d0
+		bra.s	.spherestep
+.sphereat5:
+		moveq	#5,d0
 .spherestep:
 		btst	#button_left,d1
 		beq.s	.sphereup
@@ -1026,7 +1026,7 @@ SoundOptions_FinalVerOrder:
 		dc.b	1, 2, 3, 0, 4
 		even
 SoundOptions_SphereVerOrder:
-		dc.b	4, 0, 1, 2, 3, 5
+		dc.b	1, 2, 3, 4, 0, 5
 		even
 SoundOptions_KnuxVerOrder:
 		dc.b	2, 1, 0
@@ -1091,7 +1091,7 @@ SoundOptions_DefaultSlot:
 		dc.b	0				; mode 23 (ICZ): custom .iczcycle order
 		dc.b	0				; mode 24 (LBZ1): custom .lbzcycle order
 		dc.b	0				; mode 25 (Knuckles): .knuxcycle order
-		dc.b	1				; mode 26 (Blue Sphere): DEFAULT after S3 proto
+		dc.b	4				; mode 26 (Blue Sphere): DEFAULT after S1/SW/S2/S3 proto
 SoundOptions_DefaultSlot_End:
 		even
 
