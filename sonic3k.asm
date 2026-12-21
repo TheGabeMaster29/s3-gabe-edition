@@ -149675,6 +149675,7 @@ loc_7122A:
 ; ---------------------------------------------------------------------------
 
 loc_71236:
+		jsr	(Hardcore_UpgradeMinibossHits).l
 		move.b	#4,routine(a0)
 		bset	#3,$38(a0)
 		move.w	#$1F,$2E(a0)
@@ -149687,6 +149688,7 @@ loc_71252:
 ; ---------------------------------------------------------------------------
 
 loc_71258:
+		jsr	(Hardcore_UpgradeMinibossHits).l
 		move.b	#6,routine(a0)
 		move.w	#$3F,$2E(a0)
 		move.l	#loc_7128A,$34(a0)
@@ -149729,6 +149731,7 @@ loc_712C4:
 ; ---------------------------------------------------------------------------
 
 loc_712D6:
+		jsr	(Hardcore_UpgradeMinibossHits).l
 		bsr.w	sub_7184E
 
 loc_712DA:
@@ -149813,6 +149816,7 @@ loc_713B2:
 ; ---------------------------------------------------------------------------
 
 loc_713D2:
+		jsr	(Hardcore_UpgradeMinibossHits).l
 		move.b	#4,routine(a0)
 		move.w	#$FF,$2E(a0)
 		move.l	#loc_71258,$34(a0)
