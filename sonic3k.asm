@@ -9166,7 +9166,11 @@ LevelSelect_Return:
 	if SoundOptionsMenu_Enable
 LevelSelect_OpenSoundOptions:
 		cmpi.w	#signextendB(mus_DataSelect),(Current_music).w
-		beq.s	LevelSelect_OpenSoundOptions_Enter
+		bne.s	LevelSelect_OpenSoundOptions_Fade
+		cmpi.b	#$FF,(Sound_playing_event).w
+		beq.s	LevelSelect_OpenSoundOptions_Fade
+		bra.s	LevelSelect_OpenSoundOptions_Enter
+LevelSelect_OpenSoundOptions_Fade:
 		move.b	#$FF,(Sound_playing_event).w
 		moveq	#signextendB(mus_FadeOut),d0
 		jsr	(Play_Music).l
