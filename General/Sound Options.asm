@@ -254,6 +254,7 @@ SoundOptions_Exit:
 		cmpi.b	#$FF,(Sound_playing_event).w
 		beq.s	.setsrc
 		moveq	#3,d0
+		st	(Sound_playing_event).w	; next open must fade, not skip
 .setsrc:
 		move.b	d0,(Sound_options_source).w
 		move.b	#GameMode_LevelSelect,(Game_mode).w
