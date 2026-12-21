@@ -74,6 +74,12 @@ SoundOpt_PlaneWidth = 40
 	if strlen("MUSIC VERSION:")+1+strlen("S3D Boss 1")>SoundOpt_PlaneWidth
 		fatal "S3D Boss version name does not fit the plane"
 	endif
+	if strlen("MUSIC VERSION:")+1+strlen("Nineko SMS S2 Boss")>SoundOpt_PlaneWidth
+		fatal "Nineko SMS boss version name does not fit the plane"
+	endif
+	if strlen("MUSIC VERSION:")+1+strlen("Nineko GG S2 Boss")>SoundOpt_PlaneWidth
+		fatal "Nineko GG boss version name does not fit the plane"
+	endif
 	if strlen("MUSIC VERSION:")+1+strlen("S3D")>SoundOpt_PlaneWidth
 		fatal "S3D version name does not fit the plane"
 	endif
@@ -93,6 +99,8 @@ SoundOpt_DefaultNameLen = 7
 SoundOpt_S3ProtoNameLen = 8
 SoundOpt_CursedProtoNameLen = 12
 SoundOpt_OriginsNameLen = 7
+SoundOpt_NinekoSMSBossNameLen = 19
+SoundOpt_NinekoGGBossNameLen = 17
 
 GOCampaign_Count = 24
 GOTwop_Count = 5
@@ -1319,12 +1327,12 @@ SoundOptions_VersionInfo:
 .bmini:
 		lea	(S3D_BossMini).w,a1
 		moveq	#7,d2
-		moveq	#8,d3
+		moveq	#10,d3
 		rts
 .bmain:
 		lea	(S3D_BossMain).w,a1
 		moveq	#2,d2
-		moveq	#6,d3
+		moveq	#8,d3
 		rts
 .bfinal:
 		lea	(S3D_Final).w,a1
@@ -1536,6 +1544,10 @@ SoundOptions_StampVersion:
 		beq.s	.gadgetname
 		cmpi.b	#4,d0
 		beq.w	.s3name
+		cmpi.b	#9,d0
+		beq.w	.ninekosmsname
+		cmpi.b	#10,d0
+		beq.w	.ninekoggname
 		blo.w	.boss
 		subq.b	#1,d0
 		bra.w	.boss
@@ -1578,13 +1590,29 @@ SoundOptions_StampVersion:
 		bra.w	.copy
 .boss2:
 		cmpi.b	#5,d0
-		bne.s	.unused
+		bne.s	.bossnineko
 		lea	(SoundOptions_Boss2Name).l,a0
 		moveq	#10-1,d1
 		bra.w	.copy
+.bossnineko:
+		cmpi.b	#6,d0
+		beq.w	.unused
+		cmpi.b	#7,d0
+		beq.w	.ninekosmsname
+		cmpi.b	#8,d0
+		beq.w	.ninekoggname
+		bra.w	.default
 .unused:
 		lea	(SoundOptions_UnusedName).l,a0
 		moveq	#6-1,d1
+		bra.w	.copy
+.ninekosmsname:
+		lea	(SoundOptions_NinekoSMSBossName).l,a0
+		moveq	#SoundOpt_NinekoSMSBossNameLen-1,d1
+		bra.w	.copy
+.ninekoggname:
+		lea	(SoundOptions_NinekoGGBossName).l,a0
+		moveq	#SoundOpt_NinekoGGBossNameLen-1,d1
 		bra.w	.copy
 .mode14:
 		tst.b	d0
@@ -2608,6 +2636,10 @@ SoundOptions_GadgetName:
 		dc.b	"INSPECTOR GADGET"
 SoundOptions_UnusedName:
 		dc.b	"S4 EP1"
+SoundOptions_NinekoSMSBossName:
+		dc.b	"Nineko SMS S2 Boss"
+SoundOptions_NinekoGGBossName:
+		dc.b	"Nineko GG S2 Boss"
 SoundOptions_CreditsName:
 		dc.b	"CREDITS"
 SoundOptions_EndingName:
@@ -2721,7 +2753,7 @@ SoundOptions_ExtraMode:
 		dc.b	$FF, $FF, $FF
 SoundOptions_ExtraMax:
 		dc.b	3, 3, 0, 2, 1, 1, 5, 2, 1
-		dc.b	5, 6, 1, 1, 3, 3, 4, 8
+		dc.b	5, 8, 1, 1, 3, 3, 4, 10
 		dc.b	0, 0, 0
 	if (SoundOptions_ExtraMax-SoundOptions_ExtraMode)<>PickerExtra
 		fatal "SoundOptions_ExtraMode size"

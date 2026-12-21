@@ -513,8 +513,8 @@ Song_Ver_SOZ1			ds.b 1
 Song_Ver_SOZ2			ds.b 1
 	if Sonic3_Complete
 S3D_Track			ds.b 1	; which zone theme $34 plays
-S3D_BossMini			ds.b 1	; $18: 0 S&K, 1 S3, 2 Boss 1, 3 Boss 2, 4 unused
-S3D_BossMain			ds.b 1	; $19
+S3D_BossMini			ds.b 1	; 0–4 S&K/S3/boss trio, 4=S3 mini, 5–7 S3D boss table, 8=gadget, 9–10 Nineko
+S3D_BossMain			ds.b 1	; 0–3 S&K/S3/S1 trio, 4–8 S3D boss table (6=S4 EP1, 7=SMS, 8=GG)
 S3D_Final			ds.b 1	; $30
 S3D_Credits			ds.b 1	; $33
 S3D_Ending			ds.b 1	; $32

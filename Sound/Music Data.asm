@@ -197,6 +197,10 @@ S3D_Boss2:	include "Sound/Music/S3D/Boss2.asm"
 	even
 S3D_UnusedBoss:	include "Sound/Music/S3D/Unused boss theme.asm"
 	even
+Snd_Nineko_SMSBoss:	include "Sound/Music/Nineko/Snd_Nineko_SMSBoss.asm"
+	even
+Snd_Nineko_GGBoss:	include "Sound/Music/Nineko/Snd_Nineko_GGBoss.asm"
+	even
 S3D_FinalFight:	include "Sound/Music/S3D/The Final Fight.asm"
 	even
 S3D_CreditsSong:	include "Sound/Music/S3D/Credits.asm"
