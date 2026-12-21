@@ -14,22 +14,6 @@ Snd_SpecialS_Header:
 	smpsHeaderPSG       Snd_SpecialS_PSG2,	$0C, $05, $00, sTone_0C
 	smpsHeaderPSG       Snd_SpecialS_PSG3,	$00, $04, $00, sTone_02
 
-Snd_SpecialS_Proto_Header:
-	smpsHeaderStartSong 3, 1
-	smpsHeaderVoice     Snd_SpecialS_Proto_Voices
-	smpsHeaderChan      $06, $03
-	smpsHeaderTempo     $01, $25
-
-	smpsHeaderDAC       Snd_SpecialS_Proto_DAC
-	smpsHeaderFM        Snd_SpecialS_FM1,	$00, $1A
-	smpsHeaderFM        Snd_SpecialS_FM2,	$00, $12
-	smpsHeaderFM        Snd_SpecialS_FM3,	$00, $1A
-	smpsHeaderFM        Snd_SpecialS_FM4,	$00, $1A
-	smpsHeaderFM        Snd_SpecialS_FM5,	$00, $22
-	smpsHeaderPSG       Snd_SpecialS_PSG1,	$0C, $06, $00, sTone_0C
-	smpsHeaderPSG       Snd_SpecialS_PSG2,	$0C, $06, $00, sTone_0C
-	smpsHeaderPSG       Snd_SpecialS_PSG3,	$00, $05, $00, sTone_02
-
 ; FM1 Data
 Snd_SpecialS_FM1:
 	smpsSetvoice        $01

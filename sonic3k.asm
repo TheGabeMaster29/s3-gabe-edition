@@ -14941,7 +14941,7 @@ DriverOptions_Load:
 ; Indexed by d1 as it counts down. d1=12 is the $34 track, d1=0 is Comp. menu.
 ; d1=2 is Knuckles: 0 default, 1 S3, 2 proto.
 .s3dmax:
-		dc.b	3, 5, 2, 5, 2, 2, 3, 3, 2, 4, 6, 8, S3D_TrackCount-1
+		dc.b	3, 5, 2, 5, 2, 2, 3, 3, 2, 4, 6, 5, S3D_TrackCount-1
 		even
 .slotkits:
 		lea	(SRAM_slot_kits).l,a0
@@ -15264,7 +15264,7 @@ DriverOptions_Save:
 		blo.s	.jver
 		bra.s	.slotkits
 .s3dmax:
-		dc.b	3, 5, 2, 5, 2, 2, 3, 3, 2, 4, 6, 8, S3D_TrackCount-1
+		dc.b	3, 5, 2, 5, 2, 2, 3, 3, 2, 4, 6, 5, S3D_TrackCount-1
 .jvermax:
 		dc.b	3, 3, 0, 1, 1, 0
 		even

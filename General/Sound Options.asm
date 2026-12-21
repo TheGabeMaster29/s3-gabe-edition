@@ -710,6 +710,8 @@ SoundOptions_CycleVersion:
 		beq.w	.lbzcycle
 		cmpi.b	#25,d2
 		beq.w	.knuxcycle
+		cmpi.b	#26,d2
+		beq.w	.spherecycle
 		cmpi.b	#14,d2
 		beq.w	.finalcycle
 		cmpi.b	#2,d2
@@ -834,6 +836,53 @@ SoundOptions_CycleVersion:
 		move.b	(a2,d0.w),d0
 		move.b	d0,(a1)
 		bsr.w	SoundOptions_SyncICZS3K
+		bra.w	SoundOptions_PlayIfC
+
+; BLUE SPHERE: S1, SW, S2, S3 proto, Default, S3D (left → right).
+.spherecycle:
+		move.b	(a1),d0
+		cmpi.b	#5,d0
+		beq.s	.sphereat5
+		tst.b	d0
+		beq.s	.sphereat4
+		cmpi.b	#1,d0
+		beq.s	.sphereat0
+		cmpi.b	#2,d0
+		beq.s	.sphereat1
+		cmpi.b	#3,d0
+		beq.s	.sphereat2
+		moveq	#3,d0
+		bra.s	.spherestep
+.sphereat0:
+		moveq	#0,d0
+		bra.s	.spherestep
+.sphereat1:
+		moveq	#1,d0
+		bra.s	.spherestep
+.sphereat2:
+		moveq	#2,d0
+		bra.s	.spherestep
+.sphereat4:
+		moveq	#4,d0
+		bra.s	.spherestep
+.sphereat5:
+		moveq	#5,d0
+.spherestep:
+		btst	#button_left,d1
+		beq.s	.sphereup
+		subq.b	#1,d0
+		bpl.s	.spherepick
+		moveq	#5,d0
+		bra.s	.spherepick
+.sphereup:
+		addq.b	#1,d0
+		cmpi.b	#6,d0
+		blo.s	.spherepick
+		moveq	#0,d0
+.spherepick:
+		lea	(SoundOptions_SphereVerOrder).l,a2
+		move.b	(a2,d0.w),d0
+		move.b	d0,(a1)
 		bra.w	SoundOptions_PlayIfC
 
 ; FINAL BOSS: S1, SW, S2, Default, S3D (left → right).
@@ -977,6 +1026,9 @@ SoundOptions_LBZVerOrder:
 SoundOptions_FinalVerOrder:
 		dc.b	1, 2, 3, 0, 4
 		even
+SoundOptions_SphereVerOrder:
+		dc.b	1, 2, 3, 4, 0, 5
+		even
 SoundOptions_KnuxVerOrder:
 		dc.b	2, 1, 0
 		even
@@ -1040,6 +1092,7 @@ SoundOptions_DefaultSlot:
 		dc.b	0				; mode 23 (ICZ): custom .iczcycle order
 		dc.b	0				; mode 24 (LBZ1): custom .lbzcycle order
 		dc.b	0				; mode 25 (Knuckles): .knuxcycle order
+		dc.b	4				; mode 26 (Blue Sphere): DEFAULT after S1/SW/S2/S3 proto
 SoundOptions_DefaultSlot_End:
 		even
 
@@ -1300,7 +1353,7 @@ SoundOptions_VersionInfo:
 		rts
 .bspecial:
 		lea	(S3D_Special).w,a1
-		moveq	#14,d2
+		moveq	#26,d2
 		moveq	#5,d3
 		rts
 .btitle:
@@ -1404,6 +1457,8 @@ SoundOptions_StampVersion:
 		beq.w	.proto
 		cmpi.b	#14,d2
 		beq.w	.mode14
+		cmpi.b	#26,d2
+		beq.w	.mode26
 		cmpi.b	#15,d2
 		beq.w	.mode15
 		cmpi.b	#16,d2
@@ -1542,6 +1597,18 @@ SoundOptions_StampVersion:
 		beq.w	.s2name
 		cmpi.b	#4,d0
 		beq.w	.s3donly
+		bra.w	.s3donly
+.mode26:
+		tst.b	d0
+		beq.w	.default
+		cmpi.b	#1,d0
+		beq.w	.s1name
+		cmpi.b	#2,d0
+		beq.w	.swname
+		cmpi.b	#3,d0
+		beq.w	.s2name
+		cmpi.b	#4,d0
+		beq.w	.s3protodisp
 		bra.w	.s3donly
 .mode15:
 		tst.b	d0
@@ -2650,7 +2717,7 @@ SoundOptions_ExtraPtr:
 ; $FF = Default only. Otherwise the StampVersion mode.
 SoundOptions_ExtraMode:
 		dc.b	22, 20, $FF, 15, 16, 16, 19, 25, 8
-		dc.b	14, 2, 17, 17, 21, 18, 14, 7
+		dc.b	26, 2, 17, 17, 21, 18, 14, 7
 		dc.b	$FF, $FF, $FF
 SoundOptions_ExtraMax:
 		dc.b	3, 3, 0, 2, 1, 1, 5, 2, 1
