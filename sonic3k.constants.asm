@@ -319,7 +319,7 @@ S3K_VerCount = 19		; 0-7 campaign, 8-13 CNZ–LBZ, 14-17 MJ, 18 SSZ proto
 S3K_VerCount_Baseline = 18	; rows before SSZ; growth reclaims more Game Options pad
 RevFreq_MusicBitsBytes = 11
 Song_Ver_SoftCount = 5		; Song_Ver_ICZ1/2, Song_Ver_LBZ1, Song_Ver_SOZ1/2
-S3K_VerShadowBytes = S3K_VerCount+1	; S3K_Ver_Table + Special_ProtoSnare in Options $44 tail
+S3K_VerShadowBytes = S3K_VerCount	; S3K_Ver_Table in Options $44 tail
 Jingle_Count = 6		; kit/version tables: 1UP, Act Clear, Emerald, Drowning, Game Over, Invincibility
 ; On-screen rows after the 29 zones and before the S3D themes.
 ; Block 1 is the common jingles, alphabetical, including Continue, Knuckles, Title.
@@ -529,7 +529,6 @@ S3D_Kit_Table			ds.b S3D_TrackCount
 Jingle_Kit_Table		ds.b Jingle_Count
 	if Sonic3_Complete
 S3K_Ver_Table			ds.b S3K_VerCount	; SRAM shadow in $44 tail (replaces slack)
-Special_ProtoSnare		ds.b 1
 	if GameOptions_PadTailBytes+S3K_VerShadowBytes>GameOptions_PadBudget
 		fatal "Game Options pad: $\{GameOptions_PadTailBytes+S3K_VerShadowBytes} exceeds $\{GameOptions_PadBudget}"
 	endif

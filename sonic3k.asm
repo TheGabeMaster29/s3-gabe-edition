@@ -14757,7 +14757,6 @@ DriverOptions_Load:
 .s3kvdef:
 		clr.b	(a1)+
 		dbf	d1,.s3kvdef
-		clr.b	(Special_ProtoSnare).w
 	endif
 		lea	(SRAM_driver_magic).l,a0
 		movep.w	0(a0),d0
