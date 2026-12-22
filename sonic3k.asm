@@ -14718,6 +14718,9 @@ loc_C248:
 		dbf	d0,loc_C1FE
 
 loc_C252:
+	if SoundOptionsMenu_Enable
+		bsr.w	DriverOptions_Load
+	endif
 		jsr	Write_SaveGame(pc)
 
 loc_C256:
@@ -15571,6 +15574,9 @@ Write_SaveGeneral2:
 
 
 Write_SaveGame:
+	if SoundOptionsMenu_Enable
+		jsr	(Hardcore_SyncModeFromSram).l
+	endif
 		tst.b	(Hardcore_Mode).w
 		beq.s	.retail_sk_save
 		jmp	(Write_HardcoreSaveGame).l
@@ -15683,6 +15689,9 @@ loc_C4B4:
 loc_C4C0:
 		move.b	d0,8(a1)				; Put number of lives into memory
 		move.b	d0,(Life_count).w
+	if SoundOptionsMenu_Enable
+		jsr	(Hardcore_SyncModeFromSram).l
+	endif
 		jsr	Write_SaveGame(pc)
 
 loc_C4CC:
@@ -15859,6 +15868,9 @@ loc_C71C:
 
 		move.l	(a0)+,(a1)+
 		dbf	d0,loc_C71C
+	if SoundOptionsMenu_Enable
+		jsr	(DriverOptions_Load).l
+	endif
 		jsr	(Hardcore_LoadSaves).l
 		jsr	(Hardcore_RestoreDataSelectEntry).l
 		jsr	(Hardcore_TintSavePalette).l
@@ -16598,6 +16610,7 @@ loc_D3B0:
 		move.b	3(a1),d0
 		move.b	d0,$37(a0)
 		move.b	d0,$3A(a0)
+		move.b	d0,$36(a0)
 		move.b	(a1),d0
 		andi.b	#3,d0
 		move.b	d0,$3B(a0)
@@ -16628,7 +16641,9 @@ loc_D42C:
 		subq.b	#1,d0
 		cmp.b	$2E(a0),d0
 		beq.s	Load_Level_Icons
-		move.b	3(a1),$37(a0)
+		move.b	3(a1),d0
+		move.b	d0,$37(a0)
+		move.b	d0,$36(a0)
 		clr.w	$38(a0)
 
 loc_D44A:
