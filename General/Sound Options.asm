@@ -1002,25 +1002,30 @@ SoundOptions_CycleVersion:
 		bsr.w	SoundOptions_SyncICZS3K
 		bra.w	SoundOptions_PlayIfC
 
-; SKY SANCTUARY: S3 proto (unused), Default (S&K) (left → right).
+; SKY SANCTUARY: S3 proto, S3 Alone, Default (S&K) (left → right).
 .sszcycle:
 		move.b	(a1),d0
-		cmpi.b	#1,d0
+		cmpi.b	#2,d0
 		beq.s	.sszat0
-		moveq	#1,d0
+		cmpi.b	#1,d0
+		beq.s	.sszat1
+		moveq	#2,d0
 		bra.s	.sszstep
 .sszat0:
 		moveq	#0,d0
+		bra.s	.sszstep
+.sszat1:
+		moveq	#1,d0
 .sszstep:
 		btst	#button_left,d1
 		beq.s	.sszup
 		subq.b	#1,d0
 		bpl.s	.sszpick
-		moveq	#1,d0
+		moveq	#2,d0
 		bra.s	.sszpick
 .sszup:
 		addq.b	#1,d0
-		cmpi.b	#2,d0
+		cmpi.b	#3,d0
 		blo.s	.sszpick
 		moveq	#0,d0
 .sszpick:
@@ -1101,7 +1106,7 @@ SoundOptions_KnuxVerOrder:
 		dc.b	2, 1, 0
 		even
 SoundOptions_SSZVerOrder:
-		dc.b	1, 0
+		dc.b	1, 2, 0
 		even
 ; MINI BOSS: S1, SW, S2, S3, Default, Boss1, Boss2, S4 EP1, Nineko SMS, Nineko GG, Gadget.
 SoundOptions_MiniBossVerOrder:
@@ -1777,7 +1782,11 @@ SoundOptions_StampVersion:
 .mode27:
 		tst.b	d0
 		beq.w	.default
-		bra.w	.s3protodisp
+		cmpi.b	#1,d0
+		beq.w	.s3protodisp
+		cmpi.b	#2,d0
+		beq.w	.s3name
+		bra.w	.default
 .mode22:
 		tst.b	d0
 		beq.w	.default
