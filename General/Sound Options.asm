@@ -83,6 +83,9 @@ SoundOpt_PlaneWidth = 40
 	if strlen("MUSIC VERSION:")+1+strlen("S3D")>SoundOpt_PlaneWidth
 		fatal "S3D version name does not fit the plane"
 	endif
+	if strlen("MUSIC VERSION:")+1+strlen("S3 UNUSED")>SoundOpt_PlaneWidth
+		fatal "S3 Unused version name does not fit the plane"
+	endif
 	if strlen("DRUM KIT:")+1+5>SoundOpt_PlaneWidth
 		fatal "Drum Kit row does not fit the plane"
 	endif
@@ -101,6 +104,7 @@ SoundOpt_CursedProtoNameLen = 12
 SoundOpt_OriginsNameLen = 7
 SoundOpt_NinekoSMSBossNameLen = 18
 SoundOpt_NinekoGGBossNameLen = 17
+SoundOpt_S3UnusedNameLen = 9
 
 GOCampaign_Count = 24
 GOTwop_Count = 5
@@ -1525,6 +1529,10 @@ SoundOptions_StampVersion:
 		lea	(SoundOptions_S3ProtoName).l,a0
 		moveq	#SoundOpt_S3ProtoNameLen-1,d1
 		bra.w	.copy
+.s3unused:
+		lea	(SoundOptions_S3UnusedName).l,a0
+		moveq	#SoundOpt_S3UnusedNameLen-1,d1
+		bra.w	.copy
 .s3proto:
 		move.b	(a0),d0
 		cmpi.b	#1,d0
@@ -1785,7 +1793,7 @@ SoundOptions_StampVersion:
 		cmpi.b	#1,d0
 		beq.w	.s3protodisp
 		cmpi.b	#2,d0
-		beq.w	.s3name
+		beq.w	.s3unused
 		bra.w	.default
 .mode22:
 		tst.b	d0
@@ -2749,6 +2757,8 @@ SoundOptions_EndingName:
 		dc.b	"ENDING"
 SoundOptions_S3Name:
 		dc.b	"S3"
+SoundOptions_S3UnusedName:
+		dc.b	"S3 UNUSED"
 SoundOptions_S3DName:
 		dc.b	"S3D"
 SoundOptions_S1Name:
