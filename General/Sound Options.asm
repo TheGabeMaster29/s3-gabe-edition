@@ -720,6 +720,8 @@ SoundOptions_CycleVersion:
 		beq.w	.knuxcycle
 		cmpi.b	#26,d2
 		beq.w	.spherecycle
+		cmpi.b	#27,d2
+		beq.w	.sszcycle
 		cmpi.b	#14,d2
 		beq.w	.finalcycle
 		cmpi.b	#7,d2
@@ -1000,6 +1002,33 @@ SoundOptions_CycleVersion:
 		bsr.w	SoundOptions_SyncICZS3K
 		bra.w	SoundOptions_PlayIfC
 
+; SKY SANCTUARY: S3 proto (unused), Default (S&K) (left → right).
+.sszcycle:
+		move.b	(a1),d0
+		cmpi.b	#1,d0
+		beq.s	.sszat0
+		moveq	#1,d0
+		bra.s	.sszstep
+.sszat0:
+		moveq	#0,d0
+.sszstep:
+		btst	#button_left,d1
+		beq.s	.sszup
+		subq.b	#1,d0
+		bpl.s	.sszpick
+		moveq	#1,d0
+		bra.s	.sszpick
+.sszup:
+		addq.b	#1,d0
+		cmpi.b	#2,d0
+		blo.s	.sszpick
+		moveq	#0,d0
+.sszpick:
+		lea	(SoundOptions_SSZVerOrder).l,a2
+		move.b	(a2,d0.w),d0
+		move.b	d0,(a1)
+		bra.w	SoundOptions_PlayIfC
+
 .s3ktoggle:
 		move.b	(a1),d0
 		cmpi.b	#1,d0
@@ -1070,6 +1099,9 @@ SoundOptions_SphereVerOrder:
 		even
 SoundOptions_KnuxVerOrder:
 		dc.b	2, 1, 0
+		even
+SoundOptions_SSZVerOrder:
+		dc.b	1, 0
 		even
 ; MINI BOSS: S1, SW, S2, S3, Default, Boss1, Boss2, S4 EP1, Nineko SMS, Nineko GG, Gadget.
 SoundOptions_MiniBossVerOrder:
@@ -1222,6 +1254,11 @@ SoundOptions_S3KVerInfo:
 		bra.s	.s3kptr
 .s3kv18:
 		moveq	#18,d2
+		lea	(S3K_Ver_Table).w,a1
+		adda.w	d2,a1
+		moveq	#27,d2
+		moveq	#0,d0
+		rts
 .s3kptr:
 		lea	(S3K_Ver_Table).w,a1
 		adda.w	d2,a1
@@ -1522,6 +1559,8 @@ SoundOptions_StampVersion:
 		beq.w	.mode24
 		cmpi.b	#25,d2
 		beq.w	.mode25
+		cmpi.b	#27,d2
+		beq.w	.mode27
 		cmpi.b	#10,d2
 		beq.s	.s3dinv
 		cmpi.b	#9,d2
@@ -1734,6 +1773,10 @@ SoundOptions_StampVersion:
 		beq.w	.default
 		cmpi.b	#1,d0
 		beq.w	.s3name
+		bra.w	.s3protodisp
+.mode27:
+		tst.b	d0
+		beq.w	.default
 		bra.w	.s3protodisp
 .mode22:
 		tst.b	d0
