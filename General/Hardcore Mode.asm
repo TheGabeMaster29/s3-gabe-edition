@@ -117,8 +117,19 @@ Hardcore_SetMinibossHits:
 		moveq	#6,d0
 		tst.b	(Hardcore_Mode).w
 		beq.s	loc_HcStoreBossHits
-		addq.b	#2,d0
+		moveq	#8,d0
 		bra.s	loc_HcStoreBossHits
+
+; ICZ1 mini-boss (and similar) can still hold retail 6 if init ran before Hardcore applied.
+; If HP is still 6 when the fight opens and Hardcore is on, promote to 8.
+Hardcore_UpgradeMinibossHits:
+		tst.b	(Hardcore_Mode).w
+		beq.s	locret_HcMinibossUpg
+		cmpi.b	#6,collision_property(a0)
+		bne.s	locret_HcMinibossUpg
+		move.b	#8,collision_property(a0)
+locret_HcMinibossUpg:
+		rts
 
 ; Retail 8 hits; 12 when Hardcore is on. Call at init for gated act bosses only.
 Hardcore_SetBossHits:
