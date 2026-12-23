@@ -20973,6 +20973,8 @@ Touch_Special:
 ; ---------------------------------------------------------------------------
 
 loc_103FA:
+		tst.b	(Hardcore_Mode).w
+		bne.s	locret_103FA
 		move.w	a0,d1				; Get RAM address of what object hit this
 		subi.w	#Object_RAM,d1
 		beq.s	.ismaincharacter		; If the main character hit it, branch
@@ -20980,6 +20982,7 @@ loc_103FA:
 
 	.ismaincharacter:
 		addq.b	#1,collision_property(a1)	; So hitting a boss with your Tails sidekick does double damage?
+locret_103FA:
 		rts
 
 
@@ -21188,6 +21191,8 @@ HyperTouch_Harmful:
 ; ---------------------------------------------------------------------------
 
 HyperTouch_Special:
+		tst.b	(Hardcore_Mode).w
+		bne.w	locret_HyperTouch_Special
 		ori.b	#3,collision_property(a1)
 		cmpi.w	#3,(Player_mode).w		; Are we in Knuckles Alone mode?
 		bne.s	.sonicortails			; If not, branch
@@ -21197,6 +21202,7 @@ HyperTouch_Special:
 	.sonicortails:
 		move.b	#2,(Player_2+anim).w		; Put sidekick in his rolling animation
 		bset	#Status_InAir,(Player_2+status).w
+locret_HyperTouch_Special:
 		rts
 ; End of function HyperTouch_ChkValue
 
@@ -35002,6 +35008,8 @@ Obj_SuperTailsBirds_GetDestination:
 ; ---------------------------------------------------------------------------
 
 	.special:
+		tst.b	(Hardcore_Mode).w
+		bne.s	.done
 		ori.b	#2,collision_property(a1)
 
 	.done:
@@ -61650,6 +61658,8 @@ Map_StarpostStars:
 
 
 sub_2D3C8:
+		tst.b	(Hardcore_Mode).w
+		bne.w	locret_2D3C8
 		moveq	#4-1,d1
 		moveq	#0,d2
 
@@ -61703,11 +61713,16 @@ loc_2D454:
 loc_2D474:
 		move.w	#tiles_to_bytes(ArtTile_StarPost+8),d2
 		jmp	(Queue_Kos_Module).l
+
+locret_2D3C8:
+		rts
 ; End of function sub_2D3C8
 
 ; ---------------------------------------------------------------------------
 
 loc_2D47E:
+		tst.b	(Hardcore_Mode).w
+		bne.w	loc_2D5C0
 		move.b	collision_property(a0),d0
 		beq.w	loc_2D50A
 		andi.b	#1,d0
@@ -61803,6 +61818,8 @@ loc_2D56A:
 ; ---------------------------------------------------------------------------
 
 loc_2D574:
+		tst.b	(Hardcore_Mode).w
+		bne.w	loc_2D5C0
 		move.b	#$D8,collision_flags(a0)
 
 loc_2D57A:
