@@ -14965,7 +14965,14 @@ DriverOptions_Load:
 		moveq	#S3K_VerCount-1,d1
 .s3kver:
 		move.b	(a0),d0
+		tst.w	d1
+		beq.s	.s3kver_ssz
 		cmpi.b	#1,d0
+		bls.s	.s3kverok
+		moveq	#0,d0
+		bra.s	.s3kverok
+.s3kver_ssz:
+		cmpi.b	#2,d0
 		bls.s	.s3kverok
 		moveq	#0,d0
 .s3kverok:
@@ -15309,7 +15316,14 @@ DriverOptions_Save:
 		moveq	#S3K_VerCount-1,d1
 .s3kversave:
 		move.b	(a1)+,d0
+		tst.w	d1
+		beq.s	.s3kvs_ssz
 		cmpi.b	#1,d0
+		bls.s	.s3kvsok
+		moveq	#0,d0
+		bra.s	.s3kvsok
+.s3kvs_ssz:
+		cmpi.b	#2,d0
 		bls.s	.s3kvsok
 		moveq	#0,d0
 .s3kvsok:

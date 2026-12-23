@@ -1,4 +1,19 @@
-; Clownacy Sonic 3 prototype `21.asm` cherry-picks → `Snd_SSZ_Proto_*`
+Snd_SSZ_Proto_Header:
+	smpsHeaderStartSong 3
+	smpsHeaderVoiceUVB1103
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $01, $15
+	smpsHeaderDAC       Snd_SSZ_Proto_DAC
+	smpsHeaderFM        Snd_SSZ_Proto_FM1,	$0C, $12
+	smpsHeaderFM        Snd_SSZ_Proto_FM2,	$18, $17
+	smpsHeaderFM        Snd_SSZ_Proto_FM3,	$0C, $12
+	smpsHeaderFM        Snd_SSZ_Proto_FM4,	$00, $14
+	smpsHeaderFM        Snd_SSZ_Proto_FM5,	$00, $14
+	smpsHeaderPSG       Snd_SSZ_Proto_PSG1,	$00, $06, $00, sTone_0C
+	smpsHeaderPSG       Snd_SSZ_Proto_PSG2,	$00, $06, $00, sTone_0C
+	smpsHeaderPSG       Snd_SSZ_Proto_PSG3,	$00, $02, $00, sTone_0C
+
+; Clownacy Sonic 3 prototype `21.asm` → `Snd_SSZ_Proto_*` (standalone lump / S3 `Music15` include)
 ; Source: github.com/Clownacy/Sonic-2-Clone-Driver-v2/.../Sonic 3 (prototype)/music/21.asm
 
 ; DAC full proto channel (no retail join found)

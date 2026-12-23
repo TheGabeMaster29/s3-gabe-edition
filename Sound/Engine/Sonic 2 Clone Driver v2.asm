@@ -4114,11 +4114,20 @@ S3K_ApplyProto:
 	lea	(S3K_Ver_Table).w,a1
 	move.b	(a1,d2.w),d1
 	beq.s	.pno
+	cmpi.w	#18,d2
+	bne.s	.altpick
+	cmpi.b	#2,d1
+	beq.s	.sszs3a
 .altpick:
 	; d2 is the S3K_Ver_Table / S3K_AltTable row (HCZ2=0 .. DDZ=7), not (version-1).
 	lea	(S3K_AltTable).l,a1
 	lsl.w	#2,d2
 	movea.l	(a1,d2.w),a4
+	move.w	(sp)+,d0
+	ori	#1,ccr
+	rts
+.sszs3a:
+	movea.l	#AudioPtr(Snd_S3_SSZ_Header),a4
 	move.w	(sp)+,d0
 	ori	#1,ccr
 	rts
@@ -4154,7 +4163,7 @@ S3K_ApplyMJVer:
 	rts
 
 ; Sound test $35-$38: MJ/proto table; $39-$3E = campaign zone proto (AltTable rows 8-13).
-; mus_SSZ ($15): metadata alias Music15; proto via S3K_Ver_Table+18 like jingle ST swaps.
+; mus_SSZ ($15): S3K_Ver_Table+18: 1 proto alt row, 2 S3 Alone retail.
 S3K_ApplySTProto:
 	move.w	d0,-(sp)
 	cmpi.w	#mus_SSZ,d0
@@ -4216,9 +4225,16 @@ S3K_ApplySTProto:
 	lea	(S3K_Ver_Table).w,a1
 	move.b	(a1,d2.w),d1
 	beq.s	.stsszretail
+	cmpi.b	#2,d1
+	beq.s	.stsszs3a
 	lea	(S3K_AltTable).l,a1
 	lsl.w	#2,d2
 	movea.l	(a1,d2.w),a4
+	move.w	(sp)+,d0
+	ori	#1,ccr
+	rts
+.stsszs3a:
+	movea.l	#AudioPtr(Snd_S3_SSZ_Header),a4
 	move.w	(sp)+,d0
 	ori	#1,ccr
 	rts

@@ -49,7 +49,7 @@ Music13:	include "Sound/Music/LRZ1.asm"
 Music14:	include "Sound/Music/LRZ2.asm"
 	even
 	if SonicDriverVer==3
-; mus_SSZ ($15): S3K_Ver_Table+18 / S3K_ApplySTProto retargets to Snd_SSZ_Proto_Header (UVB1103).
+; mus_SSZ ($15): retail S&K. S3K_Ver_Table+18: 1 proto, 2 S3 Alone (Snd_S3_SSZ_Header).
 Music15:	include "Sound/Music/SSZ (Sonic 3).asm"
 	else
 Music15:	include "Sound/Music/SSZ (Sonic & Knuckles).asm"
@@ -345,6 +345,8 @@ S3_InvincSong:	include "Sound/Music/Invincible (Sonic 3).asm"
 S3_KnucklesSong:	include "Sound/Music/Knuckles (Sonic 3).asm"
 	even
 S3_Ending:	include "Sound/Music/Game Complete (Sonic 3).asm"
+	even
+S3_SSZProtoSong:	include "Sound/Music/Proto/Clownacy/SSZ-Proto.asm"
 	even
 ; Mini Boss version INSPECTOR GADGET: full copy of the Sonic 3 Mini Boss.
 S3_InspectorGadget:	include "Sound/Music/Inspector Gadget.asm"

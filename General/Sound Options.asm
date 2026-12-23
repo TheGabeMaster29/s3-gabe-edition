@@ -83,6 +83,9 @@ SoundOpt_PlaneWidth = 40
 	if strlen("MUSIC VERSION:")+1+strlen("S3D")>SoundOpt_PlaneWidth
 		fatal "S3D version name does not fit the plane"
 	endif
+	if strlen("MUSIC VERSION:")+1+strlen("S3 UNUSED")>SoundOpt_PlaneWidth
+		fatal "S3 Unused version name does not fit the plane"
+	endif
 	if strlen("DRUM KIT:")+1+5>SoundOpt_PlaneWidth
 		fatal "Drum Kit row does not fit the plane"
 	endif
@@ -101,6 +104,7 @@ SoundOpt_CursedProtoNameLen = 12
 SoundOpt_OriginsNameLen = 7
 SoundOpt_NinekoSMSBossNameLen = 18
 SoundOpt_NinekoGGBossNameLen = 17
+SoundOpt_S3UnusedNameLen = 9
 
 GOCampaign_Count = 24
 GOTwop_Count = 5
@@ -721,6 +725,8 @@ SoundOptions_CycleVersion:
 		beq.w	.knuxcycle
 		cmpi.b	#26,d2
 		beq.w	.spherecycle
+		cmpi.b	#27,d2
+		beq.w	.sszcycle
 		cmpi.b	#14,d2
 		beq.w	.finalcycle
 		cmpi.b	#7,d2
@@ -1001,6 +1007,38 @@ SoundOptions_CycleVersion:
 		bsr.w	SoundOptions_SyncICZS3K
 		bra.w	SoundOptions_PlayIfC
 
+; SKY SANCTUARY: S3 proto, S3 Alone, Default (S&K) (left → right).
+.sszcycle:
+		move.b	(a1),d0
+		cmpi.b	#2,d0
+		beq.s	.sszat0
+		cmpi.b	#1,d0
+		beq.s	.sszat1
+		moveq	#2,d0
+		bra.s	.sszstep
+.sszat0:
+		moveq	#0,d0
+		bra.s	.sszstep
+.sszat1:
+		moveq	#1,d0
+.sszstep:
+		btst	#button_left,d1
+		beq.s	.sszup
+		subq.b	#1,d0
+		bpl.s	.sszpick
+		moveq	#2,d0
+		bra.s	.sszpick
+.sszup:
+		addq.b	#1,d0
+		cmpi.b	#3,d0
+		blo.s	.sszpick
+		moveq	#0,d0
+.sszpick:
+		lea	(SoundOptions_SSZVerOrder).l,a2
+		move.b	(a2,d0.w),d0
+		move.b	d0,(a1)
+		bra.w	SoundOptions_PlayIfC
+
 .s3ktoggle:
 		move.b	(a1),d0
 		cmpi.b	#1,d0
@@ -1071,6 +1109,9 @@ SoundOptions_SphereVerOrder:
 		even
 SoundOptions_KnuxVerOrder:
 		dc.b	2, 1, 0
+		even
+SoundOptions_SSZVerOrder:
+		dc.b	1, 2, 0
 		even
 ; MINI BOSS: S1, SW, S2, S3, Default, Boss1, Boss2, S4 EP1, Nineko SMS, Nineko GG, Gadget.
 SoundOptions_MiniBossVerOrder:
@@ -1223,6 +1264,11 @@ SoundOptions_S3KVerInfo:
 		bra.s	.s3kptr
 .s3kv18:
 		moveq	#18,d2
+		lea	(S3K_Ver_Table).w,a1
+		adda.w	d2,a1
+		moveq	#27,d2
+		moveq	#0,d0
+		rts
 .s3kptr:
 		lea	(S3K_Ver_Table).w,a1
 		adda.w	d2,a1
@@ -1484,6 +1530,10 @@ SoundOptions_StampVersion:
 		lea	(SoundOptions_S3ProtoName).l,a0
 		moveq	#SoundOpt_S3ProtoNameLen-1,d1
 		bra.w	.copy
+.s3unused:
+		lea	(SoundOptions_S3UnusedName).l,a0
+		moveq	#SoundOpt_S3UnusedNameLen-1,d1
+		bra.w	.copy
 .s3proto:
 		move.b	(a0),d0
 		cmpi.b	#1,d0
@@ -1523,6 +1573,8 @@ SoundOptions_StampVersion:
 		beq.w	.mode24
 		cmpi.b	#25,d2
 		beq.w	.mode25
+		cmpi.b	#27,d2
+		beq.w	.mode27
 		cmpi.b	#10,d2
 		beq.s	.s3dinv
 		cmpi.b	#9,d2
@@ -1736,6 +1788,14 @@ SoundOptions_StampVersion:
 		cmpi.b	#1,d0
 		beq.w	.s3name
 		bra.w	.s3protodisp
+.mode27:
+		tst.b	d0
+		beq.w	.default
+		cmpi.b	#1,d0
+		beq.w	.s3protodisp
+		cmpi.b	#2,d0
+		beq.w	.s3unused
+		bra.w	.default
 .mode22:
 		tst.b	d0
 		beq.w	.default
@@ -2698,6 +2758,8 @@ SoundOptions_EndingName:
 		dc.b	"ENDING"
 SoundOptions_S3Name:
 		dc.b	"S3"
+SoundOptions_S3UnusedName:
+		dc.b	"S3 UNUSED"
 SoundOptions_S3DName:
 		dc.b	"S3D"
 SoundOptions_S1Name:
