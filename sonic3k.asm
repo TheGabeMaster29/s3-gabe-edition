@@ -143021,6 +143021,7 @@ loc_6C782:
 ; ---------------------------------------------------------------------------
 
 loc_6C788:
+		jsr	(Hardcore_UpgradeMGZKnuxBossHits).l
 		move.b	#4,routine(a0)
 		bset	#1,$38(a0)
 		rts
@@ -143033,6 +143034,7 @@ loc_6C796:
 ; ---------------------------------------------------------------------------
 
 loc_6C7A0:
+		jsr	(Hardcore_UpgradeMGZKnuxBossHits).l
 		move.b	#6,routine(a0)
 		move.w	#$1F,$2E(a0)
 		move.l	#loc_6C7BC,$34(a0)
