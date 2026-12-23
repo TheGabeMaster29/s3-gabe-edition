@@ -156,8 +156,9 @@ Snd_S3_SSZ_Loop02:
 
 ; FM5 S3 Alone matches retail Snd_SSZ_FM4 (header slot reorder)
 
-; Voices S3 Alone
+; Voices S3 Alone (per-voice cherry vs S&K retail)
 Snd_S3_SSZ_Voices:
+;	Voice $00 (same as S&K retail)
 ;	Voice $00
 ;	$34
 ;	$02, $02, $02, $02, 	$1F, $5F, $1F, $5F, 	$0E, $00, $12, $00
@@ -175,6 +176,7 @@ Snd_S3_SSZ_Voices:
 	smpsVcDecayLevel    $00, $04, $00, $04
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $00, $12, $00, $12
+
 
 ;	Voice $01
 ;	$3D
@@ -194,6 +196,8 @@ Snd_S3_SSZ_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $00, $00, $00, $18
 
+
+;	Voice $02 (same as S&K retail)
 ;	Voice $02
 ;	$3D
 ;	$02, $01, $01, $11, 	$1C, $18, $18, $1B, 	$06, $05, $04, $05
@@ -212,6 +216,8 @@ Snd_S3_SSZ_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $08, $08, $08, $18
 
+
+;	Voice $03 (same as S&K retail)
 ;	Voice $03
 ;	$04
 ;	$02, $02, $03, $03, 	$13, $10, $13, $10, 	$06, $0C, $06, $0C

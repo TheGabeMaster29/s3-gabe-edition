@@ -24,9 +24,15 @@ def extract_channels(lines: list[str], prefix: str, stop: int) -> dict[str, list
         m = entry_re.match(line.strip())
         if m:
             starts.append((m.group(1), i))
+    dual_hdr = next(
+        (i for i, line in enumerate(lines) if i < stop and line.startswith(f"{A_PREFIX}_Header:")),
+        stop,
+    )
     out: dict[str, list[str]] = {}
     for idx, (ch, start) in enumerate(starts):
         end = starts[idx + 1][1] if idx + 1 < len(starts) else stop
+        if ch == "Voices":
+            end = min(end, dual_hdr)
         out[ch] = lines[start:end]
     return out
 
@@ -76,6 +82,35 @@ def body_block(lines: list[str]) -> list[str]:
     return block
 
 
+VOICE_MARK_RE = re.compile(r"Voice \$([0-9A-Fa-f]+)", re.I)
+
+
+def split_voice_entries(voices_lines: list[str]) -> dict[int, list[str]]:
+    """Map FM voice index -> lines (comment header through last smpsVc* line)."""
+    lines = voices_lines[:]
+    if lines and lines[0].strip().endswith("Voices:"):
+        lines = lines[1:]
+    voices: dict[int, list[str]] = {}
+    idx: int | None = None
+    buf: list[str] = []
+    for ln in lines:
+        m = VOICE_MARK_RE.search(ln)
+        if m:
+            if idx is not None:
+                voices[idx] = buf
+            idx = int(m.group(1), 16)
+            buf = [ln]
+        elif idx is not None:
+            buf.append(ln)
+    if idx is not None:
+        voices[idx] = buf
+    return voices
+
+
+def voice_payload(lines: list[str]) -> list[str]:
+    return [ln for ln in norm_block(lines) if not ln.rstrip().endswith(":")]
+
+
 def retail_channel_for_s3_slot(
     slot: str, s3_lines: list[str], sk_ch: dict[str, list[str]]
 ) -> str | None:
@@ -123,12 +158,27 @@ def main() -> None:
             cherry.append("")
             channel_targets[ch] = f"{A_PREFIX}_{ch}"
 
+    sk_voice_map = split_voice_entries(sk_ch.get("Voices", []))
+    s3_voice_map = split_voice_entries(s3_ch.get("Voices", []))
+    voice_indices = sorted(set(sk_voice_map) | set(s3_voice_map))
+    differing_voices = [
+        i
+        for i in voice_indices
+        if voice_payload(sk_voice_map.get(i, [])) != voice_payload(s3_voice_map.get(i, []))
+    ]
     voice_target = f"{R_PREFIX}_Voices"
-    if norm_block(sk_ch.get("Voices", [])) != norm_block(s3_ch.get("Voices", [])):
-        cherry.append("; Voices S3 Alone")
-        cherry.extend(rename_block(s3_ch["Voices"], R_PREFIX, A_PREFIX))
-        cherry.append("")
+    if differing_voices:
         voice_target = f"{A_PREFIX}_Voices"
+        cherry.append("; Voices S3 Alone (per-voice cherry vs S&K retail)")
+        cherry.append(f"{A_PREFIX}_Voices:")
+        for i in voice_indices:
+            if i not in differing_voices:
+                cherry.append(f";	Voice ${i:02X} (same as S&K retail)")
+                cherry.extend(sk_voice_map[i])
+            else:
+                cherry.extend(s3_voice_map[i])
+            cherry.append("")
+        cherry.append("")
 
     header_block: list[str] = [
         "",
