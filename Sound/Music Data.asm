@@ -346,7 +346,7 @@ S3_KnucklesSong:	include "Sound/Music/Knuckles (Sonic 3).asm"
 	even
 S3_Ending:	include "Sound/Music/Game Complete (Sonic 3).asm"
 	even
-S3_SSZProtoSong:	include "Sound/Music/SSZ (Sonic 3 Proto).asm"
+S3_SSZProtoSong:	include "Sound/Music/Proto/Clownacy/SSZ-Proto.asm"
 	even
 ; Mini Boss version INSPECTOR GADGET: full copy of the Sonic 3 Mini Boss.
 S3_InspectorGadget:	include "Sound/Music/Inspector Gadget.asm"

@@ -13,7 +13,7 @@ Snd_SSZ_Proto_Header:
 	smpsHeaderPSG       Snd_SSZ_Proto_PSG2,	$00, $06, $00, sTone_0C
 	smpsHeaderPSG       Snd_SSZ_Proto_PSG3,	$00, $02, $00, sTone_0C
 
-; Clownacy Sonic 3 prototype `21.asm` cherry-picks → `Snd_SSZ_Proto_*`
+; Clownacy Sonic 3 prototype `21.asm` → `Snd_SSZ_Proto_*` (standalone lump / S3 `Music15` include)
 ; Source: github.com/Clownacy/Sonic-2-Clone-Driver-v2/.../Sonic 3 (prototype)/music/21.asm
 
 ; DAC full proto channel (no retail join found)
