@@ -254,6 +254,7 @@ SoundOptions_Exit:
 		jsr	(Pal_FadeToBlack).l
 		clr.l	(V_scroll_value).w
 		jsr	(DriverOptions_Save).l
+		jsr	(Hardcore_LoadSaves).l
 		cmpi.b	#1,(Sound_options_source).w
 		bne.s	.sega
 		moveq	#2,d0

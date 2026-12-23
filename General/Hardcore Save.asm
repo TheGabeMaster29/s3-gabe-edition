@@ -12,9 +12,22 @@ Hardcore_SaveData_Default:
 		dc.w  $8000,     0,     0,     0,  $300
 		dc.w  $4843
 
+; Match (Hardcore_Mode).w to the persisted driver SRAM flag so SaveGame writes
+; the Hardcore FeRAM block even if soft RAM was cleared before the results screen.
+Hardcore_SyncModeFromSram:
+		lea	(SRAM_driver_hardcore).l,a0
+		movep.w	0(a0),d0
+		clr.b	(Hardcore_Mode).w
+		cmpi.b	#1,d0
+		bne.s	locret_HcSync
+		move.b	#1,(Hardcore_Mode).w
+locret_HcSync:
+		rts
+
 ; Load the save block that matches Hardcore_Mode into Saved_data.
 Hardcore_LoadSaves:
 		movem.l	d0-d2/a0-a2/a6,-(sp)
+		jsr	Hardcore_SyncModeFromSram(pc)
 		tst.b	(Hardcore_Mode).w
 		bne.s	.hc_load
 		lea	(SRAM_SKgame).l,a0
@@ -75,6 +88,7 @@ Hardcore_RememberDataSelectEntry:
 		rts
 
 Write_HardcoreSaveGame:
+		jsr	Hardcore_SyncModeFromSram(pc)
 		move.l	a0,-(sp)
 		move.w	d7,-(sp)
 		lea	(SRAM_hardcore).l,a0
