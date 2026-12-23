@@ -61431,8 +61431,6 @@ sub_2D028:
 		bhs.w	locret_2D0E8
 		moveq	#signextendB(sfx_Starpost),d0
 		jsr	(Play_SFX).l
-		tst.b	(Hardcore_Mode).w
-		bne.s	loc_2D0D0
 		jsr	(AllocateObject).l
 		bne.s	loc_2D0D0
 		move.l	#Obj_StarPost,(a1)
@@ -61451,6 +61449,8 @@ sub_2D028:
 		move.w	a0,$3E(a1)
 		cmpi.w	#20,(Ring_count).w
 		blo.s	loc_2D0D0
+		tst.b	(Hardcore_Mode).w
+		bne.s	loc_2D0D0
 		bsr.w	sub_2D3C8
 
 loc_2D0D0:
