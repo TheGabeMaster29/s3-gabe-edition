@@ -1,0 +1,35 @@
+name: Build S3K ROM
+
+on:
+  push:
+    branches:
+      - master
+      - experimental
+      - 'cursor/**'
+    paths-ignore:
+      - '.gitattributes'
+      - '.gitignore'
+      - 'README.md'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Lua
+        run: sudo apt-get update && sudo apt-get install -y lua5.4
+
+      - name: Make build tools executable
+        run: chmod +x build_tools/Linux-x86_64/asl build_tools/Linux-x86_64/p2bin build_tools/Linux-x86_64/convsym
+
+      - name: Build Sonic 3 & Knuckles ROM
+        run: lua buildS3K.lua
+
+      - name: Confirm ROM was produced
+        run: test -s sonic3k.bin
