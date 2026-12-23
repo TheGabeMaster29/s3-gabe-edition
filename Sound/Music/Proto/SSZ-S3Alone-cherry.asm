@@ -154,15 +154,7 @@ Snd_S3_SSZ_Loop02:
 
 ; FM5 Data
 
-; FM5 S3 Alone (differs from S&K retail)
-Snd_S3_SSZ_FM5:
-	smpsModSet          $24, $01, $04, $07
-	smpsAlterNote       $02
-	smpsSetvoice        $01
-	dc.b	nRst, $0E
-	smpsJump            Snd_S3_SSZ_Jump00
-
-; PSG1 Data
+; FM5 S3 Alone matches retail Snd_SSZ_FM4 (header slot reorder)
 
 ; Voices S3 Alone
 Snd_S3_SSZ_Voices:

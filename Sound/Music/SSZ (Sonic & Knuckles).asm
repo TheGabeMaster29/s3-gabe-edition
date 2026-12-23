@@ -310,6 +310,8 @@ Snd_SSZ_Voices:
 	smpsVcTotalLevel    $10, $18, $10, $18
 
 
+
+
 Snd_S3_SSZ_Header:
 	smpsHeaderStartSong 3
 	smpsHeaderVoice     Snd_S3_SSZ_Voices
@@ -321,7 +323,7 @@ Snd_S3_SSZ_Header:
 	smpsHeaderFM        Snd_SSZ_FM2,	$00, $17
 	smpsHeaderFM        Snd_S3_SSZ_FM3,	$00, $17
 	smpsHeaderFM        Snd_S3_SSZ_FM4,	$00, $15
-	smpsHeaderFM        Snd_S3_SSZ_FM5,	$00, $1C
+	smpsHeaderFM        Snd_SSZ_FM4,	$00, $1C
 	smpsHeaderPSG       Snd_SSZ_PSG1,	$F4, $05, $00, $00
 	smpsHeaderPSG       Snd_SSZ_PSG2,	$F4, $05, $00, $00
 	smpsHeaderPSG       Snd_SSZ_PSG3,	$00, $02, $00, $00

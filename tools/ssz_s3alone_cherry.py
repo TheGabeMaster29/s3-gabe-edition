@@ -68,6 +68,29 @@ def norm_block(lines: list[str]) -> list[str]:
     return [ln.rstrip() for ln in lines if ln.strip() and not ln.strip().startswith(";")]
 
 
+def body_block(lines: list[str]) -> list[str]:
+    """Channel payload without the `Snd_SSZ_*:` entry label."""
+    block = norm_block(lines)
+    if block and block[0].endswith(":"):
+        return block[1:]
+    return block
+
+
+def retail_channel_for_s3_slot(
+    slot: str, s3_lines: list[str], sk_ch: dict[str, list[str]]
+) -> str | None:
+    """If S3 Alone data for `slot` matches another S&K channel body, point at that retail label."""
+    s3_body = body_block(s3_lines)
+    if not s3_body:
+        return None
+    if body_block(sk_ch.get(slot, [])) == s3_body:
+        return f"{R_PREFIX}_{slot}"
+    for sk_slot in CHANNELS:
+        if body_block(sk_ch.get(sk_slot, [])) == s3_body:
+            return f"{R_PREFIX}_{sk_slot}"
+    return None
+
+
 def main() -> None:
     sk_lines, sk_stop = slice_retail(ROOT / "Sound/Music/SSZ (Sonic & Knuckles).asm", True)
     s3_lines, s3_stop = slice_retail(ROOT / "Sound/Music/SSZ (Sonic 3).asm", True)
@@ -88,8 +111,12 @@ def main() -> None:
     for ch in CHANNELS:
         r_lines = sk_ch.get(ch, [])
         a_lines = s3_ch.get(ch, [])
-        if not a_lines or norm_block(r_lines) == norm_block(a_lines):
-            channel_targets[ch] = f"{R_PREFIX}_{ch}"
+        retail_tgt = retail_channel_for_s3_slot(ch, a_lines, sk_ch)
+        if not a_lines or retail_tgt:
+            channel_targets[ch] = retail_tgt or f"{R_PREFIX}_{ch}"
+            if retail_tgt and retail_tgt != f"{R_PREFIX}_{ch}":
+                cherry.append(f"; {ch} S3 Alone matches retail {retail_tgt} (header slot reorder)")
+                cherry.append("")
         else:
             cherry.append(f"; {ch} S3 Alone (differs from S&K retail)")
             cherry.extend(rename_block(a_lines, R_PREFIX, A_PREFIX))
