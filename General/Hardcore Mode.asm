@@ -1,5 +1,6 @@
 ; Hardcore Mode — retail gameplay except: red Data Select tint, DEZ2 music there,
-; 1UP/shield monitors -> rings, one life (no gains), starposts save silently (no sparkles, no bonus),
+; 1UP/shield monitors -> rings, one life (no gains; ring thresholds gated in GiveRing and AddRings),
+; starposts save silently (no sparkles, no bonus),
 ; Continue restarts the current zone at Act 1, higher hit counts on selected bosses only.
 
 Hardcore_RemapMonitorSubtype:
