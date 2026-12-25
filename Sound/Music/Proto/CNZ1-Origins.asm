@@ -5,7 +5,9 @@
 ; $1C and $22. No Old Bank patch matches the deconstruction lead, so the
 ; lead is a local recreation of that waveform. DAC is the 1103 CNZ1 DAC,
 ; played at the Origins tempo. Song starts on the first note; the PC MIDI
-; pickup rest is not kept.
+; pickup rest is not kept. FM3 is not detuned flat, so the lead sits
+; with the deconstruction pitch. PSG noise hits use sTone_02, the longer
+; hat decay heard in that deconstruction.
 
 Snd_CNZ1_Origins_Header:
 	smpsHeaderStartSong 3
@@ -159,7 +161,7 @@ Snd_CNZ1_Origins_FM3:
 	smpsPan             panCenter, $00
 	smpsSetvoice        $00
 	smpsModSet          $14, $01, $07, $06
-	smpsDetune          $FD
+	smpsDetune          $00
 Snd_CNZ1_Origins_JumpFM3:
 	smpsSetvoice        $00
 	dc.b	nC4, $0E, nB3, $02, nBb3, $01, nA3, $01, nAb3, $02, nG3, $02, nFs3, $02
@@ -427,9 +429,9 @@ Snd_CNZ1_Origins_JumpPSG2:
 Snd_CNZ1_Origins_PSG3:
 	smpsPSGvoice        sTone_02
 	smpsPSGform         $E7
-	smpsPSGvoice        sTone_01
+	smpsPSGvoice        sTone_02
 Snd_CNZ1_Origins_JumpPSG3:
-	smpsPSGvoice        sTone_01
+	smpsPSGvoice        sTone_02
 	dc.b	nMaxPSG1, $0C, nMaxPSG1, $08, nMaxPSG1, $04, nMaxPSG1, $08
 	dc.b	nMaxPSG1, $34, nMaxPSG1, $08, nMaxPSG1, $0C, nMaxPSG1, $04
 	dc.b	nMaxPSG1, $08, nMaxPSG1, $04, nMaxPSG1, $08, nMaxPSG1, $34
