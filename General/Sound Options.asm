@@ -1058,31 +1058,37 @@ SoundOptions_CycleVersion:
 		move.b	d0,(a1)
 		bra.w	SoundOptions_PlayIfC
 
-; CARNIVAL NIGHT: S3 PROTO, DEFAULT, DV2 GEN CFZ (left → right).
-; Stored 1 = S3 PROTO, 0 = DEFAULT, 2 = DV2 GEN CFZ.
+; CARNIVAL NIGHT: Origins, S3 PROTO, DEFAULT, DV2 GEN CFZ (left → right).
+; Stored 3 = Origins, 1 = S3 PROTO, 0 = DEFAULT, 2 = DV2 GEN CFZ.
+; Origins plays the CNZ1 recreation; CNZ2 keeps S3 PROTO when Origins is stored.
 .cnzcycle:
 		move.b	(a1),d0
-		cmpi.b	#1,d0
+		cmpi.b	#3,d0
 		beq.s	.cnzat0
+		cmpi.b	#1,d0
+		beq.s	.cnzat1
 		cmpi.b	#2,d0
-		beq.s	.cnzat2
-		moveq	#1,d0
+		beq.s	.cnzat3
+		moveq	#2,d0
 		bra.s	.cnzstep
 .cnzat0:
 		moveq	#0,d0
 		bra.s	.cnzstep
-.cnzat2:
-		moveq	#2,d0
+.cnzat1:
+		moveq	#1,d0
+		bra.s	.cnzstep
+.cnzat3:
+		moveq	#3,d0
 .cnzstep:
 		btst	#button_left,d1
 		beq.s	.cnzup
 		subq.b	#1,d0
 		bpl.s	.cnzpick
-		moveq	#2,d0
+		moveq	#3,d0
 		bra.s	.cnzpick
 .cnzup:
 		addq.b	#1,d0
-		cmpi.b	#3,d0
+		cmpi.b	#4,d0
 		blo.s	.cnzpick
 		moveq	#0,d0
 .cnzpick:
@@ -1199,7 +1205,7 @@ SoundOptions_SSZVerOrder:
 		dc.b	1, 2, 0
 		even
 SoundOptions_CNZVerOrder:
-		dc.b	1, 0, 2
+		dc.b	3, 1, 0, 2
 		even
 SoundOptions_CreditsVerOrder:
 		dc.b	1, 2, 3, 0
@@ -1346,7 +1352,7 @@ SoundOptions_S3KVerInfo:
 		lea	(S3K_Ver_Table).w,a1
 		adda.w	d2,a1
 		moveq	#29,d2
-		moveq	#2,d3
+		moveq	#3,d3
 		moveq	#0,d0
 		rts
 .s3kv12:
@@ -1934,6 +1940,8 @@ SoundOptions_StampVersion:
 		beq.w	.default
 		cmpi.b	#1,d0
 		beq.w	.s3protodisp
+		cmpi.b	#3,d0
+		beq.w	.lbzorigins
 		cmpi.b	#2,d0
 		bne.w	.default
 		lea	(SoundOptions_DV2GENCFZName).l,a0

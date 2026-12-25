@@ -17,7 +17,7 @@ Music05: 	include "Sound/Music/MGZ1.asm"
 	even
 Music06:	include "Sound/Music/MGZ2.asm"
 	even
-; mus_CNZ1 ($07) / mus_CNZ2 ($08): S3K_Ver_Table+8/+9: 0 retail, 1 S3 PROTO, 2 DV2 GEN CFZ.
+; mus_CNZ1 ($07) / mus_CNZ2 ($08): S3K_Ver_Table+8/+9: 0 retail, 1 S3 PROTO, 2 DV2 GEN CFZ, 3 Origins (CNZ1).
 Music07:	include "Sound/Music/CNZ1.asm"
 	even
 Music08:	include "Sound/Music/CNZ2.asm"
