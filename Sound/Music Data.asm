@@ -276,8 +276,6 @@ S12W_DEZ:	include "Sound/Music/S2/Proto/DEZ.asm"
 	even
 S12W_FinalBoss:	include "Sound/Music/S2/Proto/FinalBoss.asm"
 	even
-S12W_SpecialStage:	include "Sound/Music/S2/Proto/SpecialStage.asm"
-	even
 S12W_SuperSonic:	include "Sound/Music/S2/Proto/SuperSonic.asm"
 	even
 S12_S2FinalBoss:	include "Sound/Music/S2/FinalBoss.asm"
