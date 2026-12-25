@@ -1226,6813 +1226,9985 @@ Snd_DV2_GEN_CFZ_FM6:
 	smpsJump         Snd_DV2_GEN_CFZ_FM6
 
 Snd_DV2_GEN_CFZ_PSG1:
-	dc.b	nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $5C
-	smpsSetVol       $0B
-	dc.b	nG4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG4, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nA4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nA4, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nG4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG4, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nG4, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nC5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nD5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nD5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nD5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nG5, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nEb5, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nD5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nD5, $06, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nD5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nG4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG4, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nA4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nA4, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nG4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG4, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nG4, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nC5, $03, nRst, $78
-	smpsSetVol       $0B
-	dc.b	nG4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG4, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nA4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nA4, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nG4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG4, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nG4, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nC5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nD5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nD5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nD5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nG5, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nEb5, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nD5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nD5, $06, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nD5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nG4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG4, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nA4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nA4, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nG4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG4, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nG4, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nC5, $03, nRst, $72
-	smpsSetVol       $0D
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nD5, $06, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nD5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nD5, $03, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nEb5, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nEb5, $04, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nG5, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nBb5, $04, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nD6, $06, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nD6, $01, nRst, $03
-	smpsSetVol       $0D
-	dc.b	nD6, $03, nRst, $0C, nD6, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nD6, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nF5, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nF5, $06, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nF5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nF5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nF5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nF5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nF5, $03, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nEb5, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nEb5, $04, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nG5, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nBb5, $04, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nD6, $06, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nD6, $01, nRst, $03
-	smpsSetVol       $0D
-	dc.b	nD6, $03, nRst, $0C, nD6, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nD6, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nC6, $06, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC6, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC6, $03, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nD5, $06, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nD5, $03, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nB5, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nB5, $06, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nB5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nB5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nB5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nB5, $03, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nG5, $06, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nG5, $03, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nC6, $06, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC6, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $03, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nD6, $06, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD6, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nD6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nD6, $06, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nD6, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nD6, $03, nRst, $06, nD6, $03, nRst, $0C, nD6, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nD6, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nEb5, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nEb5, $06, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nEb5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nEb5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nEb5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb5, $03, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nEb5, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nEb5, $04, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nG5, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nBb5, $04, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nD6, $06, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nD6, $01, nRst, $03
-	smpsSetVol       $0D
-	dc.b	nD6, $03, nRst, $0C, nD6, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nD6, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nF5, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nF5, $06, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nF5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nF5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nF5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nF5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nF5, $03, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nEb5, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nEb5, $04, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nG5, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nBb5, $04, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nD6, $06, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nD6, $01, nRst, $03
-	smpsSetVol       $0D
-	dc.b	nD6, $03, nRst, $0C, nD6, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nD6, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nAb5, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nAb5, $06, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nAb5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nAb5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nAb5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nAb5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nAb5, $03, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nC6, $06, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC6, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $03, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nD6, $06, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD6, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nD6, $03, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nBb5, $06, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb5, $03, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nEb6, $04, nRst, $06
-	smpsSetVol       $0D
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nEb6, $04, nRst, $06
-	smpsSetVol       $0D
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nEb6, $01, nRst, $03
-	smpsSetVol       $0D
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nEb6, $04, nRst, $06
-	smpsSetVol       $0D
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nD6, $06, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD6, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nD6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nD6, $06, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nD6, $16, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb6, $0A, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $07, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nEb6, $02, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nEb6, $04, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nEb6, $04, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb6, $0A, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nEb6, $0C, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nEb6, $0A, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nEb6, $08, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $08, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nEb6, $12, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb6, $0A, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $07, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nEb6, $02, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nEb6, $04, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nEb6, $04, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb6, $0A, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nEb6, $0C, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nEb6, $0A, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nEb6, $08, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $08, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nEb6, $12, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb6, $0A, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $07, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nEb6, $02, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nEb6, $04, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nEb6, $04, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb6, $0A, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nEb6, $0C, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nEb6, $0A, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nEb6, $08, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $08, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nEb6, $12, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb5, $0A, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb5, $08, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb5, $04, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nBb5, $02, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb5, $0A, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb5, $0C, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nBb5, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nBb5, $06, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb5, $06, smpsNoAttack, nB5, $06, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nB5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nB5, $06, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nB5, $04, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nB5, $05, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nB5, $0A, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nB5, $0B, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nB5, $01, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nB5, $0A, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nB5, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb6, $0A, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $07, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nEb6, $02, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nEb6, $04, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nEb6, $04, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb6, $0A, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nEb6, $0C, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nEb6, $0A, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nEb6, $08, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $08, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nEb6, $12, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb6, $0A, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $07, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nEb6, $02, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nEb6, $04, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nEb6, $04, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb6, $0A, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nEb6, $0C, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nEb6, $0A, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nEb6, $08, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $08, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nEb6, $12, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb6, $0A, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $07, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nEb6, $02, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nEb6, $04, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nEb6, $04, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb6, $0A, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nEb6, $0C, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nEb6, $0A, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nEb6, $08, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $08, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nEb6, $12, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC6, $0A, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC6, $08, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nC6, $02, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC6, $0A, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC6, $0C, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nC6, $06, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nG5, $06, smpsNoAttack, nEb6, $06, nRst, $03, nEb6, $06, nRst, $09, nD6, $0A, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nD6, $0C, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD6, $0A, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nAb4, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nAb4, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nAb5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nAb5, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nEb6, $05, nRst, $03
-	smpsSetVol       $09
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb4, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb5, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nD6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nF6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nF6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nF6, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nF6, $06, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nF6, $05, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nF6, $06, nRst, $03
-	smpsSetVol       $09
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC5, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nE6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nE6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nE6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nG6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nG6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG6, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nG6, $05, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nE6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nE6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nE6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nG5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG5, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nAb4, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nAb4, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nAb5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nAb5, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nEb6, $05, nRst, $03
-	smpsSetVol       $09
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb4, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb5, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nD6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nF6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nF6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nF6, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nF6, $06, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nF6, $05, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nF6, $06, nRst, $03
-	smpsSetVol       $09
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC5, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nE6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nE6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nE6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nG6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nG6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG6, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nG6, $05, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nE6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nE6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nE6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nG5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG5, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nAb4, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nAb4, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nAb5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nAb5, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nEb6, $05, nRst, $03
-	smpsSetVol       $09
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb4, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb5, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nD6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nF6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nF6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nF6, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nF6, $06, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nF6, $05, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nF6, $06, nRst, $03
-	smpsSetVol       $09
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC5, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nE6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nE6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nE6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nG6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nG6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG6, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nG6, $05, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nE6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nE6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nE6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nG5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG5, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nAb4, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nAb4, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nAb5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nAb5, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nEb6, $05, nRst, $03
-	smpsSetVol       $09
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb4, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb5, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nD6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nF6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nF6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nF6, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nF6, $06, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nF6, $05, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nF6, $06, nRst, $03
-	smpsSetVol       $09
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC5, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nE6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nE6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nE6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nG6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nG6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG6, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nG6, $05, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nE6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nE6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nE6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nG5, $06, smpsNoAttack
-	smpsSetVol       $07
+	dc.b	nRst, $7F
+	dc.b	nRst, $7F
+	dc.b	nRst, $7F
+	dc.b	nRst, $7F
+	dc.b	nRst, $5C
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $03
+	smpsSetVol       $58
+	dc.b	nA4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nA4, $01
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $03
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $01
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $03
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG4, $04
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nC5, $03
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nG5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG5, $04
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $58
+	dc.b	nEb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $04
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $03
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $03
+	smpsSetVol       $58
+	dc.b	nA4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nA4, $01
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $03
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $01
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $03
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG4, $04
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nC5, $03
+	dc.b	nRst, $78
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $03
+	smpsSetVol       $58
+	dc.b	nA4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nA4, $01
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $03
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $01
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $03
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG4, $04
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nC5, $03
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nG5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG5, $04
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $58
+	dc.b	nEb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $04
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $03
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $03
+	smpsSetVol       $58
+	dc.b	nA4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nA4, $01
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $03
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $01
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $03
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG4, $04
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nC5, $03
+	dc.b	nRst, $72
+	smpsSetVol       $68
+	dc.b	nD5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $68
+	dc.b	nEb5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $04
+	smpsSetVol       $68
+	dc.b	nG5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	smpsSetVol       $68
+	dc.b	nBb5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $04
+	smpsSetVol       $68
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $01
+	dc.b	nRst, $03
+	smpsSetVol       $68
+	dc.b	nD6, $03
+	dc.b	nRst, $0C
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nF5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nF5, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nF5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nF5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nF5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF5, $03
+	smpsSetVol       $68
+	dc.b	nEb5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $04
+	smpsSetVol       $68
+	dc.b	nG5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	smpsSetVol       $68
+	dc.b	nBb5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $04
+	smpsSetVol       $68
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $01
+	dc.b	nRst, $03
+	smpsSetVol       $68
+	dc.b	nD6, $03
+	dc.b	nRst, $0C
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nC6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nC6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $03
+	smpsSetVol       $68
+	dc.b	nD5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $68
+	dc.b	nB5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nB5, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nB5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nB5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nB5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nB5, $03
+	smpsSetVol       $68
+	dc.b	nG5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG5, $03
+	smpsSetVol       $68
+	dc.b	nC6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nC6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $03
+	smpsSetVol       $68
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nD6, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nD6, $03
+	dc.b	nRst, $06
+	dc.b	nD6, $03
+	dc.b	nRst, $0C
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nEb5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $03
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $04
+	smpsSetVol       $68
+	dc.b	nG5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	smpsSetVol       $68
+	dc.b	nBb5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $04
+	smpsSetVol       $68
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $01
+	dc.b	nRst, $03
+	smpsSetVol       $68
+	dc.b	nD6, $03
+	dc.b	nRst, $0C
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nF5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nF5, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nF5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nF5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nF5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF5, $03
+	smpsSetVol       $68
+	dc.b	nEb5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $04
+	smpsSetVol       $68
+	dc.b	nG5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	smpsSetVol       $68
+	dc.b	nBb5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $04
+	smpsSetVol       $68
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $01
+	dc.b	nRst, $03
+	smpsSetVol       $68
+	dc.b	nD6, $03
+	dc.b	nRst, $0C
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nAb5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $03
+	smpsSetVol       $68
+	dc.b	nC6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nC6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $03
+	smpsSetVol       $68
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD6, $03
+	smpsSetVol       $68
+	dc.b	nBb5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $03
+	smpsSetVol       $68
+	dc.b	nEb6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	dc.b	nRst, $06
+	smpsSetVol       $68
+	dc.b	nEb6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	dc.b	nRst, $06
+	smpsSetVol       $68
+	dc.b	nEb6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $01
+	dc.b	nRst, $03
+	smpsSetVol       $68
+	dc.b	nEb6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	dc.b	nRst, $06
+	smpsSetVol       $68
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nD6, $16
+	smpsSetVol       $58
+	dc.b	nEb6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $07
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $02
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0C
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $08
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $08
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $12
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $07
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $02
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0C
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $08
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $08
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $12
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $07
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $02
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0C
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $08
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $08
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $12
+	smpsSetVol       $58
+	dc.b	nBb5, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $08
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $04
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $02
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $0C
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $06
+	dc.b	nB5, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nB5, $03
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nB5, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nB5, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nB5, $05
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nB5, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nB5, $0B
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nB5, $01
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nB5, $0A
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nB5, $04
+	smpsSetVol       $58
+	dc.b	nEb6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $07
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $02
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0C
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $08
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $08
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $12
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $07
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $02
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0C
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $08
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $08
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $12
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $07
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $02
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0C
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $08
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $08
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $12
+	smpsSetVol       $58
+	dc.b	nC6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC6, $08
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nC6, $02
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nC6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC6, $0C
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC6, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $68
+	dc.b	nG5, $06
+	dc.b	nEb6, $06
+	dc.b	nRst, $03
+	dc.b	nEb6, $06
+	dc.b	nRst, $09
+	dc.b	nD6, $0A
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $0C
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nD6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD6, $04
+	smpsSetVol       $48
+	dc.b	nAb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $04
+	smpsSetVol       $48
+	dc.b	nAb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $01
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nEb6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nBb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $48
+	dc.b	nBb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	smpsSetVol       $48
+	dc.b	nD6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD6, $04
+	smpsSetVol       $48
+	dc.b	nF6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG5, $04
+	smpsSetVol       $48
+	dc.b	nAb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $04
+	smpsSetVol       $48
+	dc.b	nAb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $01
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nEb6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nBb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $48
+	dc.b	nBb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	smpsSetVol       $48
+	dc.b	nD6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD6, $04
+	smpsSetVol       $48
+	dc.b	nF6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG5, $04
+	smpsSetVol       $48
+	dc.b	nAb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $04
+	smpsSetVol       $48
+	dc.b	nAb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $01
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nEb6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nBb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $48
+	dc.b	nBb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	smpsSetVol       $48
+	dc.b	nD6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD6, $04
+	smpsSetVol       $48
+	dc.b	nF6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG5, $04
+	smpsSetVol       $48
+	dc.b	nAb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $04
+	smpsSetVol       $48
+	dc.b	nAb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $01
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nEb6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nBb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $48
+	dc.b	nBb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	smpsSetVol       $48
+	dc.b	nD6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD6, $04
+	smpsSetVol       $48
+	dc.b	nF6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
 	dc.b	nG5, $04
 	smpsJump         Snd_DV2_GEN_CFZ_PSG1
 
 Snd_DV2_GEN_CFZ_PSG2:
-	dc.b	nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $5C
-	smpsSetVol       $0B
-	dc.b	nG4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG4, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nA4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nA4, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nG4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG4, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nG4, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nC5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nD5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nD5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nD5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nG5, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nEb5, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nD5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nD5, $06, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nD5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nG4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG4, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nA4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nA4, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nG4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG4, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nG4, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nC5, $03, nRst, $78
-	smpsSetVol       $0B
-	dc.b	nG4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG4, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nA4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nA4, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nG4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG4, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nG4, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nC5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nD5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nD5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nD5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nG5, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nEb5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nEb5, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nD5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nD5, $06, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nD5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nG4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG4, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nA4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nA4, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs5, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nG4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG4, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nG4, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nC5, $03, nRst, $7F, smpsNoAttack, nRst, $1D
-	smpsSetVol       $0B
-	dc.b	nEb5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nEb5, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb5, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD6, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nD6, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb5, $01, nRst, $03
-	smpsSetVol       $0B
-	dc.b	nBb5, $03, nRst, $0C, nBb5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb5, $01, nRst, $33
-	smpsSetVol       $0B
-	dc.b	nEb5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nEb5, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb5, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD6, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nD6, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC6, $01, nRst, $03
-	smpsSetVol       $0B
-	dc.b	nC6, $03, nRst, $0C, nC6, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC6, $01, nRst, $09
-	smpsSetVol       $0B
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nG5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nG5, $06, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nG5, $03, nRst, $09
-	smpsSetVol       $0B
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nD5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nD5, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nD5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nB5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nB5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nB5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nB5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nB5, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nB5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nBb5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nBb5, $06, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nBb5, $06, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nBb5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb5, $03, nRst, $06, nBb5, $03, nRst, $0C, nBb5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb5, $01, nRst, $33
-	smpsSetVol       $0B
-	dc.b	nEb5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nEb5, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb5, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD6, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nD6, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb5, $01, nRst, $03
-	smpsSetVol       $0B
-	dc.b	nBb5, $03, nRst, $0C, nBb5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb5, $01, nRst, $33
-	smpsSetVol       $0B
-	dc.b	nEb5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nEb5, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG5, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb5, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nD6, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nD6, $04, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC6, $01, nRst, $03
-	smpsSetVol       $0B
-	dc.b	nC6, $03, nRst, $0C, nC6, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC6, $01, nRst, $09
-	smpsSetVol       $0B
-	dc.b	nF5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nF5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nF5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nF5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nF5, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nF5, $06, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nF5, $05, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nF5, $06, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nF5, $16, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nBb5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nF5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nF5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nF5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nF5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nF5, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nF5, $03, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC5, $04, nRst, $06
-	smpsSetVol       $0B
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC5, $04, nRst, $06
-	smpsSetVol       $0B
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC5, $01, nRst, $03
-	smpsSetVol       $0B
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC5, $04, nRst, $06
-	smpsSetVol       $0B
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nG5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nG5, $06, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nG5, $06, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nG5, $16, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nC5, $0A, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC5, $07, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC5, $02, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC5, $04, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC5, $04, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nC5, $0A, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC5, $0C, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC5, $0A, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC5, $08, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC5, $08, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nC5, $12, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nBb4, $0A, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb4, $07, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $02, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nBb4, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nBb4, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nBb4, $0A, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $0C, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb4, $0A, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nBb4, $08, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb4, $08, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nBb4, $12, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nAb4, $0A, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nAb4, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nAb4, $07, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nAb4, $02, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nAb4, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nAb4, $04, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nAb4, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nAb4, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nAb4, $04, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nAb4, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nAb4, $0A, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nAb4, $0C, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nAb4, $0A, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nAb4, $08, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nAb4, $08, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nAb4, $12, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nF4, $0A, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nF4, $08, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nF4, $04, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nF4, $02, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nF4, $0A, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nF4, $0C, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nF4, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nF4, $06, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nF4, $06, smpsNoAttack, nG4, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nG4, $03, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nG4, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nG4, $04, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nG4, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nG4, $0A, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nG4, $0B, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nG4, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG4, $0A, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nG4, $04, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nC5, $0A, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC5, $07, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC5, $02, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC5, $04, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC5, $04, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nC5, $0A, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nC5, $0C, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nC5, $0A, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC5, $08, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC5, $08, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nC5, $12, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nBb4, $0A, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb4, $07, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $02, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nBb4, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nBb4, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nBb4, $0A, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nBb4, $0C, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nBb4, $0A, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nBb4, $08, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb4, $08, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nBb4, $12, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nAb4, $0A, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nAb4, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nAb4, $07, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nAb4, $02, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nAb4, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nAb4, $04, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nAb4, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nAb4, $06, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nAb4, $04, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nAb4, $05, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nAb4, $0A, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nAb4, $0C, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nAb4, $0A, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nAb4, $08, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nAb4, $08, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nAb4, $12, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nF4, $0A, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nF4, $08, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nF4, $04, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nF4, $02, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nF4, $0A, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nF4, $0C, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nF4, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nF4, $06, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nF4, $06, smpsNoAttack, nG4, $06, nRst, $03, nG4, $06, nRst, $09, nG4, $0A, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nG4, $0C, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nG4, $0A, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nG4, $07, nRst, $03, nAb4, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nAb4, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nAb5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nAb5, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nEb6, $05, nRst, $03
-	smpsSetVol       $09
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb4, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb5, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nD6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nF6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nF6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nF6, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nF6, $06, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nF6, $05, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nF6, $06, nRst, $03
-	smpsSetVol       $09
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC5, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nE6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nE6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nE6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nG6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nG6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG6, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nG6, $05, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nE6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nE6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nE6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nG5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG5, $01, nRst, $03
-	smpsSetVol       $09
-	dc.b	nAb4, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nAb4, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nAb5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nAb5, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nEb6, $05, nRst, $03
-	smpsSetVol       $09
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb4, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb5, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nD6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nF6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nF6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nF6, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nF6, $06, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nF6, $05, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nF6, $06, nRst, $03
-	smpsSetVol       $09
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC5, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nE6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nE6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nE6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nG6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nG6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG6, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nG6, $05, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nE6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nE6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nE6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nG5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG5, $01, nRst, $03
-	smpsSetVol       $09
-	dc.b	nAb4, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nAb4, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nAb5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nAb5, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nEb6, $05, nRst, $03
-	smpsSetVol       $09
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb4, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb5, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nD6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nF6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nF6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nF6, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nF6, $06, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nF6, $05, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nF6, $06, nRst, $03
-	smpsSetVol       $09
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC5, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nE6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nE6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nE6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nG6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nG6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG6, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nG6, $05, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nE6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nE6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nE6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nG5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG5, $01, nRst, $03
-	smpsSetVol       $09
-	dc.b	nAb4, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nAb4, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nAb5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nAb5, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nEb6, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nEb6, $06, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nEb6, $05, nRst, $03
-	smpsSetVol       $09
-	dc.b	nBb4, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb4, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nBb4, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nBb5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nBb5, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nD6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nD6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nF6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nF6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nF6, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nF6, $06, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nF6, $05, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nF6, $06, nRst, $03
-	smpsSetVol       $09
-	dc.b	nC5, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC5, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC5, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nE6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nE6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nE6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nG6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nG6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nG6, $05, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nG6, $05, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nE6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nE6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nE6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nC6, $05, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nC6, $06, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nC6, $04, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nG5, $05, smpsNoAttack
-	smpsSetVol       $08
+	dc.b	nRst, $7F
+	dc.b	nRst, $7F
+	dc.b	nRst, $7F
+	dc.b	nRst, $7F
+	dc.b	nRst, $5C
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $03
+	smpsSetVol       $58
+	dc.b	nA4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nA4, $01
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $03
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $01
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $03
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG4, $04
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nC5, $03
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nG5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG5, $04
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $58
+	dc.b	nEb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $04
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $03
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $03
+	smpsSetVol       $58
+	dc.b	nA4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nA4, $01
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $03
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $01
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $03
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG4, $04
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nC5, $03
+	dc.b	nRst, $78
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $03
+	smpsSetVol       $58
+	dc.b	nA4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nA4, $01
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $03
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $01
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $03
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG4, $04
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nC5, $03
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nG5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG5, $04
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $58
+	dc.b	nEb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $04
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $03
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $03
+	smpsSetVol       $58
+	dc.b	nA4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nA4, $01
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $03
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $01
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $03
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG4, $04
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nC5, $03
+	dc.b	nRst, $7F
+	dc.b	nRst, $1D
+	smpsSetVol       $58
+	dc.b	nEb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $04
+	smpsSetVol       $58
+	dc.b	nG5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	smpsSetVol       $58
+	dc.b	nBb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $04
+	smpsSetVol       $58
+	dc.b	nD6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD6, $04
+	smpsSetVol       $58
+	dc.b	nBb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	dc.b	nRst, $03
+	smpsSetVol       $58
+	dc.b	nBb5, $03
+	dc.b	nRst, $0C
+	dc.b	nBb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	dc.b	nRst, $33
+	smpsSetVol       $58
+	dc.b	nEb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $04
+	smpsSetVol       $58
+	dc.b	nG5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	smpsSetVol       $58
+	dc.b	nBb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $04
+	smpsSetVol       $58
+	dc.b	nD6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD6, $04
+	smpsSetVol       $58
+	dc.b	nC6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC6, $01
+	dc.b	nRst, $03
+	smpsSetVol       $58
+	dc.b	nC6, $03
+	dc.b	nRst, $0C
+	dc.b	nC6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC6, $01
+	dc.b	nRst, $09
+	smpsSetVol       $58
+	dc.b	nG5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nG5, $03
+	dc.b	nRst, $09
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nB5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nB5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nB5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nB5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nB5, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nB5, $03
+	smpsSetVol       $58
+	dc.b	nG5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	smpsSetVol       $58
+	dc.b	nBb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $03
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $05
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $06
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $03
+	dc.b	nRst, $06
+	dc.b	nBb5, $03
+	dc.b	nRst, $0C
+	dc.b	nBb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	dc.b	nRst, $33
+	smpsSetVol       $58
+	dc.b	nEb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $04
+	smpsSetVol       $58
+	dc.b	nG5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	smpsSetVol       $58
+	dc.b	nBb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $04
+	smpsSetVol       $58
+	dc.b	nD6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD6, $04
+	smpsSetVol       $58
+	dc.b	nBb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	dc.b	nRst, $03
+	smpsSetVol       $58
+	dc.b	nBb5, $03
+	dc.b	nRst, $0C
+	dc.b	nBb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	dc.b	nRst, $33
+	smpsSetVol       $58
+	dc.b	nEb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $04
+	smpsSetVol       $58
+	dc.b	nG5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	smpsSetVol       $58
+	dc.b	nBb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $04
+	smpsSetVol       $58
+	dc.b	nD6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD6, $04
+	smpsSetVol       $58
+	dc.b	nC6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC6, $01
+	dc.b	nRst, $03
+	smpsSetVol       $58
+	dc.b	nC6, $03
+	dc.b	nRst, $0C
+	dc.b	nC6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC6, $01
+	dc.b	nRst, $09
+	smpsSetVol       $58
+	dc.b	nF5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nF5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nF5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF5, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nF5, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nF5, $05
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nF5, $06
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nF5, $16
+	smpsSetVol       $58
+	dc.b	nBb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $03
+	smpsSetVol       $58
+	dc.b	nF5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nF5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nF5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF5, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nF5, $03
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	dc.b	nRst, $06
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	dc.b	nRst, $06
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $01
+	dc.b	nRst, $03
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	dc.b	nRst, $06
+	smpsSetVol       $58
+	dc.b	nG5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nG5, $16
+	smpsSetVol       $60
+	dc.b	nC5, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $07
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $02
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nC5, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nC5, $0C
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $0A
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $08
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $08
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nC5, $12
+	smpsSetVol       $60
+	dc.b	nBb4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $07
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $02
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $0C
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $0A
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $08
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $08
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $12
+	smpsSetVol       $60
+	dc.b	nAb4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $07
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $02
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $04
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $04
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $0C
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $0A
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $08
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $08
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $12
+	smpsSetVol       $60
+	dc.b	nF4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nF4, $08
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF4, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF4, $02
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nF4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nF4, $0C
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nF4, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF4, $06
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nF4, $06
+	dc.b	nG4, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nG4, $03
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nG4, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nG4, $04
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG4, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nG4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nG4, $0B
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $0A
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG4, $04
+	smpsSetVol       $60
+	dc.b	nC5, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $07
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $02
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nC5, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nC5, $0C
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $0A
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $08
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $08
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nC5, $12
+	smpsSetVol       $60
+	dc.b	nBb4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $07
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $02
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $0C
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $0A
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $08
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $08
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $12
+	smpsSetVol       $60
+	dc.b	nAb4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $07
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $02
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $04
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $04
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $0C
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $0A
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $08
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $08
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $12
+	smpsSetVol       $60
+	dc.b	nF4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nF4, $08
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF4, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF4, $02
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nF4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nF4, $0C
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nF4, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF4, $06
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nF4, $06
+	dc.b	nG4, $06
+	dc.b	nRst, $03
+	dc.b	nG4, $06
+	dc.b	nRst, $09
+	dc.b	nG4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nG4, $0C
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $0A
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nG4, $07
+	dc.b	nRst, $03
+	dc.b	nAb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $04
+	smpsSetVol       $48
+	dc.b	nAb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $01
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nEb6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nBb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $48
+	dc.b	nBb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	smpsSetVol       $48
+	dc.b	nD6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD6, $04
+	smpsSetVol       $48
+	dc.b	nF6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nAb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $04
+	smpsSetVol       $48
+	dc.b	nAb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $01
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nEb6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nBb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $48
+	dc.b	nBb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	smpsSetVol       $48
+	dc.b	nD6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD6, $04
+	smpsSetVol       $48
+	dc.b	nF6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nAb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $04
+	smpsSetVol       $48
+	dc.b	nAb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $01
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nEb6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nBb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $48
+	dc.b	nBb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	smpsSetVol       $48
+	dc.b	nD6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD6, $04
+	smpsSetVol       $48
+	dc.b	nF6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nAb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $04
+	smpsSetVol       $48
+	dc.b	nAb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $01
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nEb6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nBb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $48
+	dc.b	nBb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	smpsSetVol       $48
+	dc.b	nD6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD6, $04
+	smpsSetVol       $48
+	dc.b	nF6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
 	dc.b	nG5, $04
 	smpsJump         Snd_DV2_GEN_CFZ_PSG2
 
 Snd_DV2_GEN_CFZ_PSG3:
-	dc.b	nRst, $0F
 	smpsPSGform      $07
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $16
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $16
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $16
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $16
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $16
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $16
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $16
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $16
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $16
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $16
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $16
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $16
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $16
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $16
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $16
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $16
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $16
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $16
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $16
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $07
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $16
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $16
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $16
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $07
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $16
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $16
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $16
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $07
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, nRst, $0C
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $07
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $01
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, nRst, $03
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $07
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, nRst, $0C
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $07
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $01
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, nRst, $03
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $07
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, nRst, $0C
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $07
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $01
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, nRst, $03
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $07
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, nRst, $0C
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $07
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $01
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, nRst, $03
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $07
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, nRst, $0C
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $07
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $01
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, nRst, $03
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $07
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, nRst, $0C
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $07
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $01
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, nRst, $03
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $07
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, nRst, $0C
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $07
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $01
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, nRst, $03
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $07
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, nRst, $0C
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $07
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $01
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, nRst, $03
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, nRst, $07
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $04
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $03
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $02
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $01
-	dc.b	nCs0, $01, nRst, $09
-	smpsSetVol       $0D
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0C
-	dc.b	nCs0, $01, smpsNoAttack
-	smpsSetVol       $0B
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $0A
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $09
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $08
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $07
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $06
-	dc.b	nCs0, $02, smpsNoAttack
-	smpsSetVol       $05
+	dc.b	nRst, $0F
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $16
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $16
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $16
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $16
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $16
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $16
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $16
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $16
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $16
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $16
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $16
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $16
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $16
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $16
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $16
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $16
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $16
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $16
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $16
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $07
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $16
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $16
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $16
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $07
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $16
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $16
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $16
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $07
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $0C
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $07
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $01
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $03
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $07
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $0C
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $07
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $01
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $03
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $07
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $0C
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $07
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $01
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $03
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $07
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $0C
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $07
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $01
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $03
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $07
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $0C
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $07
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $01
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $03
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $07
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $0C
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $07
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $01
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $03
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $07
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $0C
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $07
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $01
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $03
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $07
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $0C
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $07
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $01
+	smpsSetVol       $60
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $03
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $07
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nCs0, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nCs0, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
 	dc.b	nCs0, $01
 	smpsJump         Snd_DV2_GEN_CFZ_PSG3
 

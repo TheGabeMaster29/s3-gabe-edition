@@ -1706,7 +1706,13 @@ Sound_PlayBGM:
 	move.b	2+0(a3),d7		; Load number of FM+DAC tracks
 	beq.w	.bgm_fmdone		; Branch if zero
 	moveq	#0,d3
-	tst.b	SMPS_RAM.v_smps_enable_fm6(a6)
+	; Casino Forest uses FM6 as the left half of a doubled phrase.
+	; Other songs still follow the Enable FM6 switch.
+	cmpa.l	#AudioPtr(Snd_DV2_GEN_CFZ_Header),a3
+	bne.s	.fm6_song
+	move.b	#1,SMPS_RAM.v_smps_fm6_run(a6)
+.fm6_song:
+	tst.b	SMPS_RAM.v_smps_fm6_run(a6)
 	bne.s	.fmcount_ok
 	cmpi.b	#6,d7			; DAC + FM1-FM5. Anything past that is FM6
 	bls.s	.fmcount_ok
