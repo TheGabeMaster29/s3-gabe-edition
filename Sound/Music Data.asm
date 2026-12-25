@@ -17,6 +17,7 @@ Music05: 	include "Sound/Music/MGZ1.asm"
 	even
 Music06:	include "Sound/Music/MGZ2.asm"
 	even
+; mus_CNZ1 ($07) / mus_CNZ2 ($08): S3K_Ver_Table+8/+9: 0 retail, 1 S3 PROTO, 2 DV2 GEN CFZ.
 Music07:	include "Sound/Music/CNZ1.asm"
 	even
 Music08:	include "Sound/Music/CNZ2.asm"
@@ -337,5 +338,8 @@ S3C0517_CreditsSong:	include "Sound/Music/Proto/Clownacy/S3C-0517-Credits.asm"
 	even
 ; Mini Boss version INSPECTOR GADGET: full copy of the Sonic 3 Mini Boss.
 S3_InspectorGadget:	include "Sound/Music/Inspector Gadget.asm"
+	even
+; Casino Forest Genesis arrangement. Carnival Night Version DV2 GEN CFZ.
+DV2_GEN_CFZ_Song:	include "Sound/Music/DV2-GEN-CFZ.asm"
 	even
 	endif

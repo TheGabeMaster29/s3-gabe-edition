@@ -1706,7 +1706,13 @@ Sound_PlayBGM:
 	move.b	2+0(a3),d7		; Load number of FM+DAC tracks
 	beq.w	.bgm_fmdone		; Branch if zero
 	moveq	#0,d3
-	tst.b	SMPS_RAM.v_smps_enable_fm6(a6)
+	; Casino Forest uses FM6 as the left half of a doubled phrase.
+	; Other songs still follow the Enable FM6 switch.
+	cmpa.l	#AudioPtr(Snd_DV2_GEN_CFZ_Header),a3
+	bne.s	.fm6_song
+	move.b	#1,SMPS_RAM.v_smps_fm6_run(a6)
+.fm6_song:
+	tst.b	SMPS_RAM.v_smps_fm6_run(a6)
 	bne.s	.fmcount_ok
 	cmpi.b	#6,d7			; DAC + FM1-FM5. Anything past that is FM6
 	bls.s	.fmcount_ok
@@ -4101,25 +4107,39 @@ SongVersion_Retarget:
 S3K_ApplyProto:
 	move.w	d0,-(sp)
 	cmpi.w	#mus_BPZ,d0
-	beq.s	.bpz
+	beq.w	.bpz
 	cmpi.w	#mus_CGZ,d0
-	beq.s	.cgz
+	beq.w	.cgz
 	cmpi.w	#mus_DPZ,d0
-	beq.s	.dpz
+	beq.w	.dpz
 	lea	(S3K_VerMusSlot).l,a1
 	subi.w	#mus_AIZ1,d0
 	cmp.w	#(mus_DDZ-mus_AIZ1),d0
-	bhi.s	.pno
+	bhi.w	.pno
 	moveq	#0,d2
 	move.b	(a1,d0.w),d2
-	bmi.s	.pno
+	bmi.w	.pno
 	lea	(S3K_Ver_Table).w,a1
 	move.b	(a1,d2.w),d1
-	beq.s	.pno
+	beq.w	.pno
 	cmpi.w	#18,d2
-	bne.s	.altpick
+	bne.s	.notssz
 	cmpi.b	#2,d1
-	beq.s	.sszs3a
+	beq.w	.sszs3a
+	bra.s	.altpick
+.notssz:
+	; CNZ1/CNZ2 rows 8/9: 1 = S3 PROTO, 2 = DV2 GEN CFZ.
+	cmpi.w	#8,d2
+	beq.s	.cnzver
+	cmpi.w	#9,d2
+	bne.s	.altpick
+.cnzver:
+	cmpi.b	#2,d1
+	bne.s	.altpick
+	movea.l	#AudioPtr(Snd_DV2_GEN_CFZ_Header),a4
+	move.w	(sp)+,d0
+	ori	#1,ccr
+	rts
 .altpick:
 	; d2 is the S3K_Ver_Table / S3K_AltTable row (HCZ2=0 .. DDZ=7), not (version-1).
 	lea	(S3K_AltTable).l,a1
@@ -4144,7 +4164,7 @@ S3K_ApplyProto:
 .comp:
 	lea	(S3K_Ver_Table).w,a1
 	move.b	(a1,d2.w),d1
-	beq.s	.pno
+	beq.w	.pno
 	lea	(S3K_AltTable).l,a1
 	lsl.w	#2,d2
 	movea.l	(a1,d2.w),a4
