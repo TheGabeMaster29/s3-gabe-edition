@@ -1,14 +1,15 @@
 ; Origins / pre-1103 Carnival Night Act 1 recreation.
 ; Base: 1103 CNZ1 channel roles (Clownacy 7.asm). Key, notes, and 127 BPM
 ; follow the S&K Collection FM MIDI and the Origins deconstruction lead
-; (PC FM lead minus one octave). Voices use the Old Bank (UVB Origins).
-; Lead is Old Bank $17 (Sine Flute), matched to the deconstruction lead.
-; DAC is the 1103 CNZ1 DAC, played at the Origins tempo. Song starts on
-; the first note; the PC MIDI pickup rest is not kept.
+; (PC FM lead minus one octave). Organ and bass are the Old Bank patches
+; $1C and $22. No Old Bank patch matches the deconstruction lead, so the
+; lead is a local recreation of that waveform. DAC is the 1103 CNZ1 DAC,
+; played at the Origins tempo. Song starts on the first note; the PC MIDI
+; pickup rest is not kept.
 
 Snd_CNZ1_Origins_Header:
 	smpsHeaderStartSong 3
-	smpsHeaderVoiceUVBOrigins
+	smpsHeaderVoice     Snd_CNZ1_Origins_Voices
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $27
 	smpsHeaderDAC       Snd_CNZ1_Proto_DAC
@@ -23,10 +24,10 @@ Snd_CNZ1_Origins_Header:
 
 Snd_CNZ1_Origins_FM1:
 	smpsPan             panRight, $00
-	smpsSetvoice        $1C
+	smpsSetvoice        $01
 	smpsModSet          $0A, $01, $03, $06
 Snd_CNZ1_Origins_JumpFM1:
-	smpsSetvoice        $1C
+	smpsSetvoice        $01
 	dc.b	nE4, $0C, nRst, $08, nE4, $02, nRst, $0A, nE4, $02, nRst, $0A, nE4, $02
 	dc.b	nRst, $0E, nG3, $04, nA3, $04, nC4, $04, nE4, $08, nC4, $04, nRst, $0C
 	dc.b	nD4, $07, nRst, $01, nD4, $02, nRst, $0A, nD4, $02, nRst, $0A, nD4, $02
@@ -89,11 +90,11 @@ Snd_CNZ1_Origins_JumpFM1:
 
 Snd_CNZ1_Origins_FM2:
 	smpsPan             panLeft, $00
-	smpsSetvoice        $1C
+	smpsSetvoice        $01
 	smpsModSet          $0A, $01, $03, $06
 	smpsDetune          $FF
 Snd_CNZ1_Origins_JumpFM2:
-	smpsSetvoice        $1C
+	smpsSetvoice        $01
 	dc.b	nC4, $0C, nRst, $08, nC4, $02, nRst, $0A, nC4, $02, nRst, $0A, nC4, $02
 	dc.b	nRst, $0E, nE3, $03, nG3, $01, nF3, $04, nG3, $04, nC4, $08, nG3, $04
 	dc.b	nRst, $0C, nBb3, $07, nRst, $01, nBb3, $02, nRst, $0A, nBb3, $02
@@ -156,11 +157,11 @@ Snd_CNZ1_Origins_JumpFM2:
 
 Snd_CNZ1_Origins_FM3:
 	smpsPan             panCenter, $00
-	smpsSetvoice        $17
+	smpsSetvoice        $00
 	smpsModSet          $14, $01, $07, $06
 	smpsDetune          $FD
 Snd_CNZ1_Origins_JumpFM3:
-	smpsSetvoice        $17
+	smpsSetvoice        $00
 	dc.b	nC4, $0E, nB3, $02, nBb3, $01, nA3, $01, nAb3, $02, nG3, $02, nFs3, $02
 	dc.b	nF3, $02, nE3, $02, nEb3, $02, nD3, $02, nCs3, $02, nC3, $04, nRst, $3A
 	dc.b	nBb3, $07, nRst, $01, nBb3, $04, nRst, $08, nBb3, $04, nRst, $08
@@ -206,10 +207,10 @@ Snd_CNZ1_Origins_JumpFM3:
 
 Snd_CNZ1_Origins_FM4:
 	smpsPan             panCenter, $00
-	smpsSetvoice        $22
+	smpsSetvoice        $02
 	smpsModSet          $03, $01, $02, $05
 Snd_CNZ1_Origins_JumpFM4:
-	smpsSetvoice        $22
+	smpsSetvoice        $02
 	dc.b	nC2, $18, nRst, $18, nA1, $14, nRst, $04, nA1, $02, nRst, $06, nA1, $03
 	dc.b	nRst, $01, nC2, $15, nRst, $17, nG1, $01, nRst, $03, nC2, $07, nRst, $01
 	dc.b	nG1, $03, nRst, $01, nC2, $07, nRst, $01, nG1, $04, nBb1, $08, nC2, $04
@@ -282,11 +283,11 @@ Snd_CNZ1_Origins_JumpFM4:
 
 Snd_CNZ1_Origins_FM5:
 	smpsPan             panCenter, $00
-	smpsSetvoice        $17
+	smpsSetvoice        $00
 	smpsModSet          $0F, $01, $06, $06
 	smpsDetune          $01
 Snd_CNZ1_Origins_JumpFM5:
-	smpsSetvoice        $17
+	smpsSetvoice        $00
 	dc.b	nRst, $02, nC4, $0E, nB3, $02, nBb3, $01, nA3, $01, nAb3, $02, nG3, $02
 	dc.b	nFs3, $02, nF3, $02, nE3, $02, nEb3, $02, nD3, $02, nCs3, $02, nC3, $04
 	dc.b	nRst, $3A, nBb3, $07, nRst, $01, nBb3, $04, nRst, $08, nBb3, $04
@@ -519,3 +520,54 @@ Snd_CNZ1_Origins_JumpPSG3:
 	dc.b	nMaxPSG1, $08, nMaxPSG1, $04, nMaxPSG1, $08, nMaxPSG1, $04
 	dc.b	nMaxPSG1, $60, nMaxPSG1, $0C
 	smpsJump            Snd_CNZ1_Origins_JumpPSG3
+
+; Local bank. $01 and $02 are Old Bank $1C and $22.
+; $00 recreates the deconstruction lead. No Old Bank patch holds that
+; hollow pulse: $17 is a sine flute, and the two algorithm 7 patches
+; are decaying organs. This voice adds odd harmonics 1, 3, 5, and 7.
+Snd_CNZ1_Origins_Voices:
+;	Voice $00 - recreated lead
+	smpsVcAlgorithm     $07
+	smpsVcFeedback      $00
+	smpsVcUnusedBits    $00
+	smpsVcDetune        $00, $00, $00, $00
+	smpsVcCoarseFreq    $01, $03, $05, $07
+	smpsVcRateScale     $00, $00, $00, $00
+	smpsVcAttackRate    $1F, $1F, $1F, $1F
+	smpsVcAmpMod        $00, $00, $00, $00
+	smpsVcDecayRate1    $00, $00, $00, $00
+	smpsVcDecayRate2    $00, $00, $00, $00
+	smpsVcDecayLevel    $00, $00, $00, $00
+	smpsVcReleaseRate   $0F, $0F, $0F, $0F
+	smpsVcTotalLevel    $00, $18, $18, $1C
+
+;	Voice $01 - Old Bank $1C
+	smpsVcAlgorithm     $04
+	smpsVcFeedback      $05
+	smpsVcUnusedBits    $00
+	smpsVcDetune        $03, $03, $07, $07
+	smpsVcCoarseFreq    $02, $02, $04, $01
+	smpsVcRateScale     $00, $00, $00, $00
+	smpsVcAttackRate    $12, $1F, $12, $1F
+	smpsVcAmpMod        $00, $00, $00, $00
+	smpsVcDecayRate1    $0A, $00, $0A, $00
+	smpsVcDecayRate2    $00, $00, $00, $00
+	smpsVcDecayLevel    $01, $00, $01, $00
+	smpsVcReleaseRate   $0F, $0F, $0F, $0F
+	smpsVcTotalLevel    $00, $17, $00, $16
+
+;	Voice $02 - Old Bank $22
+	smpsVcAlgorithm     $00
+	smpsVcFeedback      $04
+	smpsVcUnusedBits    $00
+	smpsVcDetune        $03, $03, $03, $03
+	smpsVcCoarseFreq    $01, $00, $05, $06
+	smpsVcRateScale     $02, $02, $03, $03
+	smpsVcAttackRate    $1F, $1F, $1F, $1F
+	smpsVcAmpMod        $00, $00, $00, $00
+	smpsVcDecayRate1    $06, $09, $06, $07
+	smpsVcDecayRate2    $08, $06, $06, $07
+	smpsVcDecayLevel    $0F, $01, $01, $02
+	smpsVcReleaseRate   $08, $00, $00, $00
+	smpsVcTotalLevel    $00, $13, $37, $19
+	even
