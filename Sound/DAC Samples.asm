@@ -109,7 +109,4 @@ GoGadget_End:	label *
 GoGadgetTail:	label *
 		binclude "Sound/DAC/Sonic 3 & K & 3D/GoGadget.pcm", 3472
 GoGadgetTail_End:	label *
-; Casino Forest drums for Carnival Night Version DV2 GEN CFZ, 16000 Hz unsigned PCM.
-		incdac	CFZKick, "Sound/DAC/Casino Forest/Kick.pcm"
-		incdac	CFZSnare, "Sound/DAC/Casino Forest/Snare.pcm"
 	even

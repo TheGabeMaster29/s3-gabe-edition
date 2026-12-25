@@ -23,673 +23,673 @@ Snd_DV2_GEN_CFZ_Voices:
 	smpsVcAlgorithm     $03
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $03, $00, $00, $00
-	smpsVcCoarseFreq    $04, $00, $00, $00
-	smpsVcRateScale     $00, $00, $00, $00
-	smpsVcAttackRate    $19, $19, $1F, $1F
+	smpsVcDetune        $00, $00, $00, $03
+	smpsVcCoarseFreq        $00, $00, $00, $04
+	smpsVcRateScale        $00, $00, $00, $00
+	smpsVcAttackRate        $1F, $1F, $19, $19
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0F, $00, $1F, $00
-	smpsVcDecayRate2    $00, $0B, $00, $06
-	smpsVcDecayLevel    $03, $00, $00, $00
-	smpsVcReleaseRate   $0A, $0F, $06, $07
-	smpsVcTotalLevel    $1C, $27, $1A, $09
+	smpsVcDecayRate1        $00, $1F, $00, $0F
+	smpsVcDecayRate2        $06, $00, $0B, $00
+	smpsVcDecayLevel        $00, $00, $00, $03
+	smpsVcReleaseRate        $07, $06, $0F, $0A
+	smpsVcTotalLevel        $09, $1A, $27, $1C
 
 ; Voice $01
 	smpsVcAlgorithm     $03
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $03, $00, $00, $00
-	smpsVcCoarseFreq    $04, $00, $00, $00
-	smpsVcRateScale     $00, $00, $00, $00
-	smpsVcAttackRate    $19, $19, $1F, $1F
+	smpsVcDetune        $00, $00, $00, $03
+	smpsVcCoarseFreq        $00, $00, $00, $04
+	smpsVcRateScale        $00, $00, $00, $00
+	smpsVcAttackRate        $1F, $1F, $19, $19
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0F, $00, $1F, $00
-	smpsVcDecayRate2    $00, $0B, $00, $06
-	smpsVcDecayLevel    $03, $00, $00, $00
-	smpsVcReleaseRate   $0A, $0F, $06, $07
-	smpsVcTotalLevel    $1C, $27, $1A, $0C
+	smpsVcDecayRate1        $00, $1F, $00, $0F
+	smpsVcDecayRate2        $06, $00, $0B, $00
+	smpsVcDecayLevel        $00, $00, $00, $03
+	smpsVcReleaseRate        $07, $06, $0F, $0A
+	smpsVcTotalLevel        $0C, $1A, $27, $1C
 
 ; Voice $02
 	smpsVcAlgorithm     $03
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $03, $00, $00, $00
-	smpsVcCoarseFreq    $04, $00, $00, $00
-	smpsVcRateScale     $00, $00, $00, $00
-	smpsVcAttackRate    $19, $19, $1F, $1F
+	smpsVcDetune        $00, $00, $00, $03
+	smpsVcCoarseFreq        $00, $00, $00, $04
+	smpsVcRateScale        $00, $00, $00, $00
+	smpsVcAttackRate        $1F, $1F, $19, $19
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0F, $00, $1F, $00
-	smpsVcDecayRate2    $00, $0B, $00, $06
-	smpsVcDecayLevel    $03, $00, $00, $00
-	smpsVcReleaseRate   $0A, $0F, $06, $07
-	smpsVcTotalLevel    $1C, $27, $1A, $08
+	smpsVcDecayRate1        $00, $1F, $00, $0F
+	smpsVcDecayRate2        $06, $00, $0B, $00
+	smpsVcDecayLevel        $00, $00, $00, $03
+	smpsVcReleaseRate        $07, $06, $0F, $0A
+	smpsVcTotalLevel        $08, $1A, $27, $1C
 
 ; Voice $03
 	smpsVcAlgorithm     $05
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $06, $05, $00, $05
-	smpsVcCoarseFreq    $04, $0A, $09, $02
-	smpsVcRateScale     $00, $00, $00, $00
-	smpsVcAttackRate    $12, $12, $12, $12
+	smpsVcDetune        $05, $00, $05, $06
+	smpsVcCoarseFreq        $02, $09, $0A, $04
+	smpsVcRateScale        $00, $00, $00, $00
+	smpsVcAttackRate        $12, $12, $12, $12
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0A, $05, $05, $05
-	smpsVcDecayRate2    $00, $00, $00, $00
-	smpsVcDecayLevel    $02, $02, $02, $01
-	smpsVcReleaseRate   $0B, $0B, $0B, $0B
-	smpsVcTotalLevel    $18, $2C, $29, $21
+	smpsVcDecayRate1        $05, $05, $05, $0A
+	smpsVcDecayRate2        $00, $00, $00, $00
+	smpsVcDecayLevel        $01, $02, $02, $02
+	smpsVcReleaseRate        $0B, $0B, $0B, $0B
+	smpsVcTotalLevel        $21, $29, $2C, $18
 
 ; Voice $04
 	smpsVcAlgorithm     $02
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $05, $01, $01, $06
-	smpsVcCoarseFreq    $01, $07, $01, $01
-	smpsVcRateScale     $02, $02, $02, $03
-	smpsVcAttackRate    $0E, $0E, $0D, $13
+	smpsVcDetune        $06, $01, $01, $05
+	smpsVcCoarseFreq        $01, $01, $07, $01
+	smpsVcRateScale        $03, $02, $02, $02
+	smpsVcAttackRate        $13, $0D, $0E, $0E
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0E, $0E, $0E, $03
-	smpsVcDecayRate2    $00, $00, $00, $00
-	smpsVcDecayLevel    $01, $04, $01, $00
-	smpsVcReleaseRate   $07, $00, $00, $05
-	smpsVcTotalLevel    $17, $28, $27, $13
+	smpsVcDecayRate1        $03, $0E, $0E, $0E
+	smpsVcDecayRate2        $00, $00, $00, $00
+	smpsVcDecayLevel        $00, $01, $04, $01
+	smpsVcReleaseRate        $05, $00, $00, $07
+	smpsVcTotalLevel        $13, $27, $28, $17
 
 ; Voice $05
 	smpsVcAlgorithm     $02
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $05, $01, $01, $06
-	smpsVcCoarseFreq    $01, $07, $01, $01
-	smpsVcRateScale     $02, $02, $02, $03
-	smpsVcAttackRate    $0E, $0E, $0D, $13
+	smpsVcDetune        $06, $01, $01, $05
+	smpsVcCoarseFreq        $01, $01, $07, $01
+	smpsVcRateScale        $03, $02, $02, $02
+	smpsVcAttackRate        $13, $0D, $0E, $0E
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0E, $0E, $0E, $03
-	smpsVcDecayRate2    $00, $00, $00, $00
-	smpsVcDecayLevel    $01, $04, $01, $00
-	smpsVcReleaseRate   $07, $00, $00, $05
-	smpsVcTotalLevel    $17, $28, $27, $1B
+	smpsVcDecayRate1        $03, $0E, $0E, $0E
+	smpsVcDecayRate2        $00, $00, $00, $00
+	smpsVcDecayLevel        $00, $01, $04, $01
+	smpsVcReleaseRate        $05, $00, $00, $07
+	smpsVcTotalLevel        $1B, $27, $28, $17
 
 ; Voice $06
 	smpsVcAlgorithm     $02
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $05, $01, $01, $06
-	smpsVcCoarseFreq    $01, $07, $01, $01
-	smpsVcRateScale     $02, $02, $02, $03
-	smpsVcAttackRate    $0E, $0E, $0D, $13
+	smpsVcDetune        $06, $01, $01, $05
+	smpsVcCoarseFreq        $01, $01, $07, $01
+	smpsVcRateScale        $03, $02, $02, $02
+	smpsVcAttackRate        $13, $0D, $0E, $0E
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0E, $0E, $0E, $03
-	smpsVcDecayRate2    $00, $00, $00, $00
-	smpsVcDecayLevel    $01, $04, $01, $00
-	smpsVcReleaseRate   $07, $00, $00, $05
-	smpsVcTotalLevel    $17, $28, $27, $0E
+	smpsVcDecayRate1        $03, $0E, $0E, $0E
+	smpsVcDecayRate2        $00, $00, $00, $00
+	smpsVcDecayLevel        $00, $01, $04, $01
+	smpsVcReleaseRate        $05, $00, $00, $07
+	smpsVcTotalLevel        $0E, $27, $28, $17
 
 ; Voice $07
 	smpsVcAlgorithm     $04
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
 	smpsVcDetune        $03, $05, $05, $03
-	smpsVcCoarseFreq    $01, $02, $00, $00
-	smpsVcRateScale     $01, $01, $01, $01
-	smpsVcAttackRate    $12, $13, $12, $13
+	smpsVcCoarseFreq        $00, $00, $02, $01
+	smpsVcRateScale        $01, $01, $01, $01
+	smpsVcAttackRate        $13, $12, $13, $12
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $08, $00, $08, $00
-	smpsVcDecayRate2    $04, $00, $04, $00
-	smpsVcDecayLevel    $01, $00, $01, $00
-	smpsVcReleaseRate   $00, $07, $00, $07
-	smpsVcTotalLevel    $19, $11, $14, $10
+	smpsVcDecayRate1        $00, $08, $00, $08
+	smpsVcDecayRate2        $00, $04, $00, $04
+	smpsVcDecayLevel        $00, $01, $00, $01
+	smpsVcReleaseRate        $07, $00, $07, $00
+	smpsVcTotalLevel        $10, $14, $11, $19
 
 ; Voice $08
 	smpsVcAlgorithm     $02
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
 	smpsVcDetune        $00, $00, $00, $00
-	smpsVcCoarseFreq    $01, $00, $02, $02
-	smpsVcRateScale     $02, $03, $02, $01
-	smpsVcAttackRate    $0E, $1F, $0D, $13
+	smpsVcCoarseFreq        $02, $02, $00, $01
+	smpsVcRateScale        $01, $02, $03, $02
+	smpsVcAttackRate        $13, $0D, $1F, $0E
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0E, $00, $0E, $03
-	smpsVcDecayRate2    $00, $00, $00, $07
-	smpsVcDecayLevel    $01, $00, $01, $00
-	smpsVcReleaseRate   $04, $00, $00, $08
-	smpsVcTotalLevel    $17, $00, $32, $10
+	smpsVcDecayRate1        $03, $0E, $00, $0E
+	smpsVcDecayRate2        $07, $00, $00, $00
+	smpsVcDecayLevel        $00, $01, $00, $01
+	smpsVcReleaseRate        $08, $00, $00, $04
+	smpsVcTotalLevel        $10, $32, $00, $17
 
 ; Voice $09
 	smpsVcAlgorithm     $05
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $03, $02, $07, $07
-	smpsVcCoarseFreq    $02, $06, $00, $05
-	smpsVcRateScale     $02, $02, $00, $02
-	smpsVcAttackRate    $1F, $1F, $1F, $10
+	smpsVcDetune        $07, $07, $02, $03
+	smpsVcCoarseFreq        $05, $00, $06, $02
+	smpsVcRateScale        $02, $00, $02, $02
+	smpsVcAttackRate        $10, $1F, $1F, $1F
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $02, $03, $00, $00
-	smpsVcDecayRate2    $00, $00, $00, $06
-	smpsVcDecayLevel    $02, $01, $00, $00
-	smpsVcReleaseRate   $02, $07, $05, $06
-	smpsVcTotalLevel    $1B, $1E, $14, $1C
+	smpsVcDecayRate1        $00, $00, $03, $02
+	smpsVcDecayRate2        $06, $00, $00, $00
+	smpsVcDecayLevel        $00, $00, $01, $02
+	smpsVcReleaseRate        $06, $05, $07, $02
+	smpsVcTotalLevel        $1C, $14, $1E, $1B
 
 ; Voice $0A
 	smpsVcAlgorithm     $02
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $05, $01, $01, $06
-	smpsVcCoarseFreq    $01, $07, $01, $01
-	smpsVcRateScale     $02, $02, $02, $03
-	smpsVcAttackRate    $0E, $0E, $0D, $13
+	smpsVcDetune        $06, $01, $01, $05
+	smpsVcCoarseFreq        $01, $01, $07, $01
+	smpsVcRateScale        $03, $02, $02, $02
+	smpsVcAttackRate        $13, $0D, $0E, $0E
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0E, $0E, $0E, $03
-	smpsVcDecayRate2    $00, $00, $00, $00
-	smpsVcDecayLevel    $01, $04, $01, $00
-	smpsVcReleaseRate   $07, $00, $00, $05
-	smpsVcTotalLevel    $17, $28, $27, $0B
+	smpsVcDecayRate1        $03, $0E, $0E, $0E
+	smpsVcDecayRate2        $00, $00, $00, $00
+	smpsVcDecayLevel        $00, $01, $04, $01
+	smpsVcReleaseRate        $05, $00, $00, $07
+	smpsVcTotalLevel        $0B, $27, $28, $17
 
 ; Voice $0B
 	smpsVcAlgorithm     $02
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $05, $01, $01, $06
-	smpsVcCoarseFreq    $01, $07, $01, $01
-	smpsVcRateScale     $02, $02, $02, $03
-	smpsVcAttackRate    $0E, $0E, $0D, $13
+	smpsVcDetune        $06, $01, $01, $05
+	smpsVcCoarseFreq        $01, $01, $07, $01
+	smpsVcRateScale        $03, $02, $02, $02
+	smpsVcAttackRate        $13, $0D, $0E, $0E
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0E, $0E, $0E, $03
-	smpsVcDecayRate2    $00, $00, $00, $00
-	smpsVcDecayLevel    $01, $04, $01, $00
-	smpsVcReleaseRate   $07, $00, $00, $05
-	smpsVcTotalLevel    $17, $28, $27, $0D
+	smpsVcDecayRate1        $03, $0E, $0E, $0E
+	smpsVcDecayRate2        $00, $00, $00, $00
+	smpsVcDecayLevel        $00, $01, $04, $01
+	smpsVcReleaseRate        $05, $00, $00, $07
+	smpsVcTotalLevel        $0D, $27, $28, $17
 
 ; Voice $0C
 	smpsVcAlgorithm     $01
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $06, $02, $01, $05
-	smpsVcCoarseFreq    $04, $01, $04, $01
-	smpsVcRateScale     $00, $00, $00, $00
-	smpsVcAttackRate    $1F, $1F, $1F, $1F
+	smpsVcDetune        $05, $01, $02, $06
+	smpsVcCoarseFreq        $01, $04, $01, $04
+	smpsVcRateScale        $00, $00, $00, $00
+	smpsVcAttackRate        $1F, $1F, $1F, $1F
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $00, $00, $00, $08
-	smpsVcDecayRate2    $00, $00, $00, $03
-	smpsVcDecayLevel    $00, $00, $00, $01
-	smpsVcReleaseRate   $03, $08, $01, $07
-	smpsVcTotalLevel    $1A, $20, $23, $0E
+	smpsVcDecayRate1        $08, $00, $00, $00
+	smpsVcDecayRate2        $03, $00, $00, $00
+	smpsVcDecayLevel        $01, $00, $00, $00
+	smpsVcReleaseRate        $07, $01, $08, $03
+	smpsVcTotalLevel        $0E, $23, $20, $1A
 
 ; Voice $0D
 	smpsVcAlgorithm     $05
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $06, $05, $00, $05
-	smpsVcCoarseFreq    $04, $0A, $09, $02
-	smpsVcRateScale     $00, $00, $00, $00
-	smpsVcAttackRate    $12, $12, $12, $12
+	smpsVcDetune        $05, $00, $05, $06
+	smpsVcCoarseFreq        $02, $09, $0A, $04
+	smpsVcRateScale        $00, $00, $00, $00
+	smpsVcAttackRate        $12, $12, $12, $12
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0A, $05, $05, $05
-	smpsVcDecayRate2    $00, $00, $00, $00
-	smpsVcDecayLevel    $02, $02, $02, $01
-	smpsVcReleaseRate   $0B, $0B, $0B, $0B
-	smpsVcTotalLevel    $18, $27, $23, $1B
+	smpsVcDecayRate1        $05, $05, $05, $0A
+	smpsVcDecayRate2        $00, $00, $00, $00
+	smpsVcDecayLevel        $01, $02, $02, $02
+	smpsVcReleaseRate        $0B, $0B, $0B, $0B
+	smpsVcTotalLevel        $1B, $23, $27, $18
 
 ; Voice $0E
 	smpsVcAlgorithm     $02
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
 	smpsVcDetune        $00, $00, $00, $00
-	smpsVcCoarseFreq    $01, $00, $02, $02
-	smpsVcRateScale     $02, $03, $02, $01
-	smpsVcAttackRate    $0E, $1F, $0D, $13
+	smpsVcCoarseFreq        $02, $02, $00, $01
+	smpsVcRateScale        $01, $02, $03, $02
+	smpsVcAttackRate        $13, $0D, $1F, $0E
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0E, $00, $0E, $03
-	smpsVcDecayRate2    $00, $00, $00, $07
-	smpsVcDecayLevel    $01, $00, $01, $00
-	smpsVcReleaseRate   $04, $00, $00, $08
-	smpsVcTotalLevel    $17, $00, $32, $19
+	smpsVcDecayRate1        $03, $0E, $00, $0E
+	smpsVcDecayRate2        $07, $00, $00, $00
+	smpsVcDecayLevel        $00, $01, $00, $01
+	smpsVcReleaseRate        $08, $00, $00, $04
+	smpsVcTotalLevel        $19, $32, $00, $17
 
 ; Voice $0F
 	smpsVcAlgorithm     $02
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
 	smpsVcDetune        $00, $00, $00, $00
-	smpsVcCoarseFreq    $01, $00, $02, $02
-	smpsVcRateScale     $02, $03, $02, $01
-	smpsVcAttackRate    $0E, $1F, $0D, $13
+	smpsVcCoarseFreq        $02, $02, $00, $01
+	smpsVcRateScale        $01, $02, $03, $02
+	smpsVcAttackRate        $13, $0D, $1F, $0E
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0E, $00, $0E, $03
-	smpsVcDecayRate2    $00, $00, $00, $07
-	smpsVcDecayLevel    $01, $00, $01, $00
-	smpsVcReleaseRate   $04, $00, $00, $08
-	smpsVcTotalLevel    $17, $00, $32, $13
+	smpsVcDecayRate1        $03, $0E, $00, $0E
+	smpsVcDecayRate2        $07, $00, $00, $00
+	smpsVcDecayLevel        $00, $01, $00, $01
+	smpsVcReleaseRate        $08, $00, $00, $04
+	smpsVcTotalLevel        $13, $32, $00, $17
 
 ; Voice $10
 	smpsVcAlgorithm     $02
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
 	smpsVcDetune        $00, $00, $00, $00
-	smpsVcCoarseFreq    $01, $00, $02, $02
-	smpsVcRateScale     $02, $03, $02, $01
-	smpsVcAttackRate    $0E, $1F, $0D, $13
+	smpsVcCoarseFreq        $02, $02, $00, $01
+	smpsVcRateScale        $01, $02, $03, $02
+	smpsVcAttackRate        $13, $0D, $1F, $0E
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0E, $00, $0E, $03
-	smpsVcDecayRate2    $00, $00, $00, $07
-	smpsVcDecayLevel    $01, $00, $01, $00
-	smpsVcReleaseRate   $04, $00, $00, $08
-	smpsVcTotalLevel    $17, $00, $32, $11
+	smpsVcDecayRate1        $03, $0E, $00, $0E
+	smpsVcDecayRate2        $07, $00, $00, $00
+	smpsVcDecayLevel        $00, $01, $00, $01
+	smpsVcReleaseRate        $08, $00, $00, $04
+	smpsVcTotalLevel        $11, $32, $00, $17
 
 ; Voice $11
 	smpsVcAlgorithm     $05
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $06, $05, $00, $05
-	smpsVcCoarseFreq    $04, $0A, $09, $02
-	smpsVcRateScale     $00, $00, $00, $00
-	smpsVcAttackRate    $12, $12, $12, $12
+	smpsVcDetune        $05, $00, $05, $06
+	smpsVcCoarseFreq        $02, $09, $0A, $04
+	smpsVcRateScale        $00, $00, $00, $00
+	smpsVcAttackRate        $12, $12, $12, $12
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0A, $05, $05, $05
-	smpsVcDecayRate2    $00, $00, $00, $00
-	smpsVcDecayLevel    $02, $02, $02, $01
-	smpsVcReleaseRate   $0B, $0B, $0B, $0B
-	smpsVcTotalLevel    $18, $20, $1C, $13
+	smpsVcDecayRate1        $05, $05, $05, $0A
+	smpsVcDecayRate2        $00, $00, $00, $00
+	smpsVcDecayLevel        $01, $02, $02, $02
+	smpsVcReleaseRate        $0B, $0B, $0B, $0B
+	smpsVcTotalLevel        $13, $1C, $20, $18
 
 ; Voice $12
 	smpsVcAlgorithm     $05
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $06, $05, $00, $05
-	smpsVcCoarseFreq    $04, $0A, $09, $02
-	smpsVcRateScale     $00, $00, $00, $00
-	smpsVcAttackRate    $12, $12, $12, $12
+	smpsVcDetune        $05, $00, $05, $06
+	smpsVcCoarseFreq        $02, $09, $0A, $04
+	smpsVcRateScale        $00, $00, $00, $00
+	smpsVcAttackRate        $12, $12, $12, $12
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0A, $05, $05, $05
-	smpsVcDecayRate2    $00, $00, $00, $00
-	smpsVcDecayLevel    $02, $02, $02, $01
-	smpsVcReleaseRate   $0B, $0B, $0B, $0B
-	smpsVcTotalLevel    $18, $22, $1F, $16
+	smpsVcDecayRate1        $05, $05, $05, $0A
+	smpsVcDecayRate2        $00, $00, $00, $00
+	smpsVcDecayLevel        $01, $02, $02, $02
+	smpsVcReleaseRate        $0B, $0B, $0B, $0B
+	smpsVcTotalLevel        $16, $1F, $22, $18
 
 ; Voice $13
 	smpsVcAlgorithm     $02
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
 	smpsVcDetune        $00, $00, $00, $00
-	smpsVcCoarseFreq    $01, $00, $02, $02
-	smpsVcRateScale     $02, $03, $02, $01
-	smpsVcAttackRate    $0E, $1F, $0D, $13
+	smpsVcCoarseFreq        $02, $02, $00, $01
+	smpsVcRateScale        $01, $02, $03, $02
+	smpsVcAttackRate        $13, $0D, $1F, $0E
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0E, $00, $0E, $03
-	smpsVcDecayRate2    $00, $00, $00, $07
-	smpsVcDecayLevel    $01, $00, $01, $00
-	smpsVcReleaseRate   $04, $00, $00, $08
-	smpsVcTotalLevel    $17, $00, $32, $14
+	smpsVcDecayRate1        $03, $0E, $00, $0E
+	smpsVcDecayRate2        $07, $00, $00, $00
+	smpsVcDecayLevel        $00, $01, $00, $01
+	smpsVcReleaseRate        $08, $00, $00, $04
+	smpsVcTotalLevel        $14, $32, $00, $17
 
 ; Voice $14
 	smpsVcAlgorithm     $05
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $03, $02, $07, $07
-	smpsVcCoarseFreq    $02, $06, $00, $05
-	smpsVcRateScale     $02, $02, $00, $02
-	smpsVcAttackRate    $1F, $1F, $1F, $10
+	smpsVcDetune        $07, $07, $02, $03
+	smpsVcCoarseFreq        $05, $00, $06, $02
+	smpsVcRateScale        $02, $00, $02, $02
+	smpsVcAttackRate        $10, $1F, $1F, $1F
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $02, $03, $00, $00
-	smpsVcDecayRate2    $00, $00, $00, $06
-	smpsVcDecayLevel    $02, $01, $00, $00
-	smpsVcReleaseRate   $02, $07, $05, $06
-	smpsVcTotalLevel    $1B, $1F, $15, $1D
+	smpsVcDecayRate1        $00, $00, $03, $02
+	smpsVcDecayRate2        $06, $00, $00, $00
+	smpsVcDecayLevel        $00, $00, $01, $02
+	smpsVcReleaseRate        $06, $05, $07, $02
+	smpsVcTotalLevel        $1D, $15, $1F, $1B
 
 ; Voice $15
 	smpsVcAlgorithm     $02
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $05, $01, $01, $06
-	smpsVcCoarseFreq    $01, $07, $01, $01
-	smpsVcRateScale     $02, $02, $02, $03
-	smpsVcAttackRate    $0E, $0E, $0D, $13
+	smpsVcDetune        $06, $01, $01, $05
+	smpsVcCoarseFreq        $01, $01, $07, $01
+	smpsVcRateScale        $03, $02, $02, $02
+	smpsVcAttackRate        $13, $0D, $0E, $0E
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0E, $0E, $0E, $03
-	smpsVcDecayRate2    $00, $00, $00, $00
-	smpsVcDecayLevel    $01, $04, $01, $00
-	smpsVcReleaseRate   $07, $00, $00, $05
-	smpsVcTotalLevel    $17, $28, $27, $0C
+	smpsVcDecayRate1        $03, $0E, $0E, $0E
+	smpsVcDecayRate2        $00, $00, $00, $00
+	smpsVcDecayLevel        $00, $01, $04, $01
+	smpsVcReleaseRate        $05, $00, $00, $07
+	smpsVcTotalLevel        $0C, $27, $28, $17
 
 ; Voice $16
 	smpsVcAlgorithm     $02
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $05, $01, $01, $06
-	smpsVcCoarseFreq    $01, $07, $01, $01
-	smpsVcRateScale     $02, $02, $02, $03
-	smpsVcAttackRate    $0E, $0E, $0D, $13
+	smpsVcDetune        $06, $01, $01, $05
+	smpsVcCoarseFreq        $01, $01, $07, $01
+	smpsVcRateScale        $03, $02, $02, $02
+	smpsVcAttackRate        $13, $0D, $0E, $0E
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0E, $0E, $0E, $03
-	smpsVcDecayRate2    $00, $00, $00, $00
-	smpsVcDecayLevel    $01, $04, $01, $00
-	smpsVcReleaseRate   $07, $00, $00, $05
-	smpsVcTotalLevel    $17, $28, $27, $11
+	smpsVcDecayRate1        $03, $0E, $0E, $0E
+	smpsVcDecayRate2        $00, $00, $00, $00
+	smpsVcDecayLevel        $00, $01, $04, $01
+	smpsVcReleaseRate        $05, $00, $00, $07
+	smpsVcTotalLevel        $11, $27, $28, $17
 
 ; Voice $17
 	smpsVcAlgorithm     $01
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $06, $02, $01, $05
-	smpsVcCoarseFreq    $04, $01, $04, $01
-	smpsVcRateScale     $00, $00, $00, $00
-	smpsVcAttackRate    $1F, $1F, $1F, $1F
+	smpsVcDetune        $05, $01, $02, $06
+	smpsVcCoarseFreq        $01, $04, $01, $04
+	smpsVcRateScale        $00, $00, $00, $00
+	smpsVcAttackRate        $1F, $1F, $1F, $1F
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $00, $00, $00, $08
-	smpsVcDecayRate2    $00, $00, $00, $03
-	smpsVcDecayLevel    $00, $00, $00, $01
-	smpsVcReleaseRate   $03, $08, $01, $07
-	smpsVcTotalLevel    $1A, $20, $23, $14
+	smpsVcDecayRate1        $08, $00, $00, $00
+	smpsVcDecayRate2        $03, $00, $00, $00
+	smpsVcDecayLevel        $01, $00, $00, $00
+	smpsVcReleaseRate        $07, $01, $08, $03
+	smpsVcTotalLevel        $14, $23, $20, $1A
 
 ; Voice $18
 	smpsVcAlgorithm     $04
 	smpsVcFeedback      $06
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $01, $07, $03, $03
-	smpsVcCoarseFreq    $0F, $09, $0F, $0F
-	smpsVcRateScale     $00, $00, $00, $00
-	smpsVcAttackRate    $1F, $1F, $1F, $1F
+	smpsVcDetune        $03, $03, $07, $01
+	smpsVcCoarseFreq        $0F, $0F, $09, $0F
+	smpsVcRateScale        $00, $00, $00, $00
+	smpsVcAttackRate        $1F, $1F, $1F, $1F
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $1F, $14, $0B, $16
-	smpsVcDecayRate2    $05, $13, $1F, $1F
-	smpsVcDecayLevel    $02, $05, $0A, $08
-	smpsVcReleaseRate   $0F, $0F, $0F, $0F
-	smpsVcTotalLevel    $00, $0F, $04, $10
+	smpsVcDecayRate1        $16, $0B, $14, $1F
+	smpsVcDecayRate2        $1F, $1F, $13, $05
+	smpsVcDecayLevel        $08, $0A, $05, $02
+	smpsVcReleaseRate        $0F, $0F, $0F, $0F
+	smpsVcTotalLevel        $10, $04, $0F, $00
 
 ; Voice $19
 	smpsVcAlgorithm     $02
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $05, $01, $01, $06
-	smpsVcCoarseFreq    $01, $07, $01, $01
-	smpsVcRateScale     $02, $02, $02, $03
-	smpsVcAttackRate    $0E, $0E, $0D, $13
+	smpsVcDetune        $06, $01, $01, $05
+	smpsVcCoarseFreq        $01, $01, $07, $01
+	smpsVcRateScale        $03, $02, $02, $02
+	smpsVcAttackRate        $13, $0D, $0E, $0E
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0E, $0E, $0E, $03
-	smpsVcDecayRate2    $00, $00, $00, $00
-	smpsVcDecayLevel    $01, $04, $01, $00
-	smpsVcReleaseRate   $07, $00, $00, $05
-	smpsVcTotalLevel    $17, $28, $27, $19
+	smpsVcDecayRate1        $03, $0E, $0E, $0E
+	smpsVcDecayRate2        $00, $00, $00, $00
+	smpsVcDecayLevel        $00, $01, $04, $01
+	smpsVcReleaseRate        $05, $00, $00, $07
+	smpsVcTotalLevel        $19, $27, $28, $17
 
 ; Voice $1A
 	smpsVcAlgorithm     $02
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $05, $01, $01, $06
-	smpsVcCoarseFreq    $01, $07, $01, $01
-	smpsVcRateScale     $02, $02, $02, $03
-	smpsVcAttackRate    $0E, $0E, $0D, $13
+	smpsVcDetune        $06, $01, $01, $05
+	smpsVcCoarseFreq        $01, $01, $07, $01
+	smpsVcRateScale        $03, $02, $02, $02
+	smpsVcAttackRate        $13, $0D, $0E, $0E
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0E, $0E, $0E, $03
-	smpsVcDecayRate2    $00, $00, $00, $00
-	smpsVcDecayLevel    $01, $04, $01, $00
-	smpsVcReleaseRate   $07, $00, $00, $05
-	smpsVcTotalLevel    $17, $28, $27, $15
+	smpsVcDecayRate1        $03, $0E, $0E, $0E
+	smpsVcDecayRate2        $00, $00, $00, $00
+	smpsVcDecayLevel        $00, $01, $04, $01
+	smpsVcReleaseRate        $05, $00, $00, $07
+	smpsVcTotalLevel        $15, $27, $28, $17
 
 ; Voice $1B
 	smpsVcAlgorithm     $02
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $05, $01, $01, $06
-	smpsVcCoarseFreq    $01, $07, $01, $01
-	smpsVcRateScale     $02, $02, $02, $03
-	smpsVcAttackRate    $0E, $0E, $0D, $13
+	smpsVcDetune        $06, $01, $01, $05
+	smpsVcCoarseFreq        $01, $01, $07, $01
+	smpsVcRateScale        $03, $02, $02, $02
+	smpsVcAttackRate        $13, $0D, $0E, $0E
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0E, $0E, $0E, $03
-	smpsVcDecayRate2    $00, $00, $00, $00
-	smpsVcDecayLevel    $01, $04, $01, $00
-	smpsVcReleaseRate   $07, $00, $00, $05
-	smpsVcTotalLevel    $17, $28, $27, $16
+	smpsVcDecayRate1        $03, $0E, $0E, $0E
+	smpsVcDecayRate2        $00, $00, $00, $00
+	smpsVcDecayLevel        $00, $01, $04, $01
+	smpsVcReleaseRate        $05, $00, $00, $07
+	smpsVcTotalLevel        $16, $27, $28, $17
 
 ; Voice $1C
 	smpsVcAlgorithm     $04
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
 	smpsVcDetune        $03, $05, $05, $03
-	smpsVcCoarseFreq    $01, $02, $00, $00
-	smpsVcRateScale     $01, $01, $01, $01
-	smpsVcAttackRate    $12, $13, $12, $13
+	smpsVcCoarseFreq        $00, $00, $02, $01
+	smpsVcRateScale        $01, $01, $01, $01
+	smpsVcAttackRate        $13, $12, $13, $12
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $08, $00, $08, $00
-	smpsVcDecayRate2    $04, $00, $04, $00
-	smpsVcDecayLevel    $01, $00, $01, $00
-	smpsVcReleaseRate   $00, $07, $00, $07
-	smpsVcTotalLevel    $19, $17, $14, $16
+	smpsVcDecayRate1        $00, $08, $00, $08
+	smpsVcDecayRate2        $00, $04, $00, $04
+	smpsVcDecayLevel        $00, $01, $00, $01
+	smpsVcReleaseRate        $07, $00, $07, $00
+	smpsVcTotalLevel        $16, $14, $17, $19
 
 ; Voice $1D
 	smpsVcAlgorithm     $01
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $06, $02, $01, $05
-	smpsVcCoarseFreq    $04, $01, $04, $01
-	smpsVcRateScale     $00, $00, $00, $00
-	smpsVcAttackRate    $1F, $1F, $1F, $1F
+	smpsVcDetune        $05, $01, $02, $06
+	smpsVcCoarseFreq        $01, $04, $01, $04
+	smpsVcRateScale        $00, $00, $00, $00
+	smpsVcAttackRate        $1F, $1F, $1F, $1F
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $00, $00, $00, $08
-	smpsVcDecayRate2    $00, $00, $00, $03
-	smpsVcDecayLevel    $00, $00, $00, $01
-	smpsVcReleaseRate   $03, $08, $01, $07
-	smpsVcTotalLevel    $1A, $20, $23, $0D
+	smpsVcDecayRate1        $08, $00, $00, $00
+	smpsVcDecayRate2        $03, $00, $00, $00
+	smpsVcDecayLevel        $01, $00, $00, $00
+	smpsVcReleaseRate        $07, $01, $08, $03
+	smpsVcTotalLevel        $0D, $23, $20, $1A
 
 ; Voice $1E
 	smpsVcAlgorithm     $01
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $06, $02, $01, $05
-	smpsVcCoarseFreq    $04, $01, $04, $01
-	smpsVcRateScale     $00, $00, $00, $00
-	smpsVcAttackRate    $1F, $1F, $1F, $1F
+	smpsVcDetune        $05, $01, $02, $06
+	smpsVcCoarseFreq        $01, $04, $01, $04
+	smpsVcRateScale        $00, $00, $00, $00
+	smpsVcAttackRate        $1F, $1F, $1F, $1F
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $00, $00, $00, $08
-	smpsVcDecayRate2    $00, $00, $00, $03
-	smpsVcDecayLevel    $00, $00, $00, $01
-	smpsVcReleaseRate   $03, $08, $01, $07
-	smpsVcTotalLevel    $1A, $20, $23, $12
+	smpsVcDecayRate1        $08, $00, $00, $00
+	smpsVcDecayRate2        $03, $00, $00, $00
+	smpsVcDecayLevel        $01, $00, $00, $00
+	smpsVcReleaseRate        $07, $01, $08, $03
+	smpsVcTotalLevel        $12, $23, $20, $1A
 
 ; Voice $1F
 	smpsVcAlgorithm     $02
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
 	smpsVcDetune        $00, $00, $00, $00
-	smpsVcCoarseFreq    $01, $00, $01, $01
-	smpsVcRateScale     $02, $02, $02, $01
-	smpsVcAttackRate    $12, $11, $0F, $16
+	smpsVcCoarseFreq        $01, $01, $00, $01
+	smpsVcRateScale        $01, $02, $02, $02
+	smpsVcAttackRate        $16, $0F, $11, $12
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0E, $0E, $0E, $03
-	smpsVcDecayRate2    $00, $00, $00, $00
-	smpsVcDecayLevel    $01, $0F, $01, $00
-	smpsVcReleaseRate   $02, $0F, $08, $05
-	smpsVcTotalLevel    $12, $26, $27, $12
+	smpsVcDecayRate1        $03, $0E, $0E, $0E
+	smpsVcDecayRate2        $00, $00, $00, $00
+	smpsVcDecayLevel        $00, $01, $0F, $01
+	smpsVcReleaseRate        $05, $08, $0F, $02
+	smpsVcTotalLevel        $12, $27, $26, $12
 
 ; Voice $20
 	smpsVcAlgorithm     $02
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
 	smpsVcDetune        $00, $00, $00, $00
-	smpsVcCoarseFreq    $01, $00, $01, $01
-	smpsVcRateScale     $02, $02, $02, $01
-	smpsVcAttackRate    $12, $11, $0F, $16
+	smpsVcCoarseFreq        $01, $01, $00, $01
+	smpsVcRateScale        $01, $02, $02, $02
+	smpsVcAttackRate        $16, $0F, $11, $12
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0E, $0E, $0E, $03
-	smpsVcDecayRate2    $00, $00, $00, $00
-	smpsVcDecayLevel    $01, $0F, $01, $00
-	smpsVcReleaseRate   $02, $0F, $08, $05
-	smpsVcTotalLevel    $12, $26, $27, $13
+	smpsVcDecayRate1        $03, $0E, $0E, $0E
+	smpsVcDecayRate2        $00, $00, $00, $00
+	smpsVcDecayLevel        $00, $01, $0F, $01
+	smpsVcReleaseRate        $05, $08, $0F, $02
+	smpsVcTotalLevel        $13, $27, $26, $12
 
 ; Voice $21
 	smpsVcAlgorithm     $03
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $01, $05, $00, $02
-	smpsVcCoarseFreq    $0C, $01, $00, $01
-	smpsVcRateScale     $00, $01, $01, $01
-	smpsVcAttackRate    $1C, $1C, $12, $1F
+	smpsVcDetune        $02, $00, $05, $01
+	smpsVcCoarseFreq        $01, $00, $01, $0C
+	smpsVcRateScale        $01, $01, $01, $00
+	smpsVcAttackRate        $1F, $12, $1C, $1C
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0A, $00, $10, $1C
-	smpsVcDecayRate2    $00, $00, $00, $00
-	smpsVcDecayLevel    $00, $00, $0A, $00
-	smpsVcReleaseRate   $0A, $0B, $09, $0F
-	smpsVcTotalLevel    $31, $0A, $13, $1A
+	smpsVcDecayRate1        $1C, $10, $00, $0A
+	smpsVcDecayRate2        $00, $00, $00, $00
+	smpsVcDecayLevel        $00, $0A, $00, $00
+	smpsVcReleaseRate        $0F, $09, $0B, $0A
+	smpsVcTotalLevel        $1A, $13, $0A, $31
 
 ; Voice $22
 	smpsVcAlgorithm     $05
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $03, $02, $07, $07
-	smpsVcCoarseFreq    $02, $06, $00, $05
-	smpsVcRateScale     $02, $02, $00, $02
-	smpsVcAttackRate    $1F, $1F, $1F, $10
+	smpsVcDetune        $07, $07, $02, $03
+	smpsVcCoarseFreq        $05, $00, $06, $02
+	smpsVcRateScale        $02, $00, $02, $02
+	smpsVcAttackRate        $10, $1F, $1F, $1F
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $02, $03, $00, $00
-	smpsVcDecayRate2    $00, $00, $00, $06
-	smpsVcDecayLevel    $02, $01, $00, $00
-	smpsVcReleaseRate   $02, $07, $05, $06
-	smpsVcTotalLevel    $1B, $21, $18, $1F
+	smpsVcDecayRate1        $00, $00, $03, $02
+	smpsVcDecayRate2        $06, $00, $00, $00
+	smpsVcDecayLevel        $00, $00, $01, $02
+	smpsVcReleaseRate        $06, $05, $07, $02
+	smpsVcTotalLevel        $1F, $18, $21, $1B
 
 ; Voice $23
 	smpsVcAlgorithm     $05
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $03, $02, $07, $07
-	smpsVcCoarseFreq    $02, $06, $00, $05
-	smpsVcRateScale     $02, $02, $00, $02
-	smpsVcAttackRate    $1F, $1F, $1F, $10
+	smpsVcDetune        $07, $07, $02, $03
+	smpsVcCoarseFreq        $05, $00, $06, $02
+	smpsVcRateScale        $02, $00, $02, $02
+	smpsVcAttackRate        $10, $1F, $1F, $1F
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $02, $03, $00, $00
-	smpsVcDecayRate2    $00, $00, $00, $06
-	smpsVcDecayLevel    $02, $01, $00, $00
-	smpsVcReleaseRate   $02, $07, $05, $06
-	smpsVcTotalLevel    $1B, $23, $19, $21
+	smpsVcDecayRate1        $00, $00, $03, $02
+	smpsVcDecayRate2        $06, $00, $00, $00
+	smpsVcDecayLevel        $00, $00, $01, $02
+	smpsVcReleaseRate        $06, $05, $07, $02
+	smpsVcTotalLevel        $21, $19, $23, $1B
 
 ; Voice $24
 	smpsVcAlgorithm     $02
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
 	smpsVcDetune        $00, $00, $00, $00
-	smpsVcCoarseFreq    $01, $00, $01, $01
-	smpsVcRateScale     $02, $02, $02, $01
-	smpsVcAttackRate    $12, $11, $0F, $16
+	smpsVcCoarseFreq        $01, $01, $00, $01
+	smpsVcRateScale        $01, $02, $02, $02
+	smpsVcAttackRate        $16, $0F, $11, $12
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0E, $0E, $0E, $03
-	smpsVcDecayRate2    $00, $00, $00, $00
-	smpsVcDecayLevel    $01, $0F, $01, $00
-	smpsVcReleaseRate   $02, $0F, $08, $05
-	smpsVcTotalLevel    $12, $26, $27, $14
+	smpsVcDecayRate1        $03, $0E, $0E, $0E
+	smpsVcDecayRate2        $00, $00, $00, $00
+	smpsVcDecayLevel        $00, $01, $0F, $01
+	smpsVcReleaseRate        $05, $08, $0F, $02
+	smpsVcTotalLevel        $14, $27, $26, $12
 
 ; Voice $25
 	smpsVcAlgorithm     $02
 	smpsVcFeedback      $07
 	smpsVcUnusedBits    $00
 	smpsVcDetune        $00, $00, $00, $00
-	smpsVcCoarseFreq    $01, $00, $02, $02
-	smpsVcRateScale     $02, $03, $02, $01
-	smpsVcAttackRate    $0E, $1F, $0D, $13
+	smpsVcCoarseFreq        $02, $02, $00, $01
+	smpsVcRateScale        $01, $02, $03, $02
+	smpsVcAttackRate        $13, $0D, $1F, $0E
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0E, $00, $0E, $03
-	smpsVcDecayRate2    $00, $00, $00, $07
-	smpsVcDecayLevel    $01, $00, $01, $00
-	smpsVcReleaseRate   $04, $00, $00, $08
-	smpsVcTotalLevel    $17, $00, $32, $1B
+	smpsVcDecayRate1        $03, $0E, $00, $0E
+	smpsVcDecayRate2        $07, $00, $00, $00
+	smpsVcDecayLevel        $00, $01, $00, $01
+	smpsVcReleaseRate        $08, $00, $00, $04
+	smpsVcTotalLevel        $1B, $32, $00, $17
 
 Snd_DV2_GEN_CFZ_DAC:
-	dc.b	dCFZKick, $01, nRst, $1D, dCFZKick, $01, nRst, $1D, dCFZKick, $01, nRst, $1D
-	dc.b	dCFZKick, $01, nRst, $1D, dCFZKick, $01, nRst, $1D, dCFZKick, $01, nRst, $1D
-	dc.b	dCFZKick, $01, nRst, $1D, dCFZKick, $01, nRst, $1D, dCFZKick, $01, nRst, $1D
-	dc.b	dCFZKick, $01, nRst, $1D, dCFZKick, $01, nRst, $1D, dCFZKick, $01, nRst, $1D
-	dc.b	dCFZKick, $01, nRst, $3B, dCFZKick, $01, nRst, $3B, dCFZKick, $01, nRst, $53
-	dc.b	dCFZSnare, $01, nRst, $05, dCFZSnare, $01, nRst, $0E, dCFZSnare, $01, nRst, $08
-	dc.b	dCFZSnare, $01, nRst, $05, dCFZKick, $01, nRst, $0E, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $17, dCFZSnare, $01, nRst, $0E, dCFZSnare, $01, nRst, $05
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $17
-	dc.b	dCFZSnare, $01, nRst, $0E, dCFZSnare, $01, nRst, $05, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $0E, dCFZKick, $01, nRst, $0E, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $17, dCFZSnare, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $05, dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZKick, $01, nRst, $35, dCFZSnare, $01, nRst, $05
-	dc.b	dCFZSnare, $01, nRst, $08, dCFZSnare, $01, nRst, $0E, dCFZSnare, $01, nRst, $05
-	dc.b	dCFZSnare, $01, nRst, $0E, dCFZSnare, $01, nRst, $08, dCFZSnare, $01, nRst, $05
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $17
-	dc.b	dCFZSnare, $01, nRst, $0E, dCFZSnare, $01, nRst, $05, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $0E, dCFZKick, $01, nRst, $0E, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $17, dCFZSnare, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $05, dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZKick, $01, nRst, $0E, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $17, dCFZSnare, $01, nRst, $0E, dCFZSnare, $01, nRst, $05
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E, dCFZSnare, $01, nRst, $08
-	dc.b	dCFZSnare, $01, nRst, $05, dCFZKick, $01, nRst, $08, dCFZSnare, $01, nRst, $05
-	dc.b	dCFZSnare, $01, nRst, $0E, dCFZSnare, $01, nRst, $08, dCFZSnare, $01, nRst, $05
-	dc.b	dCFZSnare, $01, nRst, $08, dCFZSnare, $01, nRst, $05, dCFZSnare, $01, nRst, $08
-	dc.b	dCFZSnare, $01, nRst, $14, dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $08
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E, dCFZSnare, $01, nRst, $05
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $17, dCFZKick, $01, nRst, $14
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $08, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $0E, dCFZSnare, $01, nRst, $05, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $17, dCFZKick, $01, nRst, $14, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $08, dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $05, dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZKick, $01, nRst, $0E, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $08, dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $05, dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $08, dCFZSnare, $01, nRst, $14, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $08, dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $05, dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E
-	dc.b	dCFZKick, $01, nRst, $08, dCFZKick, $01, nRst, $14, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $08, dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $05, dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $17
-	dc.b	dCFZKick, $01, nRst, $14, dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $08
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E, dCFZSnare, $01, nRst, $05
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E, dCFZSnare, $01, nRst, $08
-	dc.b	dCFZSnare, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E, dCFZSnare, $01, nRst, $05
-	dc.b	dCFZSnare, $01, nRst, $08, dCFZKick, $01, nRst, $05, dCFZSnare, $01, nRst, $08
-	dc.b	dCFZSnare, $01, nRst, $05, dCFZSnare, $01, nRst, $08, dCFZSnare, $01, nRst, $05
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $17
-	dc.b	dCFZSnare, $01, nRst, $0E, dCFZSnare, $01, nRst, $05, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $0E, dCFZKick, $01, nRst, $0E, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $17, dCFZSnare, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $05, dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZKick, $01, nRst, $0E, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $17, dCFZSnare, $01, nRst, $0E, dCFZSnare, $01, nRst, $05
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $17
-	dc.b	dCFZSnare, $01, nRst, $0E, dCFZSnare, $01, nRst, $05, dCFZKick, $01, nRst, $08
-	dc.b	dCFZSnare, $01, nRst, $05, dCFZSnare, $01, nRst, $08, dCFZSnare, $01, nRst, $05
-	dc.b	dCFZSnare, $01, nRst, $08, dCFZSnare, $01, nRst, $05, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $17, dCFZSnare, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $05, dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZKick, $01, nRst, $0E, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $17, dCFZSnare, $01, nRst, $0E, dCFZSnare, $01, nRst, $05
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $17
-	dc.b	dCFZSnare, $01, nRst, $0E, dCFZSnare, $01, nRst, $05, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $0E, dCFZKick, $01, nRst, $0E, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $08, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $0E, dCFZSnare, $01, nRst, $05, dCFZKick, $01, nRst, $08
-	dc.b	dCFZSnare, $01, nRst, $05, dCFZSnare, $01, nRst, $08, dCFZSnare, $01, nRst, $05
-	dc.b	dCFZSnare, $01, nRst, $08, dCFZSnare, $01, nRst, $05, dCFZKick, $01, nRst, $1D
-	dc.b	dCFZSnare, $01, nRst, $08, dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $05, dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZKick, $01, nRst, $1D, dCFZSnare, $01, nRst, $08
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E, dCFZSnare, $01, nRst, $05
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZKick, $01, nRst, $1D, dCFZSnare, $01, nRst, $08, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $0E, dCFZSnare, $01, nRst, $05, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $0E, dCFZKick, $01, nRst, $0E, dCFZKick, $01, nRst, $1D
-	dc.b	dCFZSnare, $01, nRst, $08, dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $05, dCFZKick, $01, nRst, $08, dCFZSnare, $01, nRst, $05
-	dc.b	dCFZSnare, $01, nRst, $08, dCFZKick, $01, nRst, $05, dCFZSnare, $01, nRst, $08
-	dc.b	dCFZSnare, $01, nRst, $05, dCFZKick, $01, nRst, $1D, dCFZSnare, $01, nRst, $08
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E, dCFZSnare, $01, nRst, $05
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZKick, $01, nRst, $1D, dCFZSnare, $01, nRst, $08, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $0E, dCFZSnare, $01, nRst, $05, dCFZKick, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $0E, dCFZKick, $01, nRst, $0E, dCFZKick, $01, nRst, $1D
-	dc.b	dCFZSnare, $01, nRst, $08, dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E
-	dc.b	dCFZSnare, $01, nRst, $05, dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZKick, $01, nRst, $1D, dCFZSnare, $01, nRst, $08
-	dc.b	dCFZKick, $01, nRst, $0E, dCFZSnare, $01, nRst, $0E, dCFZSnare, $01, nRst, $05
-	dc.b	dCFZKick, $01, nRst, $08, dCFZSnare, $01, nRst, $05, dCFZSnare, $01, nRst, $08
-	dc.b	dCFZKick, $01, nRst, $05, dCFZSnare, $01, nRst, $08, dCFZSnare, $01, nRst, $05
+	dc.b	dKickS3, $01, nRst, $1D, dKickS3, $01, nRst, $1D, dKickS3, $01, nRst, $1D
+	dc.b	dKickS3, $01, nRst, $1D, dKickS3, $01, nRst, $1D, dKickS3, $01, nRst, $1D
+	dc.b	dKickS3, $01, nRst, $1D, dKickS3, $01, nRst, $1D, dKickS3, $01, nRst, $1D
+	dc.b	dKickS3, $01, nRst, $1D, dKickS3, $01, nRst, $1D, dKickS3, $01, nRst, $1D
+	dc.b	dKickS3, $01, nRst, $3B, dKickS3, $01, nRst, $3B, dKickS3, $01, nRst, $53
+	dc.b	dSnareS3, $01, nRst, $05, dSnareS3, $01, nRst, $0E, dSnareS3, $01, nRst, $08
+	dc.b	dSnareS3, $01, nRst, $05, dKickS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $17, dSnareS3, $01, nRst, $0E, dSnareS3, $01, nRst, $05
+	dc.b	dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E
+	dc.b	dKickS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $17
+	dc.b	dSnareS3, $01, nRst, $0E, dSnareS3, $01, nRst, $05, dKickS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E
+	dc.b	dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $17, dSnareS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $05, dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E
+	dc.b	dKickS3, $01, nRst, $0E, dKickS3, $01, nRst, $35, dSnareS3, $01, nRst, $05
+	dc.b	dSnareS3, $01, nRst, $08, dSnareS3, $01, nRst, $0E, dSnareS3, $01, nRst, $05
+	dc.b	dSnareS3, $01, nRst, $0E, dSnareS3, $01, nRst, $08, dSnareS3, $01, nRst, $05
+	dc.b	dKickS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $17
+	dc.b	dSnareS3, $01, nRst, $0E, dSnareS3, $01, nRst, $05, dKickS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E
+	dc.b	dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $17, dSnareS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $05, dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E
+	dc.b	dKickS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $17, dSnareS3, $01, nRst, $0E, dSnareS3, $01, nRst, $05
+	dc.b	dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E
+	dc.b	dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E, dSnareS3, $01, nRst, $08
+	dc.b	dSnareS3, $01, nRst, $05, dKickS3, $01, nRst, $08, dSnareS3, $01, nRst, $05
+	dc.b	dSnareS3, $01, nRst, $0E, dSnareS3, $01, nRst, $08, dSnareS3, $01, nRst, $05
+	dc.b	dSnareS3, $01, nRst, $08, dSnareS3, $01, nRst, $05, dSnareS3, $01, nRst, $08
+	dc.b	dSnareS3, $01, nRst, $14, dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $08
+	dc.b	dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E, dSnareS3, $01, nRst, $05
+	dc.b	dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $17, dKickS3, $01, nRst, $14
+	dc.b	dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $08, dKickS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $0E, dSnareS3, $01, nRst, $05, dKickS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $17, dKickS3, $01, nRst, $14, dKickS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $08, dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $05, dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E
+	dc.b	dKickS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $08, dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $05, dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $08, dSnareS3, $01, nRst, $14, dKickS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $08, dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $05, dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E
+	dc.b	dKickS3, $01, nRst, $08, dKickS3, $01, nRst, $14, dKickS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $08, dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $05, dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $17
+	dc.b	dKickS3, $01, nRst, $14, dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $08
+	dc.b	dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E, dSnareS3, $01, nRst, $05
+	dc.b	dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E, dSnareS3, $01, nRst, $08
+	dc.b	dSnareS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E, dSnareS3, $01, nRst, $05
+	dc.b	dSnareS3, $01, nRst, $08, dKickS3, $01, nRst, $05, dSnareS3, $01, nRst, $08
+	dc.b	dSnareS3, $01, nRst, $05, dSnareS3, $01, nRst, $08, dSnareS3, $01, nRst, $05
+	dc.b	dKickS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $17
+	dc.b	dSnareS3, $01, nRst, $0E, dSnareS3, $01, nRst, $05, dKickS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E
+	dc.b	dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $17, dSnareS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $05, dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E
+	dc.b	dKickS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $17, dSnareS3, $01, nRst, $0E, dSnareS3, $01, nRst, $05
+	dc.b	dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E
+	dc.b	dKickS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $17
+	dc.b	dSnareS3, $01, nRst, $0E, dSnareS3, $01, nRst, $05, dKickS3, $01, nRst, $08
+	dc.b	dSnareS3, $01, nRst, $05, dSnareS3, $01, nRst, $08, dSnareS3, $01, nRst, $05
+	dc.b	dSnareS3, $01, nRst, $08, dSnareS3, $01, nRst, $05, dKickS3, $01, nRst, $0E
+	dc.b	dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $17, dSnareS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $05, dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E
+	dc.b	dKickS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $17, dSnareS3, $01, nRst, $0E, dSnareS3, $01, nRst, $05
+	dc.b	dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E
+	dc.b	dKickS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $17
+	dc.b	dSnareS3, $01, nRst, $0E, dSnareS3, $01, nRst, $05, dKickS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E
+	dc.b	dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $08, dKickS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $0E, dSnareS3, $01, nRst, $05, dKickS3, $01, nRst, $08
+	dc.b	dSnareS3, $01, nRst, $05, dSnareS3, $01, nRst, $08, dSnareS3, $01, nRst, $05
+	dc.b	dSnareS3, $01, nRst, $08, dSnareS3, $01, nRst, $05, dKickS3, $01, nRst, $1D
+	dc.b	dSnareS3, $01, nRst, $08, dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $05, dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E
+	dc.b	dKickS3, $01, nRst, $0E, dKickS3, $01, nRst, $1D, dSnareS3, $01, nRst, $08
+	dc.b	dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E, dSnareS3, $01, nRst, $05
+	dc.b	dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E
+	dc.b	dKickS3, $01, nRst, $1D, dSnareS3, $01, nRst, $08, dKickS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $0E, dSnareS3, $01, nRst, $05, dKickS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E, dKickS3, $01, nRst, $1D
+	dc.b	dSnareS3, $01, nRst, $08, dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $05, dKickS3, $01, nRst, $08, dSnareS3, $01, nRst, $05
+	dc.b	dSnareS3, $01, nRst, $08, dKickS3, $01, nRst, $05, dSnareS3, $01, nRst, $08
+	dc.b	dSnareS3, $01, nRst, $05, dKickS3, $01, nRst, $1D, dSnareS3, $01, nRst, $08
+	dc.b	dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E, dSnareS3, $01, nRst, $05
+	dc.b	dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E
+	dc.b	dKickS3, $01, nRst, $1D, dSnareS3, $01, nRst, $08, dKickS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $0E, dSnareS3, $01, nRst, $05, dKickS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $0E, dKickS3, $01, nRst, $0E, dKickS3, $01, nRst, $1D
+	dc.b	dSnareS3, $01, nRst, $08, dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E
+	dc.b	dSnareS3, $01, nRst, $05, dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E
+	dc.b	dKickS3, $01, nRst, $0E, dKickS3, $01, nRst, $1D, dSnareS3, $01, nRst, $08
+	dc.b	dKickS3, $01, nRst, $0E, dSnareS3, $01, nRst, $0E, dSnareS3, $01, nRst, $05
+	dc.b	dKickS3, $01, nRst, $08, dSnareS3, $01, nRst, $05, dSnareS3, $01, nRst, $08
+	dc.b	dKickS3, $01, nRst, $05, dSnareS3, $01, nRst, $08, dSnareS3, $01, nRst, $05
 	smpsJump         Snd_DV2_GEN_CFZ_DAC
 
 Snd_DV2_GEN_CFZ_FM1:
