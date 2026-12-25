@@ -481,7 +481,8 @@ Snd_S3C0517_Credits_Loop21:
 	dc.b	nBb2, $01
 	smpsSetVol          $7F
 	dc.b	nBb2, $01, nBb2, $01
-	smpsFMAlterVol      $0A
+	; The unshortened song wrapped, then +$0A left attenuation $02.
+	smpsFMAlterVol      $02
 	dc.b	nRst, $18
 	smpsSetvoice        $0C
 	smpsModSet          $01, $01, $03, $03
