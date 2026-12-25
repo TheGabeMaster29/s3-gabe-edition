@@ -315,7 +315,7 @@ S3D_OptCount = 13
 S12_TrackCount = 22
 S12_HPTrack = 16		; S2 Hidden Palace — session kit only (no SRAM row)
 S12_VerCount = 15		; S1/S2 rows; slot 14 = S1 SYZ proto bass tail
-S3K_VerCount = 19		; 0-7 campaign, 8-13 CNZ–LBZ, 14-17 MJ, 18 SSZ proto
+S3K_VerCount = 20		; 0-7 campaign, 8-13 CNZ–LBZ, 14-17 MJ, 18 SSZ proto, 19 AIZ2 proto
 S3K_VerCount_Baseline = 18	; rows before SSZ; growth reclaims more Game Options pad
 RevFreq_MusicBitsBytes = 11
 Song_Ver_SoftCount = 5		; Song_Ver_ICZ1/2, Song_Ver_LBZ1, Song_Ver_SOZ1/2

@@ -14,7 +14,8 @@ Snd_DDZ_Header:
 	smpsHeaderPSG       Snd_DDZ_PSG2,	$E8, $04, $00, $00
 	smpsHeaderPSG       Snd_DDZ_PSG3,	$E8, $02, $00, $00
 
-; Proto YES: Clownacy `26.asm` Doomsday — proto header vols + voice $02/$04 cherry-picks; retail channel data.
+; Proto YES: Clownacy `26.asm` Doomsday — proto header vols + voice $02/$04 cherry-picks.
+; 1103 FM1 notes match retail (only the unused AfterVoice label differs); keep retail FM1.
 Snd_DDZ_Proto_Header:
 	smpsHeaderStartSong 3
 	smpsHeaderVoice     Snd_DDZ_Proto_VoicePtrs

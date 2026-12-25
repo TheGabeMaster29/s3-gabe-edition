@@ -14,6 +14,23 @@ Snd_AIZ2_Header:
 	smpsHeaderPSG       Snd_AIZ2_PSG2,	$F4, $04, $00, sTone_0C
 	smpsHeaderPSG       Snd_AIZ2_PSG3,	$00, $03, $00, sTone_0C
 
+; 1103 AIZ2: Clownacy `2.asm`. FM1 matches retail; other channels cherry-picked.
+; UVB1103 + proto tempo/vols. Same song, not a whole-import.
+Snd_AIZ2_Proto_Header:
+	smpsHeaderStartSong 3
+	smpsHeaderVoiceUVB1103
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $01, $25
+	smpsHeaderDAC       Snd_AIZ2_Proto_DAC
+	smpsHeaderFM        Snd_AIZ2_FM1,	$18, $12
+	smpsHeaderFM        Snd_AIZ2_Proto_FM2,	$0C, $19
+	smpsHeaderFM        Snd_AIZ2_Proto_FM3,	$0C, $19
+	smpsHeaderFM        Snd_AIZ2_Proto_FM4,	$0C, $19
+	smpsHeaderFM        Snd_AIZ2_Proto_FM5,	$0C, $19
+	smpsHeaderPSG       Snd_AIZ2_Proto_PSG1,	$F4, $04, $00, sTone_0C
+	smpsHeaderPSG       Snd_AIZ2_Proto_PSG2,	$F4, $04, $00, sTone_0C
+	smpsHeaderPSG       Snd_AIZ2_Proto_PSG3,	$00, $04, $00, sTone_0C
+
 Snd_AIZ2_Call00:
 	dc.b	dKickS3, $0C, dKickS3, dSnareS3, dKickS3, $06, dSnareS3, $0C, dSnareS3, $06, dKickS3, $0C
 	dc.b	dSnareS3, dKickS3, dKickS3, dKickS3, dSnareS3, dKickS3, $06, dSnareS3, $0C, dSnareS3, $06, dKickS3
@@ -1085,4 +1102,6 @@ Snd_AIZ2_Loop17:
 	dc.b	nMaxPSG1, $06, nMaxPSG1, nMaxPSG1, $0C, nMaxPSG1, $06, nMaxPSG1, nMaxPSG1, $0C, nMaxPSG1, $06
 	dc.b	nMaxPSG1, nMaxPSG1, $0C, nMaxPSG1, $06, nMaxPSG1, nMaxPSG1, $60, $0C
 	smpsJump            Snd_AIZ2_Loop14
+
+	include "Sound/Music/Proto/Clownacy/AIZ2-Proto-cherry.asm"
 

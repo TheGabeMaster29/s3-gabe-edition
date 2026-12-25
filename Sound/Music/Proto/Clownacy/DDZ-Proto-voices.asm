@@ -1,5 +1,6 @@
 ; Clownacy `26.asm` Doomsday — voice cherry-picks only (retail `Snd_DDZ_Voices` for unchanged slots).
 ; $02 = proto twinkle / FM loud patch; $04 = proto brass (26 ≠ retail). NOT full `28.asm` bank.
+; 1103 FM1 note data matches retail Doomsday; no FM1 sequence fork belongs in this file.
 
 Snd_DDZ_Proto_Voice02:
 	smpsVcAlgorithm     $04

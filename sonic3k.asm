@@ -14971,7 +14971,7 @@ DriverOptions_Load:
 		moveq	#S3K_VerCount-1,d1
 .s3kver:
 		move.b	(a0),d0
-		tst.w	d1
+		cmpi.w	#S3K_VerCount-19,d1	; slot 18 = SSZ (0–2)
 		beq.s	.s3kver_ssz
 		cmpi.b	#1,d0
 		bls.s	.s3kverok
@@ -15322,7 +15322,7 @@ DriverOptions_Save:
 		moveq	#S3K_VerCount-1,d1
 .s3kversave:
 		move.b	(a1)+,d0
-		tst.w	d1
+		cmpi.w	#S3K_VerCount-19,d1	; slot 18 = SSZ (0–2)
 		beq.s	.s3kvs_ssz
 		cmpi.b	#1,d0
 		bls.s	.s3kvsok
