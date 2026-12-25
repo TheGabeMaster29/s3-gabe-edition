@@ -16614,8 +16614,8 @@ Obj_SaveScreen_NoSave_Slot:
 		beq.s	loc_D376
 		move.b	#GameMode_Level,(Game_mode).w
 		move.w	(Dataselect_nosave_player).w,(Player_option).w
-		clr.w	(Current_zone_and_act).w
-		clr.w	(Apparent_zone_and_act).w
+		move.w	#$1800,(Current_zone_and_act).w	; NO SAVE starts Green Hill Act 1
+		move.w	#$1800,(Apparent_zone_and_act).w
 		clr.w	(Current_special_stage).w
 		clr.w	(Emerald_counts).w
 		clr.l	(Collected_emeralds_array).w
@@ -37310,6 +37310,8 @@ Load_Sprites_Index:
 loc_1B6A8:
 		move.l	#Sprite_ListingK,d0
 		move.b	(Current_zone).w,d1
+		cmpi.b	#$18,d1
+		beq.s	loc_1B6C4			; GHZ uses the Sonic 3 object listing
 		cmpi.b	#$16,d1
 		bhs.s	loc_1B6CA
 		cmpi.b	#$E,d1
@@ -62139,6 +62141,8 @@ Obj_TitleCardCreate:
 		beq.s	loc_2D79A
 		cmpi.w	#$1700,(Current_zone_and_act).w
 		beq.s	loc_2D79A
+		cmpi.b	#$18,(Current_zone).w
+		beq.s	loc_2D79A			; GHZ uses the campaign title card, not the bonus card
 		lea	ObjArray_TtlCardBonus(pc),a2
 		moveq	#1,d1
 		cmpi.b	#$13,(Current_zone).w
@@ -62253,6 +62257,8 @@ loc_2D88A:
 		beq.s	loc_2D8A2
 		cmpi.w	#$1700,(Current_zone_and_act).w
 		beq.s	loc_2D8A2
+		cmpi.b	#$18,(Current_zone).w
+		beq.s	loc_2D8A2			; GHZ loads campaign PLCs; enemy art is skipped in LoadEnemyArt
 		cmpi.b	#$13,(Current_zone).w
 		bhs.s	loc_2D8DC
 
@@ -62321,6 +62327,10 @@ loc_2D920:
 
 Obj_TitleCardName:
 		move.b	(Apparent_zone).w,d0
+		cmpi.b	#$18,d0
+		bne.s	loc_2D934_GHZName
+		moveq	#0,d0				; GHZ uses the Angel Island name frame until it has its own card
+loc_2D934_GHZName:
 		add.b	d0,mapping_frame(a0)
 		moveq	#$D,d0
 		cmpi.w	#$1600,(Current_zone_and_act).w
@@ -64320,6 +64330,8 @@ Map_Results:
 
 
 LoadEnemyArt:
+		cmpi.b	#$18,(Current_zone).w
+		beq.s	LoadEnemyArt_GHZReturn		; GHZ has no enemy art in this slice
 		lea	Offs_LoadEnemyArt(pc),a6
 		move.w	#$D00,d0
 		cmpi.b	#$16,(Current_zone).w
@@ -64350,6 +64362,7 @@ loc_2F7A2:
 		dbf	d6,.loop
 
 .return:
+LoadEnemyArt_GHZReturn:
 		rts
 ; End of function LoadEnemyArt
 
