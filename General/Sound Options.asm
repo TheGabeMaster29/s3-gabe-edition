@@ -89,9 +89,6 @@ SoundOpt_PlaneWidth = 40
 	if strlen("MUSIC VERSION:")+1+strlen("S1 PROTO")>SoundOpt_PlaneWidth
 		fatal "S1 Proto version name does not fit the plane"
 	endif
-	if strlen("MUSIC VERSION:")+1+strlen("S3 AIR")>SoundOpt_PlaneWidth
-		fatal "S3 AIR version name does not fit the plane"
-	endif
 	if strlen("DRUM KIT:")+1+5>SoundOpt_PlaneWidth
 		fatal "Drum Kit row does not fit the plane"
 	endif
@@ -113,7 +110,6 @@ SoundOpt_NinekoGGBossNameLen = 17
 SoundOpt_S3UnusedNameLen = 9
 SoundOpt_S1ProtoNameLen = 8
 SoundOpt_S3C0517NameLen = 8
-SoundOpt_S3AIRNameLen = 6
 
 GOCampaign_Count = 24
 GOTwop_Count = 5
@@ -1018,8 +1014,8 @@ SoundOptions_CycleVersion:
 		bsr.w	SoundOptions_SyncICZS3K
 		bra.w	SoundOptions_PlayIfC
 
-; CREDITS: S3 PROTO, S3, S3C 0517, DEFAULT, S3 AIR (left → right).
-; Stored 1 = S3 PROTO, 2 = S3, 3 = S3C 0517, 0 = DEFAULT, 4 = S3 AIR.
+; CREDITS: S3 PROTO, S3, S3C 0517, DEFAULT (left → right).
+; Stored 1 = S3 PROTO, 2 = S3, 3 = S3C 0517, 0 = DEFAULT.
 .creditscycle:
 		move.b	(a1),d0
 		cmpi.b	#1,d0
@@ -1028,8 +1024,6 @@ SoundOptions_CycleVersion:
 		beq.s	.creditat1
 		cmpi.b	#3,d0
 		beq.s	.creditat2
-		cmpi.b	#4,d0
-		beq.s	.creditat4
 		moveq	#3,d0
 		bra.s	.creditstep
 .creditat0:
@@ -1040,19 +1034,16 @@ SoundOptions_CycleVersion:
 		bra.s	.creditstep
 .creditat2:
 		moveq	#2,d0
-		bra.s	.creditstep
-.creditat4:
-		moveq	#4,d0
 .creditstep:
 		btst	#button_left,d1
 		beq.s	.creditup
 		subq.b	#1,d0
 		bpl.s	.creditpick
-		moveq	#4,d0
+		moveq	#3,d0
 		bra.s	.creditpick
 .creditup:
 		addq.b	#1,d0
-		cmpi.b	#5,d0
+		cmpi.b	#4,d0
 		blo.s	.creditpick
 		moveq	#0,d0
 .creditpick:
@@ -1169,7 +1160,7 @@ SoundOptions_SSZVerOrder:
 		dc.b	1, 2, 0
 		even
 SoundOptions_CreditsVerOrder:
-		dc.b	1, 2, 3, 0, 4
+		dc.b	1, 2, 3, 0
 		even
 ; MINI BOSS: S1, SW, S2, S3, Default, Boss1, Boss2, S4 EP1, Nineko SMS, Nineko GG, Gadget.
 SoundOptions_MiniBossVerOrder:
@@ -1500,9 +1491,9 @@ SoundOptions_VersionInfo:
 		moveq	#1,d3
 		rts
 .bcredits:
-		lea	(S3K_Ver_Table+14).w,a1
-		moveq	#28,d2
-		moveq	#4,d3
+		lea	(S3D_Credits).w,a1
+		moveq	#10,d2
+		moveq	#2,d3
 		rts
 .bending:
 		lea	(S3D_Ending).w,a1
@@ -1884,13 +1875,7 @@ SoundOptions_StampVersion:
 		cmpi.b	#2,d0
 		beq.w	.s3name
 		cmpi.b	#3,d0
-		beq.s	.credits0517
-		cmpi.b	#4,d0
 		bne.w	.default
-		lea	(SoundOptions_S3AIRName).l,a0
-		moveq	#SoundOpt_S3AIRNameLen-1,d1
-		bra.w	.copy
-.credits0517:
 		lea	(SoundOptions_S3C0517Name).l,a0
 		moveq	#SoundOpt_S3C0517NameLen-1,d1
 		bra.w	.copy
@@ -2861,8 +2846,6 @@ SoundOptions_S3Name:
 		dc.b	"S3"
 SoundOptions_S3C0517Name:
 		dc.b	"S3C 0517"
-SoundOptions_S3AIRName:
-		dc.b	"S3 AIR"
 SoundOptions_S3UnusedName:
 		dc.b	"S3 UNUSED"
 SoundOptions_S3DName:
@@ -2972,7 +2955,7 @@ SoundOptions_ExtraMode:
 		dc.b	$FF, $FF, $FF
 SoundOptions_ExtraMax:
 		dc.b	3, 3, 0, 2, 1, 1, 5, 2, 1
-		dc.b	5, 8, 1, 4, 3, 3, 4, 10
+		dc.b	5, 8, 1, 3, 3, 3, 4, 10
 		dc.b	0, 0, 0
 	if (SoundOptions_ExtraMax-SoundOptions_ExtraMode)<>PickerExtra
 		fatal "SoundOptions_ExtraMode size"
