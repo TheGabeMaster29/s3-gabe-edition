@@ -7,9 +7,8 @@
 ; played at the Origins tempo. Song starts on the first note; the PC MIDI
 ; pickup rest is not kept. FM3 is not detuned flat, so the lead sits
 ; with the deconstruction pitch. PSG noise hits use sTone_02, the longer
-; hat decay heard in that deconstruction. The deconstruction has one tonal PSG
-; and one noise channel. PSG1 is that square part: short sTone_02 blips,
-; not a second copy of the FM lead. PSG2 is stopped.
+; hat decay heard in that deconstruction. PSG1 notes are restored to the
+; previous lead part. PSG2 stays stopped, so only one square channel plays.
 
 Snd_CNZ1_Origins_Header:
 	smpsHeaderStartSong 3
@@ -22,7 +21,7 @@ Snd_CNZ1_Origins_Header:
 	smpsHeaderFM        Snd_CNZ1_Origins_FM3,	$00, $10
 	smpsHeaderFM        Snd_CNZ1_Origins_FM4,	$18, $10
 	smpsHeaderFM        Snd_CNZ1_Origins_FM5,	$00, $16
-	smpsHeaderPSG       Snd_CNZ1_Origins_PSG1,	$00, $04, $00, sTone_02
+	smpsHeaderPSG       Snd_CNZ1_Origins_PSG1,	$00, $04, $00, sTone_0C
 	smpsHeaderPSG       Snd_CNZ1_Origins_PSG2,	$00, $0F, $00, sTone_02
 	smpsHeaderPSG       Snd_CNZ1_Origins_PSG3,	$00, $03, $00, sTone_0C
 
@@ -336,32 +335,49 @@ Snd_CNZ1_Origins_JumpFM5:
 	smpsJump            Snd_CNZ1_Origins_JumpFM5
 
 Snd_CNZ1_Origins_PSG1:
-	smpsPSGvoice        sTone_02
+	smpsPSGvoice        sTone_0A
 Snd_CNZ1_Origins_JumpPSG1:
-	smpsPSGvoice        sTone_02
-	dc.b	nRst, $3C, nBb3, 2, nRst, $0A, nA3, 2, nRst, $11, nA3, 2
-	dc.b	nRst, 2, nBb3, 2, nRst, $1E, nC4, 2, nRst, $79, nBb3, 2
-	dc.b	nRst, $0A, nA3, 2, nRst, $11, nA3, 2, nRst, 2, nBb3, 2
-	dc.b	nRst, $35, nC3, 2, nRst, $5D, nF3, 2, nRst, 2, nBb3, 2
-	dc.b	nRst, $0A, nA3, 2, nRst, $16, nA3, 2, nRst, 5, nG3, 2
-	dc.b	nRst, $2E, nC3, 2, nRst, $5C, nF3, 2, nRst, $0F, nA3, 2
-	dc.b	nRst, $4C, nC3, 2, nRst, $5D, nF3, 2, nRst, $0E, nA3, 2
-	dc.b	nRst, $0A, nA3, 2, nRst, $0A, nA3, 2, nRst, 6, nG3, 2
-	dc.b	nRst, $2D, nC3, 2, nRst, $61, nBb2, 2, nRst, $0A, nBb2, 2
-	dc.b	nRst, $0A, nC3, 2, nRst, $7F, nRst, $60, nA3, 2, nRst, 6
-	dc.b	nA3, 2, nRst, $16, nA3, 2, nRst, $49, nD4, 2, nRst, $11
-	dc.b	nB3, 2, nRst, $49, nB3, 2, nRst, $7F, nRst, $39, nA3, 2
-	dc.b	nRst, $16, nA3, 2, nRst, $45, nBb3, 2, nRst, $21, nG3, 2
-	dc.b	nRst, $0F, nBb3, 2, nRst, 9, nBb3, 2, nRst, $1E, nC4, 2
-	dc.b	nRst, $15, nC3, 2, nRst, $16, nC3, 2, nRst, $2D, nBb3, 2
-	dc.b	nRst, $16, nBb2, 2, nRst, $16, nBb2, 2, nRst, $2D, nBb3, 2
-	dc.b	nRst, $16, nA3, 2, nRst, $16, nC3, 2, nRst, $31, nBb3, 2
-	dc.b	nRst, $12, nA3, 2, nRst, $16, nG2, 2, nRst, $2D, nC4, 2
-	dc.b	nRst, $16, nC3, 2, nRst, $15, nC3, 2, nRst, $2E, nBb3, 2
-	dc.b	nRst, $0E, nBb3, 2, nRst, 5, nBb2, 2, nRst, $16, nBb2, 2
-	dc.b	nRst, $2E, nBb3, 2, nRst, $0E, nBb3, 2, nRst, 5, nA3, 2
-	dc.b	nRst, $16, nC3, 2, nRst, $2E, nB2, 2, nRst, $15, nB2, 2
-	dc.b	nRst, $7F, nRst, $26
+	dc.b	nC4, $0E, nB3, $02, nBb3, $01, nA3, $01, nAb3, $02, nG3, $02, nFs3, $02
+	dc.b	nF3, $02, nE3, $02, nEb3, $02, nD3, $02, nCs3, $02, nC3, $04, nRst, $3A
+	dc.b	nBb3, $07, nRst, $01, nBb3, $04, nRst, $08, nBb3, $04, nRst, $08
+	dc.b	nBb3, $04, nRst, $08, nBb3, $0A, nRst, $06, nA3, $0A, nRst, $0A
+	dc.b	nBb3, $04, nB3, $06, nRst, $06, nC4, $0E, nB3, $02, nBb3, $01, nA3, $01
+	dc.b	nAb3, $02, nG3, $02, nFs3, $02, nF3, $02, nE3, $02, nEb3, $02, nD3, $02
+	dc.b	nCs3, $02, nC3, $04, nRst, $3A, nBb3, $07, nRst, $01, nBb3, $04
+	dc.b	nRst, $08, nBb3, $03, nRst, $09, nBb3, $04, nRst, $08, nBb3, $0A
+	dc.b	nRst, $06, nA3, $0A, nRst, $02, nE4, $14, nRst, $04, nC4, $14, nRst, $30
+	dc.b	nE4, $03, nRst, $01, nD4, $06, nRst, $06, nC4, $05, nRst, $07, nBb3, $14
+	dc.b	nRst, $04, nBb3, $14, nRst, $04, nBb3, $04, nRst, $08, nA3, $04
+	dc.b	nRst, $08, nA3, $04, nRst, $08, nA3, $04, nRst, $04, nG3, $20, nRst, $28
+	dc.b	nE4, $04, nD4, $06, nRst, $06, nC4, $05, nRst, $07, nBb3, $14, nRst, $04
+	dc.b	nBb3, $14, nRst, $04, nBb3, $04, nRst, $08, nA3, $04, nRst, $08
+	dc.b	nE4, $12, nRst, $06, nC4, $18, nRst, $2C, nE4, $04, nD4, $06, nRst, $06
+	dc.b	nC4, $05, nRst, $07, nBb3, $14, nRst, $04, nBb3, $14, nRst, $04
+	dc.b	nBb3, $04, nRst, $08, nA3, $04, nRst, $08, nA3, $04, nRst, $08, nA3, $03
+	dc.b	nRst, $05, nG3, $20, nRst, $28, nE4, $04, nD4, $06, nRst, $06, nC4, $05
+	dc.b	nRst, $07, nG3, $14, nA3, $05, nRst, $07, nA3, $05, nRst, $07, nA3, $04
+	dc.b	nBb3, $18, nC4, $05, nRst, $07, nC4, $08, nE4, $04, nF4, $14, nRst, $04
+	dc.b	nF4, $1F, nRst, $01, nC4, $04, nRst, $0C, nG3, $07, nRst, $01, nA3, $04
+	dc.b	nB3, $0C, nC4, $34, nRst, $20, nD4, $08, nE4, $04, nF4, $18, nD4, $12
+	dc.b	nRst, $02, nF4, $04, nRst, $08, nD4, $04, nRst, $0C, nC4, $18, nE4, $15
+	dc.b	nRst, $03, nE4, $12, nRst, $02, nD4, $05, nRst, $23, nD4, $08, nE4, $04
+	dc.b	nF4, $14, nRst, $04, nF4, $1F, nRst, $01, nC4, $04, nRst, $0C, nG3, $07
+	dc.b	nRst, $01, nA3, $04, nB3, $0C, nC4, $34, nRst, $20, nD4, $08, nE4, $04
+	dc.b	nF4, $18, nD4, $12, nRst, $02, nF4, $04, nRst, $08, nD4, $04, nRst, $08
+	dc.b	nD4, $04, nC4, $07, nRst, $01, nD4, $04, nE4, $0C, nF4, $2C, nE4, $06
+	dc.b	nRst, $2E, nF4, $18, nE4, $08, nF4, $04, nC4, $16, nRst, $02, nC4, $0C
+	dc.b	nRst, $0C, nC4, $08, nD4, $04, nEb4, $18, nD4, $08, nEb4, $04, nBb3, $16
+	dc.b	nRst, $02, nBb3, $0C, nRst, $0C, nBb3, $0C, nD4, $0A, nRst, $02
+	dc.b	nC4, $0C, nBb3, $08, nC4, $06, nRst, $06, nA3, $0C, nRst, $18, nD3, $04
+	dc.b	nF3, $08, nA3, $04, nBb3, $08, nF3, $04, nBb3, $08, nF3, $04, nBb3, $08
+	dc.b	nF3, $04, nAb3, $08, nA3, $05, nRst, $17, nE4, $07, nRst, $05, nG4, $07
+	dc.b	nRst, $05, nF4, $18, nE4, $08, nF4, $04, nC4, $16, nRst, $02, nC4, $0C
+	dc.b	nRst, $0C, nC4, $08, nD4, $04, nEb4, $17, nRst, $01, nD4, $08, nEb4, $04
+	dc.b	nBb3, $16, nRst, $02, nBb3, $0C, nRst, $0C, nBb3, $0C, nD4, $0A
+	dc.b	nRst, $02, nC4, $0C, nBb3, $08, nC4, $06, nRst, $06, nA3, $0C, nRst, $18
+	dc.b	nEb4, $04, nF4, $08, nAb4, $04, nG4, $06, nRst, $02, nG4, $06, nRst, $06
+	dc.b	nG4, $0E, nRst, $02, nG4, $06, nRst, $02, nG4, $06, nRst, $06, nG4, $03
+	dc.b	nRst, $01, nG4, $08, nRst, $04, nA3, $0C, nBb3, $0C
 	smpsJump            Snd_CNZ1_Origins_JumpPSG1
 
 Snd_CNZ1_Origins_PSG2:
