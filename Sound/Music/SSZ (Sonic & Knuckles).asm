@@ -310,10 +310,10 @@ Snd_SSZ_Voices:
 	smpsVcTotalLevel    $10, $18, $10, $18
 
 
-
-
-
-
+; Retail voices end on an odd address. SMPS loads header words, so this
+; dual header must start even or every channel pointer is read from the
+; wrong bytes.
+	even
 Snd_S3_SSZ_Header:
 	smpsHeaderStartSong 3
 	smpsHeaderVoice     Snd_S3_SSZ_Voices

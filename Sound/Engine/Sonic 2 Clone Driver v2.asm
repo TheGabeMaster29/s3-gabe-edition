@@ -4204,11 +4204,21 @@ S3K_ApplySTProto:
 	ori	#1,ccr
 	rts
 .stzone:
-	; $39 CNZ1 .. $3E LBZ2 → S3K_AltTable+8 .. +13. $3B/$3D stay proto.
+	; $39 CNZ1 .. $3E LBZ2 → S3K_AltTable+8 .. +13. $3B/$3D stay proto
+	; unless ICZ1 is Origins, which retargets $3B only.
 
 	subi.w	#$39,d0
 	addi.w	#8,d0
 	move.w	d0,d2
+	cmpi.w	#10,d2
+	bne.s	.stzonepick
+	cmpi.b	#4,(Song_Ver_ICZ1).w
+	bne.s	.stzonepick
+	movea.l	#AudioPtr(Snd_ICZ1_Origins_Header),a4
+	move.w	(sp)+,d0
+	ori	#1,ccr
+	rts
+.stzonepick:
 	lea	(S3K_AltTable).l,a1
 	lsl.w	#2,d2
 	movea.l	(a1,d2.w),a4
