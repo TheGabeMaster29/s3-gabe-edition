@@ -33,3 +33,9 @@ jobs:
 
       - name: Confirm ROM was produced
         run: test -s sonic3k.bin
+
+      - name: Upload Sonic 3 & Knuckles ROM
+        uses: actions/upload-artifact@v4
+        with:
+          name: sonic3k-rom
+          path: sonic3k.bin
