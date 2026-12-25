@@ -182,6 +182,7 @@ def main() -> None:
 
     header_block: list[str] = [
         "",
+        "\teven",
         f"{A_PREFIX}_Header:",
         "\tsmpsHeaderStartSong 3",
         f"\tsmpsHeaderVoice     {voice_target}",
@@ -214,7 +215,7 @@ def main() -> None:
     sk_text = sk_path.read_text()
     anchor = f"{A_PREFIX}_Header:"
     pat = re.compile(
-        rf"\n{re.escape(A_PREFIX)}_Header:.*?\n{re.escape(include_line)}\n",
+        rf"\n(?:\teven\n)?{re.escape(A_PREFIX)}_Header:.*?\n{re.escape(include_line)}\n",
         re.DOTALL,
     )
     block = "\n".join(header_block) + "\n"

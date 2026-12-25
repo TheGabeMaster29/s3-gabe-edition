@@ -9356,6 +9356,12 @@ loc_7EF0:
 	if SoundOptionsMenu_Enable
 		jsr	(SoundOptions_ApplySoundTestKit).l
 		move.b	d1,d0
+		cmpi.b	#mus__First,d0
+		blo.s	.stplay
+		cmpi.b	#mus__Last,d0
+		bhi.s	.stplay
+		st	(Sound_test_raw).w
+.stplay:
 	endif
 		jsr	(Play_Music).l
 

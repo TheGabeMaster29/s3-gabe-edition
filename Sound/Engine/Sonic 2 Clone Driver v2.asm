@@ -4020,6 +4020,15 @@ driverPick macro var,tbl,cnt
 	endm
 
 SongVersion_Retarget:
+	tst.b	(Sound_test_raw).w
+	beq.s	.opt
+	clr.b	(Sound_test_raw).w
+	; Raw sound-test ids keep their own header. $35-$3E still map to
+	; the dedicated proto songs, including $3B ICZ1 proto and $3D LBZ1 proto.
+	; ICZ1 Origins retargets $3B. LBZ1 Origins or Cursed Proto retargets $3D.
+	bsr.w	S3K_ApplySTProto
+	rts
+.opt:
 	bsr.w	S3D_Apply
 	bcs.w	.keep
 	bsr.w	S3K_ApplyProto
@@ -4028,10 +4037,7 @@ SongVersion_Retarget:
 	bsr.w	S3K_ApplySTProto
 	bcs.w	.keep
 	cmpi.w	#mus_ICZ1,d0
-	beq.s	.icz1_pick
-	cmpi.w	#$3B,d0
 	bne.s	.not_icz1
-.icz1_pick:
 	moveq	#0,d1
 	move.b	(Song_Ver_ICZ1).w,d1
 	cmpi.b	#4,d1
@@ -4077,20 +4083,14 @@ SongVersion_Retarget:
 	movea.l	#AudioPtr(YellowDesert_Header),a4
 .keep:
 	cmpi.w	#mus_LBZ1,d0
-	beq.s	.lbz1_pick
-	cmpi.w	#$3D,d0
 	bne.s	.keep_rts
-.lbz1_pick:
 	cmpi.b	#4,(Song_Ver_LBZ1).w
 	beq.s	.lbz_origins
 	cmpi.b	#3,(Song_Ver_LBZ1).w
 	beq.s	.lbz_cursed
-	cmpi.w	#$3D,d0
-	bne.s	.keep_rts
 	cmpi.b	#2,(Song_Ver_LBZ1).w
 	beq.s	.lbz_proto
-	tst.b	(Song_Ver_LBZ1).w
-	bne.s	.keep_rts
+	bra.s	.keep_rts
 .lbz_proto:
 	movea.l	#AudioPtr(Snd_LBZ1_Proto_Header),a4
 	bra.s	.keep_rts
@@ -4205,15 +4205,37 @@ S3K_ApplySTProto:
 	ori	#1,ccr
 	rts
 .stzone:
-	; $3B / $3D follow the ICZ1 / LBZ1 music option (Origins, proto, Cursed).
-	cmpi.w	#$3B,d0
-	beq.w	.stno
-	cmpi.w	#$3D,d0
-	beq.w	.stno
-	; $39 CNZ1 .. $3E LBZ2 → S3K_AltTable+8 .. +13
+	; $39 CNZ1 .. $3E LBZ2 → S3K_AltTable+8 .. +13.
+	; $3B follows ICZ1 Origins only. $3D follows LBZ1 Origins or Cursed Proto.
+	; Other ICZ1/LBZ1 settings leave those proto ids on proto.
+
 	subi.w	#$39,d0
 	addi.w	#8,d0
 	move.w	d0,d2
+	cmpi.w	#10,d2
+	beq.s	.sticz1
+	cmpi.w	#12,d2
+	beq.s	.stlbz1
+	bra.s	.stzonepick
+.sticz1:
+	cmpi.b	#4,(Song_Ver_ICZ1).w
+	bne.s	.stzonepick
+	movea.l	#AudioPtr(Snd_ICZ1_Origins_Header),a4
+	bra.s	.stzonehit
+.stlbz1:
+	cmpi.b	#4,(Song_Ver_LBZ1).w
+	beq.s	.stlbz1orig
+	cmpi.b	#3,(Song_Ver_LBZ1).w
+	bne.s	.stzonepick
+	movea.l	#AudioPtr(Snd_LBZ1_Cursed_Header),a4
+	bra.s	.stzonehit
+.stlbz1orig:
+	movea.l	#AudioPtr(Snd_LBZ1_Origins_Header),a4
+.stzonehit:
+	move.w	(sp)+,d0
+	ori	#1,ccr
+	rts
+.stzonepick:
 	lea	(S3K_AltTable).l,a1
 	lsl.w	#2,d2
 	movea.l	(a1,d2.w),a4
@@ -4221,24 +4243,8 @@ S3K_ApplySTProto:
 	ori	#1,ccr
 	rts
 .stssz:
-	moveq	#18,d2
-	lea	(S3K_Ver_Table).w,a1
-	move.b	(a1,d2.w),d1
-	beq.s	.stsszretail
-	cmpi.b	#2,d1
-	beq.s	.stsszs3a
-	lea	(S3K_AltTable).l,a1
-	lsl.w	#2,d2
-	movea.l	(a1,d2.w),a4
-	move.w	(sp)+,d0
-	ori	#1,ccr
-	rts
-.stsszs3a:
-	movea.l	#AudioPtr(Snd_S3_SSZ_Header),a4
-	move.w	(sp)+,d0
-	ori	#1,ccr
-	rts
-.stsszretail:
+	; mus_SSZ is the retail sound-test id. Version swaps happen in S3K_ApplyProto
+	; for gameplay and Game Options C-play, not for a raw sound-test start.
 	move.w	(sp)+,d0
 	andi	#$FE,ccr
 	rts
@@ -4548,7 +4554,7 @@ S12_AltTable:
 	dc.l	0
 	dc.l	AudioPtr(SW_DEZ_Mus_DEZ_Header)
 	dc.l	0
-	dc.l	AudioPtr(S1_SYZ_Mus85_SYZ_Header)
+	dc.l	AudioPtr(S1_SYZ_Mus85_SYZ_Proto_Header)
 	dc.l	0
 S12_BossTable:
 	dc.l	AudioPtr(S1_Boss_Mus8C_Boss_Header)
