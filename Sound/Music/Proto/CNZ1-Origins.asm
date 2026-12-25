@@ -2,15 +2,16 @@
 ; Base: 1103 CNZ1 channel roles (Clownacy 7.asm). Key, notes, and 127 BPM
 ; follow the S&K Collection FM MIDI and the Origins deconstruction lead
 ; (PC FM lead minus one octave). Voices use the Old Bank (UVB Origins).
-; DAC/PSG3 are mapped from the PC drum MIDI onto the 1103 kit, not a 1:1
-; Origins dump.
+; Lead is Old Bank $17 (Sine Flute), matched to the deconstruction lead.
+; DAC is the 1103 CNZ1 DAC, played at the Origins tempo. Song starts on
+; the first note; the PC MIDI pickup rest is not kept.
 
 Snd_CNZ1_Origins_Header:
 	smpsHeaderStartSong 3
 	smpsHeaderVoiceUVBOrigins
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $27
-	smpsHeaderDAC       Snd_CNZ1_Origins_DAC
+	smpsHeaderDAC       Snd_CNZ1_Proto_DAC
 	smpsHeaderFM        Snd_CNZ1_Origins_FM1,	$00, $12
 	smpsHeaderFM        Snd_CNZ1_Origins_FM2,	$00, $14
 	smpsHeaderFM        Snd_CNZ1_Origins_FM3,	$00, $10
@@ -24,7 +25,6 @@ Snd_CNZ1_Origins_FM1:
 	smpsPan             panRight, $00
 	smpsSetvoice        $1C
 	smpsModSet          $0A, $01, $03, $06
-	dc.b	nRst, $0C
 Snd_CNZ1_Origins_JumpFM1:
 	smpsSetvoice        $1C
 	dc.b	nE4, $0C, nRst, $08, nE4, $02, nRst, $0A, nE4, $02, nRst, $0A, nE4, $02
@@ -92,7 +92,6 @@ Snd_CNZ1_Origins_FM2:
 	smpsSetvoice        $1C
 	smpsModSet          $0A, $01, $03, $06
 	smpsDetune          $FF
-	dc.b	nRst, $0C
 Snd_CNZ1_Origins_JumpFM2:
 	smpsSetvoice        $1C
 	dc.b	nC4, $0C, nRst, $08, nC4, $02, nRst, $0A, nC4, $02, nRst, $0A, nC4, $02
@@ -157,12 +156,11 @@ Snd_CNZ1_Origins_JumpFM2:
 
 Snd_CNZ1_Origins_FM3:
 	smpsPan             panCenter, $00
-	smpsSetvoice        $06
+	smpsSetvoice        $17
 	smpsModSet          $14, $01, $07, $06
 	smpsDetune          $FD
-	dc.b	nRst, $0C
 Snd_CNZ1_Origins_JumpFM3:
-	smpsSetvoice        $06
+	smpsSetvoice        $17
 	dc.b	nC4, $0E, nB3, $02, nBb3, $01, nA3, $01, nAb3, $02, nG3, $02, nFs3, $02
 	dc.b	nF3, $02, nE3, $02, nEb3, $02, nD3, $02, nCs3, $02, nC3, $04, nRst, $3A
 	dc.b	nBb3, $07, nRst, $01, nBb3, $04, nRst, $08, nBb3, $04, nRst, $08
@@ -210,7 +208,6 @@ Snd_CNZ1_Origins_FM4:
 	smpsPan             panCenter, $00
 	smpsSetvoice        $22
 	smpsModSet          $03, $01, $02, $05
-	dc.b	nRst, $0C
 Snd_CNZ1_Origins_JumpFM4:
 	smpsSetvoice        $22
 	dc.b	nC2, $18, nRst, $18, nA1, $14, nRst, $04, nA1, $02, nRst, $06, nA1, $03
@@ -285,12 +282,11 @@ Snd_CNZ1_Origins_JumpFM4:
 
 Snd_CNZ1_Origins_FM5:
 	smpsPan             panCenter, $00
-	smpsSetvoice        $06
+	smpsSetvoice        $17
 	smpsModSet          $0F, $01, $06, $06
 	smpsDetune          $01
-	dc.b	nRst, $0C
 Snd_CNZ1_Origins_JumpFM5:
-	smpsSetvoice        $06
+	smpsSetvoice        $17
 	dc.b	nRst, $02, nC4, $0E, nB3, $02, nBb3, $01, nA3, $01, nAb3, $02, nG3, $02
 	dc.b	nFs3, $02, nF3, $02, nE3, $02, nEb3, $02, nD3, $02, nCs3, $02, nC3, $04
 	dc.b	nRst, $3A, nBb3, $07, nRst, $01, nBb3, $04, nRst, $08, nBb3, $04
@@ -336,7 +332,6 @@ Snd_CNZ1_Origins_JumpFM5:
 
 Snd_CNZ1_Origins_PSG1:
 	smpsPSGvoice        sTone_0A
-	dc.b	nRst, $0C
 Snd_CNZ1_Origins_JumpPSG1:
 	dc.b	nC4, $0E, nB3, $02, nBb3, $01, nA3, $01, nAb3, $02, nG3, $02, nFs3, $02
 	dc.b	nF3, $02, nE3, $02, nEb3, $02, nD3, $02, nCs3, $02, nC3, $04, nRst, $3A
@@ -384,7 +379,6 @@ Snd_CNZ1_Origins_JumpPSG1:
 Snd_CNZ1_Origins_PSG2:
 	smpsPSGvoice        sTone_0A
 	smpsDetune          $FF
-	dc.b	nRst, $0C
 Snd_CNZ1_Origins_JumpPSG2:
 	dc.b	nRst, $01, nC4, $0E, nB3, $02, nBb3, $01, nA3, $01, nAb3, $02, nG3, $02
 	dc.b	nFs3, $02, nF3, $02, nE3, $02, nEb3, $02, nD3, $02, nCs3, $02, nC3, $04
@@ -433,7 +427,6 @@ Snd_CNZ1_Origins_PSG3:
 	smpsPSGvoice        sTone_02
 	smpsPSGform         $E7
 	smpsPSGvoice        sTone_01
-	dc.b	nRst, $0C
 Snd_CNZ1_Origins_JumpPSG3:
 	smpsPSGvoice        sTone_01
 	dc.b	nMaxPSG1, $0C, nMaxPSG1, $08, nMaxPSG1, $04, nMaxPSG1, $08
@@ -526,76 +519,3 @@ Snd_CNZ1_Origins_JumpPSG3:
 	dc.b	nMaxPSG1, $08, nMaxPSG1, $04, nMaxPSG1, $08, nMaxPSG1, $04
 	dc.b	nMaxPSG1, $60, nMaxPSG1, $0C
 	smpsJump            Snd_CNZ1_Origins_JumpPSG3
-
-Snd_CNZ1_Origins_DAC:
-	dc.b	nRst, $0C
-Snd_CNZ1_Origins_JumpDAC:
-	dc.b	nRst, $0C, dKickS3, $14, dSnareS3, $0C, dKickS3, $04, dKickS3, $04
-	dc.b	dKickS3, $14, dSnareS3, $0C, dKickS3, $14, dKickS3, $18, dKickS3, $04
-	dc.b	dKickS3, $20, dSnareS3, $04, dSnareS3, $08, dKickS3, $04, dKickS3, $18
-	dc.b	dKickS3, $14, dSnareS3, $0C, dKickS3, $04, dKickS3, $18, dSnareS3, $0C
-	dc.b	dKickS3, $14, dKickS3, $18, dKickS3, $04, dKickS3, $0C, dSnareS3, $0C
-	dc.b	dSnareS3, $08, dSnareS3, $04, dSnareS3, $08, dSnareS3, $04
-	dc.b	dSnareS3, $04, dSnareS3, $04, dSnareS3, $04, dCrashCymbal, $08
-	dc.b	dKickS3, $04, dSnareS3, $0C, dKickS3, $08, dKickS3, $04, dSnareS3, $0C
-	dc.b	dKickS3, $08, dKickS3, $04, dSnareS3, $0C, dKickS3, $08, dKickS3, $04
-	dc.b	dSnareS3, $0C, dKickS3, $08, dKickS3, $04, dSnareS3, $0C, dKickS3, $08
-	dc.b	dKickS3, $04, dSnareS3, $0C, dKickS3, $08, dKickS3, $04, dSnareS3, $0C
-	dc.b	dKickS3, $08, dKickS3, $04, dSnareS3, $0C, dKickS3, $08, dKickS3, $04
-	dc.b	dSnareS3, $0C, dKickS3, $08, dKickS3, $04, dSnareS3, $0C, dKickS3, $08
-	dc.b	dKickS3, $04, dSnareS3, $0C, dKickS3, $08, dKickS3, $04, dSnareS3, $0C
-	dc.b	dKickS3, $08, dKickS3, $04, dSnareS3, $0C, dKickS3, $08, dKickS3, $04
-	dc.b	dSnareS3, $0C, dKickS3, $08, dKickS3, $04, dSnareS3, $0C, dKickS3, $08
-	dc.b	dKickS3, $04, dSnareS3, $04, dSnareS3, $04, dSnareS3, $04, dKickS3, $08
-	dc.b	dKickS3, $04, dSnareS3, $0C, dKickS3, $08, dKickS3, $04, dSnareS3, $0C
-	dc.b	dKickS3, $08, dKickS3, $04, dSnareS3, $0C, dKickS3, $08, dKickS3, $04
-	dc.b	dSnareS3, $0C, dKickS3, $08, dKickS3, $04, dSnareS3, $0C, dKickS3, $08
-	dc.b	dKickS3, $04, dSnareS3, $0C, dKickS3, $08, dKickS3, $04, dSnareS3, $0C
-	dc.b	dKickS3, $08, dKickS3, $04, dSnareS3, $0C, dKickS3, $08, dKickS3, $04
-	dc.b	dSnareS3, $0C, dKickS3, $08, dKickS3, $04, dSnareS3, $0C, dKickS3, $08
-	dc.b	dClapS3, $04, dSnareS3, $08, dClapS3, $04, dKickS3, $08, dClapS3, $04
-	dc.b	dSnareS3, $08, dClapS3, $04, dKickS3, $08, dSnareS3, $04, dKickS3, $08
-	dc.b	dSnareS3, $04, dKickS3, $08, dSnareS3, $04, dKickS3, $08, dSnareS3, $04
-	dc.b	dKickS3, $08, dKickS3, $04, dSnareS3, $0C, dKickS3, $08, dKickS3, $04
-	dc.b	dSnareS3, $04, dSnareS3, $04, dSnareS3, $04, dCrashCymbal, $0C
-	dc.b	dSnareS3, $0C, dKickS3, $0C, dSnareS3, $08, dKickS3, $0C, dKickS3, $04
-	dc.b	dSnareS3, $08, dClapS3, $04, dKickS3, $08, dClapS3, $04, dSnareS3, $08
-	dc.b	dClapS3, $04, dKickS3, $0C, dSnareS3, $0C, dKickS3, $0C, dSnareS3, $08
-	dc.b	dKickS3, $0C, dKickS3, $04, dSnareS3, $08, dClapS3, $04, dKickS3, $08
-	dc.b	dClapS3, $04, dSnareS3, $08, dClapS3, $04, dKickS3, $0C, dSnareS3, $0C
-	dc.b	dKickS3, $0C, dSnareS3, $08, dKickS3, $0C, dKickS3, $04, dSnareS3, $08
-	dc.b	dClapS3, $04, dKickS3, $08, dClapS3, $04, dSnareS3, $08, dClapS3, $04
-	dc.b	dKickS3, $18, dKickS3, $14, dSnareS3, $0C, dKickS3, $04, dSnareS3, $0C
-	dc.b	dKickS3, $0C, dSnareS3, $04, dSnareS3, $04, dSnareS3, $04
-	dc.b	dCrashCymbal, $0C, dSnareS3, $0C, dKickS3, $0C, dSnareS3, $08
-	dc.b	dKickS3, $0C, dKickS3, $04, dSnareS3, $08, dClapS3, $04, dKickS3, $08
-	dc.b	dClapS3, $04, dSnareS3, $08, dClapS3, $04, dKickS3, $0C, dSnareS3, $0C
-	dc.b	dKickS3, $0C, dSnareS3, $08, dKickS3, $0C, dKickS3, $04, dSnareS3, $08
-	dc.b	dClapS3, $04, dKickS3, $08, dClapS3, $04, dSnareS3, $08, dClapS3, $04
-	dc.b	dKickS3, $08, dClapS3, $04, dSnareS3, $0C, dClapS3, $08, dKickS3, $04
-	dc.b	dSnareS3, $0C, dKickS3, $08, dSnareS3, $04, dClapS3, $08, dSnareS3, $04
-	dc.b	dKickS3, $08, dKickS3, $04, dSnareS3, $08, dClapS3, $04
-	dc.b	dCrashCymbal, $0C, dSnareS3, $0C, dKickS3, $0C, dSnareS3, $08
-	dc.b	dSnareS3, $04, dKickS3, $08, dSnareS3, $04, dClapS3, $0C, dSnareS3, $04
-	dc.b	dSnareS3, $04, dSnareS3, $04, dSnareS3, $04, dSnareS3, $04
-	dc.b	dSnareS3, $04, dCrashCymbal, $08, dKickS3, $04, dSnareS3, $08
-	dc.b	dKickS3, $0C, dKickS3, $04, dSnareS3, $14, dKickS3, $04, dSnareS3, $08
-	dc.b	dKickS3, $04, dKickS3, $0C, dSnareS3, $14, dKickS3, $04, dSnareS3, $08
-	dc.b	dKickS3, $0C, dKickS3, $04, dSnareS3, $14, dKickS3, $04, dSnareS3, $08
-	dc.b	dKickS3, $04, dSnareS3, $0C, dSnareS3, $0C, dKickS3, $08, dKickS3, $04
-	dc.b	dSnareS3, $08, dKickS3, $0C, dKickS3, $04, dSnareS3, $14, dKickS3, $04
-	dc.b	dSnareS3, $08, dKickS3, $04, dKickS3, $0C, dSnareS3, $08, dClapS3, $04
-	dc.b	dKickS3, $0C, dSnareS3, $0C, dKickS3, $08, dKickS3, $04, dSnareS3, $08
-	dc.b	dKickS3, $0C, dSnareS3, $04, dClapS3, $08, dSnareS3, $04, dSnareS3, $08
-	dc.b	dSnareS3, $04, dSnareS3, $04, dSnareS3, $04, dSnareS3, $04
-	dc.b	dCrashCymbal, $08, dKickS3, $04, dSnareS3, $08, dKickS3, $0C
-	dc.b	dKickS3, $04, dSnareS3, $14, dKickS3, $04, dSnareS3, $08, dKickS3, $04
-	dc.b	dKickS3, $0C, dSnareS3, $0C, dKickS3, $08, dKickS3, $04, dSnareS3, $08
-	dc.b	dKickS3, $0C, dKickS3, $04, dSnareS3, $14, dKickS3, $04, dSnareS3, $08
-	dc.b	dKickS3, $04, dSnareS3, $0C, dSnareS3, $0C, dKickS3, $08, dKickS3, $04
-	dc.b	dSnareS3, $08, dKickS3, $0C, dKickS3, $04, dSnareS3, $14, dKickS3, $04
-	dc.b	dSnareS3, $08, dKickS3, $04, dKickS3, $0C, dSnareS3, $04, dSnareS3, $04
-	dc.b	dSnareS3, $04, dSnareS3, $08, dSnareS3, $0C, dSnareS3, $04
-	dc.b	dSnareS3, $0C, dSnareS3, $08, dSnareS3, $0C, dSnareS3, $04
-	dc.b	dSnareS3, $0C, dKickS3, $0C, dSnareS3, $0C
-	smpsJump            Snd_CNZ1_Origins_JumpDAC
