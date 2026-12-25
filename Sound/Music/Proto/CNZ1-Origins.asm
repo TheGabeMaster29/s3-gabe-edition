@@ -7,8 +7,8 @@
 ; played at the Origins tempo. Song starts on the first note; the PC MIDI
 ; pickup rest is not kept. FM3 is not detuned flat, so the lead sits
 ; with the deconstruction pitch. PSG noise hits use sTone_02, the longer
-; hat decay heard in that deconstruction. PSG1 notes are restored to the
-; previous lead part. PSG2 stays stopped, so only one square channel plays.
+; hat decay heard in that deconstruction. PSG1 keeps the previous lead
+; notes and uses the sTone_02 envelope. PSG2 stays stopped.
 
 Snd_CNZ1_Origins_Header:
 	smpsHeaderStartSong 3
@@ -21,7 +21,7 @@ Snd_CNZ1_Origins_Header:
 	smpsHeaderFM        Snd_CNZ1_Origins_FM3,	$00, $10
 	smpsHeaderFM        Snd_CNZ1_Origins_FM4,	$18, $10
 	smpsHeaderFM        Snd_CNZ1_Origins_FM5,	$00, $16
-	smpsHeaderPSG       Snd_CNZ1_Origins_PSG1,	$00, $04, $00, sTone_0C
+	smpsHeaderPSG       Snd_CNZ1_Origins_PSG1,	$00, $04, $00, sTone_02
 	smpsHeaderPSG       Snd_CNZ1_Origins_PSG2,	$00, $0F, $00, sTone_02
 	smpsHeaderPSG       Snd_CNZ1_Origins_PSG3,	$00, $03, $00, sTone_0C
 
@@ -335,7 +335,7 @@ Snd_CNZ1_Origins_JumpFM5:
 	smpsJump            Snd_CNZ1_Origins_JumpFM5
 
 Snd_CNZ1_Origins_PSG1:
-	smpsPSGvoice        sTone_0A
+	smpsPSGvoice        sTone_02
 Snd_CNZ1_Origins_JumpPSG1:
 	dc.b	nC4, $0E, nB3, $02, nBb3, $01, nA3, $01, nAb3, $02, nG3, $02, nFs3, $02
 	dc.b	nF3, $02, nE3, $02, nEb3, $02, nD3, $02, nCs3, $02, nC3, $04, nRst, $3A
