@@ -5,7 +5,7 @@ Snd_DV2_GEN_CFZ_Header:
 	smpsHeaderStartSong 3
 	smpsHeaderVoice     Snd_DV2_GEN_CFZ_Voices
 	smpsHeaderChan      $07, $03
-	smpsHeaderTempo     $01, $FF
+	smpsHeaderTempo     $01, $00
 
 	smpsHeaderDAC       Snd_DV2_GEN_CFZ_DAC
 	smpsHeaderFM        Snd_DV2_GEN_CFZ_FM1,	$00, $00
