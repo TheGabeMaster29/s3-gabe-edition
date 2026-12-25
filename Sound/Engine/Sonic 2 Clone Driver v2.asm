@@ -4194,8 +4194,6 @@ S3K_ApplyMJVer:
 	beq.s	.creds3
 	cmpi.b	#3,d1
 	beq.s	.cred0517
-	cmpi.b	#4,d1
-	beq.s	.credair
 	bra.s	.mjno
 .credproto:
 	movea.l	#AudioPtr(Snd_S3Credits_Proto_Header),a4
@@ -4207,10 +4205,6 @@ S3K_ApplyMJVer:
 	rts
 .cred0517:
 	movea.l	#AudioPtr(Snd_S3C0517_Credits_Header),a4
-	ori	#1,ccr
-	rts
-.credair:
-	movea.l	#AudioPtr(Snd_S3AIR_Credits_Header),a4
 	ori	#1,ccr
 	rts
 .mj16:
