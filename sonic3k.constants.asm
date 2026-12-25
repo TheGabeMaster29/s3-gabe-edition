@@ -1096,7 +1096,7 @@ Timer_second_P2 =		Timer_P2+2
 Timer_frame_P2 =		Timer_P2+3		; the second gets incremented when this reaches 60
 Score_P2			ds.l 1			; left over from Sonic 2
 Competition_total_laps			ds.b 1		; total number of laps in competition mode (typically 5)
-			ds.b 1				; unused
+Sound_test_raw			ds.b 1		; 1 = this BGM start is a raw sound-test id
 Competition_current_lap			ds.b 1		; current lap number for player 1 in competition mode
 Competition_current_lap_2P		ds.b 1		; current lap number for player 2 in competition mode
 Loser_time_left			ds.b 1			; left over from Sonic 2

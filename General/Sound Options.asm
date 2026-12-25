@@ -86,6 +86,9 @@ SoundOpt_PlaneWidth = 40
 	if strlen("MUSIC VERSION:")+1+strlen("S3 UNUSED")>SoundOpt_PlaneWidth
 		fatal "S3 Unused version name does not fit the plane"
 	endif
+	if strlen("MUSIC VERSION:")+1+strlen("S1 PROTO")>SoundOpt_PlaneWidth
+		fatal "S1 Proto version name does not fit the plane"
+	endif
 	if strlen("DRUM KIT:")+1+5>SoundOpt_PlaneWidth
 		fatal "Drum Kit row does not fit the plane"
 	endif
@@ -105,6 +108,7 @@ SoundOpt_OriginsNameLen = 7
 SoundOpt_NinekoSMSBossNameLen = 18
 SoundOpt_NinekoGGBossNameLen = 17
 SoundOpt_S3UnusedNameLen = 9
+SoundOpt_S1ProtoNameLen = 8
 
 GOCampaign_Count = 24
 GOTwop_Count = 5
@@ -1007,12 +1011,13 @@ SoundOptions_CycleVersion:
 		bsr.w	SoundOptions_SyncICZS3K
 		bra.w	SoundOptions_PlayIfC
 
-; SKY SANCTUARY: S3 proto, S3 Alone, Default (S&K) (left → right).
+; SKY SANCTUARY: S3 proto, S3 UNUSED, Default (S&K) (left → right).
+; Stored 1 = S3 PROTO (slot 0), 2 = S3 UNUSED (slot 1), 0 = DEFAULT (slot 2).
 .sszcycle:
 		move.b	(a1),d0
-		cmpi.b	#2,d0
-		beq.s	.sszat0
 		cmpi.b	#1,d0
+		beq.s	.sszat0
+		cmpi.b	#2,d0
 		beq.s	.sszat1
 		moveq	#2,d0
 		bra.s	.sszstep
@@ -1172,7 +1177,7 @@ SoundOptions_SyncLBZ1Row:
 		rts
 
 SoundOptions_DefaultSlot:
-		dc.b	0, 0, 3, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 4, 2, 1, 0, 2, 4, 4, 2
+		dc.b	0, 0, 3, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 4, 2, 1, 0, 2, 4, 3, 2
 		dc.b	3				; mode 22 (1UP): DEFAULT after 1/2/3
 		dc.b	0				; mode 23 (ICZ): custom .iczcycle order
 		dc.b	0				; mode 24 (LBZ1): custom .lbzcycle order
@@ -2151,6 +2156,7 @@ SoundOptions_SoundTest:
 		blo.s	.played
 		cmpi.b	#mus__Last,d0
 		bhi.s	.played
+		st	(Sound_test_raw).w
 		move.w	d0,(Current_music).w
 .played:
 		cmpi.b	#mus_DataSelect,d0
@@ -2740,6 +2746,8 @@ SoundOptions_YdzName:
 		dc.b	"Meta YDZ"
 SoundOptions_S3ProtoName:
 		dc.b	"S3 PROTO"
+SoundOptions_S1ProtoName:
+		dc.b	"S1 PROTO"
 SoundOptions_Boss1Name:
 		dc.b	"S3D Boss 1"
 SoundOptions_Boss2Name:
@@ -2951,7 +2959,7 @@ S12_VerName_10_0:	dc.b	9,"SIMON WAI"
 S12_VerName_11_0:	dc.b	9,"SIMON WAI"
 S12_VerName_12_0:	dc.b	9,"SIMON WAI"
 S12_VerName_13_0:	dc.b	9,"SIMON WAI"
-S12_VerName_14_0:	dc.b	SoundOpt_S3ProtoNameLen,"S3 PROTO"
+S12_VerName_14_0:	dc.b	SoundOpt_S1ProtoNameLen,"S1 PROTO"
 	restore
 	even
 SoundOptions_S12VerNames:

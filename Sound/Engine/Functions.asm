@@ -55,6 +55,7 @@ SMPS_LoadDACDriver:
 	; Cross-reset RAM. A held kit from before the reset must not skip
 	; the title song's own kit. Latches are sampled again at the next start.
 	clr.b	(Sound_kit_hold).w
+	clr.b	(Sound_test_raw).w
 	clr.b	(RevFreq_MusicLatch).w
 	clr.b	(RevFreq_SFXLatch).w
 	clr.b	(RevFreq_MusicLatchBak).w
