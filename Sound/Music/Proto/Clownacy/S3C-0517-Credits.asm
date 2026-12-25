@@ -475,8 +475,11 @@ Snd_S3C0517_Credits_Loop22:
 Snd_S3C0517_Credits_Loop21:
 	dc.b	nBb2, $01
 	smpsFMAlterVol      $FD
-	smpsLoop            $00, $12, Snd_S3C0517_Credits_Loop21
-	smpsFMAlterVol      $0A
+	smpsLoop            $00, $0F, Snd_S3C0517_Credits_Loop21
+	; Clone Driver v2.8 mutes when this fade wraps. Stop at attenuation $01
+	; and hold the last three wind notes there.
+	dc.b	nBb2, $01, nBb2, $01, nBb2, $01
+	smpsFMAlterVol      $09
 	dc.b	nRst, $18
 	smpsSetvoice        $0C
 	smpsModSet          $01, $01, $03, $03
