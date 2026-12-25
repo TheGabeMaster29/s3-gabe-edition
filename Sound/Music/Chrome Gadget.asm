@@ -14,6 +14,22 @@ Snd_CGZ_Header:
 	smpsHeaderPSG       Snd_CGZ_PSG2,	$F4, $04, $00, sTone_0C
 	smpsHeaderPSG       Snd_CGZ_PSG3,	$00, $02, $00, sTone_0C
 
+; S3 PROTO Version: Clownacy Sonic 3 prototype music/35.asm, cherry-picked against this retail song.
+Snd_CGZ_Proto_Header:
+	smpsHeaderStartSong 3
+	smpsHeaderVoice     Snd_CGZ_Proto_Voices
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $01, $25
+	smpsHeaderDAC       Snd_CGZ_Proto_DAC
+	smpsHeaderFM        Snd_CGZ_Proto_FM1,	$0C, $10
+	smpsHeaderFM        Snd_CGZ_Proto_FM2,	$00, $10
+	smpsHeaderFM        Snd_CGZ_FM1,	$18, $0F
+	smpsHeaderFM        Snd_CGZ_FM2,	$0C, $05
+	smpsHeaderFM        Snd_CGZ_FM3,	$0C, $0F
+	smpsHeaderPSG       Snd_CGZ_PSG1,	$F4, $03, $00, sTone_0C
+	smpsHeaderPSG       Snd_CGZ_PSG2,	$F4, $04, $00, sTone_0C
+	smpsHeaderPSG       Snd_CGZ_Proto_PSG3,	$00, $02, $00, sTone_0C
+
 Snd_CGZ_Call00:
 	dc.b	dKickS3, $12, dKickS3, $06, dSnareS3, $0C, dKickS3, $06, dKickS3, $06, dKickS3, $12
 	dc.b	dKickS3, $06, dSnareS3, $18
@@ -650,4 +666,7 @@ Snd_CGZ_Call04:
 	smpsPSGvoice        sTone_01
 	dc.b	nMaxPSG1, $06
 	smpsReturn
+
+	even
+	include "Sound/Music/Proto/Clownacy/CGZ-Proto-cherry.asm"
 

@@ -14,6 +14,22 @@ Snd_DPZ_Header:
 	smpsHeaderPSG       Snd_DPZ_PSG2,	$F4, $04, $00, sTone_0C
 	smpsHeaderPSG       Snd_DPZ_PSG3,	$00, $00, $00, sTone_0C
 
+; S3 PROTO Version: Clownacy Sonic 3 prototype music/34.asm, cherry-picked against this retail song.
+Snd_DPZ_Proto_Header:
+	smpsHeaderStartSong 3
+	smpsHeaderVoice     Snd_DPZ_Proto_Voices
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $01, $23
+	smpsHeaderDAC       Snd_DPZ_DAC
+	smpsHeaderFM        Snd_DPZ_Proto_FM1,	$00, $14
+	smpsHeaderFM        Snd_DPZ_Proto_FM2,	$00, $14
+	smpsHeaderFM        Snd_DPZ_FM1,	$18, $0F
+	smpsHeaderFM        Snd_DPZ_Proto_FM4,	$0C, $16
+	smpsHeaderFM        Snd_DPZ_Proto_FM5,	$0C, $16
+	smpsHeaderPSG       Snd_DPZ_PSG2,	$F4, $05, $00, sTone_0C
+	smpsHeaderPSG       Snd_DPZ_PSG1,	$F4, $05, $00, sTone_0C
+	smpsHeaderPSG       Snd_DPZ_Proto_PSG3,	$00, $01, $00, sTone_0C
+
 ; DAC Data
 Snd_DPZ_DAC:
 	dc.b	dSnareS3, $18, dSnareS3, $18, dSnareS3, $18, dSnareS3, $18, dKickS3, $12, dKickS3, $06
@@ -578,4 +594,7 @@ Snd_DPZ_Jump01:
 	dc.b	nMaxPSG1, $04, smpsNoAttack, $02, smpsNoAttack, $18, smpsNoAttack, $18, smpsNoAttack, $18, smpsNoAttack, $18
 	dc.b	smpsNoAttack, $18, smpsNoAttack, $18, smpsNoAttack, $18, smpsNoAttack, $16
 	smpsJump            Snd_DPZ_Jump01
+
+	even
+	include "Sound/Music/Proto/Clownacy/DPZ-Proto-cherry.asm"
 
