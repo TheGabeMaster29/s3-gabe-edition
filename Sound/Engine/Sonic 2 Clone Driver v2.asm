@@ -4025,6 +4025,7 @@ SongVersion_Retarget:
 	clr.b	(Sound_test_raw).w
 	; Raw sound-test ids keep their own header. $35-$3E still map to
 	; the dedicated proto songs, including $3B ICZ1 proto and $3D LBZ1 proto.
+	; ICZ1 Origins retargets $3B. LBZ1 Origins or Cursed Proto retargets $3D.
 	bsr.w	S3K_ApplySTProto
 	rts
 .opt:
@@ -4204,17 +4205,33 @@ S3K_ApplySTProto:
 	ori	#1,ccr
 	rts
 .stzone:
-	; $39 CNZ1 .. $3E LBZ2 → S3K_AltTable+8 .. +13. $3B/$3D stay proto
-	; unless ICZ1 is Origins, which retargets $3B only.
+	; $39 CNZ1 .. $3E LBZ2 → S3K_AltTable+8 .. +13.
+	; $3B follows ICZ1 Origins only. $3D follows LBZ1 Origins or Cursed Proto.
+	; Other ICZ1/LBZ1 settings leave those proto ids on proto.
 
 	subi.w	#$39,d0
 	addi.w	#8,d0
 	move.w	d0,d2
 	cmpi.w	#10,d2
-	bne.s	.stzonepick
+	beq.s	.sticz1
+	cmpi.w	#12,d2
+	beq.s	.stlbz1
+	bra.s	.stzonepick
+.sticz1:
 	cmpi.b	#4,(Song_Ver_ICZ1).w
 	bne.s	.stzonepick
 	movea.l	#AudioPtr(Snd_ICZ1_Origins_Header),a4
+	bra.s	.stzonehit
+.stlbz1:
+	cmpi.b	#4,(Song_Ver_LBZ1).w
+	beq.s	.stlbz1orig
+	cmpi.b	#3,(Song_Ver_LBZ1).w
+	bne.s	.stzonepick
+	movea.l	#AudioPtr(Snd_LBZ1_Cursed_Header),a4
+	bra.s	.stzonehit
+.stlbz1orig:
+	movea.l	#AudioPtr(Snd_LBZ1_Origins_Header),a4
+.stzonehit:
 	move.w	(sp)+,d0
 	ori	#1,ccr
 	rts
