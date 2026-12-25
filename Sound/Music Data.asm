@@ -6,6 +6,7 @@
 
 Music01:	include "Sound/Music/AIZ1.asm"
 	even
+; mus_AIZ2 ($02): S3K_Ver_Table+19: 0 retail, 1 S3 PROTO (Clownacy 2.asm cherry).
 Music02:	include "Sound/Music/AIZ2.asm"
 	even
 Music03:	include "Sound/Music/HCZ1.asm"

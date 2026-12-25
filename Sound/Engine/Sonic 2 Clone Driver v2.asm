@@ -4484,7 +4484,7 @@ S3D_TrackTable:
 	dc.l	AudioPtr(S2_WFZ_WFZ_Header)
 	dc.l	AudioPtr(S2_DEZ_DEZ_Header)
 S3K_VerMusSlot:
-	dc.b	$FF,$FF,$FF,0
+	dc.b	$FF,19,$FF,0
 	dc.b	$FF,$FF,8,9
 	dc.b	3,4,10,11,12,13
 	dc.b	1,2,$FF,$FF
@@ -4516,6 +4516,7 @@ S3K_AltTable:
 	dc.l	AudioPtr(Snd_S3Proto_CompMenu_Header)
 	dc.l	AudioPtr(Snd_S3_Knux_Proto_Header)
 	dc.l	AudioPtr(Snd_SSZ_Proto_Header)
+	dc.l	AudioPtr(Snd_AIZ2_Proto_Header)
 S3K_ST_RetailTable:
 	dc.l	AudioPtr(Snd_S3Credits_Header)
 	dc.l	AudioPtr(Snd_S3_PresSega_Header)
