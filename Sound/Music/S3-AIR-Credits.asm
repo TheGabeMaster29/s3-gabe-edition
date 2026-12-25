@@ -1,7 +1,7 @@
 ; S3 AIR credits medley
-; Intro, AIZ1, HCZ1 from S3C 0517 credits.
-; MHZ2 body, LRZ1, ICZ1, FBZ2, SOZ1, DEZ2, SSZ, ending from S&K credits.
-; New: MHZ2 drum solo, MHZ-to-MGZ2, sped-up MGZ2, MGZ2-to-LRZ1, FBZ2 bass, short SSZ.
+; Intro, AIZ1, HCZ2 from S3C 0517 credits.
+; DAC transition from HCZ2 into the S&K credits Mushroom Hill segment.
+; Stops after that Mushroom Hill segment.
 
 Snd_S3AIR_Credits_Header:
 	smpsHeaderStartSong 3
@@ -20,65 +20,45 @@ Snd_S3AIR_Credits_Header:
 	smpsHeaderPSG       Snd_S3AIR_Credits_PSG3,	$00, $00, $00, sTone_1B
 
 Snd_S3AIR_Credits_FM1:
-; S3C 0517 FM1: Intro, AIZ1, HCZ1
+; S3C 0517 Intro, AIZ1, HCZ2
 	smpsSetNote         $4C
 	smpsSetVol          $75
 	dc.b	nRst, $30
 	smpsSetvoice        $20
-	dc.b	nD2, $10, nD2, $07, nRst, $06, nRst, $05, nD2, $07, nRst, $06, nRst, $05, nD3, $06, nD2
-	dc.b	$06, nRst, $07, nD3, $06, nRst, $06, nC2, $0C, smpsNoAttack, nC2, $0C, nC2, $0C, nRst, $06
-	dc.b	nC3, $06, nRst, $0C, nRst, $18, nRst, $18, nD2, $11, nD2, $07, nRst, $06, nRst, $05, nD2
-	dc.b	$07, nRst, $06, nRst, $05, nD3, $06, nD2, $06, nRst, $07, nD3, $06, nRst, $06, nC2, $0C
-	dc.b	smpsNoAttack, nC2, $06, nRst, $06, nC3, $06, nRst, $06, nC2, $06, nC3, $06, nC2, $06, nRst
-	dc.b	$06, nC2, $06, nRst, $06, nG1, $06, nRst, $06, nB1, $06, nRst, $06, nBb1, $0C
-	dc.b	smpsNoAttack, nBb1, $0D, nBb1, $0C, nBb2, $0C, nBb1, $0C, nBb1, $0C, nBb2, $0C, nBb1, $0C
-	dc.b	nAb1, $0C, smpsNoAttack, nAb1, $0C, nAb1, $0C, nAb2, $0C, nAb1, $0C, nAb1, $0C, nAb2, $0C
-	dc.b	nAb1, $0C, nC2, $0C, smpsNoAttack, nC2, $0C, nC2, $0C, nC3, $0C, nC2, $0C, nC3, $0C, nC2
-	dc.b	$0C, nC3, $0C, nC2, $0C, smpsNoAttack, nC2, $30
+	dc.b	nD2, $10, $07, nRst, $06, nRst, $05, nD2, $07, nRst, $06, nRst
+	dc.b	$05, nD3, $06, nD2, nRst, $07, nD3, $06, nRst, nC2, $0C, smpsNoAttack
+	dc.b	$0C, $0C, nRst, $06, nC3, nRst, $0C, nRst, $18, nRst, nD2, $11, $07
+	dc.b	nRst, $06, nRst, $05, nD2, $07, nRst, $06, nRst, $05, nD3, $06
+	dc.b	nD2, nRst, $07, nD3, $06, nRst, nC2, $0C, smpsNoAttack, $06, nRst, nC3
+	dc.b	nRst, nC2, nC3, nC2, nRst, nC2, nRst, nG1, nRst, nB1, nRst, nBb1
+	dc.b	$0C, smpsNoAttack, $0D, nBb1, $0C, nBb2, nBb1, nBb1, nBb2, nBb1, nAb1, smpsNoAttack
+	dc.b	nAb1, nAb1, nAb2, nAb1, nAb1, nAb2, nAb1, nC2, smpsNoAttack, nC2, nC2, nC3
+	dc.b	nC2, nC3, nC2, nC3, nC2, smpsNoAttack, $30
 	smpsSetvoice        $00
 	smpsSetNote         $58
 	smpsSetVol          $75
 	smpsModSet          $03, $01, $02, $05
-	dc.b	nRst, $0C, nA0, $0C, nBb0, $0C, nB0, $0C, nC1, $16, nRst, $02, nC1, $10, nRst, $02, nC1
-	dc.b	$10, nRst, $02, nG0, $0A, nRst, $02, nC1, $0A, nRst, $02, nG0, $0A, nRst, $02, nF0, $16
-	dc.b	nRst, $02, nF0, $10, nRst, $02, nF0, $0A, nRst, $02, nF0, $04, nRst, $02, nA0, $0A, nRst
-	dc.b	$02, nBb0, $0A, nRst, $02, nB0, $0A, nRst, $02, nC1, $16, nRst, $02, nC1, $10, nRst, $02
-	dc.b	nC1, $10, nRst, $02, nG0, $0A, nRst, $02, nC1, $0A, nRst, $02, nG0, $0A, nRst, $02, nF0
-	dc.b	$16, nRst, $02, nF0, $10, nRst, $02, nF0, $0A, nRst, $02, nF0, $04, nRst, $02, nA0, $0A
-	dc.b	nRst, $02, nBb0, $0A, nRst, $02, nB0, $0A, nRst, $02, nC1, $16, nRst, $02, nC1, $10, nRst
-	dc.b	$02, nC1, $10, nRst, $02, nG0, $0A, nRst, $02, nC1, $0A, nRst, $02, nG0, $0A, nRst, $02
-	dc.b	nF0, $16, nRst, $02, nF0, $10, nRst, $02, nF0, $0A, nRst, $02, nF0, $04, nRst, $02, nA0
-	dc.b	$0A, nRst, $02, nBb0, $0A, nRst, $02, nB0, $0A, nRst, $02, nC1, $16, nRst, $02, nC1, $10
-	dc.b	nRst, $02, nC1, $10, nRst, $02, nG0, $0A, nRst, $02, nC1, $0A, nRst, $02, nG0, $0A, nRst
-	dc.b	$02, nF0, $16, nRst, $02, nF0, $10, nRst, $02, nF0, $0A, nRst, $02, nF0, $04, nRst, $02
-	dc.b	nA0, $0A, nRst, $02, nBb0, $0A, nRst, $02, nB0, $0A, nRst, $02
+	dc.b	nRst, $0C, nA0, $0C, nBb0, $0C, nB0, $0C
+
+Snd_S3AIR_Credits_Loop2C:
+	dc.b	nC1, $16, nRst, $02, nC1, $10, nRst, $02, nC1, $10, nRst, $02
+	dc.b	nG0, $0A, nRst, $02, nC1, $0A, nRst, $02, nG0, $0A, nRst, $02
+	dc.b	nF0, $16, nRst, $02, nF0, $10, nRst, $02, nF0, $0A, nRst, $02
+	dc.b	nF0, $04, nRst, $02, nA0, $0A, nRst, $02, nBb0, $0A, nRst, $02
+	dc.b	nB0, $0A, nRst, $02
+	smpsLoop            $00, $04, Snd_S3AIR_Credits_Loop2C
 	smpsSetvoice        $03
 	smpsFMAlterVol      $03
-	dc.b	nEb4, $0C, nD4, $02, nC4, $02, nBb3, $02, nAb3, $02, nG3, $02, nF3, $02, nC4, $0A, nRst
-	dc.b	$02, nEb4, $04, nRst, $02, nE4, $02, nF4, $02, nRst, $08, nD4, $10, nRst, $02, nC4, $04
-	dc.b	nRst, $08, nBb3, $04, nRst, $08, nFs3, $02, nG3, $14, nRst, $02, nFs3, $02, nG3, $08, nRst
-	dc.b	$02, nF3, $04, nRst, $02, nFs3, $02, nG3, $28, nC4, $04, nRst, $02, nD4, $04, nRst, $02
-	dc.b	nEb4, $0C, nD4, $02, nC4, $02, nBb3, $02, nAb3, $02, nG3, $02, nF3, $02, nC4, $0A, nRst
-	dc.b	$02, nEb4, $04, nRst, $02, nE4, $02, nF4, $02, nRst, $08, nD4, $10, nRst, $02, nC4, $04
-	dc.b	nRst, $08, nB3, $04, nRst, $08, nC4, $10, nRst, $02, nC4, $04, nRst, $02, nD4, $0A, nRst
-	dc.b	$02, nC4, $04, nRst, $02, nD4, $04, nRst, $08, nEb4, $10, nRst, $02, nF4, $0A, nRst, $02
-	dc.b	nC4, $04, nRst, $02, nD4, $04, nRst, $02, nEb4, $0C, nD4, $02, nC4, $02, nBb3, $02, nAb3
-	dc.b	$02, nG3, $02, nF3, $02, nC4, $0A, nRst, $02, nEb4, $04, nRst, $02, nE4, $02, nF4, $02
-	dc.b	nRst, $08, nD4, $10, nRst, $02, nC4, $04, nRst, $08, nBb3, $04, nRst, $08, nFs3, $02, nG3
-	dc.b	$14, nRst, $02, nFs3, $02, nG3, $08, nRst, $02, nF3, $04, nRst, $02, nFs3, $02, nG3, $28
-	dc.b	nC4, $04, nRst, $02, nD4, $04, nRst, $02, nEb4, $10, nRst, $02, nEb4, $04, nRst, $08, nD4
-	dc.b	$04, nRst, $02, nEb4, $10, nRst, $02, nEb4, $04, nRst, $02, nF4, $0A, nRst, $02, nEb4, $04
-	dc.b	nRst, $08, nAb4, $04, nRst, $0E, nC5, $04, nRst, $08, nC5, $04, nRst, $08, nC5, $04, nRst
-	dc.b	$02, nC5, $0A, nRst, $02, nB4, $04, nRst, $2C, nRst, $30
-; MHZ2 drum solo rest
-	dc.b	nRst, $48
+	smpsCall            Snd_S3AIR_Credits_Call08
+; HCZ2 to credits MHZ2 transition rest
+	dc.b	nRst, $30
 ; S&K credits FM1: MHZ2 body
 	smpsSetNote         $40
 	smpsSetVol          $72
 	smpsSetvoice        $21
 	smpsModSet          $0D, $01, $02, $06
 	smpsPan             panCenter, $00
-	dc.b	nRst, $60, nRst, $60
+	dc.b	nRst, $60, nRst, $60, nRst, $60
 	smpsSetvoice        $21
 	dc.b	nB5, $04, nBb5, $04, nG5, $04, nA5, $04, nFs5, $04, nAb5, $04, nF5, $04, nG5, $04, nE5
 	dc.b	$04, nFs5, $04, nEb5, $04, nF5, $04, nD5, $04, nE5, $04, nCs5, $04, nEb5, $04, nC5, $04
@@ -96,11 +76,7 @@ Snd_S3AIR_Credits_FM1:
 	dc.b	nBb4, $06, nCs5, $06, nRst, $06, nC5, $06, nRst, $06, nBb4, $06, nC5, $06, nRst, $06, nBb4
 	dc.b	$06, nRst, $60, nRst, $0C, nBb4, $18, nC5, $06, nBb4, $05, nCs5, $01, nD5, $01, nEb5, $06
 	dc.b	nRst, $05, nD5, $06, nRst, $06, nC5, $06, nD5, $06, nRst, $06, nBb4, $06, nRst, $60
-	smpsSetvoice        $28
-	smpsSetNote         $4C
-	smpsSetVol          $76
-	dc.b	nF1, $04, nRst, $02, nF1, $04, nRst, $02, nF1, $04, nRst, $02, nF1, $06, nF1, $02, nRst
-	dc.b	$12
+	smpsStop
 ; MHZ2 to MGZ2 transition
 	smpsSetvoice        $47
 	dc.b	nB1, $0C, nCs2, nB1, nBb1, nAb1, nFs1
@@ -272,30 +248,11 @@ Snd_S3AIR_Credits_FM1:
 	smpsStop
 
 Snd_S3AIR_Credits_FM2:
-; S3C 0517 FM2: Intro, AIZ1, HCZ1
+; S3C 0517 Intro, AIZ1, HCZ2
 	smpsSetvoice        $1F
 	smpsSetVol          $68
 	dc.b	nRst, $30
-	smpsModSet          $0C, $02, $01, $0E
-	dc.b	nA4, $30, smpsNoAttack, nA4, $0C, nB4, $0C, nRst, $0C, nG4, $0C, smpsNoAttack, nG4, $30
-	dc.b	smpsNoAttack, nG4, $0C
-	smpsModSet          $14, $01, $FE, $01
-	dc.b	nE4, $30
-	smpsModSet          $0C, $02, $01, $0E
-	dc.b	nRst, $0C, nA4, $18, nA4, $0C, nB4, $0C, nRst, $0C, nG4, $0C, nRst, $0C, nE4, $0C, nE4
-	dc.b	$0C, nRst, $0C, nE4, $0C, nEb4, $0C, nRst, $0C, nD4, $0C, nRst, $0C
-	smpsModSet          $01, $01, $05, $00
-	dc.b	nC5, $0C
-	smpsModSet          $00, $00, $00, $00
-	dc.b	nC5, $18
-	smpsModSet          $0C, $02, $01, $0E
-	dc.b	nBb4, $0C, nA4, $0C, nRst, $0C, nAb4, $0C, smpsNoAttack, nAb4, $18, nEb4, $18, nEb4, $0C
-	dc.b	nF4, $0C, nAb4, $0C, nG4, $0C, smpsNoAttack, nG4, $54
-	smpsModSet          $01, $01, $0A, $00
-	dc.b	nBb4, $0C
-	smpsModSet          $00, $00, $00, $00
-	dc.b	nBb4, $24
-	smpsModSet          $0C, $02, $01, $0E
+	smpsCall            Snd_S3AIR_Credits_Call07
 	dc.b	nRst, $0C
 	smpsSetvoice        $01
 	smpsSetNote         $4C
@@ -303,36 +260,22 @@ Snd_S3AIR_Credits_FM2:
 	dc.b	nRst, $0C
 	smpsAlterNote       $05
 	smpsModSet          $0F, $01, $06, $05
-	dc.b	nF2, $0C, nBb2, $0C, nF3, $0C, nE3, $05, nRst, $0D, nC3, $05, nRst, $0D, nBb2, $3B, nRst
-	dc.b	$3D, nF2, $0C, nBb2, $0C, nF3, $0C, nE3, $05, nRst, $0D, nC3, $05, nRst, $0D, nD3, $3B
-	dc.b	nRst, $3D, nF2, $0C, nBb2, $0C, nF3, $0C, nE3, $05, nRst, $0D, nC3, $05, nRst, $0D, nBb2
-	dc.b	$3B, nRst, $3D, nF2, $0C, nBb2, $0C, nF3, $0C, nE3, $05, nRst, $0D, nC3, $05, nRst, $0D
-	dc.b	nD3, $3B, nRst, $3D
+	smpsCall            Snd_S3AIR_Credits_Call02
 	smpsSetvoice        $03
 	smpsAlterPitch      $0C
 	smpsFMAlterVol      $0C
-	dc.b	nRst, $31, nEb4, $0C, nD4, $02, nC4, $02, nBb3, $02, nAb3, $02, nG3, $02, nF3, $02, nC4
-	dc.b	$0A, nRst, $02, nEb4, $04, nRst, $02, nE4, $02, nF4, $02, nRst, $08, nD4, $10, nRst, $02
-	dc.b	nC4, $04, nRst, $08, nBb3, $04, nRst, $08, nFs3, $02, nG3, $14, nRst, $02, nFs3, $02, nG3
-	dc.b	$08, nRst, $02, nF3, $04, nRst, $02, nFs3, $02, nG3, $28, nC4, $04, nRst, $02, nD4, $04
-	dc.b	nRst, $02, nEb4, $0C, nD4, $02, nC4, $02, nBb3, $02, nAb3, $02, nG3, $02, nF3, $02, nC4
-	dc.b	$0A, nRst, $02, nEb4, $04, nRst, $02, nE4, $02, nF4, $02, nRst, $08, nD4, $10, nRst, $02
-	dc.b	nC4, $04, nRst, $08, nB3, $04, nRst, $08, nC4, $10, nRst, $02, nC4, $04, nRst, $02, nD4
-	dc.b	$0A, nRst, $02, nC4, $04, nRst, $02, nD4, $04, nRst, $08, nEb4, $10, nRst, $02, nF4, $0A
-	dc.b	nRst, $02, nC4, $04, nRst, $02, nD4, $04, nRst, $02, nEb4, $0C, nD4, $02, nC4, $02, nBb3
-	dc.b	$02, nAb3, $02, nG3, $02, nF3, $02, nC4, $0A, nRst, $02, nEb4, $04, nRst, $02, nE4, $02
-	dc.b	nF4, $02, nRst, $08, nD4, $10, nRst, $02, nC4, $04, nRst, $08, nBb3, $04, nRst, $08, nFs3
-	dc.b	$02, nG3, $14, nRst, $02, nFs3, $02, nG3, $08, nRst, $02, nF3, $04, nRst, $02, nFs3, $02
-	dc.b	nG3, $28, nC4, $04, nRst, $02, nD4, $04, nRst, $02, nEb4, $10, nRst, $02, nEb4, $04, nRst
-	dc.b	$08, nD4, $04, nRst, $02, nEb4, $10, nRst, $02, nEb4, $04, nRst, $02, nF4, $0A, nRst, $02
-	dc.b	nEb4, $04, nRst, $08, nAb4, $04, nRst, $0E, nC5, $04, nRst, $08, nC5, $04, nRst, $08, nC5
-	dc.b	$04, nRst, $02, nC5, $0A, nRst, $02, nB4, $04, nRst, $1F
+	dc.b	nRst, $31
+	smpsCall            Snd_S3AIR_Credits_Call08
+	dc.b	nRst, $1F
 	smpsSetvoice        $05
 	smpsSetNote         $40
 	smpsSetVol          $79
-	dc.b	nC2, $0C, nRst, $18, nC2, $0C
-; MHZ2 drum solo rest
-	dc.b	nRst, $48
+
+Snd_S3AIR_Credits_Loop25:
+	dc.b	nC2, $0C, nRst, $18, nC2, $0C, nRst, $30
+	smpsLoop            $00, $03, Snd_S3AIR_Credits_Loop25
+; HCZ2 to credits MHZ2 transition rest
+	dc.b	nRst, $30
 ; S&K credits FM2: MHZ2 body
 	smpsSetvoice        $22
 	smpsSetVol          $70
@@ -368,11 +311,7 @@ Snd_S3AIR_Credits_FM2:
 	dc.b	nFs2, $06, nRst, $06, nFs2, $06, nRst, $06, nFs2, $06, nRst, $06, nAb2, $06, nRst, $06
 	dc.b	nAb2, $06, nRst, $06, nAb2, $06, nRst, $06, nAb2, $06, nAb2, $06, nRst, $06, nBb2, $12
 	dc.b	nBb2, $06, nRst, $12, nBb2, $06, nAb2, $06, nA2, $06, nBb2, $06, nRst, $0C
-	smpsSetvoice        $29
-	smpsPan             panLeft, $00
-	smpsSetNote         $4C
-	smpsSetVol          $7E
-	dc.b	nE4, $06, nF4, $06, nG4, $24, nC4, $08
+	smpsStop
 ; MHZ2 to MGZ2 transition
 	dc.b	nRst, $30
 ; Sped-up MGZ2 FM2
@@ -540,32 +479,13 @@ Snd_S3AIR_Credits_FM2:
 	smpsStop
 
 Snd_S3AIR_Credits_FM3:
-; S3C 0517 FM3: Intro, AIZ1, HCZ1
+; S3C 0517 Intro, AIZ1, HCZ2
 	smpsModSet          $0C, $01, $01, $0F
 	smpsSetvoice        $1F
 	smpsAlterNote       $FE
 	smpsSetVol          $5C
 	dc.b	nRst, $30, nRst, $09
-	smpsModSet          $0C, $02, $01, $0E
-	dc.b	nA4, $30, smpsNoAttack, nA4, $0C, nB4, $0C, nRst, $0C, nG4, $0C, smpsNoAttack, nG4, $30
-	dc.b	smpsNoAttack, nG4, $0C
-	smpsModSet          $14, $01, $FE, $01
-	dc.b	nE4, $30
-	smpsModSet          $0C, $02, $01, $0E
-	dc.b	nRst, $0C, nA4, $18, nA4, $0C, nB4, $0C, nRst, $0C, nG4, $0C, nRst, $0C, nE4, $0C, nE4
-	dc.b	$0C, nRst, $0C, nE4, $0C, nEb4, $0C, nRst, $0C, nD4, $0C, nRst, $0C
-	smpsModSet          $01, $01, $05, $00
-	dc.b	nC5, $0C
-	smpsModSet          $00, $00, $00, $00
-	dc.b	nC5, $18
-	smpsModSet          $0C, $02, $01, $0E
-	dc.b	nBb4, $0C, nA4, $0C, nRst, $0C, nAb4, $0C, smpsNoAttack, nAb4, $18, nEb4, $18, nEb4, $0C
-	dc.b	nF4, $0C, nAb4, $0C, nG4, $0C, smpsNoAttack, nG4, $54
-	smpsModSet          $01, $01, $0A, $00
-	dc.b	nBb4, $0C
-	smpsModSet          $00, $00, $00, $00
-	dc.b	nBb4, $24
-	smpsModSet          $0C, $02, $01, $0E
+	smpsCall            Snd_S3AIR_Credits_Call07
 	dc.b	nRst, $03
 	smpsSetvoice        $0C
 	smpsSetNote         $4C
@@ -573,35 +493,44 @@ Snd_S3AIR_Credits_FM3:
 	dc.b	nRst, $0C
 	smpsAlterNote       $FB
 	smpsModSet          $0F, $01, $06, $05
-	dc.b	nF2, $0C, nBb2, $0C, nF3, $0C, nE3, $05, nRst, $0D, nC3, $05, nRst, $0D, nBb2, $3B, nRst
-	dc.b	$3D, nF2, $0C, nBb2, $0C, nF3, $0C, nE3, $05, nRst, $0D, nC3, $05, nRst, $0D, nBb2, $3B
-	dc.b	nRst, $3D, nF2, $0C, nBb2, $0C, nF3, $0C, nE3, $05, nRst, $0D, nC3, $05, nRst, $0D, nBb2
-	dc.b	$3B, nRst, $3D, nF2, $0C, nBb2, $0C, nF3, $0C, nE3, $05, nRst, $0D, nC3, $05, nRst, $0D
-	dc.b	nD3, $3B, nRst, $3D
+
+Snd_S3AIR_Credits_Loop1F:
+	dc.b	nF2, $0C, nBb2, $0C, nF3, $0C, nE3, $05, nRst, $0D, nC3, $05
+	dc.b	nRst, $0D, nBb2, $3B, nRst, $3D
+	smpsLoop            $00, $03, Snd_S3AIR_Credits_Loop1F
+	dc.b	nF2, $0C, nBb2, $0C, nF3, $0C, nE3, $05, nRst, $0D, nC3, $05
+	dc.b	nRst, $0D, nD3, $3B, nRst, $3D
 	smpsAlterPitch      $0C
 	smpsFMAlterVol      $FA
 	smpsSetvoice        $00
-	dc.b	nRst, $24, nF0, $10, nRst, $02, nF0, $02, nRst, $22, nG0, $02, nRst, $04, nG1, $0A, nRst
-	dc.b	$02, nG0, $16, nRst, $02, nAb0, $10, nRst, $02, nAb0, $02, nRst, $22, nBb0, $02, nRst, $04
-	dc.b	nBb1, $0A, nRst, $02, nBb0, $0A, nRst, $02, nBb1, $0A, nRst, $02, nF0, $10, nRst, $02, nF0
-	dc.b	$02, nRst, $22, nG0, $02, nRst, $04, nG1, $0A, nRst, $02, nG0, $16, nRst, $02, nC1, $10
-	dc.b	nRst, $02, nC2, $02, nRst, $04, nBb0, $10, nRst, $02, nBb1, $02, nRst, $0A, nAb0, $02
-	dc.b	nRst, $04, nAb1, $0A, nRst, $02, nG0, $0A, nRst, $02, nG1, $0A, nRst, $02, nF0, $10, nRst
-	dc.b	$02, nF0, $02, nRst, $22, nG0, $02, nRst, $04, nG1, $0A, nRst, $02, nG0, $16, nRst, $02
-	dc.b	nAb0, $10, nRst, $02, nAb0, $02, nRst, $22, nBb0, $02, nRst, $04, nBb1, $0A, nRst, $02
-	dc.b	nBb0, $0A, nRst, $02, nBb1, $0A, nRst, $02, nAb0, $10, nRst, $02, nAb0, $02, nRst, $22
-	dc.b	nF0, $02, nRst, $04, nF0, $0A, nRst, $02, nEb0, $0A, nRst, $02, nF0, $0A, nRst, $08, nG0
-	dc.b	$04, nRst, $08, nG0, $04, nRst, $08, nG0, $04, nRst, $02, nG0, $0A, nRst, $02, nG0, $04
-	dc.b	nRst, $14, nF0, $04, nRst, $02, nFs0, $04, nRst, $02, nG0, $04, nRst, $02, nBb0, $04, nRst
-	dc.b	$02
+	dc.b	nRst, $24, nF0, $10, nRst, $02, nF0, nRst, $22, nG0, $02, nRst
+	dc.b	$04, nG1, $0A, nRst, $02, nG0, $16, nRst, $02, nAb0, $10, nRst
+	dc.b	$02, nAb0, nRst, $22, nBb0, $02, nRst, $04, nBb1, $0A, nRst, $02
+	dc.b	nBb0, $0A, nRst, $02, nBb1, $0A, nRst, $02, nF0, $10, nRst, $02
+	dc.b	nF0, nRst, $22, nG0, $02, nRst, $04, nG1, $0A, nRst, $02, nG0
+	dc.b	$16, nRst, $02, nC1, $10, nRst, $02, nC2, nRst, $04, nBb0, $10
+	dc.b	nRst, $02, nBb1, nRst, $0A, nAb0, $02, nRst, $04, nAb1, $0A, nRst
+	dc.b	$02, nG0, $0A, nRst, $02, nG1, $0A, nRst, $02, nF0, $10, nRst
+	dc.b	$02, nF0, nRst, $22, nG0, $02, nRst, $04, nG1, $0A, nRst, $02
+	dc.b	nG0, $16, nRst, $02, nAb0, $10, nRst, $02, nAb0, nRst, $22, nBb0
+	dc.b	$02, nRst, $04, nBb1, $0A, nRst, $02, nBb0, $0A, nRst, $02, nBb1
+	dc.b	$0A, nRst, $02, nAb0, $10, nRst, $02, nAb0, nRst, $22, nF0, $02
+	dc.b	nRst, $04, nF0, $0A, nRst, $02, nEb0, $0A, nRst, $02, nF0, $0A
+	dc.b	nRst, $08, nG0, $04, nRst, $08, nG0, $04, nRst, $08, nG0, $04
+	dc.b	nRst, $02, nG0, $0A, nRst, $02, nG0, $04, nRst, $14, nF0, $04
+	dc.b	nRst, $02, nFs0, $04, nRst, $02, nG0, $04, nRst, $02, nBb0, $04
+	dc.b	nRst, $02
 	smpsSetNote         $40
 	smpsSetVol          $78
 	smpsPan             panLeft, $00
 	smpsNoteFill        $06
 	smpsSetvoice        $06
-	dc.b	nRst, $0C, nG4, $18, nG4, $0C
-; MHZ2 drum solo rest
-	dc.b	nRst, $48
+
+Snd_S3AIR_Credits_Loop20:
+	dc.b	nRst, $0C, nG4, $18, nG4, nG4, nG4, $0C
+	smpsLoop            $00, $03, Snd_S3AIR_Credits_Loop20
+; HCZ2 to credits MHZ2 transition rest
+	dc.b	nRst, $30
 ; S&K credits FM3: MHZ2 body
 	smpsModSet          $0D, $01, $02, $06
 	smpsSetvoice        $24
@@ -633,11 +562,7 @@ Snd_S3AIR_Credits_FM3:
 	smpsSetvoice        $26
 	dc.b	nRst, $06, nF4, $12, nF4, $06, nRst, $12, nF4, $06, nEb4, $06, nE4, $06, nF4, $06, nRst
 	dc.b	$06, nRst, $06
-	smpsSetvoice        $29
-	smpsPan             panRight, $00
-	smpsSetNote         $4C
-	smpsSetVol          $7C
-	dc.b	nRst, $02, nE4, $06, nF4, $06, nG4, $24, nC4, $06
+	smpsStop
 ; MHZ2 to MGZ2 transition
 	dc.b	nRst, $30
 ; Sped-up MGZ2 FM3
@@ -829,67 +754,53 @@ Snd_S3AIR_Credits_FM3:
 	smpsStop
 
 Snd_S3AIR_Credits_FM4:
-; S3C 0517 FM4: Intro, AIZ1, HCZ1
+; S3C 0517 Intro, AIZ1, HCZ2
 	smpsPan             panRight, $00
 	smpsAlterNote       $FD
 	dc.b	nRst, $30
-	smpsSetvoice        $1F
-	smpsModSet          $0C, $02, $01, $10
-	smpsSetNote         $40
-	smpsSetVol          $68
-	dc.b	nD4, $30, smpsNoAttack, nD4, $0C, nD4, $0C, nRst, $0C, nC4, $0C, smpsNoAttack, nC4, $30
-	dc.b	smpsNoAttack, nC4, $0C
-	smpsModSet          $1C, $01, $FE, $01
-	dc.b	nG3, $30
-	smpsModSet          $0C, $02, $01, $10
-	dc.b	nRst, $0C, nD4, $18, nD4, $0C, nD4, $0C, nRst, $0C, nC4, $0C, nRst, $0C, nG4, $0C, nC4
-	dc.b	$0C, nRst, $0C, nC4, $0C, nB3, $0C, nRst, $0C, nBb3, $0C, nRst, $0C, nF4, $24, nD4, $0C
-	dc.b	nCs4, $0C, nRst, $0C, nC4, $0C, smpsNoAttack, nC4, $30, nC4, $0C, nEb4, $0C, nF4, $0C, nE4
-	dc.b	$0C, smpsNoAttack, nE4, $54, nG4, $3C
+	smpsCall            Snd_S3AIR_Credits_Call01
 	smpsSetvoice        $02
 	smpsSetNote         $4C
 	smpsSetVol          $67
-	dc.b	nRst, $0C, nRst, $0C, nRst, $0C, nRst, $0C
+	dc.b	nRst, $0C, nRst, nRst, nRst
 	smpsPan             panLeft, $00
 	smpsAlterNote       $FB
 	smpsModSet          $03, $01, $02, $05
-	dc.b	nRst, $0C, nD3, $02, nRst, $0A, nE3, $02, nRst, $16, nD3, $11, nRst, $01, nE3, $02, nRst
-	dc.b	$28, nA4, $05, nRst, $01, nBb4, $05, nRst, $07, nBb4, $02, nRst, $04, nBb4, $02, nRst, $04
-	dc.b	nBb4, $02, nRst, $04, nBb4, $02, nRst, $0A, nA4, $23, nRst, $01, nRst, $0C, nD3, $02, nRst
-	dc.b	$0A, nE3, $02, nRst, $16, nD3, $11, nRst, $01, nE3, $02, nRst, $28, nA4, $05, nRst, $01
-	dc.b	nBb4, $05, nRst, $07, nBb4, $02, nRst, $04, nBb4, $02, nRst, $04, nBb4, $02, nRst, $04
-	dc.b	nBb4, $02, nRst, $0A, nC5, $05, nRst, $01, nBb4, $1D, nRst, $01, nRst, $0C, nD3, $02, nRst
-	dc.b	$0A, nE3, $02, nRst, $16, nD3, $11, nRst, $01, nE3, $02, nRst, $28, nA4, $05, nRst, $01
-	dc.b	nBb4, $05, nRst, $07, nBb4, $02, nRst, $04, nBb4, $02, nRst, $04, nBb4, $02, nRst, $04
-	dc.b	nBb4, $02, nRst, $0A, nA4, $23, nRst, $01, nRst, $0C, nD3, $02, nRst, $0A, nE3, $02, nRst
-	dc.b	$16, nD3, $11, nRst, $01, nE3, $02, nRst, $28, nA4, $05, nRst, $01, nBb4, $05, nRst, $07
-	dc.b	nBb4, $02, nRst, $04, nBb4, $02, nRst, $04, nBb4, $02, nRst, $04, nBb4, $02, nRst, $0A
-	dc.b	nC5, $05, nRst, $01, nBb4, $1D, nRst, $01
+	smpsCall            Snd_S3AIR_Credits_Call06
 	smpsSetvoice        $04
 	smpsFMAlterVol      $F7
 	smpsPan             panCenter, $00
-	dc.b	nRst, $06, nG3, $04, nRst, $02, nF3, $04, nRst, $02, nEb3, $04, nRst, $08, nD3, $04, nRst
-	dc.b	$02, nEb3, $04, nRst, $02, nC3, $04, nRst, $08, nBb3, $10, nRst, $02, nG3, $04, nRst, $08
-	dc.b	nF3, $04, nRst, $0E, nD4, $04, nRst, $02, nBb3, $04, nRst, $02, nG3, $04, nRst, $02, nEb3
-	dc.b	$10, nRst, $02, nD3, $34, nRst, $08, nG3, $04, nRst, $02, nF3, $04, nRst, $02, nEb3, $04
-	dc.b	nRst, $08, nD3, $04, nRst, $02, nEb3, $04, nRst, $02, nC3, $04, nRst, $08, nB3, $10, nRst
-	dc.b	$02, nG3, $04, nRst, $08, nF3, $04, nRst, $08, nG3, $16, nRst, $02, nBb3, $10, nRst, $02
-	dc.b	nBb3, $04, nRst, $08, nAb3, $10, nRst, $02, nG3, $16, nRst, $08, nG3, $04, nRst, $02, nF3
-	dc.b	$04, nRst, $02, nEb3, $04, nRst, $08, nD3, $04, nRst, $02, nEb3, $04, nRst, $02, nC3, $04
-	dc.b	nRst, $08, nBb3, $10, nRst, $02, nG3, $04, nRst, $08, nF3, $04, nRst, $0E, nD4, $04, nRst
-	dc.b	$02, nBb3, $04, nRst, $02, nG3, $04, nRst, $02, nEb3, $10, nRst, $02, nD3, $34, nRst, $08
-	dc.b	nG3, $04, nRst, $02, nF3, $04, nRst, $02, nEb3, $04, nRst, $08, nD3, $04, nRst, $02, nEb3
-	dc.b	$04, nRst, $02, nC3, $04, nRst, $08, nEb2, $04, nRst, $02, nAb2, $04, nRst, $02, nEb2, $04
-	dc.b	nRst, $02, nEb3, $0A, nRst, $02, nAb3, $0A, nRst, $08, nG3, $04, nRst, $08, nG3, $04, nRst
-	dc.b	$08, nG3, $04, nRst, $02, nG3, $0A, nRst, $02, nG3, $04, nRst, $2C
+	dc.b	nRst, $06, nG3, $04, nRst, $02, nF3, $04, nRst, $02, nEb3, $04
+	dc.b	nRst, $08, nD3, $04, nRst, $02, nEb3, $04, nRst, $02, nC3, $04
+	dc.b	nRst, $08, nBb3, $10, nRst, $02, nG3, $04, nRst, $08, nF3, $04
+	dc.b	nRst, $0E, nD4, $04, nRst, $02, nBb3, $04, nRst, $02, nG3, $04
+	dc.b	nRst, $02, nEb3, $10, nRst, $02, nD3, $34, nRst, $08, nG3, $04
+	dc.b	nRst, $02, nF3, $04, nRst, $02, nEb3, $04, nRst, $08, nD3, $04
+	dc.b	nRst, $02, nEb3, $04, nRst, $02, nC3, $04, nRst, $08, nB3, $10
+	dc.b	nRst, $02, nG3, $04, nRst, $08, nF3, $04, nRst, $08, nG3, $16
+	dc.b	nRst, $02, nBb3, $10, nRst, $02, nBb3, $04, nRst, $08, nAb3, $10
+	dc.b	nRst, $02, nG3, $16, nRst, $08, nG3, $04, nRst, $02, nF3, $04
+	dc.b	nRst, $02, nEb3, $04, nRst, $08, nD3, $04, nRst, $02, nEb3, $04
+	dc.b	nRst, $02, nC3, $04, nRst, $08, nBb3, $10, nRst, $02, nG3, $04
+	dc.b	nRst, $08, nF3, $04, nRst, $0E, nD4, $04, nRst, $02, nBb3, $04
+	dc.b	nRst, $02, nG3, $04, nRst, $02, nEb3, $10, nRst, $02, nD3, $34
+	dc.b	nRst, $08, nG3, $04, nRst, $02, nF3, $04, nRst, $02, nEb3, $04
+	dc.b	nRst, $08, nD3, $04, nRst, $02, nEb3, $04, nRst, $02, nC3, $04
+	dc.b	nRst, $08, nEb2, $04, nRst, $02, nAb2, $04, nRst, $02, nEb2, $04
+	dc.b	nRst, $02, nEb3, $0A, nRst, $02, nAb3, $0A, nRst, $08, nG3, $04
+	dc.b	nRst, $08, nG3, $04, nRst, $08, nG3, $04, nRst, $02, nG3, $0A
+	dc.b	nRst, $02, nG3, $04, nRst, $2C
 	smpsSetNote         $40
 	smpsSetVol          $7A
 	smpsPan             panRight, $00
 	smpsNoteFill        $06
 	smpsSetvoice        $06
-	dc.b	nC4, $0C, nE4, $0C, nG3, $0C, nE4, $0C
-; MHZ2 drum solo rest
-	dc.b	nRst, $48
+
+Snd_S3AIR_Credits_Loop10:
+	dc.b	nC4, $0C, nE4, nG3, nE4, nC4, nE4, nG3, nE4
+	smpsLoop            $00, $03, Snd_S3AIR_Credits_Loop10
+; HCZ2 to credits MHZ2 transition rest
+	dc.b	nRst, $30
 ; S&K credits FM4: MHZ2 body
 	smpsPan             panRight, $00
 	smpsAlterNote       $FD
@@ -921,11 +832,7 @@ Snd_S3AIR_Credits_FM4:
 	smpsSetvoice        $26
 	dc.b	nRst, $06, nD4, $12, nD4, $06, nRst, $12, nD4, $06, nC4, $06, nCs4, $06, nD4, $06, nRst
 	dc.b	$06, nRst, $06, nRst, $06, nRst, $06
-	smpsSetNote         $4C
-	smpsSetVol          $6C
-	smpsPan             panCenter, $00
-	smpsSetvoice        $2A
-	dc.b	nF3, $04, nRst, $02, nF3, $04, nRst, $02, nF3, $04, nRst, $02, nF3, $04, nRst, $16
+	smpsStop
 ; MHZ2 to MGZ2 transition
 	dc.b	nRst, $30
 ; Sped-up MGZ2 FM4
@@ -1096,56 +1003,45 @@ Snd_S3AIR_Credits_FM4:
 	smpsStop
 
 Snd_S3AIR_Credits_FM5:
-; S3C 0517 FM5: Intro, AIZ1, HCZ1
+; S3C 0517 Intro, AIZ1, HCZ2
 	smpsAlterNote       $03
 	smpsPan             panLeft, $00
 	dc.b	nRst, $30
-	smpsSetvoice        $1F
-	smpsModSet          $0C, $02, $01, $10
-	smpsSetNote         $40
-	smpsSetVol          $68
-	dc.b	nD4, $30, smpsNoAttack, nD4, $0C, nD4, $0C, nRst, $0C, nC4, $0C, smpsNoAttack, nC4, $30
-	dc.b	smpsNoAttack, nC4, $0C
-	smpsModSet          $1C, $01, $FE, $01
-	dc.b	nG3, $30
-	smpsModSet          $0C, $02, $01, $10
-	dc.b	nRst, $0C, nD4, $18, nD4, $0C, nD4, $0C, nRst, $0C, nC4, $0C, nRst, $0C, nG4, $0C, nC4
-	dc.b	$0C, nRst, $0C, nC4, $0C, nB3, $0C, nRst, $0C, nBb3, $0C, nRst, $0C, nF4, $24, nD4, $0C
-	dc.b	nCs4, $0C, nRst, $0C, nC4, $0C, smpsNoAttack, nC4, $30, nC4, $0C, nEb4, $0C, nF4, $0C, nE4
-	dc.b	$0C, smpsNoAttack, nE4, $54, nG4, $3C
+	smpsCall            Snd_S3AIR_Credits_Call01
 	smpsSetvoice        $01
 	smpsSetNote         $4C
 	smpsSetVol          $65
 	dc.b	nRst, $0C
 	smpsAlterNote       $FB
 	smpsModSet          $0F, $01, $06, $05
-	dc.b	nRst, $06, nF2, $0C, nBb2, $0C, nF3, $0C, nE3, $05, nRst, $0D, nC3, $05, nRst, $0D, nBb2
-	dc.b	$3B, nRst, $3D, nF2, $0C, nBb2, $0C, nF3, $0C, nE3, $05, nRst, $0D, nC3, $05, nRst, $0D
-	dc.b	nD3, $3B, nRst, $3D, nF2, $0C, nBb2, $0C, nF3, $0C, nE3, $05, nRst, $0D, nC3, $05, nRst
-	dc.b	$0D, nBb2, $3B, nRst, $3D, nF2, $0C, nBb2, $0C, nF3, $0C, nE3, $05, nRst, $0D, nC3, $05
-	dc.b	nRst, $0D, nD3, $3B, nRst, $3D
+	dc.b	nRst, $06
+	smpsCall            Snd_S3AIR_Credits_Call02
 	smpsSetvoice        $04
 	smpsFMAlterVol      $F7
 	smpsPan             panCenter, $00
-	dc.b	nRst, $1E, nRst, $06, nEb3, $04, nRst, $02, nD3, $04, nRst, $02, nC3, $04, nRst, $08, nBb2
-	dc.b	$04, nRst, $02, nC3, $04, nRst, $02, nAb2, $04, nRst, $08, nF3, $10, nRst, $02, nEb3, $04
-	dc.b	nRst, $08, nD3, $04, nRst, $0E, nBb3, $04, nRst, $02, nG3, $04, nRst, $02, nEb3, $04, nRst
-	dc.b	$02, nC3, $10, nRst, $02, nF2, $34, nRst, $08, nEb3, $04, nRst, $02, nD3, $04, nRst, $02
-	dc.b	nC3, $04, nRst, $08, nBb2, $04, nRst, $02, nC3, $04, nRst, $02, nAb2, $04, nRst, $08, nF3
-	dc.b	$10, nRst, $02, nEb3, $04, nRst, $08, nD3, $04, nRst, $08, nEb3, $16, nRst, $02, nF3, $10
-	dc.b	nRst, $02, nF3, $04, nRst, $08, nEb3, $10, nRst, $02, nD3, $16, nRst, $08, nEb3, $04, nRst
-	dc.b	$02, nD3, $04, nRst, $02, nC3, $04, nRst, $08, nBb2, $04, nRst, $02, nC3, $04, nRst, $02
-	dc.b	nAb2, $04, nRst, $08, nF3, $10, nRst, $02, nEb3, $04, nRst, $08, nD3, $04, nRst, $0E, nBb3
-	dc.b	$04, nRst, $02, nG3, $04, nRst, $02, nEb3, $04, nRst, $02, nC3, $10, nRst, $02, nF2, $34
-	dc.b	nRst, $08, nEb3, $04, nRst, $02, nD3, $04, nRst, $02, nC3, $04, nRst, $08, nBb2, $04, nRst
-	dc.b	$02, nC3, $04, nRst, $02, nAb2, $04, nRst, $1A, nC3, $0A, nRst, $02, nEb3, $0A, nRst, $08
-	dc.b	nD3, $04, nRst, $08, nD3, $04, nRst, $08, nD3, $04, nRst, $02, nD3, $0A, nRst, $02, nD3
-	dc.b	$04, nRst, $2C
+	dc.b	nRst, $1E, nRst, $06, nEb3, $04, nRst, $02, nD3, $04, nRst, $02
+	dc.b	nC3, $04, nRst, $08, nBb2, $04, nRst, $02, nC3, $04, nRst, $02
+	dc.b	nAb2, $04, nRst, $08, nF3, $10, nRst, $02, nEb3, $04, nRst, $08
+	dc.b	nD3, $04, nRst, $0E, nBb3, $04, nRst, $02, nG3, $04, nRst, $02
+	dc.b	nEb3, $04, nRst, $02, nC3, $10, nRst, $02, nF2, $34, nRst, $08
+	dc.b	nEb3, $04, nRst, $02, nD3, $04, nRst, $02, nC3, $04, nRst, $08
+	dc.b	nBb2, $04, nRst, $02, nC3, $04, nRst, $02, nAb2, $04, nRst, $08
+	dc.b	nF3, $10, nRst, $02, nEb3, $04, nRst, $08, nD3, $04, nRst, $08
+	dc.b	nEb3, $16, nRst, $02, nF3, $10, nRst, $02, nF3, $04, nRst, $08
+	dc.b	nEb3, $10, nRst, $02, nD3, $16, nRst, $08, nEb3, $04, nRst, $02
+	dc.b	nD3, $04, nRst, $02, nC3, $04, nRst, $08, nBb2, $04, nRst, $02
+	dc.b	nC3, $04, nRst, $02, nAb2, $04, nRst, $08, nF3, $10, nRst, $02
+	dc.b	nEb3, $04, nRst, $08, nD3, $04, nRst, $0E, nBb3, $04, nRst, $02
+	dc.b	nG3, $04, nRst, $02, nEb3, $04, nRst, $02, nC3, $10, nRst, $02
+	dc.b	nF2, $34, nRst, $08, nEb3, $04, nRst, $02, nD3, $04, nRst, $02
+	dc.b	nC3, $04, nRst, $08, nBb2, $04, nRst, $02, nC3, $04, nRst, $02
+	dc.b	nAb2, $04, nRst, $1A, nC3, $0A, nRst, $02, nEb3, $0A, nRst, $08
+	dc.b	nD3, $04, nRst, $08, nD3, $04, nRst, $08, nD3, $04, nRst, $02
+	dc.b	nD3, $0A, nRst, $02, nD3, $04, nRst, $2C
 	smpsSetNote         $40
 	smpsSetVol          $78
+; HCZ2 to credits MHZ2 transition rest
 	dc.b	nRst, $30
-; MHZ2 drum solo rest
-	dc.b	nRst, $48
 ; S&K credits FM5: MHZ2 body
 	smpsAlterNote       $03
 	smpsPan             panCenter, $00
@@ -1153,7 +1049,7 @@ Snd_S3AIR_Credits_FM5:
 	smpsModSet          $0D, $01, $02, $06
 	smpsSetNote         $40
 	smpsSetVol          $6C
-	dc.b	nRst, $60, nRst, $60
+	dc.b	nRst, $60, nRst, $60, nRst, $60
 	smpsSetvoice        $21
 	dc.b	nB5, $04, nBb5, $04, nG5, $04, nA5, $04, nFs5, $04, nAb5, $04, nF5, $04, nG5, $04, nE5
 	dc.b	$04, nFs5, $04, nEb5, $04, nF5, $04, nD5, $04, nE5, $04, nCs5, $04, nEb5, $04, nC5, $04
@@ -1170,10 +1066,7 @@ Snd_S3AIR_Credits_FM5:
 	dc.b	nC5, $06, nRst, $06, nBb4, $06, nC5, $06, nRst, $06, nBb4, $06, nRst, $60, nRst, $0C, nBb4
 	dc.b	$18, nC5, $06, nBb4, $05, nCs5, $01, nD5, $01, nEb5, $06, nRst, $05, nD5, $06, nRst, $06
 	dc.b	nC5, $06, nD5, $06, nRst, $06, nBb4, $06, nRst, $52
-	smpsSetNote         $4C
-	smpsSetVol          $6C
-	smpsSetvoice        $2A
-	dc.b	nC4, $04, nRst, $02, nC4, $04, nRst, $02, nC4, $04, nRst, $02, nC4, $04, nRst, $16
+	smpsStop
 ; MHZ2 to MGZ2 transition
 	dc.b	nRst, $30
 ; Sped-up MGZ2 FM5
@@ -1342,56 +1235,60 @@ Snd_S3AIR_Credits_FM5:
 	smpsStop
 
 Snd_S3AIR_Credits_PSG1:
-; S3C 0517 PSG1: Intro, AIZ1, HCZ1
+; S3C 0517 Intro, AIZ1, HCZ2
 	smpsSetNote         $40
 	smpsSetVol          $4F
 	dc.b	nRst, $30
 	smpsPSGvoice        sTone_0A
-	dc.b	nA5, $0C, nD5, $0C, nA5, $0C, nD5, $0C, nA5, $0C, nD5, $0C, nA5, $0C, nD5, $0C, nB5, $0C
-	dc.b	nE5, $0C, nB5, $0C, nE5, $0C, nB5, $0C, nE5, $0C, nB5, $0C, nE5, $0C, nA5, $0C, nD5, $0C
-	dc.b	nA5, $0C, nD5, $0C, nA5, $0C, nD5, $0C, nA5, $0C, nD5, $0C, nB5, $0C, nE5, $0C, nB5, $0C
-	dc.b	nE5, $0C, nB5, $0C, nE5, $0C, nB5, $0C, nE5, $0C, nBb5, $0C, nF5, $0C, nBb5, $0C, nF5, $0C
-	dc.b	nBb5, $0C, nF5, $0C, nBb5, $0C, nF5, $0C, nAb5, $0C, nC5, $0C, nAb5, $0C, nC5, $0C, nAb5
-	dc.b	$0C, nC5, $0C, nAb5, $0C, nC5, $0C, nC6, $0C, nE5, $0C, nC6, $0C, nE5, $0C, nC6, $0C, nE5
-	dc.b	$0C, nC6, $0C, nE5, $0C, nC6, $0C, nE5, $0C, nC6, $0C, nE5, $0C
+
+Snd_S3AIR_Credits_Loop42:
+	dc.b	nA5, $0C, nD5
+	smpsLoop            $00, $04, Snd_S3AIR_Credits_Loop42
+
+Snd_S3AIR_Credits_Loop43:
+	dc.b	nB5, nE5
+	smpsLoop            $00, $04, Snd_S3AIR_Credits_Loop43
+	smpsLoop            $01, $02, Snd_S3AIR_Credits_Loop42
+
+Snd_S3AIR_Credits_Loop44:
+	dc.b	nBb5, nF5
+	smpsLoop            $00, $04, Snd_S3AIR_Credits_Loop44
+
+Snd_S3AIR_Credits_Loop45:
+	dc.b	nAb5, nC5
+	smpsLoop            $00, $04, Snd_S3AIR_Credits_Loop45
+
+Snd_S3AIR_Credits_Loop46:
+	dc.b	nC6, nE5
+	smpsLoop            $00, $04, Snd_S3AIR_Credits_Loop46
+	dc.b	nC6, nE5, nC6, nE5
 	smpsSetNote         $34
 	smpsSetVol          $5F
-	dc.b	nRst, $0C, nRst, $0C, nRst, $0C, nRst, $0C, nRst, $0C, nD3, $02, nRst, $0A, nE3, $02, nRst
-	dc.b	$16, nD3, $11, nRst, $01, nE3, $02, nRst, $28, nA4, $05, nRst, $01, nBb4, $05, nRst, $07
-	dc.b	nBb4, $02, nRst, $04, nBb4, $02, nRst, $04, nBb4, $02, nRst, $04, nBb4, $02, nRst, $0A
-	dc.b	nA4, $23, nRst, $0D, nD3, $02, nRst, $0A, nE3, $02, nRst, $16, nD3, $11, nRst, $01, nE3
-	dc.b	$02, nRst, $28, nA4, $05, nRst, $01, nBb4, $05, nRst, $07, nBb4, $02, nRst, $04, nBb4, $02
-	dc.b	nRst, $04, nBb4, $02, nRst, $04, nBb4, $02, nRst, $0A, nC5, $05, nRst, $01, nBb4, $1D
-	dc.b	nRst, $01, nRst, $0C, nD3, $02, nRst, $0A, nE3, $02, nRst, $16, nD3, $11, nRst, $01, nE3
-	dc.b	$02, nRst, $28, nA4, $05, nRst, $01, nBb4, $05, nRst, $07, nBb4, $02, nRst, $04, nBb4, $02
-	dc.b	nRst, $04, nBb4, $02, nRst, $04, nBb4, $02, nRst, $0A, nA4, $23, nRst, $0D, nD3, $02, nRst
-	dc.b	$0A, nE3, $02, nRst, $16, nD3, $11, nRst, $01, nE3, $02, nRst, $28, nA4, $05, nRst, $01
-	dc.b	nBb4, $05, nRst, $07, nBb4, $02, nRst, $04, nBb4, $02, nRst, $04, nBb4, $02, nRst, $04
-	dc.b	nBb4, $02, nRst, $0A, nC5, $05, nRst, $01, nBb4, $1D, nRst, $01
+	dc.b	nRst, $0C, nRst, nRst, nRst
+
+Snd_S3AIR_Credits_Loop47:
+	dc.b	nRst, $0C, nD3, $02, nRst, $0A, nE3, $02, nRst, $16, nD3, $11
+	dc.b	nRst, $01, nE3, $02, nRst, $28, nA4, $05, nRst, $01, nBb4, $05
+	dc.b	nRst, $07, nBb4, $02, nRst, $04, nBb4, $02, nRst, $04, nBb4, $02
+	dc.b	nRst, $04, nBb4, $02, nRst, $0A, nA4, $23, nRst, $0D, nD3, $02
+	dc.b	nRst, $0A, nE3, $02, nRst, $16, nD3, $11, nRst, $01, nE3, $02
+	dc.b	nRst, $28, nA4, $05, nRst, $01, nBb4, $05, nRst, $07, nBb4, $02
+	dc.b	nRst, $04, nBb4, $02, nRst, $04, nBb4, $02, nRst, $04, nBb4, $02
+	dc.b	nRst, $0A, nC5, $05, nRst, $01, nBb4, $1D, nRst, $01
+	smpsLoop            $00, $02, Snd_S3AIR_Credits_Loop47
 	smpsAlterNote       $01
-	dc.b	nRst, $36, nBb3, $04, nRst, $02, nG3, $04, nRst, $02, nBb3, $04, nRst, $02, nBb3, $04
-	dc.b	nRst, $02, nBb3, $04, nRst, $02, nG3, $04, nRst, $02, nBb3, $04, nRst, $38, nD4, $04, nRst
-	dc.b	$02, nBb3, $04, nRst, $02, nD4, $04, nRst, $02, nF4, $04, nRst, $02, nD4, $04, nRst, $02
-	dc.b	nBb3, $04, nRst, $02, nG3, $04, nRst, $38, nB3, $04, nRst, $02, nG3, $04, nRst, $02, nB3
-	dc.b	$04, nRst, $02, nF3, $04, nRst, $02, nG3, $04, nRst, $02, nB3, $04, nRst, $02, nD4, $04
-	dc.b	nRst, $02, nC3, $04, nRst, $02, nEb3, $04, nRst, $02, nG3, $04, nRst, $02, nEb3, $04, nRst
-	dc.b	$02, nD3, $04, nRst, $02, nF3, $04, nRst, $02, nBb3, $04, nRst, $02, nD3, $04, nRst, $02
-	dc.b	nEb3, $04, nRst, $02, nAb3, $04, nRst, $02, nC4, $04, nRst, $02, nEb3, $04, nRst, $02, nF3
-	dc.b	$04, nRst, $02, nG3, $04, nRst, $02, nD4, $04, nRst, $02, nG3, $04, nRst, $38, nBb3, $04
-	dc.b	nRst, $02, nG3, $04, nRst, $02, nBb3, $04, nRst, $02, nBb3, $04, nRst, $02, nBb3, $04
-	dc.b	nRst, $02, nG3, $04, nRst, $02, nBb3, $04, nRst, $38, nD4, $04, nRst, $02, nBb3, $04, nRst
-	dc.b	$02, nD4, $04, nRst, $02, nF4, $04, nRst, $02, nD4, $04, nRst, $02, nBb3, $04, nRst, $02
-	dc.b	nG3, $04, nRst, $38, nEb3, $04, nRst, $02, nAb3, $04, nRst, $02, nEb3, $04, nRst, $02
-	dc.b	nEb3, $04, nRst, $02, nC4, $04, nRst, $02, nAb3, $04, nRst, $02, nEb4, $04, nRst, $08
-	dc.b	nEb5, $04, nRst, $08, nEb5, $04, nRst, $08, nEb5, $04, nRst, $02, nEb5, $0A, nRst, $02
-	dc.b	nD5, $04, nRst, $2C
+	dc.b	nRst, $36
+	smpsCall            Snd_S3AIR_Credits_Call0D
 	smpsAlterNote       $00
 	smpsNoteFill        $06
 	smpsPSGvoice        sTone_05
 	smpsModChange       $02
-	dc.b	nRst, $0C, nG4, $18, nG4, $0C
-; MHZ2 drum solo rest
-	dc.b	nRst, $48
+
+Snd_S3AIR_Credits_Loop48:
+	dc.b	nRst, $0C, nG4, $18, nG4, nG4, nG4, $0C
+	smpsLoop            $00, $03, Snd_S3AIR_Credits_Loop48
+; HCZ2 to credits MHZ2 transition rest
+	dc.b	nRst, $30
 ; S&K credits PSG1: MHZ2 body
 	smpsSetNote         $40
 	smpsSetVol          $4F
@@ -1402,8 +1299,7 @@ Snd_S3AIR_Credits_PSG1:
 	smpsSetVol          $5F
 	dc.b	nRst, $01
 	smpsPSGvoice        sTone_04
-	smpsAlterNote       $FF
-	dc.b	nF3, $0C, nF3, $0C, nF3, $0C, nC3, $06, nF3, $01
+	smpsStop
 ; MHZ2 to MGZ2 transition
 	dc.b	nRst, $30
 ; Sped-up MGZ2 PSG1
@@ -1562,56 +1458,60 @@ Snd_S3AIR_Credits_PSG1:
 	smpsStop
 
 Snd_S3AIR_Credits_PSG2:
-; S3C 0517 PSG2: Intro, AIZ1, HCZ1
+; S3C 0517 Intro, AIZ1, HCZ2
 	smpsSetNote         $40
 	smpsSetVol          $4F
 	smpsPSGvoice        sTone_0A
-	dc.b	nRst, $30, nRst, $06, nFs5, $0C, nFs5, $0C, nFs5, $0C, nFs5, $0C, nFs5, $0C, nFs5, $0C
-	dc.b	nFs5, $0C, nFs5, $0C, nG5, $0C, nC5, $0C, nG5, $0C, nC5, $0C, nG5, $0C, nC5, $0C, nG5, $0C
-	dc.b	nC5, $0C, nFs5, $0C, nFs5, $0C, nFs5, $0C, nFs5, $0C, nFs5, $0C, nFs5, $0C, nFs5, $0C
-	dc.b	nFs5, $0C, nG5, $0C, nC5, $0C, nG5, $0C, nC5, $0C, nG5, $0C, nC5, $0C, nG5, $0C, nC5, $0C
-	dc.b	nA5, $0C, nD5, $0C, nA5, $0C, nD5, $0C, nA5, $0C, nD5, $0C, nA5, $0C, nD5, $0C, nEb5, $0C
-	dc.b	nEb5, $0C, nEb5, $0C, nEb5, $0C, nEb5, $0C, nEb5, $0C, nEb5, $0C, nEb5, $0C, nG5, $0C, nG5
-	dc.b	$0C, nG5, $0C, nG5, $0C, nG5, $0C, nG5, $0C, nG5, $0C, nG5, $0C, nG5, $0C, nG5, $0C, nG5
-	dc.b	$0C, nC5, $0C
+	dc.b	nRst, $30, nRst, $06
+
+Snd_S3AIR_Credits_Loop3A:
+	dc.b	nFs5, $0C, nFs5
+	smpsLoop            $00, $04, Snd_S3AIR_Credits_Loop3A
+
+Snd_S3AIR_Credits_Loop3B:
+	dc.b	nG5, nC5
+	smpsLoop            $00, $04, Snd_S3AIR_Credits_Loop3B
+	smpsLoop            $01, $02, Snd_S3AIR_Credits_Loop3A
+
+Snd_S3AIR_Credits_Loop3C:
+	dc.b	nA5, nD5
+	smpsLoop            $00, $04, Snd_S3AIR_Credits_Loop3C
+
+Snd_S3AIR_Credits_Loop3D:
+	dc.b	nEb5, nEb5
+	smpsLoop            $00, $04, Snd_S3AIR_Credits_Loop3D
+
+Snd_S3AIR_Credits_Loop3E:
+	dc.b	nG5, nG5
+	smpsLoop            $00, $04, Snd_S3AIR_Credits_Loop3E
+	dc.b	nG5, nG5, nG5, nC5
 	smpsSetNote         $34
 	smpsSetVol          $5F
-	dc.b	nRst, $2A, nRst, $0C, nBb2, $02, nRst, $0A, nC3, $02, nRst, $16, nBb2, $11, nRst, $01, nC3
-	dc.b	$02, nRst, $28, nFs4, $05, nRst, $01, nG4, $05, nRst, $07, nG4, $02, nRst, $04, nG4, $02
-	dc.b	nRst, $04, nG4, $02, nRst, $04, nG4, $02, nRst, $0A, nF4, $23, nRst, $0D, nBb2, $02, nRst
-	dc.b	$0A, nC3, $02, nRst, $16, nBb2, $11, nRst, $01, nC3, $02, nRst, $28, nFs4, $05, nRst, $01
-	dc.b	nG4, $05, nRst, $07, nG4, $02, nRst, $04, nG4, $02, nRst, $04, nG4, $02, nRst, $04, nG4
-	dc.b	$02, nRst, $0A, nA4, $05, nRst, $01, nG4, $1D, nRst, $01, nRst, $0C, nBb2, $02, nRst, $0A
-	dc.b	nC3, $02, nRst, $16, nBb2, $11, nRst, $01, nC3, $02, nRst, $28, nFs4, $05, nRst, $01, nG4
-	dc.b	$05, nRst, $07, nG4, $02, nRst, $04, nG4, $02, nRst, $04, nG4, $02, nRst, $04, nG4, $02
-	dc.b	nRst, $0A, nF4, $23, nRst, $0D, nBb2, $02, nRst, $0A, nC3, $02, nRst, $16, nBb2, $11, nRst
-	dc.b	$01, nC3, $02, nRst, $28, nFs4, $05, nRst, $01, nG4, $05, nRst, $07, nG4, $02, nRst, $04
-	dc.b	nG4, $02, nRst, $04, nG4, $02, nRst, $04, nG4, $02, nRst, $0A, nA4, $05, nRst, $01, nG4
-	dc.b	$1D, nRst, $01
+	dc.b	nRst, $2A
+
+Snd_S3AIR_Credits_Loop3F:
+	dc.b	nRst, $0C, nBb2, $02, nRst, $0A, nC3, $02, nRst, $16, nBb2, $11
+	dc.b	nRst, $01, nC3, $02, nRst, $28, nFs4, $05, nRst, $01, nG4, $05
+	dc.b	nRst, $07, nG4, $02, nRst, $04, nG4, $02, nRst, $04, nG4, $02
+	dc.b	nRst, $04, nG4, $02, nRst, $0A, nF4, $23, nRst, $0D, nBb2, $02
+	dc.b	nRst, $0A, nC3, $02, nRst, $16, nBb2, $11, nRst, $01, nC3, $02
+	dc.b	nRst, $28, nFs4, $05, nRst, $01, nG4, $05, nRst, $07, nG4, $02
+	dc.b	nRst, $04, nG4, $02, nRst, $04, nG4, $02, nRst, $04, nG4, $02
+	dc.b	nRst, $0A, nA4, $05, nRst, $01, nG4, $1D, nRst, $01
+	smpsLoop            $00, $02, Snd_S3AIR_Credits_Loop3F
 	smpsAlterNote       $FF
-	dc.b	nRst, $36, nBb3, $04, nRst, $02, nG3, $04, nRst, $02, nBb3, $04, nRst, $02, nBb3, $04
-	dc.b	nRst, $02, nBb3, $04, nRst, $02, nG3, $04, nRst, $02, nBb3, $04, nRst, $38, nD4, $04, nRst
-	dc.b	$02, nBb3, $04, nRst, $02, nD4, $04, nRst, $02, nF4, $04, nRst, $02, nD4, $04, nRst, $02
-	dc.b	nBb3, $04, nRst, $02, nG3, $04, nRst, $38, nB3, $04, nRst, $02, nG3, $04, nRst, $02, nB3
-	dc.b	$04, nRst, $02, nF3, $04, nRst, $02, nG3, $04, nRst, $02, nB3, $04, nRst, $02, nD4, $04
-	dc.b	nRst, $02, nC3, $04, nRst, $02, nEb3, $04, nRst, $02, nG3, $04, nRst, $02, nEb3, $04, nRst
-	dc.b	$02, nD3, $04, nRst, $02, nF3, $04, nRst, $02, nBb3, $04, nRst, $02, nD3, $04, nRst, $02
-	dc.b	nEb3, $04, nRst, $02, nAb3, $04, nRst, $02, nC4, $04, nRst, $02, nEb3, $04, nRst, $02, nF3
-	dc.b	$04, nRst, $02, nG3, $04, nRst, $02, nD4, $04, nRst, $02, nG3, $04, nRst, $38, nBb3, $04
-	dc.b	nRst, $02, nG3, $04, nRst, $02, nBb3, $04, nRst, $02, nBb3, $04, nRst, $02, nBb3, $04
-	dc.b	nRst, $02, nG3, $04, nRst, $02, nBb3, $04, nRst, $38, nD4, $04, nRst, $02, nBb3, $04, nRst
-	dc.b	$02, nD4, $04, nRst, $02, nF4, $04, nRst, $02, nD4, $04, nRst, $02, nBb3, $04, nRst, $02
-	dc.b	nG3, $04, nRst, $38, nEb3, $04, nRst, $02, nAb3, $04, nRst, $02, nEb3, $04, nRst, $02
-	dc.b	nEb3, $04, nRst, $02, nC4, $04, nRst, $02, nAb3, $04, nRst, $02, nEb4, $04, nRst, $08
-	dc.b	nEb5, $04, nRst, $08, nEb5, $04, nRst, $08, nEb5, $04, nRst, $02, nEb5, $0A, nRst, $02
-	dc.b	nD5, $04, nRst, $2C
+	dc.b	nRst, $36
+	smpsCall            Snd_S3AIR_Credits_Call0D
 	smpsAlterNote       $00
 	smpsPSGvoice        sTone_12
 	smpsModChange       $02
 	smpsNoteFill        $06
-	dc.b	nC4, $0C, nE4, $0C, nG3, $0C, nE4, $0C
-; MHZ2 drum solo rest
-	dc.b	nRst, $48
+
+Snd_S3AIR_Credits_Loop40:
+	dc.b	nC4, $0C, nE4, nG3, nE4, nC4, nE4, nG3, nE4
+	smpsLoop            $00, $03, Snd_S3AIR_Credits_Loop40
+; HCZ2 to credits MHZ2 transition rest
+	dc.b	nRst, $30
 ; S&K credits PSG2: MHZ2 body
 	smpsSetNote         $40
 	smpsSetVol          $4F
@@ -1621,8 +1521,7 @@ Snd_S3AIR_Credits_PSG2:
 	smpsSetNote         $34
 	smpsSetVol          $5F
 	smpsPSGvoice        sTone_04
-	smpsAlterNote       $00
-	dc.b	nF3, $0C, nF3, $0C, nF3, $0C, nC3, $06, nF3, $02
+	smpsStop
 ; MHZ2 to MGZ2 transition
 	dc.b	nRst, $30
 ; Sped-up MGZ2 PSG2
@@ -1744,296 +1643,84 @@ Snd_S3AIR_Credits_PSG2:
 	smpsStop
 
 Snd_S3AIR_Credits_PSG3:
-; S3C 0517 PSG3: Intro, AIZ1, HCZ1
+; S3C 0517 Intro, AIZ1, HCZ2
 	smpsPSGform         $E7
 	smpsSetVol          $67
 	dc.b	nRst, $30
+
+Snd_S3AIR_Credits_Loop32:
 	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $0C, nMaxPSG1, $0C
+	dc.b	nMaxPSG1, $0C, $0C
 	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
+	dc.b	$0C
 	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06
+	dc.b	$06
 	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $06
+	dc.b	$06
 	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $0C, nMaxPSG1, $0C
+	dc.b	$0C, $0C
 	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $18
+	dc.b	$18
+	smpsLoop            $00, $02, Snd_S3AIR_Credits_Loop32
 	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $0C, nMaxPSG1, $0C
+	dc.b	nMaxPSG1, $0C, $0C
 	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
+	dc.b	$0C
 	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06
+	dc.b	$06
 	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $06
+	dc.b	$06
 	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $0C, nMaxPSG1, $0C
+	dc.b	$0C, $0C
 	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $18
+	dc.b	$0C
 	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $0C, nMaxPSG1, $0C
+	dc.b	$0C, nMaxPSG1, $0C, $0C
 	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
+	dc.b	$0C
 	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06
+	dc.b	$06
 	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $06
+	dc.b	$06
 	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $0C, nMaxPSG1, $0C
+	dc.b	$0C, $0C, $0C, $0C
+
+Snd_S3AIR_Credits_Loop33:
+	smpsPSGvoice        sTone_01
+	dc.b	$0C, $0C, $0C, $0C, $0C, $0C, $0C
 	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $0C, nMaxPSG1, $0C, nMaxPSG1, $0C
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $06
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $0C, nMaxPSG1, $0C, nMaxPSG1, $0C, nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $0C, nMaxPSG1, $0C, nMaxPSG1, $0C, nMaxPSG1, $0C, nMaxPSG1, $0C, nMaxPSG1, $0C
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $0C, nMaxPSG1, $0C, nMaxPSG1, $0C, nMaxPSG1, $0C, nMaxPSG1, $0C, nMaxPSG1, $0C
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $0C, nMaxPSG1, $0C, nMaxPSG1, $0C, nMaxPSG1, $0C, nMaxPSG1, $0C, nMaxPSG1, $0C
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C, nRst, $30
+	dc.b	$0C
+	smpsLoop            $00, $03, Snd_S3AIR_Credits_Loop33
+	dc.b	nRst, $30
 	smpsSetNote         $40
 	smpsSetVol          $5F
-	dc.b	nRst, $0C, nRst, $0C, nRst, $0C, nRst, $0C
+	dc.b	nRst, $0C, nRst, nRst, nRst
+
+Snd_S3AIR_Credits_Loop34:
 	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
+	dc.b	nMaxPSG1, $06, nMaxPSG1
 	smpsPSGvoice        sTone_04
 	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_04
-	dc.b	nMaxPSG1, $0C
+	smpsLoop            $00, $20, Snd_S3AIR_Credits_Loop34
 	smpsPSGAlterVol     $FF
+	smpsCall            Snd_S3AIR_Credits_Call0B
+	smpsCall            Snd_S3AIR_Credits_Call0C
 	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
+	dc.b	nMaxPSG1, $06, $06
 	smpsPSGvoice        sTone_08
-	dc.b	nMaxPSG1, $0C
+	dc.b	$0C
+	smpsCall            Snd_S3AIR_Credits_Call0B
+	smpsCall            Snd_S3AIR_Credits_Call0C
+	dc.b	nRst, $18
+	smpsCall            Snd_S3AIR_Credits_Call0B
+	smpsCall            Snd_S3AIR_Credits_Call0C
 	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
+	dc.b	nMaxPSG1, $06, $06
 	smpsPSGvoice        sTone_08
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06, nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_08
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06, nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06, nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06, nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_08
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_08
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_08
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06, nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_08
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06, nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06, nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06, nMaxPSG1, $06, nMaxPSG1, $06, nRst, $18
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_08
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_08
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06, nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_08
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06, nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06, nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06, nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_08
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_08
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_08
-	dc.b	nMaxPSG1, $0C
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06, nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_01
-	dc.b	nMaxPSG1, $06, nMaxPSG1, $06
-	smpsPSGvoice        sTone_08
-	dc.b	nMaxPSG1, $0C, nRst, $60
-	smpsSetNote         $63
-	smpsPSGAlterVol     $FF
-	smpsPSGvoice        sTone_01
-	smpsPSGform         $E7
-	dc.b	nC4, $09, nC4, $03, nC4, $03, nRst, $09
-	smpsPSGAlterVol     $FE
-	dc.b	nC4, $03
-	smpsPSGAlterVol     $02
-	dc.b	nRst, $09, nC4, $09, nC4, $03
-; MHZ2 drum solo rest
-	dc.b	nRst, $48
+	dc.b	$0C
+	smpsCall            Snd_S3AIR_Credits_Call0B
+; HCZ2 to credits MHZ2 transition rest
+	dc.b	nRst, $30
 ; S&K credits PSG3: MHZ2 body
 	smpsPSGform         $E7
 	smpsSetVol          $67
@@ -2042,7 +1729,7 @@ Snd_S3AIR_Credits_PSG3:
 	dc.b	nRst, $60, nRst, $60, nRst, $60, nRst, $60, nRst, $60, nRst, $60, nRst, $60
 	smpsSetNote         $34
 	smpsSetVol          $77
-	dc.b	nRst, $2C
+	smpsStop
 ; MHZ2 to MGZ2 transition
 	dc.b	nRst, $30
 ; Sped-up MGZ2 PSG3
@@ -2472,61 +2159,42 @@ Snd_S3AIR_Credits_PSG3:
 	smpsStop
 
 Snd_S3AIR_Credits_DAC:
-; S3C 0517 DAC: Intro, AIZ1, HCZ1
+; S3C 0517 Intro, AIZ1, HCZ2
 	smpsSetTempoMod     $0F
-	dc.b	nRst, $02, dElectricHighTom, $04, dElectricHighTom, $04, dElectricHighTom, $04
-	dc.b	dElectricMidTom, $05, dElectricMidTom, $06, dElectricLowTom, $06, nRst, $06, nRst, $06
-	dc.b	nRst, $05, dCrashCymbal, $12, dKickS3, $12, dKickS3, $18, dKickS3, $06, dKickS3, $06
-	dc.b	dSnareS3, $0C, dCrashCymbal, $0C, nRst, $0C, dKickS3, $0C, nRst, $06, dKickS3, $06, nRst
-	dc.b	$0C, dKickS3, $18, dSnareS3, $18, dCrashCymbal, $12, dKickS3, $12, dKickS3, $18, dKickS3
-	dc.b	$06, dKickS3, $06, dSnareS3, $0C, dCrashCymbal, $0C, nRst, $0C, dKickS3, $0C, nRst, $06
-	dc.b	dKickS3, $06, nRst, $0C, dSnareS3, $06, dSnareS3, $06, dSnareS3, $06, nRst, $06, dSnareS3
-	dc.b	$06, nRst, $06, dSnareS3, $06, dSnareS3, $06, dKickS3, $18, dSnareS3, $18, dKickS3, $0C
-	dc.b	dKickS3, $0C, dSnareS3, $0C, dKickS3, $0C, nRst, $0C, dKickS3, $0C, dSnareS3, $0C, nRst
-	dc.b	$0C, dKickS3, $0C, dKickS3, $0C, dSnareS3, $0C, dKickS3, $0C, nRst, $0C, dKickS3, $0C
-	dc.b	dSnareS3, $0C, nRst, $0C, dKickS3, $0C, dKickS3, $0C, dSnareS3, $0C, dKickS3, $0C
-	dc.b	dSnareS3, $06, dSnareS3, $06, nRst, $06, dSnareS3, $06, nRst, $06, dSnareS3, $06, dSnareS3
-	dc.b	$06, nRst, $06
+	dc.b	nRst, $02, dElectricHighTom, $04, $04, $04, dElectricMidTom, $05, dElectricMidTom, $06, dElectricLowTom, nRst
+	dc.b	nRst, nRst, $05, dCrashCymbal, $12, dKickS3, dKickS3, $18, $06, $06, dSnareS3, $0C
+	dc.b	dCrashCymbal, nRst, dKickS3, nRst, $06, dKickS3, nRst, $0C, dKickS3, $18, dSnareS3, dCrashCymbal
+	dc.b	$12, dKickS3, dKickS3, $18, $06, $06, dSnareS3, $0C, dCrashCymbal, nRst, dKickS3, nRst
+	dc.b	$06, dKickS3, nRst, $0C, dSnareS3, $06, dSnareS3, dSnareS3, nRst, dSnareS3, nRst, dSnareS3
+	dc.b	dSnareS3, dKickS3, $18, dSnareS3, dKickS3, $0C, dKickS3, dSnareS3, dKickS3, nRst, dKickS3, dSnareS3
+	dc.b	nRst, dKickS3, dKickS3, dSnareS3, dKickS3, nRst, dKickS3, dSnareS3, nRst, dKickS3, dKickS3, dSnareS3
+	dc.b	dKickS3, dSnareS3, $06, dSnareS3, nRst, dSnareS3, nRst, dSnareS3, dSnareS3, nRst
 	smpsSetTempoMod     $18
-	dc.b	dSnareS3, $0C, nRst, $0C, nRst, $0C, nRst, $0C, dKickS3, $0C, dHighMetalHit, $06
-	dc.b	dLowTomS3, $06, dKickS3, $0C, dMidTomS3, $06, dLowMetalHit, $06, dKickS3, $0C
-	dc.b	dHighMetalHit, $06, dLowTomS3, $06, dKickS3, $0C, dHighTom, $06, dMetalHit, $06, dKickS3
-	dc.b	$0C, dHighMetalHit, $06, dLowTomS3, $06, dKickS3, $0C, dMidTomS3, $06, dLowMetalHit, $06
-	dc.b	dKickS3, $0C, dHighMetalHit, $06, dLowTomS3, $06, dKickS3, $0C, dHighTom, $06, dMetalHit
-	dc.b	$06, dKickS3, $0C, dHighMetalHit, $06, dLowTomS3, $06, dKickS3, $0C, dMidTomS3, $06
-	dc.b	dLowMetalHit, $06, dKickS3, $0C, dHighMetalHit, $06, dLowTomS3, $06, dKickS3, $0C
-	dc.b	dHighTom, $06, dMetalHit, $06, dKickS3, $0C, dHighMetalHit, $06, dLowTomS3, $06, dKickS3
-	dc.b	$0C, dMidTomS3, $06, dLowMetalHit, $06, dKickS3, $0C, dHighMetalHit, $06, dLowTomS3, $06
-	dc.b	dKickS3, $0C, dHighTom, $06, dMetalHit, $06, dKickS3, $0C, dHighMetalHit, $06, dLowTomS3
-	dc.b	$06, dKickS3, $0C, dMidTomS3, $06, dLowMetalHit, $06, dKickS3, $0C, dHighMetalHit, $06
-	dc.b	dLowTomS3, $06, dKickS3, $0C, dHighTom, $06, dMetalHit, $06, dKickS3, $0C, dHighMetalHit
-	dc.b	$06, dLowTomS3, $06, dKickS3, $0C, dMidTomS3, $06, dLowMetalHit, $06, dKickS3, $0C
-	dc.b	dHighMetalHit, $06, dLowTomS3, $06, dKickS3, $0C, dHighTom, $06, dMetalHit, $06, dKickS3
-	dc.b	$0C, dHighMetalHit, $06, dLowTomS3, $06, dKickS3, $0C, dMidTomS3, $06, dLowMetalHit, $06
-	dc.b	dKickS3, $0C, dHighMetalHit, $06, dLowTomS3, $06, dKickS3, $0C, dHighTom, $06, dMetalHit
-	dc.b	$06, dKickS3, $18, dKickS3, $17, dSnareS3, $01, dSnareS3, $06, dSnareS3, $0C, dSnareS3
-	dc.b	$0C, dSnareS3, $06, dSnareS3, $0C
+	dc.b	dSnareS3, $0C, nRst, nRst, nRst
+
+Snd_S3AIR_Credits_Loop00:
+	dc.b	dKickS3, $0C, dHighMetalHit, $06, dLowTomS3, dKickS3, $0C, dMidTomS3, $06, dLowMetalHit, dKickS3, $0C
+	dc.b	dHighMetalHit, $06, dLowTomS3, dKickS3, $0C, dHighTom, $06, dMetalHit
+	smpsLoop            $00, $07, Snd_S3AIR_Credits_Loop00
+	dc.b	dKickS3, $18, dKickS3, $17, dSnareS3, $01, dSnareS3, $06, dSnareS3, $0C, dSnareS3, dSnareS3
+	dc.b	$06, dSnareS3, $0C
+
+Snd_S3AIR_Credits_Loop01:
 	smpsSetTempoMod     $20
-	dc.b	dKickS3, $12, dKickS3, $06, dSnareS3, $1E, dKickS3, $06, dKickS3, $0C, dSnareS3, $18
-	smpsSetTempoMod     $20
-	dc.b	dKickS3, $12, dKickS3, $06, dSnareS3, $1E, dKickS3, $06, dKickS3, $0C, dSnareS3, $18
-	smpsSetTempoMod     $20
-	dc.b	dKickS3, $12, dKickS3, $06, dSnareS3, $1E, dKickS3, $06, dKickS3, $0C, dSnareS3, $18
-	dc.b	dKickS3, $0C, dSnareS3, $0C, dKickS3, $06, dSnareS3, $0C, dSnareS3, $06, dKickS3, $06
-	dc.b	dSnareS3, $12, dSnareS3, $04, dSnareS3, $04, dSnareS3, $04, dSnareS3, $06, dSnareS3, $06
-	dc.b	dKickS3, $12, dKickS3, $06, dSnareS3, $1E, dKickS3, $06, dKickS3, $0C, dSnareS3, $18
-	dc.b	dKickS3, $12, dKickS3, $06, dSnareS3, $1E, dKickS3, $06, dKickS3, $0C, dSnareS3, $18
-	dc.b	dKickS3, $12, dKickS3, $06, dSnareS3, $1E, dKickS3, $06, dKickS3, $0C, dSnareS3, $1E
-	dc.b	dSnareS3, $0C, dSnareS3, $0C, dSnareS3, $06, dSnareS3, $0C, dSnareS3, $06
-	dc.b	dElectricHighTom, $02, dElectricHighTom, $02, dElectricHighTom, $02, dElectricHighTom, $06
-	dc.b	dElectricHighTom, $06, dElectricMidTom, $06, dElectricMidTom, $06, dElectricLowTom, $06
-	dc.b	dElectricLowTom, $06
+	smpsCall            Snd_S3AIR_Credits_Call00
+	smpsLoop            $00, $03, Snd_S3AIR_Credits_Loop01
+	dc.b	dKickS3, $0C, dSnareS3, dKickS3, $06, dSnareS3, $0C, $06, dKickS3, dSnareS3, $12, $04
+	dc.b	dSnareS3, dSnareS3, dSnareS3, $06, dSnareS3
+
+Snd_S3AIR_Credits_Loop02:
+	smpsCall            Snd_S3AIR_Credits_Call00
+	smpsLoop            $00, $02, Snd_S3AIR_Credits_Loop02
+	dc.b	dKickS3, $12, $06, dSnareS3, $1E, dKickS3, $06, $0C, dSnareS3, $1E, $0C, $0C
+	dc.b	$06, $0C, $06, dElectricHighTom, $02, $02, $02, $06, $06, dElectricMidTom, dElectricMidTom, dElectricLowTom
+	dc.b	dElectricLowTom
+; HCZ2 to credits MHZ2 DAC transition
 	smpsSetTempoMod     $3C
 	dc.b	dPowerKick, $0C, dClick, $0C, dQuickGlassCrash, $18
-; Recreated MHZ2 drum solo
-	smpsSetTempoMod     $1F
-	dc.b	dKickS3, $0C, dSnareS3, dKickS3, dSnareS3, dKickS3, $04, dKickS3, dKickS3, dSnareS3, $0C, dSnareS3
-	dc.b	dSnareS3, $06, dSnareS3, dElectricHighTom, $06, dElectricMidTom, dElectricLowTom, dCrashCymbal, $0C
 ; S&K credits DAC: MHZ2 body
 	smpsSetTempoMod     $1F
 	dc.b	dKickS3, $18, dKickS3, $0C, dSnareS3, $06, dKickS3, $06, dSnareS3, $06, dKickS3, $0C
@@ -2552,6 +2220,7 @@ Snd_S3AIR_Credits_DAC:
 	dc.b	dKickS3, $06, dSnareS3, $12, dSnareS3, $18, dElectricHighTom, $02, dElectricMidTom, $04
 	dc.b	dElectricLowTom, $06, dSnareS3, $06, dSnareS3, $06, dSnareS3, $06, nRst, $06, nRst, $06
 	dc.b	nRst, $06, dKickS3, $06, dKickS3, $06, dKickS3, $06, dKickS3, $06, dSnareS3, $14
+	smpsStop
 ; MHZ2 to MGZ2 transition
 	smpsSetTempoMod     $2A
 	dc.b	dSnareS3, $06, dSnareS3, dSnareS3, dSnareS3, dElectricHighTom, dElectricMidTom, dElectricLowTom, dCrashCymbal, $12
@@ -2732,6 +2401,143 @@ Snd_S3AIR_Credits_DAC:
 	dc.b	dKickS3, $06, dKickS3, $06, dKickS3, $0C, dSnareS3, $0C, dCrashCymbal, $60, nRst, $60
 	smpsFade            $01
 	smpsStop
+
+
+; S3C 0517 Intro, AIZ1, and HCZ2 patterns
+Snd_S3AIR_Credits_Call07:
+	smpsModSet          $0C, $02, $01, $0E
+	dc.b	nA4, $30, smpsNoAttack, $0C, nB4, nRst, nG4, smpsNoAttack, $30, smpsNoAttack, $0C
+	smpsModSet          $14, $01, $FE, $01
+	dc.b	nE4, $30
+	smpsModSet          $0C, $02, $01, $0E
+	dc.b	nRst, $0C, nA4, $18, nA4, $0C, nB4, nRst, nG4, nRst, nE4, nE4
+	dc.b	nRst, nE4, nEb4, nRst, nD4, nRst
+	smpsModSet          $01, $01, $05, $00
+	dc.b	nC5, $0C, smpsNoAttack
+	smpsModSet          $00, $00, $00, $00
+	dc.b	nC5, $18
+	smpsModSet          $0C, $02, $01, $0E
+	dc.b	nBb4, $0C, nA4, nRst, nAb4, smpsNoAttack, nAb4, $18, nEb4, nEb4, $0C, nF4
+	dc.b	nAb4, nG4, smpsNoAttack, nG4, $54
+	smpsModSet          $01, $01, $0A, $00
+	dc.b	nBb4, $0C, smpsNoAttack
+	smpsModSet          $00, $00, $00, $00
+	dc.b	nBb4, $24
+	smpsModSet          $0C, $02, $01, $0E
+	smpsReturn
+
+Snd_S3AIR_Credits_Call02:
+	dc.b	nF2, $0C, nBb2, $0C, nF3, $0C, nE3, $05, nRst, $0D, nC3, $05
+	dc.b	nRst, $0D, nBb2, $3B, nRst, $3D, nF2, $0C, nBb2, $0C, nF3, $0C
+	dc.b	nE3, $05, nRst, $0D, nC3, $05, nRst, $0D, nD3, $3B, nRst, $3D
+	smpsLoop            $00, $02, Snd_S3AIR_Credits_Call02
+	smpsReturn
+
+Snd_S3AIR_Credits_Call01:
+	smpsSetvoice        $1F
+	smpsModSet          $0C, $02, $01, $10
+	smpsSetNote         $40
+	smpsSetVol          $68
+	dc.b	nD4, $30, smpsNoAttack, $0C, nD4, nRst, nC4, smpsNoAttack, $30, smpsNoAttack, $0C
+	smpsModSet          $1C, $01, $FE, $01
+	dc.b	nG3, $30
+	smpsModSet          $0C, $02, $01, $10
+	dc.b	nRst, $0C, nD4, $18, nD4, $0C, nD4, nRst, nC4, nRst, nG4, nC4
+	dc.b	nRst, nC4, nB3, nRst, nBb3, nRst, nF4, $24, nD4, $0C, nCs4, nRst
+	dc.b	nC4, smpsNoAttack, $30, nC4, $0C, nEb4, nF4, nE4, smpsNoAttack, nE4, $54, nG4
+	dc.b	$3C
+	smpsReturn
+
+Snd_S3AIR_Credits_Call06:
+	dc.b	nRst, $0C, nD3, $02, nRst, $0A, nE3, $02, nRst, $16, nD3, $11
+	dc.b	nRst, $01, nE3, $02, nRst, $28, nA4, $05, nRst, $01, nBb4, $05
+	dc.b	nRst, $07, nBb4, $02, nRst, $04, nBb4, $02, nRst, $04, nBb4, $02
+	dc.b	nRst, $04, nBb4, $02, nRst, $0A, nA4, $23, nRst, $01, nRst, $0C
+	dc.b	nD3, $02, nRst, $0A, nE3, $02, nRst, $16, nD3, $11, nRst, $01
+	dc.b	nE3, $02, nRst, $28, nA4, $05, nRst, $01, nBb4, $05, nRst, $07
+	dc.b	nBb4, $02, nRst, $04, nBb4, $02, nRst, $04, nBb4, $02, nRst, $04
+	dc.b	nBb4, $02, nRst, $0A, nC5, $05, nRst, $01, nBb4, $1D, nRst, $01
+	smpsLoop            $00, $02, Snd_S3AIR_Credits_Call06
+	smpsReturn
+
+; FM5 Data
+Snd_S3AIR_Credits_Call08:
+	dc.b	nEb4, $0C, nD4, $02, nC4, nBb3, nAb3, nG3, nF3, nC4, $0A, nRst
+	dc.b	$02, nEb4, $04, nRst, $02, nE4, nF4, nRst, $08, nD4, $10, nRst
+	dc.b	$02, nC4, $04, nRst, $08, nBb3, $04, nRst, $08, nFs3, $02, nG3
+	dc.b	$14, nRst, $02, nFs3, nG3, $08, nRst, $02, nF3, $04, nRst, $02
+	dc.b	nFs3, nG3, $28, nC4, $04, nRst, $02, nD4, $04, nRst, $02, nEb4
+	dc.b	$0C, nD4, $02, nC4, nBb3, nAb3, nG3, nF3, nC4, $0A, nRst, $02
+	dc.b	nEb4, $04, nRst, $02, nE4, nF4, nRst, $08, nD4, $10, nRst, $02
+	dc.b	nC4, $04, nRst, $08, nB3, $04, nRst, $08, nC4, $10, nRst, $02
+	dc.b	nC4, $04, nRst, $02, nD4, $0A, nRst, $02, nC4, $04, nRst, $02
+	dc.b	nD4, $04, nRst, $08, nEb4, $10, nRst, $02, nF4, $0A, nRst, $02
+	dc.b	nC4, $04, nRst, $02, nD4, $04, nRst, $02, nEb4, $0C, nD4, $02
+	dc.b	nC4, nBb3, nAb3, nG3, nF3, nC4, $0A, nRst, $02, nEb4, $04, nRst
+	dc.b	$02, nE4, nF4, nRst, $08, nD4, $10, nRst, $02, nC4, $04, nRst
+	dc.b	$08, nBb3, $04, nRst, $08, nFs3, $02, nG3, $14, nRst, $02, nFs3
+	dc.b	nG3, $08, nRst, $02, nF3, $04, nRst, $02, nFs3, nG3, $28, nC4
+	dc.b	$04, nRst, $02, nD4, $04, nRst, $02, nEb4, $10, nRst, $02, nEb4
+	dc.b	$04, nRst, $08, nD4, $04, nRst, $02, nEb4, $10, nRst, $02, nEb4
+	dc.b	$04, nRst, $02, nF4, $0A, nRst, $02, nEb4, $04, nRst, $08, nAb4
+	dc.b	$04, nRst, $0E, nC5, $04, nRst, $08, nC5, $04, nRst, $08, nC5
+	dc.b	$04, nRst, $02, nC5, $0A, nRst, $02, nB4, $04
+	smpsReturn
+
+; FM2 Data
+Snd_S3AIR_Credits_Call00:
+	dc.b	dKickS3, $12, dKickS3, $06, dSnareS3, $1E, dKickS3, $06, dKickS3, $0C, dSnareS3, $18
+	smpsReturn
+
+Snd_S3AIR_Credits_Call0D:
+	dc.b	nBb3, $04, nRst, $02, nG3, $04, nRst, $02, nBb3, $04, nRst, $02
+	dc.b	nBb3, $04, nRst, $02, nBb3, $04, nRst, $02, nG3, $04, nRst, $02
+	dc.b	nBb3, $04, nRst, $38, nD4, $04, nRst, $02, nBb3, $04, nRst, $02
+	dc.b	nD4, $04, nRst, $02, nF4, $04, nRst, $02, nD4, $04, nRst, $02
+	dc.b	nBb3, $04, nRst, $02, nG3, $04, nRst, $38, nB3, $04, nRst, $02
+	dc.b	nG3, $04, nRst, $02, nB3, $04, nRst, $02, nF3, $04, nRst, $02
+	dc.b	nG3, $04, nRst, $02, nB3, $04, nRst, $02, nD4, $04, nRst, $02
+	dc.b	nC3, $04, nRst, $02, nEb3, $04, nRst, $02, nG3, $04, nRst, $02
+	dc.b	nEb3, $04, nRst, $02, nD3, $04, nRst, $02, nF3, $04, nRst, $02
+	dc.b	nBb3, $04, nRst, $02, nD3, $04, nRst, $02, nEb3, $04, nRst, $02
+	dc.b	nAb3, $04, nRst, $02, nC4, $04, nRst, $02, nEb3, $04, nRst, $02
+	dc.b	nF3, $04, nRst, $02, nG3, $04, nRst, $02, nD4, $04, nRst, $02
+	dc.b	nG3, $04, nRst, $38, nBb3, $04, nRst, $02, nG3, $04, nRst, $02
+	dc.b	nBb3, $04, nRst, $02, nBb3, $04, nRst, $02, nBb3, $04, nRst, $02
+	dc.b	nG3, $04, nRst, $02, nBb3, $04, nRst, $38, nD4, $04, nRst, $02
+	dc.b	nBb3, $04, nRst, $02, nD4, $04, nRst, $02, nF4, $04, nRst, $02
+	dc.b	nD4, $04, nRst, $02, nBb3, $04, nRst, $02, nG3, $04, nRst, $38
+	dc.b	nEb3, $04, nRst, $02, nAb3, $04, nRst, $02, nEb3, $04, nRst, $02
+	dc.b	nEb3, $04, nRst, $02, nC4, $04, nRst, $02, nAb3, $04, nRst, $02
+	dc.b	nEb4, $04, nRst, $08, nEb5, $04, nRst, $08, nEb5, $04, nRst, $08
+	dc.b	nEb5, $04, nRst, $02, nEb5, $0A, nRst, $02, nD5, $04, nRst, $2C
+	smpsReturn
+
+; PSG2 Data
+Snd_S3AIR_Credits_Call0B:
+	smpsPSGvoice        sTone_01
+	dc.b	nMaxPSG1, $06, $06
+	smpsPSGvoice        sTone_08
+	dc.b	$0C
+	smpsPSGvoice        sTone_01
+	dc.b	nMaxPSG1, $06, $06
+	smpsPSGvoice        sTone_08
+	dc.b	$0C
+	smpsPSGvoice        sTone_01
+	dc.b	nMaxPSG1, $06, $06, $06, $06
+	smpsPSGvoice        sTone_01
+	dc.b	nMaxPSG1, $06, $06
+	smpsPSGvoice        sTone_08
+	dc.b	$0C
+	smpsReturn
+
+Snd_S3AIR_Credits_Call0C:
+	smpsPSGvoice        sTone_01
+	dc.b	nMaxPSG1, $06, $06, $06, $06
+	smpsLoop            $02, $03, Snd_S3AIR_Credits_Call0C
+	smpsReturn
+
+; DAC Data
 
 Snd_S3AIR_Credits_Voices:
 ; S3C 0517 credits voices $00-$20
