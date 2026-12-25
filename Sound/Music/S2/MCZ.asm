@@ -501,7 +501,7 @@ SW_DHZ_Mus_DHZ_Header:
 	smpsHeaderFM        SW_DHZ_Mus_DHZ_FM2,	$00, $10
 	smpsHeaderFM        SW_DHZ_Mus_DHZ_FM3,	$00, $0C
 	smpsHeaderFM        S2_MCZ_MCZ_FM2,	$00, $10
-	smpsHeaderFM        SW_DHZ_Mus_DHZ_FM5,	$00, $10
+	smpsHeaderFM        S2_MCZ_MCZ_FM4,	$00, $10
 	smpsHeaderPSG       SW_DHZ_Mus_DHZ_PSG1,	$DC, $04, $00, fTone_0B
 	smpsHeaderPSG       SW_DHZ_Mus_DHZ_PSG2,	$DC, $02, $00, fTone_01
 	smpsHeaderPSG       S2_MCZ_MCZ_PSG3,	$00, $03, $00, fTone_02

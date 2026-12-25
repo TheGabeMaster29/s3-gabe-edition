@@ -443,11 +443,9 @@ SW_OOZ_Mus_OOZ_Header:
 	smpsHeaderDAC       S2_CNZ2P_CNZ_2p_DAC
 	smpsHeaderFM        S2_CNZ2P_CNZ_2p_FM1,	$F4, $08
 	smpsHeaderFM        S2_CNZ2P_CNZ_2p_FM2,	$F4, $0D
-	smpsHeaderFM        SW_OOZ_Mus_OOZ_FM3,	$F4, $10
+	smpsHeaderFM        S2_CNZ2P_CNZ_2p_FM3,	$F4, $10
 	smpsHeaderFM        S2_CNZ2P_CNZ_2p_FM4,	$E8, $0E
 	smpsHeaderFM        S2_CNZ2P_CNZ_2p_FM5,	$F4, $10
 	smpsHeaderPSG       S2_CNZ2P_CNZ_2p_PSG1,	$D0, $04, $00, $00
 	smpsHeaderPSG       S2_CNZ2P_CNZ_2p_PSG2,	$D0, $04, $00, $00
 	smpsHeaderPSG       S2_CNZ2P_CNZ_2p_PSG3,	$C4, $05, $00, $00
-
-	include "Sound/Music/S2/Proto/OOZ-cherry.asm"

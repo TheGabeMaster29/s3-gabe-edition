@@ -442,8 +442,8 @@ SW_NGHZ_Mus_NGHZ_Header:
 
 	smpsHeaderDAC       SW_NGHZ_Mus_NGHZ_DAC
 	smpsHeaderFM        S2_ARZ_ARZ_FM1,	$0C, $0F
-	smpsHeaderFM        SW_NGHZ_Mus_NGHZ_FM2,	$00, $0F
-	smpsHeaderFM        SW_NGHZ_Mus_NGHZ_FM3,	$00, $13
+	smpsHeaderFM        S2_ARZ_ARZ_FM2,	$00, $0F
+	smpsHeaderFM        S2_ARZ_ARZ_FM3,	$00, $13
 	smpsHeaderFM        SW_NGHZ_Mus_NGHZ_FM4,	$00, $0F
 	smpsHeaderFM        SW_NGHZ_Mus_NGHZ_FM5,	$00, $0F
 	smpsHeaderPSG       SW_NGHZ_Mus_NGHZ_PSG1,	$D0, $03, $00, fTone_01
