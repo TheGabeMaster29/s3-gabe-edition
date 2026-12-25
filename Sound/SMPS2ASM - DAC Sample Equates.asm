@@ -197,3 +197,6 @@ dac__Last = dSega
 ; Inspector Gadget Mini Boss aliases (Woo / Come On while that version plays)
 dGoGadget =			dacGoGadget.id
 dGoGadgetTail =			dacGoGadgetTail.id
+; Casino Forest drums for Carnival Night Version DV2 GEN CFZ
+dCFZKick =			dacCFZKick.id
+dCFZSnare =			dacCFZSnare.id

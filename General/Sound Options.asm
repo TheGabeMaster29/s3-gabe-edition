@@ -92,6 +92,9 @@ SoundOpt_PlaneWidth = 40
 	if strlen("MUSIC VERSION:")+1+strlen("S3 AIR")>SoundOpt_PlaneWidth
 		fatal "S3 AIR version name does not fit the plane"
 	endif
+	if strlen("MUSIC VERSION:")+1+strlen("DV2 GEN CFZ")>SoundOpt_PlaneWidth
+		fatal "DV2 GEN CFZ version name does not fit the plane"
+	endif
 	if strlen("DRUM KIT:")+1+5>SoundOpt_PlaneWidth
 		fatal "Drum Kit row does not fit the plane"
 	endif
@@ -114,6 +117,7 @@ SoundOpt_S3UnusedNameLen = 9
 SoundOpt_S1ProtoNameLen = 8
 SoundOpt_S3C0517NameLen = 8
 SoundOpt_S3AIRNameLen = 6
+SoundOpt_DV2GENCFZNameLen = 11
 
 GOCampaign_Count = 24
 GOTwop_Count = 5
@@ -738,6 +742,8 @@ SoundOptions_CycleVersion:
 		beq.w	.sszcycle
 		cmpi.b	#28,d2
 		beq.w	.creditscycle
+		cmpi.b	#29,d2
+		beq.w	.cnzcycle
 		cmpi.b	#14,d2
 		beq.w	.finalcycle
 		cmpi.b	#7,d2
@@ -1061,6 +1067,39 @@ SoundOptions_CycleVersion:
 		move.b	d0,(a1)
 		bra.w	SoundOptions_PlayIfC
 
+; CARNIVAL NIGHT: S3 PROTO, DEFAULT, DV2 GEN CFZ (left → right).
+; Stored 1 = S3 PROTO, 0 = DEFAULT, 2 = DV2 GEN CFZ.
+.cnzcycle:
+		move.b	(a1),d0
+		cmpi.b	#1,d0
+		beq.s	.cnzat0
+		cmpi.b	#2,d0
+		beq.s	.cnzat2
+		moveq	#1,d0
+		bra.s	.cnzstep
+.cnzat0:
+		moveq	#0,d0
+		bra.s	.cnzstep
+.cnzat2:
+		moveq	#2,d0
+.cnzstep:
+		btst	#button_left,d1
+		beq.s	.cnzup
+		subq.b	#1,d0
+		bpl.s	.cnzpick
+		moveq	#2,d0
+		bra.s	.cnzpick
+.cnzup:
+		addq.b	#1,d0
+		cmpi.b	#3,d0
+		blo.s	.cnzpick
+		moveq	#0,d0
+.cnzpick:
+		lea	(SoundOptions_CNZVerOrder).l,a2
+		move.b	(a2,d0.w),d0
+		move.b	d0,(a1)
+		bra.w	SoundOptions_PlayIfC
+
 ; SKY SANCTUARY: S3 proto, S3 UNUSED, Default (S&K) (left → right).
 ; Stored 1 = S3 PROTO (slot 0), 2 = S3 UNUSED (slot 1), 0 = DEFAULT (slot 2).
 .sszcycle:
@@ -1168,6 +1207,9 @@ SoundOptions_KnuxVerOrder:
 SoundOptions_SSZVerOrder:
 		dc.b	1, 2, 0
 		even
+SoundOptions_CNZVerOrder:
+		dc.b	1, 0, 2
+		even
 SoundOptions_CreditsVerOrder:
 		dc.b	1, 2, 3, 0, 4
 		even
@@ -1247,37 +1289,37 @@ SoundOptions_S3KVerInfo:
 		move.b	d0,d1
 		moveq	#-1,d2
 		cmpi.b	#3,d1
-		beq.s	.s3kv0
+		beq.w	.s3kv0
 		cmpi.b	#6,d1
-		beq.s	.s3kv8
+		beq.w	.s3kv8
 		cmpi.b	#7,d1
-		beq.s	.s3kv9
+		beq.w	.s3kv9
 		cmpi.b	#11,d1
-		beq.s	.s3kv13
+		beq.w	.s3kv13
 		cmpi.b	#12,d1
-		beq.s	.s3kv1
+		beq.w	.s3kv1
 		cmpi.b	#13,d1
-		beq.s	.s3kv2
+		beq.w	.s3kv2
 		cmpi.b	#14,d1
-		beq.s	.s3kv3
+		beq.w	.s3kv3
 		cmpi.b	#15,d1
-		beq.s	.s3kv4
+		beq.w	.s3kv4
 		cmpi.b	#18,d1
-		beq.s	.s3kv5
+		beq.w	.s3kv5
 		cmpi.b	#19,d1
-		beq.s	.s3kv6
+		beq.w	.s3kv6
 		cmpi.b	#23,d1
-		beq.s	.s3kv7
+		beq.w	.s3kv7
 		cmpi.b	#20,d1
-		beq.s	.s3kv18
+		beq.w	.s3kv18
 		cmpi.b	#1,d1
-		beq.s	.s3kv19
+		beq.w	.s3kv19
 		cmpi.b	#25,d1
-		beq.s	.s3kv20
+		beq.w	.s3kv20
 		cmpi.b	#26,d1
-		beq.s	.s3kv21
+		beq.w	.s3kv21
 		cmpi.b	#27,d1
-		beq.s	.s3kv22
+		beq.w	.s3kv22
 		moveq	#-1,d0
 		rts
 .s3kv0:
@@ -1306,10 +1348,16 @@ SoundOptions_S3KVerInfo:
 		bra.s	.s3kptr
 .s3kv8:
 		moveq	#8,d2
-		bra.s	.s3kptr
+		bra.s	.cnzptr
 .s3kv9:
 		moveq	#9,d2
-		bra.s	.s3kptr
+.cnzptr:
+		lea	(S3K_Ver_Table).w,a1
+		adda.w	d2,a1
+		moveq	#29,d2
+		moveq	#2,d3
+		moveq	#0,d0
+		rts
 .s3kv12:
 		moveq	#12,d2
 		bra.s	.s3kptr
@@ -1655,6 +1703,8 @@ SoundOptions_StampVersion:
 		beq.w	.mode27
 		cmpi.b	#28,d2
 		beq.w	.mode28
+		cmpi.b	#29,d2
+		beq.w	.mode29
 		cmpi.b	#10,d2
 		beq.s	.s3dinv
 		cmpi.b	#9,d2
@@ -1893,6 +1943,16 @@ SoundOptions_StampVersion:
 .credits0517:
 		lea	(SoundOptions_S3C0517Name).l,a0
 		moveq	#SoundOpt_S3C0517NameLen-1,d1
+		bra.w	.copy
+.mode29:
+		tst.b	d0
+		beq.w	.default
+		cmpi.b	#1,d0
+		beq.w	.s3protodisp
+		cmpi.b	#2,d0
+		bne.w	.default
+		lea	(SoundOptions_DV2GENCFZName).l,a0
+		moveq	#SoundOpt_DV2GENCFZNameLen-1,d1
 		bra.w	.copy
 .mode22:
 		tst.b	d0
@@ -2863,6 +2923,8 @@ SoundOptions_S3C0517Name:
 		dc.b	"S3C 0517"
 SoundOptions_S3AIRName:
 		dc.b	"S3 AIR"
+SoundOptions_DV2GENCFZName:
+		dc.b	"DV2 GEN CFZ"
 SoundOptions_S3UnusedName:
 		dc.b	"S3 UNUSED"
 SoundOptions_S3DName:

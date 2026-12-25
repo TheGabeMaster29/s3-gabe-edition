@@ -214,6 +214,8 @@ dacHQBassHeySnare:	dcSample TYPE_PCM, BassHeySnareHQ, 25012
 			; HQ very-low bongo was removed for Go Gadget. Mid HQ bongo stays for the kit.
 dacGoGadget:	dcSample	TYPE_PCM, GoGadget, 12279			; "Go! Gadget!"
 dacGoGadgetTail:	dcSample	TYPE_PCM, GoGadgetTail, 12279		; "-Gadget!"
+dacCFZKick:	dcSample	TYPE_PCM, CFZKick, 16000			; Casino Forest kick
+dacCFZSnare:	dcSample	TYPE_PCM, CFZSnare, 16000			; Casino Forest snare
 			dc.w -1						; end marker
 
 	; The menu is the only writer of the live kit. Without it, DAC_Remap
