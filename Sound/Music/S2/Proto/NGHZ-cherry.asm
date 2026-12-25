@@ -1,50 +1,6 @@
-SW_NGHZ_Mus_NGHZ_Header:
-	smpsHeaderStartSong 1
-	smpsHeaderVoice     SW_NGHZ_Mus_NGHZ_Voices
-	smpsHeaderChan      $06, $03
-	smpsHeaderTempo     $01, $08
+; Simon Wai NGHZ cherry-pick vs retail ARZ.asm.
+; Unlisted channels use matching retail tracks from the dual header.
 
-	smpsHeaderDAC       SW_NGHZ_Mus_NGHZ_DAC
-	smpsHeaderFM        SW_NGHZ_Mus_NGHZ_FM1,	$0C, $0F
-	smpsHeaderFM        SW_NGHZ_Mus_NGHZ_FM2,	$00, $0F
-	smpsHeaderFM        SW_NGHZ_Mus_NGHZ_FM3,	$00, $13
-	smpsHeaderFM        SW_NGHZ_Mus_NGHZ_FM4,	$00, $0F
-	smpsHeaderFM        SW_NGHZ_Mus_NGHZ_FM5,	$00, $0F
-	smpsHeaderPSG       SW_NGHZ_Mus_NGHZ_PSG1,	$D0, $03, $00, fTone_01
-	smpsHeaderPSG       SW_NGHZ_Mus_NGHZ_PSG2,	$D0, $04, $00, fTone_01
-	smpsHeaderPSG       SW_NGHZ_Mus_NGHZ_PSG3,	$00, $01, $00, fTone_02
-
-; FM1 Data
-SW_NGHZ_Mus_NGHZ_FM1:
-	smpsSetvoice        $00
-	smpsModSet          $06, $02, $02, $02
-	dc.b	nC2, $06, nD2
-
-SW_NGHZ_Mus_NGHZ_Jump03:
-	dc.b	nD1, $30, smpsNoAttack, $30, smpsNoAttack, nD1, nRst, $12, nA1, $06, nA1, nRst
-	dc.b	nC2, nD2, nD1, $30, smpsNoAttack, $30, smpsNoAttack, nD1, nRst, $12, nA1, $06
-	dc.b	nA1, nRst, $12, nRst, nG1, nBb1, $06, nRst, $18, nC2, $12, nG1
-	dc.b	$06, nRst, nRst, $12, nF1, nA1, $06, nRst, $18, nBb1, $12, nF1
-	dc.b	$06, nRst, nRst, $12, nE1, nG1, $06, nRst, $18, nA1, $12, nCs2
-	dc.b	$06, nRst, nRst, $12, nD1, nFs1, $08, nRst, $16, nA1, $06, nE1
-	dc.b	nF1, nG1, nA1, nRst, $12, nG1, nBb1, $08, nRst, $16, nC2, $12
-	dc.b	nG1, $09, nRst, $03, nRst, $12, nF1, nA1, $06, nRst, $18, nBb1
-	dc.b	$12, nF1, $07, nRst, $05, nRst, $12, nE2, nCs2, $08, nRst, $16
-	dc.b	nA1, $12, nE2, $08, nRst, $04, nRst, $12, nD2, $06, $0C, nA1
-	dc.b	$06, nRst, nA1, nA1, $0C, $06, nD2, nA1, $12, nG1, $0C, nRst
-	dc.b	$06, nD2, $12, nG1, $0C, nG1, nRst, $06, nD2, $12, nG1, $0C
-	dc.b	nF1, nRst, $06, nC2, $12, nF1, $0C, nF1, nRst, $06, nC2, $12
-	dc.b	nF1, $0C, nE1, nRst, $06, nE2, $12, nCs2, $0C, nA1, nRst, $06
-	dc.b	nE1, $12, nA1, $0C, nD2, nRst, $06, nA1, $12, nFs1, $0C, nRst
-	dc.b	$08, nD1, nE1, nFs1, nG1, nA1, nG1, $0C, nRst, $06, nD2, $12
-	dc.b	nG2, $0C, nRst, $06, nG2, nRst, nD2, $12, nG1, $0C, nF1, nRst
-	dc.b	$06, nC2, $12, nF2, $0C, nF2, nRst, $06, nC2, $12, nA1, $0C
-	dc.b	nE1, nRst, $06, nA1, $12, nCs2, $0C, nE2, $12, nCs2, nA1, $0C
-	dc.b	nD2, $03, nRst, nD2, nRst, nD2, $06, nRst, $12, nD2, $03, nRst
-	dc.b	$03, nD2, nRst, nD2, $06, nRst, $1E, nC2, $06, nD2
-	smpsJump            SW_NGHZ_Mus_NGHZ_Jump03
-
-; FM2 Data
 SW_NGHZ_Mus_NGHZ_FM2:
 	dc.b	nRst, $0C
 
@@ -302,17 +258,6 @@ SW_NGHZ_Mus_NGHZ_Loop09:
 	smpsJump            SW_NGHZ_Mus_NGHZ_Loop09
 
 ; PSG3 Data
-SW_NGHZ_Mus_NGHZ_PSG3:
-	smpsPSGform         $E7
-	dc.b	nRst, $0C
-	smpsPSGvoice        fTone_02
-
-SW_NGHZ_Mus_NGHZ_Loop08:
-	dc.b	nRst, $0C, nMaxPSG, $06, nRst, $07, nMaxPSG, $06, nRst, $11, nMaxPSG, $0C
-	dc.b	nRst, $06, nMaxPSG, $0C, nRst, $06, nMaxPSG, nRst
-	smpsLoop            $00, $13, SW_NGHZ_Mus_NGHZ_Loop08
-	dc.b	nMaxPSG, $06, nMaxPSG, nMaxPSG, nRst, $12, nMaxPSG, $06, nMaxPSG, nMaxPSG, nRst, $2A
-	smpsJump            SW_NGHZ_Mus_NGHZ_Loop08
 
 SW_NGHZ_Mus_NGHZ_Voices:
 ;	Voice $00

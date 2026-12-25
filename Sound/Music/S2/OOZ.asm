@@ -393,3 +393,22 @@ S2_OOZ_OOZ_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $80, $33, $90, $0F
 
+; Simon Wai SSZ Version: dual header cherry-picked against this retail song.
+	even
+SW_SSZ_Mus_SSZ_Header:
+	smpsHeaderStartSong 1
+	smpsHeaderVoice     SW_SSZ_Mus_SSZ_Voices
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $02, $04
+
+	smpsHeaderDAC       S2_OOZ_OOZ_DAC
+	smpsHeaderFM        SW_SSZ_Mus_SSZ_FM1,	$F4, $0C
+	smpsHeaderFM        S2_OOZ_OOZ_FM2,	$F4, $09
+	smpsHeaderFM        SW_SSZ_Mus_SSZ_FM3,	$F4, $12
+	smpsHeaderFM        SW_SSZ_Mus_SSZ_FM4,	$F4, $12
+	smpsHeaderFM        S2_OOZ_OOZ_FM3,	$C4, $09
+	smpsHeaderPSG       SW_SSZ_Mus_SSZ_PSG1,	$D0, $04, $04, $00
+	smpsHeaderPSG       SW_SSZ_Mus_SSZ_PSG2,	$D0, $05, $04, $00
+	smpsHeaderPSG       S2_OOZ_OOZ_PSG3,	$FE, $05, $00, fTone_01
+
+	include "Sound/Music/S2/Proto/SSZ-cherry.asm"

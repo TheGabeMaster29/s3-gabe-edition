@@ -295,3 +295,22 @@ S2_WFZ_WFZ_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $02, $28, $25, $21
 
+; Simon Wai Unused1 Version: dual header cherry-picked against this retail song.
+	even
+SW_Unused1_Mus_Unused1_Header:
+	smpsHeaderStartSong 1
+	smpsHeaderVoice     S2_WFZ_WFZ_Voices
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $01, $02
+
+	smpsHeaderDAC       S2_WFZ_WFZ_DAC
+	smpsHeaderFM        SW_Unused1_Mus_Unused1_FM1,	$00, $04
+	smpsHeaderFM        S2_WFZ_WFZ_PSG1,	$00, $02
+	smpsHeaderFM        S2_WFZ_WFZ_FM4,	$18, $02
+	smpsHeaderFM        SW_Unused1_Mus_Unused1_FM4,	$00, $02
+	smpsHeaderFM        SW_Unused1_Mus_Unused1_FM5,	$0C, $02
+	smpsHeaderPSG       S2_WFZ_WFZ_PSG1,	$D0, $03, $00, $00
+	smpsHeaderPSG       S2_WFZ_WFZ_FM2,	$C4, $02, $00, $00
+	smpsHeaderPSG       S2_WFZ_WFZ_PSG3,	$DC, $03, $00, $00
+
+	include "Sound/Music/S2/Proto/Unused1-cherry.asm"
