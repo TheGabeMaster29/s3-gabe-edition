@@ -545,3 +545,4 @@ Snd_CNZ1_Voices:
 	smpsVcTotalLevel    $04, $1C, $18, $0F
 
 	include "Sound/Music/Proto/Clownacy/CNZ1-Proto-cherry.asm"
+	include "Sound/Music/Proto/CNZ1-Origins.asm"
