@@ -442,3 +442,22 @@ S2_EHZ2P_EHZ_2p_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $00, $30, $29, $24
 
+; Simon Wai BOZ Version: dual header cherry-picked against this retail song.
+	even
+SW_BOZ_Mus_BOZ_Header:
+	smpsHeaderStartSong 1
+	smpsHeaderVoice     S2_EHZ2P_EHZ_2p_Voices
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $02, $03
+
+	smpsHeaderDAC       S2_EHZ2P_EHZ_2p_DAC
+	smpsHeaderFM        S2_EHZ2P_EHZ_2p_FM1,	$F4, $0A
+	smpsHeaderFM        S2_EHZ2P_EHZ_2p_FM4,	$F4, $10
+	smpsHeaderFM        S2_EHZ2P_EHZ_2p_FM3,	$F4, $0A
+	smpsHeaderFM        SW_BOZ_Mus_BOZ_FM4,	$E8, $10
+	smpsHeaderFM        S2_EHZ2P_EHZ_2p_FM2,	$F4, $0F
+	smpsHeaderPSG       SW_BOZ_Mus_BOZ_PSG1,	$D0, $06, $00, $00
+	smpsHeaderPSG       S2_EHZ2P_EHZ_2p_PSG2,	$D0, $06, $00, $00
+	smpsHeaderPSG       SW_BOZ_Mus_BOZ_PSG3,	$00, $05, $00, $00
+
+	include "Sound/Music/S2/Proto/BOZ-cherry.asm"

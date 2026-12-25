@@ -397,3 +397,22 @@ S2_SCZ_SCZ_Voices:
 	smpsVcReleaseRate   $08, $02, $07, $02
 	smpsVcTotalLevel    $00, $1F, $00, $1E
 
+; Simon Wai RWZ Version: dual header cherry-picked against this retail song.
+	even
+SW_RWZ_Mus_RWZ_Header:
+	smpsHeaderStartSong 1
+	smpsHeaderVoice     SW_RWZ_Mus_RWZ_Voices
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $02, $03
+
+	smpsHeaderDAC       S2_SCZ_SCZ_DAC
+	smpsHeaderFM        SW_RWZ_Mus_RWZ_FM1,	$F4, $10
+	smpsHeaderFM        S2_SCZ_SCZ_FM5,	$DC, $24
+	smpsHeaderFM        S2_SCZ_SCZ_FM1,	$F4, $12
+	smpsHeaderFM        S2_SCZ_SCZ_FM3,	$F4, $09
+	smpsHeaderFM        S2_SCZ_SCZ_FM2,	$E8, $0E
+	smpsHeaderPSG       SW_RWZ_Mus_RWZ_PSG1,	$F4, $0C, $00, $00
+	smpsHeaderPSG       SW_RWZ_Mus_RWZ_PSG2,	$F9, $09, $00, $00
+	smpsHeaderPSG       SW_RWZ_Mus_RWZ_PSG3,	$02, $04, $00, $00
+
+	include "Sound/Music/S2/Proto/RWZ-cherry.asm"

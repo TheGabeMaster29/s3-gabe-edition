@@ -439,3 +439,22 @@ S2_SpecStg_SpecStg_Voices:
 	smpsVcReleaseRate   $0A, $03, $0A, $03
 	smpsVcTotalLevel    $00, $26, $28, $17
 
+; Simon Wai Special Stage Version: dual header cherry-picked against this retail song.
+; Track bytes match retail; FM2–FM4 only differ by implicit rest durations.
+	even
+SW_SpecStg_Mus_SpecStg_Header:
+	smpsHeaderStartSong 1
+	smpsHeaderVoice     S2_SpecStg_SpecStg_Voices
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $01, $00
+
+	smpsHeaderDAC       S2_SpecStg_SpecStg_DAC
+	smpsHeaderFM        S2_SpecStg_SpecStg_FM1,	$0C, $0A
+	smpsHeaderFM        S2_SpecStg_SpecStg_FM2,	$00, $05
+	smpsHeaderFM        S2_SpecStg_SpecStg_FM3,	$00, $0E
+	smpsHeaderFM        S2_SpecStg_SpecStg_FM4,	$00, $0E
+	smpsHeaderFM        S2_SpecStg_SpecStg_FM5,	$00, $0F
+	smpsHeaderPSG       S2_SpecStg_SpecStg_PSG1,	$DC, $02, $00, fTone_0B
+	smpsHeaderPSG       S2_SpecStg_SpecStg_PSG2,	$DC, $04, $00, fTone_0B
+	smpsHeaderPSG       S2_SpecStg_SpecStg_PSG3,	$00, $01, $00, $00
+

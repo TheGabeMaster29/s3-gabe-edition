@@ -482,3 +482,22 @@ S2_CPZ_CPZ_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $00, $27, $32, $18
 
+; Simon Wai CPZ Version: dual header cherry-picked against this retail song.
+	even
+SW_CPZ_Mus_CPZ_Header:
+	smpsHeaderStartSong 1
+	smpsHeaderVoice     S2_CPZ_CPZ_Voices
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $01, $0C
+
+	smpsHeaderDAC       S2_CPZ_CPZ_DAC
+	smpsHeaderFM        SW_CPZ_Mus_CPZ_FM1,	$00, $0A
+	smpsHeaderFM        S2_CPZ_CPZ_FM4,	$00, $12
+	smpsHeaderFM        S2_CPZ_CPZ_FM5,	$00, $12
+	smpsHeaderFM        S2_CPZ_CPZ_FM3,	$00, $12
+	smpsHeaderFM        S2_CPZ_CPZ_FM2,	$00, $0E
+	smpsHeaderPSG       S2_CPZ_CPZ_PSG1,	$00, $08, $00, $00
+	smpsHeaderPSG       SW_CPZ_Mus_CPZ_PSG2,	$00, $08, $00, $00
+	smpsHeaderPSG       S2_CPZ_CPZ_PSG3,	$00, $01, $00, fTone_02
+
+	include "Sound/Music/S2/Proto/CPZ-cherry.asm"

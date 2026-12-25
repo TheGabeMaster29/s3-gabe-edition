@@ -432,3 +432,22 @@ S2_ARZ_ARZ_Voices:
 	smpsVcReleaseRate   $07, $01, $01, $01
 	smpsVcTotalLevel    $80, $26, $2D, $23
 
+; Simon Wai NGHZ Version: dual header cherry-picked against this retail song.
+	even
+SW_NGHZ_Mus_NGHZ_Header:
+	smpsHeaderStartSong 1
+	smpsHeaderVoice     SW_NGHZ_Mus_NGHZ_Voices
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $01, $08
+
+	smpsHeaderDAC       SW_NGHZ_Mus_NGHZ_DAC
+	smpsHeaderFM        S2_ARZ_ARZ_FM1,	$0C, $0F
+	smpsHeaderFM        S2_ARZ_ARZ_FM2,	$00, $0F
+	smpsHeaderFM        S2_ARZ_ARZ_FM3,	$00, $13
+	smpsHeaderFM        SW_NGHZ_Mus_NGHZ_FM4,	$00, $0F
+	smpsHeaderFM        SW_NGHZ_Mus_NGHZ_FM5,	$00, $0F
+	smpsHeaderPSG       SW_NGHZ_Mus_NGHZ_PSG1,	$D0, $03, $00, fTone_01
+	smpsHeaderPSG       SW_NGHZ_Mus_NGHZ_PSG2,	$D0, $04, $00, fTone_01
+	smpsHeaderPSG       S2_ARZ_ARZ_PSG3,	$00, $01, $00, fTone_02
+
+	include "Sound/Music/S2/Proto/NGHZ-cherry.asm"

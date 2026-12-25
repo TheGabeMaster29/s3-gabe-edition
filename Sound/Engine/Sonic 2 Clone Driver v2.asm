@@ -3198,9 +3198,10 @@ PSGSetFreq:
     if SoundOptionsMenu_Enable
 	; FraGag reverses the 82 pitched entries (index 81 is $0010,
 	; index 0 is $03FF). The two trailing zeros stay zeros. Noise
-	; keeps the period the song wrote. Oil Ocean and Simon Wai SSZ
-	; PSG3 are a fixed-pitch tap on fTone_01; that envelope is also
-	; a melodic lead elsewhere, so those two tracks are named here.
+	; keeps the period the song wrote. Oil Ocean PSG3 is a
+	; fixed-pitch tap on fTone_01; that envelope is also a melodic
+	; lead elsewhere, so this track is named here. Simon Wai SSZ
+	; uses the same PSG3 bytes.
 	cmpi.b	#$E0,SMPS_Track.VoiceControl(a5)
 	beq.s	.revfreq_done
 	cmpi.b	#$C0,SMPS_Track.VoiceControl(a5)
@@ -3208,13 +3209,8 @@ PSGSetFreq:
 	move.l	SMPS_Track.DataPointer(a5),d0
 	andi.l	#$FFFFFF,d0
 	cmp.l	#S2_OOZ_OOZ_PSG3,d0
-	blo.s	.chkssz
-	cmp.l	#S2_OOZ_OOZ_DAC,d0
-	blo.s	.revfreq_done
-.chkssz:
-	cmp.l	#SW_SSZ_Mus_SSZ_PSG3,d0
 	blo.s	.notap
-	cmp.l	#SW_SSZ_Mus_SSZ_DAC,d0
+	cmp.l	#S2_OOZ_OOZ_DAC,d0
 	blo.s	.revfreq_done
 .notap:
 	cmpi.b	#81,d5

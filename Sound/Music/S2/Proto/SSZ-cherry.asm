@@ -1,20 +1,6 @@
-SW_SSZ_Mus_SSZ_Header:
-	smpsHeaderStartSong 1
-	smpsHeaderVoice     SW_SSZ_Mus_SSZ_Voices
-	smpsHeaderChan      $06, $03
-	smpsHeaderTempo     $02, $04
+; Simon Wai SSZ cherry-pick vs retail OOZ.asm.
+; Unlisted channels use matching retail tracks from the dual header.
 
-	smpsHeaderDAC       SW_SSZ_Mus_SSZ_DAC
-	smpsHeaderFM        SW_SSZ_Mus_SSZ_FM1,	$F4, $0C
-	smpsHeaderFM        SW_SSZ_Mus_SSZ_FM2,	$F4, $09
-	smpsHeaderFM        SW_SSZ_Mus_SSZ_FM3,	$F4, $12
-	smpsHeaderFM        SW_SSZ_Mus_SSZ_FM4,	$F4, $12
-	smpsHeaderFM        SW_SSZ_Mus_SSZ_FM5,	$C4, $09
-	smpsHeaderPSG       SW_SSZ_Mus_SSZ_PSG1,	$D0, $04, $04, $00
-	smpsHeaderPSG       SW_SSZ_Mus_SSZ_PSG2,	$D0, $05, $04, $00
-	smpsHeaderPSG       SW_SSZ_Mus_SSZ_PSG3,	$FE, $05, $00, fTone_01
-
-; FM1 Data
 SW_SSZ_Mus_SSZ_FM1:
 	smpsSetvoice        $04
 	smpsModSet          $02, $03, $01, $03
@@ -89,31 +75,7 @@ SW_SSZ_Mus_SSZ_Call08:
 	smpsReturn
 
 ; FM2 Data
-SW_SSZ_Mus_SSZ_FM2:
-	smpsSetvoice        $00
-	dc.b	nRst, $06, nRst, $30, nRst, nRst, $2A, nF4, $03, nG4
 
-SW_SSZ_Mus_SSZ_Loop07:
-	smpsCall            SW_SSZ_Mus_SSZ_Call01
-	dc.b	nRst, $12
-	smpsCall            SW_SSZ_Mus_SSZ_Call01
-	dc.b	nRst, $06, nF4, $03, nRst, nF4, nG4
-	smpsLoop            $00, $04, SW_SSZ_Mus_SSZ_Loop07
-	dc.b	nC4, $02, nRst, $01, nC4, $03, nG3, $06, nBb3, nG3, nC4, $02
-	dc.b	nRst, $01, nC4, $03, nG3, $06, nBb3, nC4, nD4, $02, nRst, $01
-	dc.b	nD4, $03, nA3, $06, nC4, nA3, nD4, $02, nRst, $01, nD4, $03
-	dc.b	nA3, $06, nC4, nD4, nEb4, $02, nRst, $01, nEb4, $03, nBb3, $06
-	dc.b	nC4, nBb3, nEb4, $02, nRst, $01, nEb4, $03, nBb3, $06, nC4, nEb4
-	dc.b	nF4, $03, nRst, nF4, nRst, nF4, nRst, nF4, nRst, nFs4, nRst, nFs4
-	dc.b	nRst, nFs4, nRst, nFs4, nRst, nRst, $0C, nD4, $24
-	smpsJump            SW_SSZ_Mus_SSZ_Loop07
-
-SW_SSZ_Mus_SSZ_Call01:
-	dc.b	nG3, $03, nG3, nD3, $06, nF3, nFs3, nG3, nRst, $12, nG3, $03
-	dc.b	$03, nBb3, $06, nA3, nAb3, nG3
-	smpsReturn
-
-; FM3 Data
 SW_SSZ_Mus_SSZ_FM3:
 	smpsSetvoice        $02
 	smpsAlterPitch      $DC
@@ -176,23 +138,7 @@ SW_SSZ_Mus_SSZ_Loop03:
 	smpsJump            SW_SSZ_Mus_SSZ_Loop02
 
 ; FM5 Data
-SW_SSZ_Mus_SSZ_FM5:
-	smpsSetvoice        $03
-	dc.b	nC7, $03, nC7, nC7, $06, nD7, nD7, nC7, nD7, $03, $03, nC7
-	dc.b	$06, $06, nD7, $03, $03, nC7, $06, $06, $06, nD7, $03, $03
-	dc.b	$03, $03, nC7, $06, $06, nD7, nC7, $03, nD7, nD7, nD7, nD7
-	dc.b	$06, nC7, nC7, nD7, $03, $03, nC7, $0C
 
-SW_SSZ_Mus_SSZ_Loop01:
-	dc.b	nRst, $1E, nD7, $03, $03, nC7, $06, nD7, nRst, $1E, nC7, $03
-	dc.b	$03, nD7, $06, nC7
-	smpsLoop            $00, $09, SW_SSZ_Mus_SSZ_Loop01
-	dc.b	nRst, $1E, nD7, $03, $03, nC7, $06, nD7, nRst, $30, nC7, $03
-	dc.b	nD7, nD7, nC7, nD7, nD7, nC7, nD7, nD7, nC7, nD7, nD7, nC7
-	dc.b	$06, nD7
-	smpsJump            SW_SSZ_Mus_SSZ_Loop01
-
-; PSG1 Data
 SW_SSZ_Mus_SSZ_PSG1:
 	dc.b	nRst, $02
 
@@ -213,32 +159,6 @@ SW_SSZ_Mus_SSZ_Jump01:
 	smpsJump            SW_SSZ_Mus_SSZ_Jump01
 
 ; PSG3 Data
-SW_SSZ_Mus_SSZ_PSG3:
-	dc.b	nRst, $06, nRst, $30, nE5, $03, nRst, nE5, $03, nRst, $0F, nE5
-	dc.b	$03, nRst, $09, nE5, $03, nRst, nRst, $06, nE5, $03, nRst, nE5
-	dc.b	$03, nRst, $0F, nE5, $03, nRst, nE5, $03, nRst, nE5, $03, $03
-	dc.b	nRst, $06, nE5, $03, nRst, nE5, $03, nRst, $03, nRst, $18, nRst
-	dc.b	$0C
-
-SW_SSZ_Mus_SSZ_Loop08:
-	dc.b	nE5, $03, nE5, nE5, nRst, nE5, nRst, nE5, nE5, nE5, nE5, nE5
-	dc.b	nRst, nE5, nRst, nE5, nRst, nE5, nE5, nE5, nRst, nE5, nRst, nE5
-	dc.b	nE5, nE5, nE5, nE5, nRst, nE5, nRst, nE5, nE5
-	smpsLoop            $00, $0A, SW_SSZ_Mus_SSZ_Loop08
-	dc.b	nRst, $30
-	smpsJump            SW_SSZ_Mus_SSZ_Loop08
-
-; DAC Data
-SW_SSZ_Mus_SSZ_DAC:
-	dc.b	nRst, $06, nRst, $30, nRst, nRst, $2A, dSnare, $06
-
-SW_SSZ_Mus_SSZ_Loop00:
-	dc.b	dKick, $03, dKick, dKick, nRst, dSnare, $09, $06, dKick, $03, dKick, nRst
-	dc.b	dSnare, $06, dKick, $03, nRst, dKick, dKick, dKick, nRst, dSnare, $09, $06
-	dc.b	dKick, $03, dKick, nRst, dSnare, $06, $03, $03
-	smpsLoop            $00, $0A, SW_SSZ_Mus_SSZ_Loop00
-	dc.b	nRst, $24, dSnare, $03, $03, dKick, $06
-	smpsJump            SW_SSZ_Mus_SSZ_Loop00
 
 SW_SSZ_Mus_SSZ_Voices:
 ;	Voice $00
