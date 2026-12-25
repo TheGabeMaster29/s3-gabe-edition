@@ -4100,6 +4100,12 @@ SongVersion_Retarget:
 
 S3K_ApplyProto:
 	move.w	d0,-(sp)
+	cmpi.w	#mus_BPZ,d0
+	beq.s	.bpz
+	cmpi.w	#mus_CGZ,d0
+	beq.s	.cgz
+	cmpi.w	#mus_DPZ,d0
+	beq.s	.dpz
 	lea	(S3K_VerMusSlot).l,a1
 	subi.w	#mus_AIZ1,d0
 	cmp.w	#(mus_DDZ-mus_AIZ1),d0
@@ -4127,6 +4133,24 @@ S3K_ApplyProto:
 	move.w	(sp)+,d0
 	ori	#1,ccr
 	rts
+.bpz:
+	moveq	#20,d2
+	bra.s	.comp
+.cgz:
+	moveq	#21,d2
+	bra.s	.comp
+.dpz:
+	moveq	#22,d2
+.comp:
+	lea	(S3K_Ver_Table).w,a1
+	move.b	(a1,d2.w),d1
+	beq.s	.pno
+	lea	(S3K_AltTable).l,a1
+	lsl.w	#2,d2
+	movea.l	(a1,d2.w),a4
+	move.w	(sp)+,d0
+	ori	#1,ccr
+	rts
 .pno:
 	move.w	(sp)+,d0
 	andi	#$FE,ccr
@@ -4141,8 +4165,28 @@ S3K_ApplyMJVer:
 	andi	#$FE,ccr
 	rts
 .mj14:
-	moveq	#14,d2
-	bra.s	.mjpick
+	lea	(S3K_Ver_Table+14).w,a1
+	move.b	(a1),d1
+	beq.s	.mjno
+	cmpi.b	#1,d1
+	beq.s	.credproto
+	cmpi.b	#2,d1
+	beq.s	.creds3
+	cmpi.b	#3,d1
+	beq.s	.cred0517
+	bra.s	.mjno
+.credproto:
+	movea.l	#AudioPtr(Snd_S3Credits_Proto_Header),a4
+	ori	#1,ccr
+	rts
+.creds3:
+	movea.l	#AudioPtr(Snd_S3Credits_Header),a4
+	ori	#1,ccr
+	rts
+.cred0517:
+	movea.l	#AudioPtr(Snd_S3C0517_Credits_Header),a4
+	ori	#1,ccr
+	rts
 .mj16:
 	moveq	#16,d2
 .mjpick:
@@ -4373,20 +4417,8 @@ S3D_Apply:
 .final:
 	driverPick	S3D_Final,S12_FinalTable,4
 .credits:
-	move.b	(S3D_Credits).w,d1
-	beq.w	.no
-	cmpi.b	#1,d1
-	bne.s	.s3dcredits
-	movea.l	#AudioPtr(Snd_S3Credits_Header),a4
-	bra.w	.yes
-.s3dcredits:
-	; Ordinary kicks and snares. Hold the S3K kit so S2/S1P do not remap them.
-	move.b	#DACKit_S3K,(DAC_DrumKit).w
-    if SoundOptionsMenu_Enable
-	st	(Sound_playing_event).w
-    endif
-	movea.l	#AudioPtr(S3D_Snd_Credits_Header),a4
-	bra.w	.yes
+	; Credits Version lives in S3K_Ver_Table+14. S3D_Apply leaves the retail header.
+	bra.w	.no
 .ending:
 	driverPick	S3D_Ending,S12_EndingTable,3
 .oneup:
@@ -4517,6 +4549,9 @@ S3K_AltTable:
 	dc.l	AudioPtr(Snd_S3_Knux_Proto_Header)
 	dc.l	AudioPtr(Snd_SSZ_Proto_Header)
 	dc.l	AudioPtr(Snd_AIZ2_Proto_Header)
+	dc.l	AudioPtr(Snd_BPZ_Proto_Header)
+	dc.l	AudioPtr(Snd_CGZ_Proto_Header)
+	dc.l	AudioPtr(Snd_DPZ_Proto_Header)
 S3K_ST_RetailTable:
 	dc.l	AudioPtr(Snd_S3Credits_Header)
 	dc.l	AudioPtr(Snd_S3_PresSega_Header)

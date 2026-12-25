@@ -332,6 +332,9 @@ S3_Ending:	include "Sound/Music/Game Complete (Sonic 3).asm"
 	even
 S3_SSZProtoSong:	include "Sound/Music/Proto/Clownacy/SSZ-Proto.asm"
 	even
+; Clownacy bugfixed Sonic 3C 0517 credits. Credits Version S3C 0517.
+S3C0517_CreditsSong:	include "Sound/Music/Proto/Clownacy/S3C-0517-Credits.asm"
+	even
 ; Mini Boss version INSPECTOR GADGET: full copy of the Sonic 3 Mini Boss.
 S3_InspectorGadget:	include "Sound/Music/Inspector Gadget.asm"
 	even

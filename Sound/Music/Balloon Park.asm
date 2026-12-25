@@ -14,6 +14,22 @@ Snd_BPZ_Header:
 	smpsHeaderPSG       Snd_BPZ_PSG2,	$F4, $03, $00, $00
 	smpsHeaderPSG       Snd_BPZ_PSG3,	$00, $00, $00, $00
 
+; S3 PROTO Version: Clownacy Sonic 3 prototype music/33.asm, cherry-picked against this retail song.
+Snd_BPZ_Proto_Header:
+	smpsHeaderStartSong 3
+	smpsHeaderVoice     Snd_BPZ_Proto_Voices
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $01, $08
+	smpsHeaderDAC       Snd_BPZ_Proto_DAC
+	smpsHeaderFM        Snd_BPZ_Proto_FM1,	$00, $10
+	smpsHeaderFM        Snd_BPZ_Proto_FM2,	$00, $10
+	smpsHeaderFM        Snd_BPZ_Proto_FM3,	$00, $10
+	smpsHeaderFM        Snd_BPZ_Proto_FM4,	$00, $10
+	smpsHeaderFM        Snd_BPZ_Proto_FM5,	$00, $10
+	smpsHeaderPSG       Snd_BPZ_PSG3,	$00, $02, $00, $00
+	smpsHeaderPSG       Snd_BPZ_PSG3,	$00, $02, $00, $00
+	smpsHeaderPSG       Snd_BPZ_PSG3,	$00, $02, $00, $00
+
 ; FM1 Data
 Snd_BPZ_FM1:
 	dc.b	nRst, $30
@@ -555,4 +571,7 @@ Snd_BPZ_Voices:
 	smpsVcDecayLevel    $04, $04, $04, $04
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $08, $18, $08, $18
+
+	even
+	include "Sound/Music/Proto/Clownacy/BPZ-Proto-cherry.asm"
 

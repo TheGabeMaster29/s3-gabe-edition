@@ -14968,23 +14968,28 @@ DriverOptions_Load:
 		blo.s	.s12ver
 		lea	(SRAM_s3k_ver).l,a0
 		lea	(S3K_Ver_Table).w,a1
-		moveq	#S3K_VerCount-1,d1
+		moveq	#0,d1
 .s3kver:
 		move.b	(a0),d0
-		cmpi.w	#S3K_VerCount-19,d1	; slot 18 = SSZ (0–2)
-		beq.s	.s3kver_ssz
-		cmpi.b	#1,d0
-		bls.s	.s3kverok
-		moveq	#0,d0
-		bra.s	.s3kverok
-.s3kver_ssz:
-		cmpi.b	#2,d0
+		moveq	#1,d2
+		cmpi.w	#14,d1
+		bne.s	.s3kver_notcred
+		moveq	#3,d2
+		bra.s	.s3kver_clip
+.s3kver_notcred:
+		cmpi.w	#18,d1
+		bne.s	.s3kver_clip
+		moveq	#2,d2
+.s3kver_clip:
+		cmp.b	d2,d0
 		bls.s	.s3kverok
 		moveq	#0,d0
 .s3kverok:
 		move.b	d0,(a1)+
 		addq.w	#2,a0
-		dbf	d1,.s3kver
+		addq.w	#1,d1
+		cmpi.w	#S3K_VerCount,d1
+		blo.s	.s3kver
 		tst.b	(S3K_Ver_Table+10).w
 		beq.s	.icz1mig
 		tst.b	(Song_Ver_ICZ1).w
@@ -15319,23 +15324,28 @@ DriverOptions_Save:
 		dbf	d1,.s12versave
 		lea	(SRAM_s3k_ver).l,a0
 		lea	(S3K_Ver_Table).w,a1
-		moveq	#S3K_VerCount-1,d1
+		moveq	#0,d1
 .s3kversave:
 		move.b	(a1)+,d0
-		cmpi.w	#S3K_VerCount-19,d1	; slot 18 = SSZ (0–2)
-		beq.s	.s3kvs_ssz
-		cmpi.b	#1,d0
-		bls.s	.s3kvsok
-		moveq	#0,d0
-		bra.s	.s3kvsok
-.s3kvs_ssz:
-		cmpi.b	#2,d0
+		moveq	#1,d2
+		cmpi.w	#14,d1
+		bne.s	.s3kvs_notcred
+		moveq	#3,d2
+		bra.s	.s3kvs_clip
+.s3kvs_notcred:
+		cmpi.w	#18,d1
+		bne.s	.s3kvs_clip
+		moveq	#2,d2
+.s3kvs_clip:
+		cmp.b	d2,d0
 		bls.s	.s3kvsok
 		moveq	#0,d0
 .s3kvsok:
 		move.b	d0,(a0)
 		addq.w	#2,a0
-		dbf	d1,.s3kversave
+		addq.w	#1,d1
+		cmpi.w	#S3K_VerCount,d1
+		blo.s	.s3kversave
 		lea	(SRAM_bonus_kits).l,a0
 		lea	(Bonus_Kit_Table).w,a1
 		moveq	#BonusBlock-1,d1
