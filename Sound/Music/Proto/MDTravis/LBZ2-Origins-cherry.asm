@@ -1,9 +1,9 @@
 	even
 ; Origins LBZ2: 1103 notes, Old Bank, piccolo at the middle voice switch.
 ; MDTravis: the redundant smpsSetvoice $03 becomes the piccolo on Origins.
-; Old Bank matches, no rebuilt patches:
-;   FM1/FM2 $04 Bell Synth 1, FM3/FM5 $03 lead, FM4 $15 Old Bank bass,
-;   middle FM3/FM5 $0D piccolo (UniVoice1103_06; same patch as Old Bank $06).
+; Old Bank voices chosen against the Origins reference:
+;   FM1/FM2 $04, FM3/FM5 $0F lead, FM4 $13 bass,
+;   middle FM3/FM5 $0D piccolo. No rebuilt patches.
 
 Snd_LBZ2_Origins_Header:
 	smpsHeaderStartSong 3
@@ -14,7 +14,7 @@ Snd_LBZ2_Origins_Header:
 	smpsHeaderFM        Snd_LBZ2_Proto_FM1,	$0C, $1F
 	smpsHeaderFM        Snd_LBZ2_Proto_FM2,	$0C, $1F
 	smpsHeaderFM        Snd_LBZ2_Origins_FM3,	$18, $16
-	smpsHeaderFM        Snd_LBZ2_Proto_FM4,	$18, $0E
+	smpsHeaderFM        Snd_LBZ2_Origins_FM4,	$18, $0E
 	smpsHeaderFM        Snd_LBZ2_Origins_FM5,	$0C, $1A
 	smpsHeaderPSG       Snd_LBZ2_Proto_PSG1,	$F4, $04, $00, sTone_0C
 	smpsHeaderPSG       Snd_LBZ2_Proto_PSG2,	$F4, $04, $00, sTone_0C
@@ -24,7 +24,7 @@ Snd_LBZ2_Origins_Header:
 
 ; FM3 full proto channel (no retail join found)
 Snd_LBZ2_Origins_FM3:
-	smpsSetvoice        $03
+	smpsSetvoice        $0F
 	smpsDetune          $FE
 	smpsModSet          $0F, $01, $06, $06
 	dc.b	nC3, $16, nRst, $02, nG3, $10, nRst, $02, nC4, $04, nRst, $08
@@ -62,7 +62,7 @@ Snd_LBZ2_Origins_FM3:
 	dc.b	$04, nRst, $02, nG4, $04, nRst, $02, nA4, $04, nRst, $02, nBb4
 	dc.b	$0A, nRst, $02, nC5, $0A, nRst, $02, nA4, $22, nRst, $02, nG4
 	dc.b	$08, nRst, $04, nG4, $64, nRst, $02
-	smpsSetvoice        $03
+	smpsSetvoice        $0F
 	smpsDetune          $FE
 	smpsModSet          $0F, $01, $06, $06
 	dc.b	nD3, $06, nE3, nF3, nG3, nA3, nB3, nD4, nEb4, $0A, nRst, $0E
@@ -96,7 +96,7 @@ Snd_LBZ2_Origins_FM5:
 	smpsFMAlterVol      $08
 
 Snd_LBZ2_Origins_Jump00:
-	smpsSetvoice        $03
+	smpsSetvoice        $0F
 	smpsDetune          $02
 	smpsModSet          $0F, $01, $06, $06
 	dc.b	nC3, $16, nRst, $02, nG3, $10, nRst, $02, nC4, $04, nRst, $08
@@ -134,7 +134,7 @@ Snd_LBZ2_Origins_Jump00:
 	dc.b	$04, nRst, $02, nG4, $04, nRst, $02, nA4, $04, nRst, $02, nBb4
 	dc.b	$0A, nRst, $02, nC5, $0A, nRst, $02, nA4, $22, nRst, $02, nG4
 	dc.b	$08, nRst, $04, nG4, $64, nRst, $02
-	smpsSetvoice        $03
+	smpsSetvoice        $0F
 	smpsDetune          $02
 	smpsModSet          $0F, $01, $06, $06
 	dc.b	nD3, $06, nE3, nF3, nG3, nA3, nB3, nD4, nEb4, $0A, nRst, $0E
@@ -159,4 +159,72 @@ Snd_LBZ2_Origins_Jump00:
 	dc.b	$04, nD4, $08, nRst, $04, nEb4, $08, nRst, $10, nF4, $18, nRst
 	dc.b	$0E
 	smpsJump            Snd_LBZ2_Origins_Jump00
+
+; FM4 Origins bass. Same 1103 notes, Old Bank $13 instead of $15.
+Snd_LBZ2_Origins_FM4:
+	smpsSetvoice        $13
+
+Snd_LBZ2_Origins_FM4Jump:
+	dc.b	nA0, $0A, nRst, $0E, nA0, $0A, nRst, $14, nA0, $04, nRst, $02
+	dc.b	nA0, $0A, nRst, $02, nA0, $04, nRst, $14, nBb0, $0A, nRst, $0E
+	dc.b	nBb0, $0A, nRst, $14, nBb0, $04, nRst, $02, nBb0, $0A, nRst, $02
+	dc.b	nBb0, $04, nRst, $14, nA0, $0A, nRst, $0E, nA0, $0A, nRst, $14
+	dc.b	nA0, $04, nRst, $02, nA0, $0A, nRst, $02, nA0, $04, nRst, $14
+	dc.b	nBb0, $0A, nRst, $0E, nBb0, $0A, nRst, $14, nBb0, $04, nRst, $02
+	dc.b	nBb0, $0A, nRst, $02, nBb0, $04, nRst, $14, nA0, $0A, nRst, $0E
+	dc.b	nA0, $0A, nRst, $14, nA0, $04, nRst, $02, nA0, $0A, nRst, $02
+	dc.b	nA0, $04, nRst, $14, nBb0, $0A, nRst, $0E, nBb0, $0A, nRst, $14
+	dc.b	nBb0, $04, nRst, $02, nBb0, $0A, nRst, $02, nBb0, $04, nRst, $14
+	dc.b	nG0, $0A, nRst, $0E, nG0, $0A, nRst, $14, nG0, $04, nRst, $02
+	dc.b	nG0, $0A, nRst, $02, nG0, $04, nRst, $14, nG0, $0A, nRst, $0E
+	dc.b	nG0, $0A, nRst, $14, nG0, $04, nRst, $02, nG0, $0A, nRst, $02
+	dc.b	nG0, $04, nRst, $14, nG0, $0A, nRst, $0E, nG0, $0A, nRst, $14
+	dc.b	nG0, $04, nRst, $02, nG0, $0A, nRst, $02, nG0, $04, nRst, $14
+	dc.b	nAb0, $0A, nRst, $0E, nAb0, $0A, nRst, $14, nAb0, $04, nRst, $02
+	dc.b	nAb0, $0A, nRst, $02, nAb0, $04, nRst, $14, nG0, $0A, nRst, $0E
+	dc.b	nG0, $0A, nRst, $14, nG0, $04, nRst, $02, nG0, $0A, nRst, $02
+	dc.b	nG0, $04, nRst, $14, nAb0, $0A, nRst, $0E, nAb0, $0A, nRst, $14
+	dc.b	nAb0, $04, nRst, $02, nAb0, $0A, nRst, $02, nAb0, $04, nRst, $14
+	dc.b	nG0, $0A, nRst, $0E, nG0, $0A, nRst, $14, nG0, $04, nRst, $02
+	dc.b	nG0, $0A, nRst, $02, nG0, $04, nRst, $14, nAb0, $0A, nRst, $0E
+	dc.b	nAb0, $0A, nRst, $14, nAb0, $04, nRst, $02, nAb0, $0A, nRst, $02
+	dc.b	nAb0, $04, nRst, $14, nF0, $0A, nRst, $0E, nF0, $0A, nRst, $14
+	dc.b	nF0, $04, nRst, $02, nF0, $0A, nRst, $02, nF0, $04, nRst, $14
+	dc.b	nF0, $0A, nRst, $0E, nF0, $0A, nRst, $14, nF0, $04, nRst, $02
+	dc.b	nF0, $0A, nRst, $02, nF0, $04, nRst, $14, nD0, $0A, nRst, $0E
+	dc.b	nD0, $0A, nRst, $14, nD0, $04, nRst, $02, nD0, $0A, nRst, $02
+	dc.b	nD0, $04, nRst, $14, nEb0, $0A, nRst, $0E, nEb0, $0A, nRst, $14
+	dc.b	nEb0, $04, nRst, $02, nEb0, $0A, nRst, $02, nEb0, $04, nRst, $14
+	dc.b	nBb0, $0A, nRst, $0E, nBb0, $0A, nRst, $14, nBb0, $04, nRst, $02
+	dc.b	nBb0, $0A, nRst, $02, nBb0, $04, nRst, $14, nC1, $0A, nRst, $0E
+	dc.b	nC1, $0A, nRst, $14, nC1, $04, nRst, $02, nC1, $0A, nRst, $02
+	dc.b	nC1, $04, nRst, $14, nD0, $0A, nRst, $0E, nD0, $0A, nRst, $14
+	dc.b	nD0, $04, nRst, $02, nD0, $0A, nRst, $02, nD0, $04, nRst, $14
+	dc.b	nBb0, $0A, nRst, $0E, nBb0, $0A, nRst, $14, nBb0, $04, nRst, $02
+	dc.b	nBb0, $0A, nRst, $02, nBb0, $04, nRst, $14, nC1, $0A, nRst, $0E
+	dc.b	nC1, $0A, nRst, $14, nC1, $04, nRst, $02, nC1, $0A, nRst, $02
+	dc.b	nC1, $04, nRst, $14, nC1, $0A, nRst, $0E, nC1, $0A, nRst, $14
+	dc.b	nC1, $04, nRst, $02, nC1, $0A, nRst, $02, nC1, $04, nRst, $14
+	dc.b	nEb0, $0A, nRst, $0E, nEb0, $0A, nRst, $14, nEb0, $04, nRst, $02
+	dc.b	nEb0, $0A, nRst, $02, nEb0, $04, nRst, $14, nAb0, $0A, nRst, $0E
+	dc.b	nAb0, $0A, nRst, $14, nAb0, $04, nRst, $02, nAb0, $0A, nRst, $02
+	dc.b	nAb0, $04, nRst, $14, nEb0, $0A, nRst, $0E, nEb0, $0A, nRst, $14
+	dc.b	nEb0, $04, nRst, $02, nEb0, $0A, nRst, $02, nEb0, $04, nRst, $14
+	dc.b	nBb0, $0A, nRst, $0E, nBb0, $0A, nRst, $14, nBb0, $04, nRst, $02
+	dc.b	nBb0, $0A, nRst, $02, nBb0, $04, nRst, $14, nEb1, $0A, nRst, $0E
+	dc.b	nEb1, $0A, nRst, $14, nCs1, $04, nRst, $02, nCs1, $0A, nRst, $02
+	dc.b	nCs1, $04, nRst, $14, nC1, $0A, nRst, $0E, nC1, $0A, nRst, $14
+	dc.b	nB0, $04, nRst, $02, nB0, $0A, nRst, $02, nB0, $04, nRst, $14
+	dc.b	nBb0, $08, nRst, $04, nA0, $14, nRst, $04, nC1, $08, nRst, $04
+	dc.b	nB0, $14, nRst, $04, nEb1, $08, nRst, $04, nD1, $14, nRst, $04
+	dc.b	nF1, $08, nRst, $04, nE1, $14, nRst, $04, nFs1, $14, nRst, $04
+	dc.b	nF1, $14, nRst, $04, nEb0, $0A, nRst, $0E, nEb0, $0A, nRst, $14
+	dc.b	nEb0, $04, nRst, $02, nEb0, $0A, nRst, $02, nEb0, $04, nRst, $14
+	dc.b	nEb0, $0A, nRst, $0E, nEb0, $0A, nRst, $14, nEb0, $04, nRst, $02
+	dc.b	nEb0, $0A, nRst, $02, nEb0, $04, nRst, $14, nEb0, $0A, nRst, $0E
+	dc.b	nEb0, $0A, nRst, $14, nEb0, $04, nRst, $02, nEb0, $0A, nRst, $02
+	dc.b	nEb0, $04, nRst, $14, nEb0, $0A, nRst, $0E, nEb0, $0A, nRst, $14
+	dc.b	nEb0, $04, nRst, $02, nEb0, $0A, nRst, $02, nEb0, $0A, nRst, $02
+	dc.b	nBb0, $0A, nRst, $04
+	smpsJump            Snd_LBZ2_Origins_FM4Jump
 
