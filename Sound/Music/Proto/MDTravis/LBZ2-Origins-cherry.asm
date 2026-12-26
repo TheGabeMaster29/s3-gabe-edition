@@ -2,23 +2,22 @@
 ; Origins LBZ2: 1103 notes, Old Bank, piccolo at the middle voice switch.
 ; MDTravis: the redundant smpsSetvoice $03 becomes the piccolo on Origins.
 ; Old Bank voices chosen against the Origins reference:
-;   FM1/FM2 $04, FM3/FM5 $20 lead, FM4 $13 bass,
-;   middle FM3/FM5 $0D piccolo. No rebuilt patches.
-;   $0F was a flute and did not match the reference lead.
-;   FM3/FM5 volumes raised from $16/$1A to $0C/$10 so the quieter $20 lead
-;   keeps about the same melody level as the previous Origins mix.
+;   FM1/FM2 $04, FM4 $13 bass, middle FM3/FM5 $0D piccolo.
+;   FM3/FM5 lead is a rebuilt patch. Old Bank $20 sounded an octave high.
+;   The written notes already match Origins; the $20 voice raised the pitch.
+;   Volumes follow the Origins balance: bass up, lead and echo down from 1103.
 
 Snd_LBZ2_Origins_Header:
 	smpsHeaderStartSong 3
-	smpsHeaderVoiceUVBOrigins
+	smpsHeaderVoice     Snd_LBZ2_Origins_VoicePtrs
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $25
 	smpsHeaderDAC       Snd_LBZ2_Proto_DAC
 	smpsHeaderFM        Snd_LBZ2_Proto_FM1,	$0C, $1F
 	smpsHeaderFM        Snd_LBZ2_Proto_FM2,	$0C, $1F
-	smpsHeaderFM        Snd_LBZ2_Origins_FM3,	$18, $0C
-	smpsHeaderFM        Snd_LBZ2_Origins_FM4,	$18, $0E
-	smpsHeaderFM        Snd_LBZ2_Origins_FM5,	$0C, $10
+	smpsHeaderFM        Snd_LBZ2_Origins_FM3,	$18, $12
+	smpsHeaderFM        Snd_LBZ2_Origins_FM4,	$18, $0A
+	smpsHeaderFM        Snd_LBZ2_Origins_FM5,	$0C, $16
 	smpsHeaderPSG       Snd_LBZ2_Proto_PSG1,	$F4, $04, $00, sTone_0C
 	smpsHeaderPSG       Snd_LBZ2_Proto_PSG2,	$F4, $04, $00, sTone_0C
 	smpsHeaderPSG       Snd_LBZ2_Proto_PSG3,	$00, $04, $00, sTone_0C
@@ -230,4 +229,60 @@ Snd_LBZ2_Origins_FM4Jump:
 	dc.b	nEb0, $04, nRst, $02, nEb0, $0A, nRst, $02, nEb0, $0A, nRst, $02
 	dc.b	nBb0, $0A, nRst, $04
 	smpsJump            Snd_LBZ2_Origins_FM4Jump
+
+; Rebuilt Origins LBZ2 lead. Same pitch family as the 1103 lead, retuned by ear.
+	even
+Snd_LBZ2_Origins_LeadVoice:
+	smpsVcAlgorithm     $02
+	smpsVcFeedback      $05
+	smpsVcUnusedBits    $00
+	smpsVcDetune        $03, $03, $07, $07
+	smpsVcCoarseFreq    $01, $01, $02, $00
+	smpsVcRateScale     $00, $00, $00, $00
+	smpsVcAttackRate    $1F, $1E, $1E, $1C
+	smpsVcAmpMod        $00, $00, $00, $00
+	smpsVcDecayRate1    $04, $06, $05, $05
+	smpsVcDecayRate2    $02, $02, $02, $01
+	smpsVcDecayLevel    $01, $02, $01, $02
+	smpsVcReleaseRate   $08, $06, $08, $06
+	smpsVcTotalLevel    $00, $16, $12, $10
+
+; Song voice table: Old Bank slots, with $20 replaced by the rebuilt lead.
+	even
+Snd_LBZ2_Origins_VoicePtrs:
+	dc.l	UniVoiceBank+0
+	dc.l	UniVoiceBank+25
+	dc.l	UniVoiceBank+50
+	dc.l	UniVoice1103_03
+	dc.l	UniVoiceBank+100
+	dc.l	UniVoiceBank+850
+	dc.l	UniVoice1103_06
+	dc.l	UniVoiceBank+50
+	dc.l	UniVoiceBank+200
+	dc.l	UniVoiceBank+225
+	dc.l	UniVoiceBank+250
+	dc.l	UniVoiceBank+275
+	dc.l	UniVoiceOrigins_0C
+	dc.l	UniVoice1103_06
+	dc.l	UniVoice1103_0E
+	dc.l	UniVoiceOrigins_0F
+	dc.l	UniVoiceBank+400
+	dc.l	UniVoiceBank+425
+	dc.l	UniVoiceBank+450
+	dc.l	UniVoiceBank+475
+	dc.l	UniVoiceBank+500
+	dc.l	UniVoiceOrigins_15
+	dc.l	UniVoiceBank+550
+	dc.l	UniVoiceBank+575
+	dc.l	UniVoiceBank+600
+	dc.l	UniVoiceBank+625
+	dc.l	UniVoiceBank+650
+	dc.l	UniVoice1103_1B
+	dc.l	UniVoiceBank+700
+	dc.l	UniVoiceBank+725
+	dc.l	UniVoiceBank+750
+	dc.l	UniVoiceBank+775
+	dc.l	Snd_LBZ2_Origins_LeadVoice
+	dc.l	UniVoiceBank+825
+	dc.l	UniVoiceBank+850
 
