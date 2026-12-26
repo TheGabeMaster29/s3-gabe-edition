@@ -240,14 +240,14 @@ SoundOptions_Main:
 		tst.b	(Sound_options_page).w
 		bne.s	.startpage2
 		cmpi.b	#SoundOpt_Next,(Sound_options_cursor).w
-		beq.w	SoundOptions_OpenPage2
+		beq.w	SoundOptions_GotoPage2
 		cmpi.b	#SoundOpt_Back,(Sound_options_cursor).w
 		beq.w	SoundOptions_Exit
 		bra.s	.checkb
 
 .startpage2:
 		cmpi.b	#SoundOpt2_Back,(Sound_options_cursor).w
-		beq.w	SoundOptions_OpenPage1
+		beq.w	SoundOptions_GotoPage1
 
 .checkb:
 		btst	#button_B,d0
@@ -653,15 +653,30 @@ SoundOptions_Flip:
 		rts
 ; ---------------------------------------------------------------------------
 
-SoundOptions_OpenPage2:
+; Fade out on the current page, swap pages while the screen is black,
+; then fade in. BuildPlane returns here, so this stays inside SoundOptions.
+SoundOptions_GotoPage2:
+		jsr	(Pal_FadeToBlack).l
 		move.b	#1,(Sound_options_page).w
 		clr.b	(Sound_options_cursor).w
-		bra.w	SoundOptions_BuildPlane
+		bra.s	SoundOptions_ShowPage
 
-SoundOptions_OpenPage1:
+SoundOptions_GotoPage1:
+		jsr	(Pal_FadeToBlack).l
 		clr.b	(Sound_options_page).w
 		move.b	#SoundOpt_Next,(Sound_options_cursor).w
-		bra.w	SoundOptions_BuildPlane
+
+SoundOptions_ShowPage:
+		bsr.w	SoundOptions_BuildPlane
+		move	#$2700,sr
+		moveq	#palette_line_0,d3
+		bsr.w	SoundOptions_DrawAll
+		move.w	#palette_line_3,d3
+		bsr.w	SoundOptions_DrawSelected
+		move	#$2300,sr
+		bsr.w	SoundOptions_BiasScroll
+		jsr	(Pal_FadeFromBlack).l
+		bra.w	SoundOptions_Main
 ; ---------------------------------------------------------------------------
 
 ; Left/Right step one entry and stop at the first and last row.
