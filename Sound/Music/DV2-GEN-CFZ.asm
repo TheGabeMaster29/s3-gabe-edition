@@ -7,15 +7,15 @@ Snd_DV2_GEN_CFZ_Header:
 	smpsHeaderChan	$07, $03
 	smpsHeaderTempo	$01, $00
 
-	smpsHeaderDAC	Snd_DV2_GEN_CFZ_DAC
+	smpsHeaderDAC	Snd_DV2_GEN_CFZ_DAC, $00, $0C
 	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM1_Retranslator,	$00, $00
 	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM2_Retranslator,	$00, $00
 	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM3_Retranslator,	$00, $00
 	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM4_Retranslator,	$00, $00
 	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM5_Retranslator,	$00, $00
 	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM6_Retranslator,	$00, $00
-	smpsHeaderPSG	Snd_DV2_GEN_CFZ_PSG1_Retranslator,	$E8, $00, $00, $00
-	smpsHeaderPSG	Snd_DV2_GEN_CFZ_PSG2_Retranslator,	$E8, $00, $00, $00
+	smpsHeaderPSG	Snd_DV2_GEN_CFZ_PSG1_Retranslator,	$00, $00, $00, $00
+	smpsHeaderPSG	Snd_DV2_GEN_CFZ_PSG2_Retranslator,	$00, $00, $00, $00
 	smpsHeaderPSG	Snd_DV2_GEN_CFZ_PSG3_Retranslator,	$00, $00, $00, $00
 
 Snd_DV2_GEN_CFZ_FM1_Retranslator:
@@ -720,6 +720,7 @@ Snd_DV2_GEN_CFZ_DAC:
 Snd_DV2_GEN_CFZ_FM1:
 	smpsPan          panCentre, $00
 	smpsSetvoice     $00
+	smpsAlterVol       $09
 	dc.b	nG2, $06, nRst, $09, nG2, $06, nRst, $09, nBb2, $09, smpsNoAttack, nC3, $06
 	dc.b	nRst, $09, nCs3, $06, nRst, $09, nC3, $06, nRst, $09, nBb2, $06
 	dc.b	nRst, $09, nG2, $06, smpsNoAttack, nF2, $0C, nRst, $03, nG2, $06, nRst, $09
@@ -749,10 +750,12 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nG2, $06, nRst, $09, nBb2, $09, smpsNoAttack, nC3, $06, nRst, $09, nCs3, $06
 	dc.b	nRst, $09, nC3, $06, nRst, $09, nBb2, $06, nRst, $09, nG2, $06, smpsNoAttack
 	dc.b	nF2, $0C, nRst, $03
-	smpsSetvoice     $01
+	smpsSetvoice     $00
+	smpsAlterVol       $09
 	dc.b	nD3, $06, nRst, $09, nD3, $06, nRst, $09, nD3, $06, nRst, $03
 	dc.b	nD3, $06, nRst, $09, nD3, $06, nRst, $36
 	smpsSetvoice     $00
+	smpsAlterVol       $09
 	dc.b	nEb3, $06, nRst, $0F, nEb3, $06, nRst, $09, nEb3, $09, smpsNoAttack, nC3, $06
 	dc.b	nRst, $09, nEb3, $06, nRst, $09, nEb3, $06, smpsNoAttack, nBb2, $0F, smpsNoAttack
 	dc.b	nEb3, $0F, smpsNoAttack, nE3, $09, smpsNoAttack, nF3, $06, nRst, $0F, nF3, $06
@@ -772,7 +775,8 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nG2, $09, smpsNoAttack, nG3, $06, smpsNoAttack, nEb3, $09, smpsNoAttack, nG2, $24, smpsNoAttack
 	dc.b	nAb2, $06, nRst, $09, nAb2, $06, nRst, $09, nAb2, $06, nRst, $03
 	dc.b	nAb2, $09, nRst, $06, nB2, $21, nRst, $03, nG2, $1B, nRst, $03
-	smpsSetvoice     $02
+	smpsSetvoice     $00
+	smpsAlterVol       $09
 	dc.b	nC3, $0F, nRst, $09, nC3, $06, smpsNoAttack, nG2, $0F, nRst, $09, nG2, $06, smpsNoAttack
 	dc.b	nC2, $10, smpsNoAttack, nD2, $01, smpsNoAttack, nEb2, $01, smpsNoAttack, nE2, $01, smpsNoAttack
 	dc.b	nF2, $01, smpsNoAttack, nG2, $0A, smpsNoAttack, nAb2, $01, smpsNoAttack, nA2, $01, smpsNoAttack
@@ -803,6 +807,7 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nA2, $01, smpsNoAttack, nBb2, $01, smpsNoAttack, nB2, $03, smpsNoAttack, nF3, $09, smpsNoAttack
 	dc.b	nEb3, $06, smpsNoAttack, nD3, $09, smpsNoAttack, nBb2, $06, smpsNoAttack
 	smpsSetvoice     $00
+	smpsAlterVol       $09
 	dc.b	nAb2, $0C, nRst, $03, nAb2, $06, nRst, $09, nEb3, $0F, nRst, $09
 	dc.b	nBb2, $09, nRst, $06, nBb2, $06, smpsNoAttack, nD3, $0F, smpsNoAttack, nF3, $0F, smpsNoAttack
 	dc.b	nD3, $0F, smpsNoAttack, nC3, $06, nRst, $09, nC3, $06, nRst, $09, nC3, $09, smpsNoAttack
@@ -821,11 +826,13 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nD3, $0F, smpsNoAttack, nF3, $0F, smpsNoAttack, nD3, $0F, smpsNoAttack, nC3, $06, nRst, $09
 	dc.b	nC3, $06, nRst, $09, nC3, $09, smpsNoAttack, nG2, $0F, smpsNoAttack, nC3, $06
 	dc.b	nRst, $09, nC3, $06, smpsNoAttack, nG2, $0F, smpsNoAttack, nC3, $0F, smpsNoAttack, nBb2, $0F
+
 	smpsJump         Snd_DV2_GEN_CFZ_FM1
 
 Snd_DV2_GEN_CFZ_FM2:
 	smpsPan          panCentre, $00
-	smpsSetvoice     $03
+	smpsSetvoice     $01
+	smpsAlterVol       $21
 	dc.b	nG3, $0C, nRst, $03, nG3, $0C, nRst, $03, nBb3, $09, smpsNoAttack, nC4, $0C
 	dc.b	nRst, $03, nCs4, $0C, nRst, $03, nC4, $0C, nRst, $03, nBb3, $0C
 	dc.b	nRst, $03, nG3, $06, smpsNoAttack, nF3, $0C, nRst, $03, nG3, $0C, nRst, $03
@@ -835,18 +842,22 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nBb3, $09, smpsNoAttack, nC4, $0C, nRst, $03, nCs4, $0C, nRst, $03, nC4, $0C
 	dc.b	nRst, $03, nBb3, $0C, nRst, $03, nG3, $06, smpsNoAttack, nF3, $0C, nRst, $0C
 	smpsPan          panLeft, $00
-	smpsSetvoice     $04
+	smpsSetvoice     $05
+	smpsAlterVol       $FE
 	dc.b	nD5, $06, smpsNoAttack, nC5, $08, nRst, $01, nBb4, $06, smpsNoAttack, nA4, $08
 	dc.b	nRst, $01, nG4, $06, smpsNoAttack, nFs4, $08, nRst, $01, nD4, $06, nRst, $09
 	smpsPan          panCentre, $00
 	smpsSetvoice     $05
+	smpsAlterVol       $FE
 	dc.b	nD5, $06, smpsNoAttack, nC5, $08, nRst, $01, nBb4, $06, smpsNoAttack, nA4, $08
 	dc.b	nRst, $01, nG4, $06, smpsNoAttack, nFs4, $08, nRst, $01, nD4, $06, nRst, $09
-	smpsSetvoice     $06
+	smpsSetvoice     $05
+	smpsAlterVol       $FE
 	dc.b	nD5, $06, smpsNoAttack, nC5, $08, nRst, $01, nBb4, $06, smpsNoAttack, nA4, $08
 	dc.b	nRst, $01, nG4, $06, smpsNoAttack, nFs4, $08, nRst, $01, nD4, $06, smpsNoAttack
 	dc.b	nBb4, $06, nRst, $03, nBb4, $06, nRst, $09, nC5, $0C, nRst, $18
 	smpsSetvoice     $07
+	smpsAlterVol       $02
 	dc.b	nG4, $08, nRst, $01, nA4, $06, smpsNoAttack, nBb4, $08, nRst, $01, nC5, $06, smpsNoAttack
 	dc.b	nCs5, $08, nRst, $01, nG4, $09, nRst, $06, nBb4, $08, nRst, $07
 	dc.b	nBb4, $08, nRst, $07, nC5, $1B, nRst, $09, nD5, $08, nRst, $01
@@ -856,11 +867,13 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $01, nA4, $06, smpsNoAttack, nBb4, $08, nRst, $01, nC5, $06, smpsNoAttack
 	dc.b	nCs5, $08, nRst, $01, nG4, $09, nRst, $06, nBb4, $08, nRst, $07
 	dc.b	nBb4, $08, nRst, $07, nC5, $1B, nRst, $12
-	smpsSetvoice     $06
+	smpsSetvoice     $05
+	smpsAlterVol       $FE
 	dc.b	nD5, $06, smpsNoAttack, nC5, $08, nRst, $01, nBb4, $06, smpsNoAttack, nA4, $08
 	dc.b	nRst, $01, nG4, $06, smpsNoAttack, nFs4, $08, nRst, $01, nD4, $06, smpsNoAttack
 	dc.b	nBb4, $06, nRst, $03, nBb4, $06, nRst, $09, nC5, $0C, nRst, $18
 	smpsSetvoice     $07
+	smpsAlterVol       $02
 	dc.b	nG4, $08, nRst, $01, nA4, $06, smpsNoAttack, nBb4, $08, nRst, $01, nC5, $06, smpsNoAttack
 	dc.b	nCs5, $08, nRst, $01, nG4, $09, nRst, $06, nBb4, $08, nRst, $07
 	dc.b	nBb4, $08, nRst, $07, nC5, $1B, nRst, $09, nD5, $08, nRst, $01
@@ -870,10 +883,12 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $01, nA4, $06, smpsNoAttack, nBb4, $08, nRst, $01, nC5, $06, smpsNoAttack
 	dc.b	nCs5, $08, nRst, $01, nG4, $09, nRst, $06, nBb4, $08, nRst, $07
 	dc.b	nBb4, $08, nRst, $07, nC5, $1B, nRst, $18
-	smpsSetvoice     $08
+	smpsSetvoice     $0A
+	smpsAlterVol       $04
 	dc.b	nD5, $09, nRst, $06, nD5, $06, nRst, $03, nD5, $06, nRst, $09
 	dc.b	nD5, $06, smpsNoAttack
-	smpsSetvoice     $09
+	smpsSetvoice     $0A
+	smpsAlterVol       $04
 	dc.b	nG4, $06, nRst, $09, nA4, $06, nRst, $09, nBb4, $09, smpsNoAttack, nC5, $0B
 	dc.b	nRst, $04, nD5, $42, smpsNoAttack, nG4, $06, nRst, $09, nA4, $06, nRst, $09
 	dc.b	nBb4, $09, smpsNoAttack, nC5, $0B, nRst, $04, nD5, $42, smpsNoAttack, nG4, $06
@@ -886,7 +901,8 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $04, nBb5, $33, smpsNoAttack, nAb5, $09, smpsNoAttack, nG5, $06, smpsNoAttack, nF5, $1E, smpsNoAttack
 	dc.b	nG5, $1E, smpsNoAttack, nBb5, $06, nRst, $09, nBb5, $06, nRst, $09, nBb5, $06
 	dc.b	nRst, $03, nBb5, $09, nRst, $06, nB5, $42, smpsNoAttack
-	smpsSetvoice     $0A
+	smpsSetvoice     $05
+	smpsAlterVol       $F7
 	dc.b	nG4, $09, smpsNoAttack, nF4, $06, smpsNoAttack, nEb4, $08, nRst, $01, nF4, $06
 	dc.b	nRst, $09, nG4, $06, nRst, $09, nC4, $2A, nRst, $09, nEb4, $06
 	dc.b	nRst, $09, nF4, $09, nRst, $06, nF4, $06, nRst, $03, nF4, $06
@@ -901,12 +917,14 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $06, nF4, $06, nRst, $03, nF4, $06, nRst, $09, nG4, $06
 	dc.b	nRst, $09
 	smpsSetvoice     $0B
+	smpsAlterVol       $01
 	dc.b	nBb4, $24, smpsNoAttack, nC5, $06, nRst, $09, nD5, $06, nRst, $09, nEb5, $09, smpsNoAttack
 	dc.b	nD5, $06, smpsNoAttack, nC5, $08, nRst, $01, nD5, $06, nRst, $09, nEb5, $06
 	dc.b	nRst, $09, nC5, $2A, nRst, $09, nD5, $06, nRst, $09, nEb5, $09, smpsNoAttack
 	dc.b	nC5, $06, smpsNoAttack, nBb4, $08, nRst, $01, nC5, $18, nRst, $06, nG4, $06, smpsNoAttack
 	dc.b	nEb5, $06, nRst, $03, nEb5, $06, nRst, $09, nD5, $24, nRst, $0F
-	smpsSetvoice     $0C
+	smpsSetvoice     $0B
+	smpsAlterVol       $01
 	dc.b	nC4, $06, nRst, $09, nEb4, $09, smpsNoAttack, nC4, $09, nRst, $06, nG4, $0C
 	dc.b	nRst, $09, nG4, $06, nRst, $09, nG4, $06, nRst, $09, nG4, $09
 	dc.b	nRst, $06, nF4, $12, nRst, $06, nE4, $15, smpsNoAttack, nG4, $4B, nRst, $0F
@@ -919,11 +937,13 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nC4, $06, nRst, $09, nEb4, $09, smpsNoAttack, nC4, $09, nRst, $06, nG4, $0C
 	dc.b	nRst, $09, nG4, $06, nRst, $09, nG4, $06, nRst, $09, nG4, $09
 	dc.b	nRst, $06, nF4, $12, nRst, $06, nE4, $15, smpsNoAttack, nC4, $4B
+
 	smpsJump         Snd_DV2_GEN_CFZ_FM2
 
 Snd_DV2_GEN_CFZ_FM3:
 	smpsPan          panLeft, $00
-	smpsSetvoice     $0D
+	smpsSetvoice     $02
+	smpsAlterVol       $1B
 	dc.b	nG2, $0C, nRst, $03, nG2, $0C, nRst, $03, nBb2, $09, smpsNoAttack, nC3, $0C
 	dc.b	nRst, $03, nCs3, $0C, nRst, $03, nC3, $0C, nRst, $03, nBb2, $0C
 	dc.b	nRst, $03, nG2, $06, smpsNoAttack, nF2, $0C, nRst, $03, nG2, $0C, nRst, $03
@@ -932,75 +952,94 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nF2, $0C, nRst, $03, nG2, $0C, nRst, $03, nG2, $0C, nRst, $03
 	dc.b	nBb2, $09, smpsNoAttack, nC3, $0C, nRst, $03, nCs3, $0C, nRst, $03, nC3, $0C
 	dc.b	nRst, $03, nBb2, $0C, nRst, $03, nG2, $06, smpsNoAttack, nF2, $0C, nRst, $0C
-	smpsSetvoice     $0E
+	smpsSetvoice     $06
+	smpsAlterVol       $FE
 	dc.b	nBb4, $06, smpsNoAttack, nA4, $08, nRst, $01, nG4, $06, smpsNoAttack, nFs4, $08
 	dc.b	nRst, $01, nEb4, $06, smpsNoAttack, nD4, $08, nRst, $01, nBb3, $06, nRst, $09
 	smpsPan          panCentre, $00
-	smpsSetvoice     $0F
+	smpsSetvoice     $08
+	smpsAlterVol       $02
 	dc.b	nD5, $06, smpsNoAttack, nC5, $08, nRst, $01, nBb4, $06, smpsNoAttack, nA4, $08
 	dc.b	nRst, $01, nG4, $06, smpsNoAttack, nFs4, $08, nRst, $01, nD4, $06, nRst, $09
 	dc.b	nBb4, $06, smpsNoAttack, nA4, $08, nRst, $01, nG4, $06, smpsNoAttack, nFs4, $08
 	dc.b	nRst, $01, nEb4, $06, smpsNoAttack, nD4, $08, nRst, $01, nBb3, $06
 	smpsPan          panLeft, $00
-	smpsSetvoice     $10
+	smpsSetvoice     $08
+	smpsAlterVol       $02
 	dc.b	nE5, $06, nRst, $03, nE5, $06, nRst, $09, nFs5, $0C, nRst, $18
-	smpsSetvoice     $11
+	smpsSetvoice     $08
+	smpsAlterVol       $02
 	dc.b	nG3, $09, smpsNoAttack, nA3, $06, smpsNoAttack, nBb3, $09, smpsNoAttack, nC4, $06, smpsNoAttack
 	dc.b	nCs4, $09, smpsNoAttack, nG3, $06, nRst, $09, nBb3, $08, nRst, $07, nBb3, $08
 	dc.b	nRst, $07, nC4, $0C
 	smpsPan          panCentre, $00
-	smpsSetvoice     $12
+	smpsSetvoice     $08
+	smpsAlterVol       $FD
 	dc.b	nC4, $0F, nRst, $09
 	smpsPan          panLeft, $00
-	smpsSetvoice     $11
+	smpsSetvoice     $08
+	smpsAlterVol       $FD
 	dc.b	nD4, $08, nRst, $01, nCs4, $06, smpsNoAttack, nD4, $08, nRst, $01, nCs4, $06, smpsNoAttack
 	dc.b	nD4, $08, nRst, $01, nG4, $06, nRst, $09, nD4, $06, smpsNoAttack, nEb4, $09, smpsNoAttack
 	dc.b	nD4, $06, smpsNoAttack, nCs4, $08, nRst, $01, nD4, $0C
 	smpsPan          panCentre, $00
-	smpsSetvoice     $12
+	smpsSetvoice     $08
+	smpsAlterVol       $FD
 	dc.b	nD4, $0F, nRst, $09
 	smpsPan          panLeft, $00
-	smpsSetvoice     $11
+	smpsSetvoice     $08
+	smpsAlterVol       $02
 	dc.b	nG3, $09, smpsNoAttack, nA3, $06, smpsNoAttack, nBb3, $09, smpsNoAttack, nC4, $06, smpsNoAttack
 	dc.b	nCs4, $09, smpsNoAttack, nG3, $06, nRst, $09, nBb3, $08, nRst, $07, nBb3, $08
 	dc.b	nRst, $07, nC4, $0C
 	smpsPan          panCentre, $00
-	smpsSetvoice     $12
+	smpsSetvoice     $09
+	smpsAlterVol       $03
 	dc.b	nC4, $0F, nRst, $12
-	smpsSetvoice     $0F
+	smpsSetvoice     $06
+	smpsAlterVol       $FD
 	dc.b	nBb4, $06, smpsNoAttack, nA4, $08, nRst, $01, nG4, $06, smpsNoAttack, nFs4, $08
 	dc.b	nRst, $01, nEb4, $06, smpsNoAttack, nD4, $08, nRst, $01, nBb3, $06
 	smpsPan          panLeft, $00
-	smpsSetvoice     $10
+	smpsSetvoice     $08
+	smpsAlterVol       $02
 	dc.b	nE5, $06, nRst, $03, nE5, $06, nRst, $09, nFs5, $0C, nRst, $18
-	smpsSetvoice     $11
+	smpsSetvoice     $08
+	smpsAlterVol       $02
 	dc.b	nG3, $09, smpsNoAttack, nA3, $06, smpsNoAttack, nBb3, $09, smpsNoAttack, nC4, $06, smpsNoAttack
 	dc.b	nCs4, $09, smpsNoAttack, nG3, $06, nRst, $09, nBb3, $08, nRst, $07, nBb3, $08
 	dc.b	nRst, $07, nC4, $0C
 	smpsPan          panCentre, $00
-	smpsSetvoice     $12
+	smpsSetvoice     $08
+	smpsAlterVol       $FD
 	dc.b	nC4, $0F, nRst, $09
 	smpsPan          panLeft, $00
-	smpsSetvoice     $11
+	smpsSetvoice     $08
+	smpsAlterVol       $FD
 	dc.b	nD4, $08, nRst, $01, nCs4, $06, smpsNoAttack, nD4, $08, nRst, $01, nCs4, $06, smpsNoAttack
 	dc.b	nD4, $08, nRst, $01, nG4, $06, nRst, $09, nD4, $06, smpsNoAttack, nEb4, $09, smpsNoAttack
 	dc.b	nD4, $06, smpsNoAttack, nCs4, $08, nRst, $01, nD4, $0C
 	smpsPan          panCentre, $00
-	smpsSetvoice     $12
+	smpsSetvoice     $09
+	smpsAlterVol       $03
 	dc.b	nD4, $0F, nRst, $09
 	smpsPan          panLeft, $00
-	smpsSetvoice     $11
+	smpsSetvoice     $08
+	smpsAlterVol       $02
 	dc.b	nG3, $09, smpsNoAttack, nA3, $06, smpsNoAttack, nBb3, $09, smpsNoAttack, nC4, $06, smpsNoAttack
 	dc.b	nCs4, $09, smpsNoAttack, nG3, $06, nRst, $09, nBb3, $08, nRst, $07, nBb3, $08
 	dc.b	nRst, $07, nC4, $0C
 	smpsPan          panCentre, $00
-	smpsSetvoice     $12
+	smpsSetvoice     $09
+	smpsAlterVol       $03
 	dc.b	nC4, $0F, nRst, $18
-	smpsSetvoice     $13
+	smpsSetvoice     $06
+	smpsAlterVol       $FE
 	dc.b	nA4, $09, nRst, $06, nA4, $06, nRst, $03, nA4, $06, nRst, $09
 	dc.b	nA4, $06, nRst, $06
 	smpsPan          panLeft, $00
-	smpsSetvoice     $14
+	smpsSetvoice     $0A
+	smpsAlterVol       $01
 	dc.b	nG4, $06, nRst, $09, nA4, $06, nRst, $09, nBb4, $09, smpsNoAttack, nC5, $0B
 	dc.b	nRst, $04, nD5, $42, smpsNoAttack, nG4, $06, nRst, $09, nA4, $06, nRst, $09
 	dc.b	nBb4, $09, smpsNoAttack, nC5, $0B, nRst, $04, nD5, $42, smpsNoAttack, nG4, $06
@@ -1014,7 +1053,8 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nBb5, $06, nRst, $09, nBb5, $06, nRst, $09, nBb5, $06, nRst, $03
 	dc.b	nBb5, $09, nRst, $06, nB5, $3C
 	smpsPan          panCentre, $00
-	smpsSetvoice     $15
+	smpsSetvoice     $05
+	smpsAlterVol       $F7
 	dc.b	nEb4, $09, smpsNoAttack, nC4, $06, smpsNoAttack, nBb3, $08, nRst, $01, nC4, $06
 	dc.b	nRst, $09, nEb4, $06, nRst, $09, nG3, $2A, nRst, $09, nBb3, $06
 	dc.b	nRst, $09, nC4, $09, nRst, $06, nC4, $06, nRst, $03, nC4, $06
@@ -1026,17 +1066,20 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nC4, $06, nRst, $09, nB3, $24, smpsNoAttack, nG3, $09, smpsNoAttack, nF3, $06, smpsNoAttack
 	dc.b	nG3, $08, nRst, $01, nBb3, $06, nRst, $09, nBb3, $06, nRst, $09
 	dc.b	nC4, $24, smpsNoAttack, nG3, $06, nRst, $09, nBb3, $06, nRst, $09
-	smpsSetvoice     $16
+	smpsSetvoice     $05
+	smpsAlterVol       $F7
 	dc.b	nF4, $09, nRst, $06, nF4, $06, nRst, $03, nF4, $06, nRst, $09
 	dc.b	nG4, $06, nRst, $09
 	smpsSetvoice     $0B
+	smpsAlterVol       $07
 	dc.b	nEb4, $2A, nRst, $09, nF4, $06, nRst, $09, nG4, $09, smpsNoAttack, nF4, $06, smpsNoAttack
 	dc.b	nEb4, $08, nRst, $01, nF4, $06, nRst, $09, nG4, $06, nRst, $09
 	dc.b	nEb4, $2A, nRst, $09, nF4, $06, nRst, $09, nG4, $09, smpsNoAttack, nF4, $06, smpsNoAttack
 	dc.b	nEb4, $08, nRst, $01, nF4, $18, nRst, $06, nEb4, $06, smpsNoAttack, nF4, $06
 	dc.b	nRst, $03, nF4, $06, nRst, $09, nD4, $24, nRst, $0F
 	smpsPan          panLeft, $00
-	smpsSetvoice     $17
+	smpsSetvoice     $0B
+	smpsAlterVol       $07
 	dc.b	nAb3, $06, nRst, $09, nC4, $09, smpsNoAttack, nAb3, $09, nRst, $06, nD4, $0C
 	dc.b	nRst, $09, nD4, $06, nRst, $09, nD4, $06, nRst, $09, nD4, $09
 	dc.b	nRst, $06, nC4, $12, nRst, $06, nC4, $15, smpsNoAttack, nE4, $4B, nRst, $0F
@@ -1049,11 +1092,13 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nAb3, $06, nRst, $09, nC4, $09, smpsNoAttack, nAb3, $09, nRst, $06, nD4, $0C
 	dc.b	nRst, $09, nD4, $06, nRst, $09, nD4, $06, nRst, $09, nD4, $09
 	dc.b	nRst, $06, nC4, $12, nRst, $06, nC4, $15, smpsNoAttack, nG3, $4B
+
 	smpsJump         Snd_DV2_GEN_CFZ_FM3
 
 Snd_DV2_GEN_CFZ_FM4:
 	smpsPan          panCentre, $00
-	smpsSetvoice     $18
+	smpsSetvoice     $03
+	smpsAlterVol       $0F
 	dc.b	nC1, $0F, nC1, $0F, nC1, $0F, nC1, $09
 	dc.b	nC1, $0F, nC1, $0F, nC1, $06
 	dc.b	nC1, $0F, nC1, $0F, nC1, $0F, nC1, $09
@@ -1064,21 +1109,26 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nC1, $0F, nC1, $0F, nC1, $06
 	dc.b	nRst, $09
 	smpsPan          panLeft, $00
-	smpsSetvoice     $19
+	smpsSetvoice     $05
+	smpsAlterVol       $0A
 	dc.b	nD4, $06, smpsNoAttack, nC4, $08, nRst, $01, nBb3, $06, smpsNoAttack, nA3, $08
 	dc.b	nRst, $01, nG3, $06, smpsNoAttack, nFs3, $08, nRst, $01, nD3, $06, nRst, $09
 	smpsPan          panCentre, $00
-	smpsSetvoice     $1A
+	smpsSetvoice     $05
+	smpsAlterVol       $0A
 	dc.b	nBb4, $06, smpsNoAttack, nA4, $08, nRst, $01, nG4, $06, smpsNoAttack, nFs4, $08
 	dc.b	nRst, $01, nEb4, $06, smpsNoAttack, nD4, $08, nRst, $01, nBb3, $06, nRst, $09
 	smpsPan          panLeft, $00
-	smpsSetvoice     $1B
+	smpsSetvoice     $07
+	smpsAlterVol       $08
 	dc.b	nBb5, $06, smpsNoAttack, nA5, $08, nRst, $01, nG5, $06, smpsNoAttack, nFs5, $08
 	dc.b	nRst, $01, nEb5, $06, smpsNoAttack, nD5, $08, nRst, $01, nBb4, $06
 	smpsPan          panCentre, $00
-	smpsSetvoice     $06
+	smpsSetvoice     $05
+	smpsAlterVol       $F8
 	dc.b	nE4, $06, nRst, $03, nE4, $06, nRst, $09, nFs4, $0C, nRst, $1E
-	smpsSetvoice     $1C
+	smpsSetvoice     $07
+	smpsAlterVol       $08
 	dc.b	nG4, $08, nRst, $01, nA4, $06, smpsNoAttack, nBb4, $08, nRst, $01, nC5, $06, smpsNoAttack
 	dc.b	nCs5, $08, nRst, $01, nG4, $09, nRst, $06, nBb4, $08, nRst, $07
 	dc.b	nBb4, $08, nRst, $07, nC5, $1B, nRst, $09, nD5, $08, nRst, $01
@@ -1089,13 +1139,16 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nCs5, $08, nRst, $01, nG4, $09, nRst, $06, nBb4, $08, nRst, $07
 	dc.b	nBb4, $08, nRst, $07, nC5, $1B, nRst, $0C
 	smpsPan          panLeft, $00
-	smpsSetvoice     $1B
+	smpsSetvoice     $07
+	smpsAlterVol       $08
 	dc.b	nBb5, $06, smpsNoAttack, nA5, $08, nRst, $01, nG5, $06, smpsNoAttack, nFs5, $08
 	dc.b	nRst, $01, nEb5, $06, smpsNoAttack, nD5, $08, nRst, $01, nBb4, $06
 	smpsPan          panCentre, $00
-	smpsSetvoice     $06
+	smpsSetvoice     $07
+	smpsAlterVol       $08
 	dc.b	nE4, $06, nRst, $03, nE4, $06, nRst, $09, nFs4, $0C, nRst, $1E
-	smpsSetvoice     $1C
+	smpsSetvoice     $07
+	smpsAlterVol       $08
 	dc.b	nG4, $08, nRst, $01, nA4, $06, smpsNoAttack, nBb4, $08, nRst, $01, nC5, $06, smpsNoAttack
 	dc.b	nCs5, $08, nRst, $01, nG4, $09, nRst, $06, nBb4, $08, nRst, $07
 	dc.b	nBb4, $08, nRst, $07, nC5, $1B, nRst, $09, nD5, $08, nRst, $01
@@ -1106,20 +1159,24 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nCs5, $08, nRst, $01, nG4, $09, nRst, $06, nBb4, $08, nRst, $07
 	dc.b	nBb4, $08, nRst, $07, nC5, $1B, nRst, $12
 	smpsPan          panLeft, $00
-	smpsSetvoice     $16
+	smpsSetvoice     $05
+	smpsAlterVol       $FB
 	dc.b	nD5, $09, nRst, $06, nD5, $06, nRst, $03, nD5, $06, nRst, $09
 	dc.b	nD5, $06, nRst, $36
 	smpsPan          panCentre, $00
-	smpsSetvoice     $1D
+	smpsSetvoice     $0B
+	smpsAlterVol       $FC
 	dc.b	nEb3, $1B, nRst, $09, nEb3, $51, nRst, $03, nF3, $1B, nRst, $09
 	dc.b	nF3, $51, nRst, $03, nG3, $1B, nRst, $09, nG3, $54, nRst, $06
 	dc.b	nG3, $72, smpsNoAttack, nEb3, $1B, nRst, $09, nEb3, $51, nRst, $03, nF3, $1B
 	dc.b	nRst, $09, nF3, $51, nRst, $03, nF3, $36, nRst, $0C, nG3, $30
 	dc.b	nRst, $0C
-	smpsSetvoice     $1E
+	smpsSetvoice     $0D
+	smpsAlterVol       $01
 	dc.b	nAb3, $27, nRst, $0F, nB3, $33, nRst, $0F
 	smpsPan          panLeft, $00
-	smpsSetvoice     $1F
+	smpsSetvoice     $0D
+	smpsAlterVol       $01
 	dc.b	nG5, $09, smpsNoAttack, nF5, $06, smpsNoAttack, nEb5, $08, nRst, $01, nF5, $06
 	dc.b	nRst, $09, nG5, $06, nRst, $09, nC5, $2A, nRst, $09, nEb5, $06
 	dc.b	nRst, $09, nF5, $09, nRst, $06, nF5, $06, nRst, $03, nF5, $06
@@ -1133,13 +1190,15 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nEb5, $24, smpsNoAttack, nC5, $06, nRst, $09, nEb5, $06, nRst, $09, nF5, $09
 	dc.b	nRst, $06, nF5, $06, nRst, $03, nF5, $06, nRst, $09, nG5, $06
 	dc.b	nRst, $09
-	smpsSetvoice     $20
+	smpsSetvoice     $0B
+	smpsAlterVol       $FF
 	dc.b	nBb5, $24, smpsNoAttack, nC6, $06, nRst, $09, nD6, $06, nRst, $09, nEb6, $09, smpsNoAttack
 	dc.b	nD6, $06, smpsNoAttack, nC6, $08, nRst, $01, nD6, $06, nRst, $09, nEb6, $06
 	dc.b	nRst, $09, nC6, $2A, nRst, $09, nD6, $06, nRst, $09, nEb6, $09, smpsNoAttack
 	dc.b	nC6, $06, smpsNoAttack, nBb5, $08, nRst, $01, nC6, $18, nRst, $06, nG5, $06, smpsNoAttack
 	dc.b	nEb6, $06, nRst, $03, nEb6, $06, nRst, $09, nD6, $24, nRst, $18
-	smpsSetvoice     $1E
+	smpsSetvoice     $0B
+	smpsAlterVol       $FF
 	dc.b	nC4, $06, nRst, $09, nEb4, $09, smpsNoAttack, nC4, $09, nRst, $06, nG4, $0C
 	dc.b	nRst, $09, nG4, $06, nRst, $09, nG4, $06, nRst, $09, nG4, $0C
 	dc.b	nRst, $03, nF4, $12, nRst, $06, nE4, $15, smpsNoAttack, nG4, $42, nRst, $18
@@ -1152,11 +1211,13 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nC4, $06, nRst, $09, nEb4, $09, smpsNoAttack, nC4, $09, nRst, $06, nG4, $0C
 	dc.b	nRst, $09, nG4, $06, nRst, $09, nG4, $06, nRst, $09, nG4, $09
 	dc.b	nRst, $06, nF4, $12, nRst, $06, nE4, $15, smpsNoAttack, nC4, $42
+
 	smpsJump         Snd_DV2_GEN_CFZ_FM4
 
 Snd_DV2_GEN_CFZ_FM5:
 	smpsPan          panCentre, $00
-	smpsSetvoice     $21
+	smpsSetvoice     $04
+	smpsAlterVol       $1A
 	dc.b	nG2, $0F, smpsNoAttack, nG3, $09, smpsNoAttack, nG2, $06, smpsNoAttack, nBb3, $0F, smpsNoAttack
 	dc.b	nC2, $09, smpsNoAttack, nG3, $0F, smpsNoAttack, nC2, $06, smpsNoAttack, nG3, $09, smpsNoAttack
 	dc.b	nD2, $06, smpsNoAttack, nF3, $09, smpsNoAttack, nD3, $06, smpsNoAttack, nF3, $0F, smpsNoAttack
@@ -1192,18 +1253,22 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nG2, $0F, smpsNoAttack, nG3, $09, smpsNoAttack, nG2, $06, smpsNoAttack, nBb3, $0F, smpsNoAttack
 	dc.b	nC2, $09, smpsNoAttack, nG3, $0F, smpsNoAttack, nC2, $06, smpsNoAttack, nG3, $09, smpsNoAttack
 	dc.b	nD2, $06, smpsNoAttack, nF3, $09, smpsNoAttack, nD3, $06, smpsNoAttack, nF3, $0F, nRst, $0F
-	smpsSetvoice     $1A
+	smpsSetvoice     $05
+	smpsAlterVol       $FB
 	dc.b	nA4, $09, nRst, $06, nA4, $06, nRst, $03, nA4, $06, nRst, $09
 	dc.b	nA4, $06, nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F
 	dc.b	smpsNoAttack, nRst, $7A
-	smpsSetvoice     $22
+	smpsSetvoice     $0C
+	smpsAlterVol       $03
 	dc.b	nBb4, $09, smpsNoAttack, nG4, $0F, smpsNoAttack, nA4, $42, smpsNoAttack
-	smpsSetvoice     $23
+	smpsSetvoice     $0A
+	smpsAlterVol       $01
 	dc.b	nC5, $06, nRst, $09, nC5, $06, nRst, $09, nD5, $09, smpsNoAttack, nF5, $09
 	dc.b	nRst, $06, nF5, $33, smpsNoAttack, nEb5, $09, smpsNoAttack, nD5, $3C, nRst, $06
 	dc.b	nEb5, $06, nRst, $09, nEb5, $06, nRst, $09, nEb5, $06, nRst, $03
 	dc.b	nEb5, $06, nRst, $09, nF5, $2D, nRst, $15
-	smpsSetvoice     $24
+	smpsSetvoice     $04
+	smpsAlterVol       $06
 	dc.b	nEb5, $09, smpsNoAttack, nC5, $06, smpsNoAttack, nBb4, $08, nRst, $01, nC5, $06
 	dc.b	nRst, $09, nEb5, $06, nRst, $09, nG4, $2A, nRst, $09, nBb4, $06
 	dc.b	nRst, $09, nC5, $09, nRst, $06, nC5, $06, nRst, $03, nC5, $06
@@ -1221,7 +1286,8 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $09, nEb5, $2A, nRst, $09, nF5, $06, nRst, $09, nG5, $09, smpsNoAttack
 	dc.b	nF5, $06, smpsNoAttack, nEb5, $08, nRst, $01, nF5, $18, nRst, $06, nEb5, $06, smpsNoAttack
 	dc.b	nF5, $06, nRst, $03, nF5, $06, nRst, $09, nD5, $24, nRst, $0F
-	smpsSetvoice     $21
+	smpsSetvoice     $04
+	smpsAlterVol       $06
 	dc.b	nAb3, $06, nRst, $09, nC4, $09, smpsNoAttack, nAb3, $09, nRst, $06, nD4, $0C
 	dc.b	nRst, $09, nD4, $06, nRst, $09, nD4, $06, nRst, $09, nD4, $09
 	dc.b	nRst, $06, nC4, $12, nRst, $06, nC4, $15, smpsNoAttack, nE4, $4B, nRst, $0F
@@ -1234,13 +1300,15 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nAb3, $06, nRst, $09, nC4, $09, smpsNoAttack, nAb3, $09, nRst, $06, nD4, $0C
 	dc.b	nRst, $09, nD4, $06, nRst, $09, nD4, $06, nRst, $09, nD4, $09
 	dc.b	nRst, $06, nC4, $12, nRst, $06, nC4, $15, smpsNoAttack, nG3, $4B
+
 	smpsJump         Snd_DV2_GEN_CFZ_FM5
 
 Snd_DV2_GEN_CFZ_FM6:
 	smpsPan          panCentre, $00
 	dc.b	nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $6C
 	smpsPan          panLeft, $00
-	smpsSetvoice     $25
+	smpsSetvoice     $06
+	smpsAlterVol       $1B
 	dc.b	nD4, $06, smpsNoAttack, nC4, $08, nRst, $01, nBb3, $06, smpsNoAttack, nA3, $08
 	dc.b	nRst, $01, nG3, $06, smpsNoAttack, nFs3, $08, nRst, $01, nD3, $06, nRst, $18
 	smpsPan          panCentre, $00
@@ -1256,6 +1324,7 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F
 	dc.b	smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F
 	dc.b	smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7C
+
 	smpsJump         Snd_DV2_GEN_CFZ_FM6
 
 Snd_DV2_GEN_CFZ_PSG1:
@@ -6142,7 +6211,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -7168,7 +7237,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -7207,7 +7276,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -7246,178 +7315,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
 	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -7510,7 +7408,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -7549,7 +7447,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -7588,178 +7486,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
 	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -7852,7 +7579,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -7891,7 +7618,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -7930,178 +7657,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
 	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -8194,7 +7750,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -8233,7 +7789,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -8272,7 +7828,100 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -8311,7 +7960,427 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -10003,7 +10072,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -10042,7 +10111,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -10081,7 +10150,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -10120,7 +10189,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -10159,7 +10228,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -10198,7 +10267,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -10237,7 +10306,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -10276,7 +10345,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -10315,7 +10384,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -10354,7 +10423,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -10393,7 +10462,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -10432,7 +10501,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -10471,7 +10540,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -10510,7 +10579,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -10549,7 +10618,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -10588,7 +10657,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -10627,7 +10696,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -10666,7 +10735,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -10705,7 +10774,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -10744,7 +10813,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -10783,7 +10852,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -10822,7 +10891,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -10861,7 +10930,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -10900,7 +10969,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -10939,7 +11008,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -10978,7 +11047,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -11017,7 +11086,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -11056,7 +11125,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -11095,7 +11164,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -11134,7 +11203,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -11173,7 +11242,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -11212,7 +11281,7 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
