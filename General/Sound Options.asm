@@ -794,6 +794,8 @@ SoundOptions_CycleVersion:
 		beq.w	.sszcycle
 		cmpi.b	#28,d2
 		beq.w	.creditscycle
+		cmpi.b	#30,d2
+		beq.w	.lbz2cycle
 		cmpi.b	#14,d2
 		beq.w	.finalcycle
 		cmpi.b	#7,d2
@@ -1112,6 +1114,40 @@ SoundOptions_CycleVersion:
 		move.b	d0,(a1)
 		bra.w	SoundOptions_PlayIfC
 
+; LAUNCH BASE 2: Origins, S3 PROTO, DEFAULT (left → right).
+; Stored 2 = Origins, 1 = S3 PROTO, 0 = DEFAULT.
+.lbz2cycle:
+		move.b	(a1),d0
+		cmpi.b	#2,d0
+		beq.s	.lbz2at0
+		cmpi.b	#1,d0
+		beq.s	.lbz2at1
+		moveq	#2,d0
+		bra.s	.lbz2step
+.lbz2at0:
+		moveq	#0,d0
+		bra.s	.lbz2step
+.lbz2at1:
+		moveq	#1,d0
+.lbz2step:
+		btst	#button_left,d1
+		beq.s	.lbz2up
+		subq.b	#1,d0
+		bpl.s	.lbz2pick
+		moveq	#2,d0
+		bra.s	.lbz2pick
+.lbz2up:
+		addq.b	#1,d0
+		cmpi.b	#3,d0
+		blo.s	.lbz2pick
+		moveq	#0,d0
+.lbz2pick:
+		lea	(SoundOptions_LBZ2VerOrder).l,a2
+		move.b	(a2,d0.w),d0
+		move.b	d0,(a1)
+		bra.w	SoundOptions_PlayIfC
+
+
 ; SKY SANCTUARY: S3 proto, S3 UNUSED, Default (S&K) (left → right).
 ; Stored 1 = S3 PROTO (slot 0), 2 = S3 UNUSED (slot 1), 0 = DEFAULT (slot 2).
 .sszcycle:
@@ -1206,6 +1242,9 @@ SoundOptions_ICZ2VerOrder:
 		even
 SoundOptions_LBZVerOrder:
 		dc.b	4, 2, 0, 3
+		even
+SoundOptions_LBZ2VerOrder:
+		dc.b	2, 1, 0
 		even
 SoundOptions_FinalVerOrder:
 		dc.b	1, 2, 3, 0, 4
@@ -1423,6 +1462,8 @@ SoundOptions_VersionInfo:
 		beq.w	.icz2tri
 		cmpi.b	#10,d0
 		beq.w	.lbz1tri
+		cmpi.b	#11,d0
+		beq.w	.lbz2tri
 		bsr.w	SoundOptions_S3KVerInfo
 		tst.w	d0
 		bmi.w	.soundid
@@ -1471,6 +1512,12 @@ SoundOptions_VersionInfo:
 .lbz1tri:
 		lea	(Song_Ver_LBZ1).w,a1
 		moveq	#24,d2
+		moveq	#2,d3
+		moveq	#0,d0
+		rts
+.lbz2tri:
+		lea	(S3K_Ver_Table+13).w,a1
+		moveq	#30,d2
 		moveq	#2,d3
 		moveq	#0,d0
 		rts
@@ -1706,6 +1753,8 @@ SoundOptions_StampVersion:
 		beq.w	.mode27
 		cmpi.b	#28,d2
 		beq.w	.mode28
+		cmpi.b	#30,d2
+		beq.w	.mode30
 		cmpi.b	#10,d2
 		beq.s	.s3dinv
 		cmpi.b	#9,d2
@@ -1939,6 +1988,15 @@ SoundOptions_StampVersion:
 		lea	(SoundOptions_S3C0517Name).l,a0
 		moveq	#SoundOpt_S3C0517NameLen-1,d1
 		bra.w	.copy
+.mode30:
+		tst.b	d0
+		beq.w	.default
+		cmpi.b	#1,d0
+		beq.w	.s3protodisp
+		cmpi.b	#2,d0
+		bne.w	.default
+		bra.w	.lbzorigins
+
 .mode22:
 		tst.b	d0
 		beq.w	.default

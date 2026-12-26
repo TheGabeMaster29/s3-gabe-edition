@@ -4117,9 +4117,20 @@ S3K_ApplyProto:
 	move.b	(a1,d2.w),d1
 	beq.s	.pno
 	cmpi.w	#18,d2
-	bne.s	.altpick
+	bne.s	.notssz
 	cmpi.b	#2,d1
 	beq.s	.sszs3a
+	bra.s	.altpick
+.notssz:
+	; LBZ2 row 13: 1 = S3 PROTO, 2 = Origins.
+	cmpi.w	#13,d2
+	bne.s	.altpick
+	cmpi.b	#2,d1
+	bne.s	.altpick
+	movea.l	#AudioPtr(Snd_LBZ2_Origins_Header),a4
+	move.w	(sp)+,d0
+	ori	#1,ccr
+	rts
 .altpick:
 	; d2 is the S3K_Ver_Table / S3K_AltTable row (HCZ2=0 .. DDZ=7), not (version-1).
 	lea	(S3K_AltTable).l,a1
@@ -4247,7 +4258,7 @@ S3K_ApplySTProto:
 .stzone:
 	; $39 CNZ1 .. $3E LBZ2 → S3K_AltTable+8 .. +13.
 	; $3B follows ICZ1 Origins only. $3D follows LBZ1 Origins or Cursed Proto.
-	; Other ICZ1/LBZ1 settings leave those proto ids on proto.
+	; $3E follows LBZ2 Origins. Other ICZ1/LBZ1 settings leave those proto ids on proto.
 
 	subi.w	#$39,d0
 	addi.w	#8,d0
@@ -4256,6 +4267,8 @@ S3K_ApplySTProto:
 	beq.s	.sticz1
 	cmpi.w	#12,d2
 	beq.s	.stlbz1
+	cmpi.w	#13,d2
+	beq.s	.stlbz2
 	bra.s	.stzonepick
 .sticz1:
 	cmpi.b	#4,(Song_Ver_ICZ1).w
@@ -4271,6 +4284,11 @@ S3K_ApplySTProto:
 	bra.s	.stzonehit
 .stlbz1orig:
 	movea.l	#AudioPtr(Snd_LBZ1_Origins_Header),a4
+	bra.s	.stzonehit
+.stlbz2:
+	cmpi.b	#2,(S3K_Ver_Table+13).w
+	bne.s	.stzonepick
+	movea.l	#AudioPtr(Snd_LBZ2_Origins_Header),a4
 .stzonehit:
 	move.w	(sp)+,d0
 	ori	#1,ccr

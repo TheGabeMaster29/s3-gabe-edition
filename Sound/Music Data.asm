@@ -35,6 +35,7 @@ Music0C:	include "Sound/Music/ICZ2.asm"
 	even
 Music0D:	include "Sound/Music/LBZ1.asm"
 	even
+; mus_LBZ2 ($0E): S3K_Ver_Table+13: 0 retail, 1 S3 PROTO, 2 Origins.
 Music0E:	include "Sound/Music/LBZ2.asm"
 	even
 Music0F:	include "Sound/Music/MHZ1.asm"

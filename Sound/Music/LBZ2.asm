@@ -446,3 +446,5 @@ Snd_LBZ_Voices:
 	smpsVcTotalLevel    $82, $17, $28, $18
 
 	include "Sound/Music/Proto/Clownacy/LBZ2-Proto-cherry.asm"
+	even
+	include "Sound/Music/Proto/MDTravis/LBZ2-Origins-cherry.asm"
