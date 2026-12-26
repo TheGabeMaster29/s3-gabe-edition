@@ -980,2962 +980,1927 @@ Snd_DV2_GEN_CFZ_PSG1:
 	dc.b	nRst, $7F
 	dc.b	nRst, $7F
 	dc.b	nRst, $5C
-	smpsSetVol       $58
 	dc.b	nG4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nG4, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nG4, $03
-	smpsSetVol       $58
 	dc.b	nA4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nA4, $01
-	smpsSetVol       $58
 	dc.b	nBb4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $03
-	smpsSetVol       $58
 	dc.b	nC5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nC5, $01
-	smpsSetVol       $58
 	dc.b	nCs5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nCs5, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nCs5, $03
-	smpsSetVol       $58
 	dc.b	nG4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nG4, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nG4, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nG4, $04
-	smpsSetVol       $58
 	dc.b	nBb4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $04
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $04
-	smpsSetVol       $58
 	dc.b	nC5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nC5, $06
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $04
 	dc.b	nC5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
 	dc.b	nC5, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
 	dc.b	nC5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsSetVol       $18
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
 	dc.b	nC5, $06
-	smpsSetVol       $10
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
 	dc.b	nC5, $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
 	dc.b	nD5, $05
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $04
-	smpsPSGAlterVol       $01
-	dc.b	nD5, $01
-	smpsPSGAlterVol       -9
-	smpsSetVol       $38
-	smpsPSGAlterVol       -9
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	dc.b	nD5, $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	dc.b	nCs5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	dc.b	nCs5, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	dc.b	nD5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
 	dc.b	smpsNoAttack
 	dc.b	nD5, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -5
 	dc.b	nD5, $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
 	dc.b	nCs5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
 	dc.b	smpsNoAttack
 	dc.b	nCs5, $01
-	smpsSetVol       $58
 	dc.b	nD5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
 	dc.b	nD5, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	nD5, $03
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
+	dc.b	nCs5, $05
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	dc.b	nD5, $05
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
 	dc.b	nG5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $04
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $04
 	dc.b	smpsNoAttack
 	dc.b	nG5, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -9
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -9
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
 	dc.b	nG5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsSetVol       $30
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $04
 	dc.b	nG5, $04
 	smpsPSGAlterVol       -4
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsSetVol       $58
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $03
 	dc.b	nD5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $03
 	dc.b	nD5, $01
-	smpsSetVol       $58
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
 	dc.b	nEb5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nEb5, $04
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $04
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $04
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nD5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nD5, $01
-	smpsSetVol       $58
 	dc.b	nCs5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nCs5, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nCs5, $03
-	smpsSetVol       $58
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nD5, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $04
+	dc.b	nD5, $06
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -9
-	smpsSetVol       $50
-	smpsPSGAlterVol       -9
-	dc.b	smpsNoAttack
-	dc.b	nD5, $06
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsSetVol       $48
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
 	dc.b	nD5, $05
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsSetVol       $40
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nD5, $06
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       -1
 	smpsPSGAlterVol       $01
 	dc.b	nD5, $05
-	smpsSetVol       $18
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       -4
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $03
 	dc.b	nD5, $06
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsSetVol       $10
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nD5, $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	nG4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $04
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nG4, $01
-	smpsPSGAlterVol       -9
-	smpsSetVol       $38
-	smpsPSGAlterVol       -9
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
 	dc.b	nG4, $03
-	smpsSetVol       $58
-	dc.b	nA4, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	dc.b	nA4, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	dc.b	nBb4, $05
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	dc.b	nBb4, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       -5
+	dc.b	nA4, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	dc.b	nA4, $01
+	dc.b	nBb4, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	dc.b	nBb4, $01
+	dc.b	smpsNoAttack
 	dc.b	nBb4, $03
-	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       -1
-	smpsSetVol       $58
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
 	dc.b	nC5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $03
 	dc.b	nC5, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
 	dc.b	nCs5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	dc.b	nCs5, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $04
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $04
 	dc.b	smpsNoAttack
 	dc.b	nCs5, $03
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -9
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -9
 	dc.b	nG4, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $04
 	dc.b	nG4, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
 	dc.b	smpsNoAttack
 	dc.b	nG4, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       -9
 	smpsPSGAlterVol       $01
 	dc.b	nG4, $04
-	smpsSetVol       $58
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nBb4, $05
-	smpsPSGAlterVol       -5
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $03
-	smpsSetVol       $50
-	smpsPSGAlterVol       -5
+	dc.b	nBb4, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	dc.b	nBb4, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $03
+	dc.b	nBb4, $04
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	dc.b	nBb4, $05
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -5
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $03
 	dc.b	nBb4, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -5
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	dc.b	nBb4, $04
 	smpsPSGAlterVol       -5
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	dc.b	nBb4, $05
-	smpsSetVol       $30
+	smpsPSGAlterVol       $01
+	dc.b	nC5, $05
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $04
-	smpsPSGAlterVol       $01
-	dc.b	nBb4, $04
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nBb4, $05
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nBb4, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nBb4, $05
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nBb4, $04
-	smpsSetVol       $58
-	dc.b	nC5, $05
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
 	dc.b	nC5, $06
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nC5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nC5, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nC5, $05
-	smpsSetVol       $18
 	dc.b	smpsNoAttack
 	dc.b	nC5, $06
-	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nC5, $03
 	dc.b	nRst, $78
-	smpsSetVol       $58
 	dc.b	nG4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -9
 	dc.b	nG4, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nG4, $03
-	smpsSetVol       $58
 	dc.b	nA4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nA4, $01
-	smpsSetVol       $58
 	dc.b	nBb4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
 	dc.b	nBb4, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $03
-	smpsSetVol       $58
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nC5, $05
-	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	dc.b	nC5, $01
+	dc.b	nCs5, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	dc.b	nCs5, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $03
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nG4, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nG4, $01
+	dc.b	smpsNoAttack
+	dc.b	nG4, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $04
+	smpsPSGAlterVol       -9
+	dc.b	nG4, $04
+	dc.b	nBb4, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	dc.b	nBb4, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	dc.b	nBb4, $05
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	dc.b	nBb4, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	dc.b	nBb4, $01
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	dc.b	nBb4, $04
+	dc.b	nC5, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -5
+	dc.b	nC5, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	dc.b	nC5, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	dc.b	nC5, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	dc.b	nC5, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	dc.b	nC5, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nC5, $03
+	dc.b	nD5, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $04
+	dc.b	nD5, $01
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsPSGAlterVol       -9
+	smpsPSGAlterVol       $01
+	dc.b	nCs5, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	dc.b	nCs5, $01
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	dc.b	nD5, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	dc.b	nD5, $01
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	dc.b	nCs5, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	dc.b	nCs5, $01
+	dc.b	nD5, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	dc.b	nD5, $01
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nG5, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nG5, $01
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $04
+	dc.b	nG5, $04
+	dc.b	nD5, $05
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	dc.b	nEb5, $05
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $04
+	dc.b	nD5, $05
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	dc.b	nCs5, $05
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $03
+	dc.b	nD5, $05
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	dc.b	nG4, $05
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	dc.b	smpsNoAttack
+	dc.b	nG4, $03
+	dc.b	nA4, $05
+	dc.b	smpsNoAttack
+	dc.b	nA4, $01
+	dc.b	nBb4, $05
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $03
+	dc.b	nC5, $05
 	dc.b	smpsNoAttack
 	dc.b	nC5, $01
-	smpsSetVol       $58
 	dc.b	nCs5, $05
-	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $03
+	dc.b	nG4, $05
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	dc.b	smpsNoAttack
+	dc.b	nG4, $05
+	dc.b	smpsNoAttack
+	dc.b	nG4, $04
+	dc.b	nBb4, $05
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -11
-	dc.b	nCs5, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nCs5, $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -6
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -6
-	dc.b	nG4, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	dc.b	nG4, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -1
-	dc.b	nG4, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $30
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -3
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -6
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nG4, $04
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -3
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -3
-	dc.b	nBb4, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -1
-	dc.b	nBb4, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nBb4, $05
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nBb4, $04
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nBb4, $05
-	smpsPSGAlterVol       -1
-	smpsSetVol       $50
-	smpsPSGAlterVol       -1
-	dc.b	smpsNoAttack
-	dc.b	nBb4, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nBb4, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $30
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nBb4, $04
 	smpsPSGAlterVol       $01
+	dc.b	nC5, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nC5, $06
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -6
-	smpsSetVol       $58
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -6
 	dc.b	nC5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
 	dc.b	nC5, $06
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsSetVol       $48
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
 	dc.b	nC5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       -1
 	dc.b	nC5, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nC5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $18
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nC5, $06
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsSetVol       $10
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nC5, $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nD5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -5
-	dc.b	nD5, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nD5, $03
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	dc.b	nCs5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nCs5, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	dc.b	nD5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nD5, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -8
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -8
-	dc.b	smpsNoAttack
-	dc.b	nD5, $03
-	smpsSetVol       $58
-	dc.b	nCs5, $05
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nCs5, $01
-	smpsSetVol       $58
-	dc.b	nD5, $05
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nD5, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nD5, $03
-	smpsPSGAlterVol       -1
-	smpsSetVol       $58
-	smpsPSGAlterVol       -1
-	dc.b	nG5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nG5, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -6
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -6
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nG5, $05
-	smpsPSGAlterVol       -1
-	smpsSetVol       $30
-	smpsPSGAlterVol       -1
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	dc.b	nG5, $04
-	smpsPSGAlterVol       -1
-	smpsSetVol       $58
-	smpsPSGAlterVol       -1
-	dc.b	nD5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nD5, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -3
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -3
-	dc.b	nEb5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -1
-	dc.b	nEb5, $04
-	smpsSetVol       $58
-	dc.b	nD5, $05
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nD5, $01
-	smpsSetVol       $58
-	dc.b	nCs5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nCs5, $01
-	smpsPSGAlterVol       -1
-	smpsSetVol       $38
-	smpsPSGAlterVol       -1
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nCs5, $03
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	dc.b	nD5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nD5, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -6
-	dc.b	nD5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -1
-	dc.b	nD5, $06
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -1
-	dc.b	nD5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $18
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nD5, $06
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -3
-	smpsSetVol       $10
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -3
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nD5, $03
-	smpsPSGAlterVol       -1
-	smpsSetVol       $58
-	smpsPSGAlterVol       -1
-	dc.b	nG4, $05
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nG4, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nG4, $03
-	smpsSetVol       $58
-	dc.b	nA4, $05
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -1
-	dc.b	nA4, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	dc.b	nBb4, $05
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nBb4, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nBb4, $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -6
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -6
-	dc.b	nC5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nC5, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	dc.b	nCs5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nCs5, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nCs5, $03
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	dc.b	nG4, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nG4, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nG4, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsSetVol       $30
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	dc.b	smpsNoAttack
-	dc.b	nG4, $04
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	dc.b	nBb4, $05
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -1
-	dc.b	nBb4, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nBb4, $05
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -1
-	dc.b	nBb4, $04
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nBb4, $05
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -1
-	dc.b	nBb4, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nBb4, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $30
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nBb4, $04
-	smpsSetVol       $58
-	dc.b	nC5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nC5, $06
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nC5, $05
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nC5, $06
-	smpsPSGAlterVol       -6
-	smpsSetVol       $38
-	smpsPSGAlterVol       -6
-	dc.b	smpsNoAttack
-	dc.b	nC5, $05
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	dc.b	nC5, $06
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nC5, $03
-	smpsPSGAlterVol       -5
 	dc.b	nRst, $72
-	smpsSetVol       $68
-	dc.b	nD5, $05
-	smpsPSGAlterVol       $03
-	smpsSetVol       $60
-	smpsPSGAlterVol       $03
-	dc.b	smpsNoAttack
-	dc.b	nD5, $06
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -4
-	smpsSetVol       $58
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -4
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $03
-	dc.b	nD5, $05
+	smpsPSGAlterVol       -3
 	smpsPSGAlterVol       $01
-	smpsSetVol       $50
+	smpsPSGAlterVol       -1
 	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -4
-	dc.b	nD5, $06
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -6
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	dc.b	nD5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -3
 	dc.b	nD5, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
+	dc.b	nD5, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
+	dc.b	nD5, $06
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	dc.b	smpsNoAttack
 	dc.b	nD5, $03
-	smpsSetVol       $68
+	smpsPSGAlterVol       $01
 	dc.b	nEb5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nEb5, $04
-	smpsPSGAlterVol       $02
-	smpsSetVol       $68
-	smpsPSGAlterVol       $02
 	dc.b	nG5, $05
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
 	dc.b	nG5, $01
-	smpsSetVol       $68
 	dc.b	nBb5, $05
-	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nBb5, $04
+	smpsPSGAlterVol       $01
+	dc.b	nD6, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nD6, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nD6, $05
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -6
-	dc.b	nBb5, $04
-	smpsSetVol       $68
+	smpsPSGAlterVol       $01
 	dc.b	nD6, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
 	dc.b	smpsNoAttack
-	dc.b	nD6, $06
-	smpsSetVol       $58
+	smpsPSGAlterVol       $01
+	dc.b	nD6, $05
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       $01
+	dc.b	nD6, $01
+	dc.b	nRst, $03
+	smpsPSGAlterVol       $01
+	dc.b	nD6, $03
+	dc.b	nRst, $0C
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       -5
 	dc.b	nD6, $05
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $03
-	dc.b	nD6, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -4
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -4
-	dc.b	smpsNoAttack
-	dc.b	nD6, $05
-	smpsPSGAlterVol       $03
-	smpsSetVol       $60
-	smpsPSGAlterVol       $03
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nD6, $01
-	smpsPSGAlterVol       -4
-	dc.b	nRst, $03
-	smpsSetVol       $68
-	dc.b	nD6, $03
-	smpsPSGAlterVol       $01
-	dc.b	nRst, $0C
-	dc.b	nD6, $05
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nD6, $01
 	dc.b	nRst, $09
-	smpsSetVol       $68
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nF5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	dc.b	nF5, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nF5, $05
-	smpsPSGAlterVol       $02
-	smpsSetVol       $50
-	smpsPSGAlterVol       $02
-	dc.b	smpsNoAttack
-	dc.b	nF5, $06
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nF5, $05
-	smpsPSGAlterVol       -6
-	smpsSetVol       $40
-	smpsPSGAlterVol       -6
-	dc.b	smpsNoAttack
-	dc.b	nF5, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $03
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $01
+	dc.b	nF5, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nF5, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nF5, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nF5, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nF5, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -5
 	dc.b	nF5, $03
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -4
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -4
 	dc.b	nEb5, $05
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $03
 	smpsPSGAlterVol       $01
 	dc.b	nEb5, $04
-	smpsSetVol       $68
+	smpsPSGAlterVol       $01
 	dc.b	nG5, $05
-	smpsPSGAlterVol       -4
-	smpsSetVol       $60
-	smpsPSGAlterVol       -4
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nG5, $01
 	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
 	dc.b	nBb5, $05
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nBb5, $04
 	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
 	dc.b	nD6, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	dc.b	nD6, $06
-	smpsPSGAlterVol       $02
-	smpsSetVol       $58
-	smpsPSGAlterVol       $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	dc.b	nD6, $05
 	dc.b	smpsNoAttack
 	dc.b	nD6, $05
-	smpsPSGAlterVol       -6
-	smpsSetVol       $50
-	smpsPSGAlterVol       -6
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nD6, $05
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsSetVol       $68
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
 	dc.b	smpsNoAttack
 	dc.b	nD6, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nD6, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
 	dc.b	nRst, $03
-	smpsPSGAlterVol       -5
-	smpsSetVol       $68
-	smpsPSGAlterVol       -5
 	dc.b	nD6, $03
 	dc.b	nRst, $0C
-	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $01
 	dc.b	nD6, $05
-	smpsPSGAlterVol       -3
-	smpsSetVol       $60
-	smpsPSGAlterVol       -3
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $03
 	dc.b	nD6, $01
-	smpsPSGAlterVol       $01
 	dc.b	nRst, $09
-	smpsPSGAlterVol       -4
-	smpsSetVol       $68
-	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $03
+	dc.b	nC6, $06
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nC6, $05
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -6
-	dc.b	nC6, $06
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
+	dc.b	nC6, $06
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nC6, $05
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $03
-	smpsSetVol       $50
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $03
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       -1
 	smpsPSGAlterVol       $01
 	dc.b	nC6, $06
-	smpsPSGAlterVol       -4
-	smpsSetVol       $48
-	smpsPSGAlterVol       -4
-	dc.b	smpsNoAttack
-	dc.b	nC6, $05
-	smpsPSGAlterVol       $03
-	smpsSetVol       $40
-	smpsPSGAlterVol       $03
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
-	dc.b	nC6, $06
-	smpsPSGAlterVol       -4
-	smpsSetVol       $38
-	smpsPSGAlterVol       -4
-	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
 	dc.b	nC6, $03
-	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
 	dc.b	nD5, $05
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nD5, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nD5, $05
-	smpsPSGAlterVol       $02
-	smpsSetVol       $50
-	smpsPSGAlterVol       $02
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -3
 	dc.b	nD5, $06
-	smpsPSGAlterVol       -6
-	smpsSetVol       $48
-	smpsPSGAlterVol       -6
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
 	dc.b	nD5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       -1
 	dc.b	nD5, $03
-	smpsSetVol       $68
 	dc.b	nB5, $05
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $03
-	dc.b	nB5, $06
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -4
-	dc.b	nB5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nB5, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nB5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nB5, $06
+	dc.b	smpsNoAttack
+	dc.b	nB5, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
 	dc.b	nB5, $03
-	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
 	dc.b	nG5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nG5, $06
-	smpsPSGAlterVol       $02
-	smpsSetVol       $58
-	smpsPSGAlterVol       $02
-	dc.b	smpsNoAttack
-	dc.b	nG5, $05
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -6
-	dc.b	nG5, $06
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nG5, $05
-	smpsPSGAlterVol       $03
-	smpsSetVol       $40
-	smpsPSGAlterVol       $03
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nG5, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nG5, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nG5, $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       -6
 	dc.b	nC6, $05
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $03
-	dc.b	nC6, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $03
-	dc.b	nC6, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -4
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -4
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nC6, $06
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       -1
 	smpsPSGAlterVol       $01
 	dc.b	nC6, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $01
+	dc.b	nC6, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
+	dc.b	nC6, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $03
-	smpsSetVol       $68
+	smpsPSGAlterVol       $01
 	dc.b	nD6, $05
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -3
 	dc.b	nD6, $06
-	smpsPSGAlterVol       -6
-	smpsSetVol       $58
-	smpsPSGAlterVol       -6
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nD6, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
 	dc.b	nD6, $06
-	smpsPSGAlterVol       $03
-	smpsSetVol       $48
-	smpsPSGAlterVol       $03
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	dc.b	nD6, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	dc.b	nD6, $06
-	smpsPSGAlterVol       -7
-	smpsSetVol       $38
-	smpsPSGAlterVol       -7
 	dc.b	smpsNoAttack
 	dc.b	nD6, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nD6, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $28
-	smpsPSGAlterVol       $01
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
+	dc.b	nD6, $06
+	dc.b	smpsNoAttack
 	dc.b	nD6, $01
-	smpsSetVol       $68
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nD6, $03
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
 	dc.b	nRst, $06
 	smpsPSGAlterVol       $01
 	dc.b	nD6, $03
-	smpsPSGAlterVol       -1
 	dc.b	nRst, $0C
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nD6, $05
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nD6, $01
-	smpsPSGAlterVol       -1
 	smpsPSGAlterVol       $01
 	dc.b	nRst, $09
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -6
 	dc.b	nEb5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -4
-	dc.b	nEb5, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -2
-	smpsPSGAlterVol       $01
-	dc.b	nEb5, $05
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -1
-	dc.b	nEb5, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nEb5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nEb5, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nEb5, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nEb5, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -5
+	dc.b	nEb5, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nEb5, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nEb5, $03
-	smpsPSGAlterVol       -5
-	smpsSetVol       $68
-	smpsPSGAlterVol       -5
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nEb5, $05
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nEb5, $04
-	smpsPSGAlterVol       -2
-	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       -2
+	smpsPSGAlterVol       -5
 	smpsPSGAlterVol       $01
 	dc.b	nG5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -2
 	smpsPSGAlterVol       $01
 	dc.b	nG5, $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -2
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -2
 	dc.b	nBb5, $05
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	dc.b	nBb5, $04
-	smpsPSGAlterVol       -1
-	smpsSetVol       $68
-	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       -5
 	dc.b	nD6, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nD6, $06
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nD6, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -3
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -3
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nD6, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -2
+	smpsPSGAlterVol       -1
 	dc.b	nD6, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nD6, $01
-	smpsPSGAlterVol       $01
 	dc.b	nRst, $03
-	smpsPSGAlterVol       -2
-	smpsSetVol       $68
-	smpsPSGAlterVol       -2
 	dc.b	nD6, $03
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
 	dc.b	nRst, $0C
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
 	dc.b	nD6, $05
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -2
+	smpsPSGAlterVol       $01
 	dc.b	nD6, $01
 	dc.b	nRst, $09
-	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
-	dc.b	nF5, $05
-	smpsPSGAlterVol       -1
-	smpsSetVol       $60
-	smpsPSGAlterVol       -1
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	dc.b	nF5, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -1
 	dc.b	nF5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nF5, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nF5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nF5, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       $01
+	dc.b	nF5, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nF5, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nF5, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nF5, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nF5, $03
 	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
 	dc.b	nEb5, $05
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nEb5, $04
-	smpsPSGAlterVol       -2
-	smpsSetVol       $68
-	smpsPSGAlterVol       -2
 	dc.b	nG5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -1
 	dc.b	nG5, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
 	dc.b	nBb5, $05
-	smpsPSGAlterVol       -1
-	smpsSetVol       $60
-	smpsPSGAlterVol       -1
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -6
 	dc.b	nBb5, $04
-	smpsSetVol       $68
 	dc.b	nD6, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nD6, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nD6, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nD6, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       -5
-	smpsSetVol       $68
-	smpsPSGAlterVol       -5
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nD6, $05
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nD6, $01
-	smpsPSGAlterVol       -2
 	dc.b	nRst, $03
-	smpsSetVol       $68
+	smpsPSGAlterVol       $03
 	dc.b	nD6, $03
-	smpsPSGAlterVol       $01
 	dc.b	nRst, $0C
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       $03
 	dc.b	nD6, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -2
+	smpsPSGAlterVol       $01
 	dc.b	nD6, $01
-	smpsPSGAlterVol       $01
 	dc.b	nRst, $09
-	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -4
 	dc.b	nAb5, $05
-	smpsPSGAlterVol       -2
-	smpsSetVol       $60
-	smpsPSGAlterVol       -2
 	dc.b	smpsNoAttack
 	dc.b	nAb5, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -1
-	dc.b	nAb5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nAb5, $06
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nAb5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -3
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -3
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nAb5, $06
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -2
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -2
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nAb5, $05
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nAb5, $03
-	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
 	dc.b	nC6, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -2
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nC6, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -2
+	smpsPSGAlterVol       $02
 	dc.b	nC6, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -1
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
 	dc.b	nC6, $03
-	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
 	dc.b	nD6, $05
-	smpsPSGAlterVol       -1
-	smpsSetVol       $60
-	smpsPSGAlterVol       -1
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -6
 	dc.b	nD6, $06
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nD6, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nD6, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nD6, $05
-	smpsPSGAlterVol       -4
-	smpsSetVol       $40
-	smpsPSGAlterVol       -4
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nD6, $03
-	smpsSetVol       $68
+	smpsPSGAlterVol       $01
 	dc.b	nBb5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -2
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -2
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -5
 	dc.b	nBb5, $06
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nBb5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
 	dc.b	nBb5, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
 	dc.b	nBb5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $03
 	dc.b	nBb5, $03
-	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
 	dc.b	nEb6, $05
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
+	dc.b	nEb6, $04
+	smpsPSGAlterVol       -4
+	dc.b	nRst, $06
+	dc.b	nEb6, $05
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nEb6, $04
 	dc.b	nRst, $06
-	smpsSetVol       $68
 	dc.b	nEb6, $05
-	smpsPSGAlterVol       -5
-	smpsSetVol       $60
-	smpsPSGAlterVol       -5
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nEb6, $04
-	dc.b	nRst, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
-	dc.b	nEb6, $05
-	smpsPSGAlterVol       -2
-	smpsSetVol       $60
-	smpsPSGAlterVol       -2
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nEb6, $01
 	dc.b	nRst, $03
-	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
 	dc.b	nEb6, $05
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -2
-	dc.b	nEb6, $04
 	smpsPSGAlterVol       $01
+	dc.b	nEb6, $04
 	dc.b	nRst, $06
 	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
 	dc.b	nD6, $05
-	smpsPSGAlterVol       -2
-	smpsSetVol       $60
-	smpsPSGAlterVol       -2
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nD6, $06
-	smpsPSGAlterVol       -1
-	smpsSetVol       $58
-	smpsPSGAlterVol       -1
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $02
+	dc.b	nD6, $05
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
 	dc.b	smpsNoAttack
 	dc.b	nD6, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nD6, $06
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -3
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -6
 	dc.b	nD6, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -2
 	dc.b	nD6, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	dc.b	nD6, $05
 	smpsPSGAlterVol       $01
-	smpsSetVol       $30
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -2
-	dc.b	nD6, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $28
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
 	dc.b	nD6, $16
+	smpsPSGAlterVol       $03
 	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       $03
 	dc.b	nEb6, $0A
-	smpsPSGAlterVol       -2
-	smpsSetVol       $50
-	smpsPSGAlterVol       -2
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -4
 	dc.b	nEb6, $05
-	smpsPSGAlterVol       -1
-	smpsSetVol       $38
-	smpsPSGAlterVol       -1
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $03
 	dc.b	nEb6, $07
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nEb6, $02
-	smpsPSGAlterVol       -1
-	smpsSetVol       $58
-	smpsPSGAlterVol       -1
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nEb6, $06
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nEb6, $04
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nEb6, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nEb6, $06
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -4
+	dc.b	nEb6, $06
+	dc.b	smpsNoAttack
 	dc.b	nEb6, $04
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nEb6, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -2
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -2
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nEb6, $06
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $0A
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nEb6, $0C
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $0A
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
 	dc.b	nEb6, $08
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nEb6, $08
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -6
 	dc.b	nEb6, $12
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nEb6, $0A
-	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       $01
+	dc.b	nEb6, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nEb6, $07
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $02
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	dc.b	nEb6, $04
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -5
 	dc.b	nEb6, $05
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       -3
+	dc.b	nEb6, $04
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $03
+	dc.b	nEb6, $0A
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
-	smpsSetVol       $38
+	smpsPSGAlterVol       -4
+	dc.b	nEb6, $0C
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
+	dc.b	nEb6, $08
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       -6
+	smpsPSGAlterVol       $01
+	dc.b	nEb6, $08
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $12
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $01
+	dc.b	nEb6, $0A
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       $03
+	dc.b	nEb6, $05
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nEb6, $07
-	smpsPSGAlterVol       -2
-	smpsSetVol       $30
-	smpsPSGAlterVol       -2
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
 	dc.b	nEb6, $02
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nEb6, $06
-	smpsPSGAlterVol       -2
-	smpsSetVol       $40
-	smpsPSGAlterVol       -2
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nEb6, $04
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nEb6, $05
-	smpsPSGAlterVol       -2
-	smpsSetVol       $58
-	smpsPSGAlterVol       -2
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -4
 	dc.b	nEb6, $06
-	smpsPSGAlterVol       -1
-	smpsSetVol       $40
-	smpsPSGAlterVol       -1
 	dc.b	smpsNoAttack
 	dc.b	nEb6, $04
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nEb6, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -3
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -3
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nEb6, $0A
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -2
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $0C
-	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $0A
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -2
-	dc.b	nEb6, $08
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nEb6, $08
-	smpsPSGAlterVol       -8
-	smpsSetVol       $28
-	smpsPSGAlterVol       -8
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $02
+	dc.b	nEb6, $08
 	dc.b	smpsNoAttack
 	dc.b	nEb6, $12
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nEb6, $0A
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nEb6, $05
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nEb6, $07
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nEb6, $02
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nEb6, $06
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nEb6, $04
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nEb6, $05
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nEb6, $06
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nEb6, $04
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nEb6, $05
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nEb6, $0A
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nEb6, $0C
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nEb6, $0A
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nEb6, $08
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nEb6, $08
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nEb6, $12
-	smpsSetVol       $58
+	smpsPSGAlterVol       -6
 	dc.b	nBb5, $0A
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nBb5, $08
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nBb5, $04
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -5
 	dc.b	nBb5, $02
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nBb5, $0A
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $01
 	dc.b	nBb5, $0C
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       $03
 	dc.b	nBb5, $02
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nBb5, $06
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -4
 	dc.b	nBb5, $06
 	dc.b	nB5, $06
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nB5, $03
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nB5, $06
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nB5, $04
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nB5, $05
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nB5, $0A
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nB5, $0B
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nB5, $01
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nB5, $0A
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $02
 	dc.b	nB5, $04
-	smpsSetVol       $58
 	dc.b	nEb6, $0A
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -6
 	dc.b	nEb6, $05
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nEb6, $07
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $02
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nEb6, $06
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $03
 	dc.b	nEb6, $04
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nEb6, $05
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -5
 	dc.b	nEb6, $06
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $03
 	dc.b	nEb6, $04
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nEb6, $05
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -4
 	dc.b	nEb6, $0A
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $03
 	dc.b	nEb6, $0C
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -4
 	dc.b	nEb6, $0A
-	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nEb6, $08
 	dc.b	smpsNoAttack
 	dc.b	nEb6, $08
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
-	dc.b	nEb6, $08
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $12
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $0A
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $02
 	dc.b	nEb6, $05
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nEb6, $07
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nEb6, $02
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nEb6, $06
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -6
 	dc.b	nEb6, $04
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nEb6, $05
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nEb6, $06
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $04
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $03
 	dc.b	nEb6, $05
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $0A
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $0C
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nEb6, $0A
-	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -7
+	dc.b	nEb6, $08
 	dc.b	smpsNoAttack
 	dc.b	nEb6, $08
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nEb6, $08
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
 	dc.b	nEb6, $12
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nEb6, $0A
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $05
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $07
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nEb6, $02
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $06
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $04
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nEb6, $05
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
 	dc.b	nEb6, $06
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
 	dc.b	nEb6, $04
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nEb6, $05
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $0A
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $0C
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $0A
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $08
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
 	dc.b	nEb6, $08
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $12
-	smpsSetVol       $58
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -2
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
 	dc.b	nC6, $0A
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $08
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $04
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nC6, $02
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nC6, $0A
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $0C
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $02
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nC6, $06
-	smpsSetVol       $68
 	dc.b	nG5, $06
+	smpsPSGAlterVol       -5
 	dc.b	nEb6, $06
+	smpsPSGAlterVol       $01
 	dc.b	nRst, $03
 	dc.b	nEb6, $06
+	smpsPSGAlterVol       $01
 	dc.b	nRst, $09
+	smpsPSGAlterVol       -2
+	smpsPSGAlterVol       $01
 	dc.b	nD6, $0A
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nD6, $0C
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
+	smpsPSGAlterVol       $01
 	dc.b	nD6, $0A
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -2
 	dc.b	nD6, $04
-	smpsSetVol       $48
 	dc.b	nAb4, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nAb4, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       -1
 	dc.b	nAb5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nAb5, $01
-	smpsSetVol       $48
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nC6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -3
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
 	dc.b	nEb6, $06
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $05
 	dc.b	nRst, $03
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nBb4, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
 	dc.b	nBb4, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nBb4, $04
-	smpsSetVol       $48
 	dc.b	nBb5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nBb5, $01
-	smpsSetVol       $48
 	dc.b	nD6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
 	dc.b	nD6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nF6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nF6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
 	dc.b	nF6, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
 	dc.b	nF6, $06
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nF6, $05
-	smpsSetVol       $20
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
 	dc.b	nF6, $06
+	smpsPSGAlterVol       $01
 	dc.b	nRst, $03
-	smpsSetVol       $48
 	dc.b	nC5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC5, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC5, $04
-	smpsSetVol       $48
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nC6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       -4
 	dc.b	nE6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nE6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nE6, $04
-	smpsSetVol       $48
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
 	dc.b	nC6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
 	dc.b	nG6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nG6, $06
-	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
+	dc.b	nG6, $05
 	dc.b	smpsNoAttack
 	dc.b	nG6, $05
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nG6, $05
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nE6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nE6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nE6, $04
-	smpsSetVol       $48
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $04
-	smpsSetVol       $48
 	dc.b	nG5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nG5, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -5
 	dc.b	nG5, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nAb4, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nAb4, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nAb5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
 	dc.b	nAb5, $01
-	smpsSetVol       $48
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $04
-	smpsSetVol       $48
 	dc.b	nEb6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
 	dc.b	nEb6, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $06
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $05
+	smpsPSGAlterVol       -2
 	dc.b	nRst, $03
-	smpsSetVol       $48
 	dc.b	nBb4, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nBb4, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
 	dc.b	nBb4, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nBb5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nBb5, $01
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nD6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nD6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       -3
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nF6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nF6, $06
-	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
+	dc.b	nF6, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nF6, $06
 	dc.b	smpsNoAttack
 	dc.b	nF6, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nF6, $06
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nF6, $05
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nF6, $06
+	smpsPSGAlterVol       -2
 	dc.b	nRst, $03
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nC5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nC5, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC5, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       -2
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
 	dc.b	nC6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nE6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
 	dc.b	nE6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nE6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       -1
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $04
-	smpsSetVol       $48
 	dc.b	nG6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nG6, $06
-	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nG6, $05
 	dc.b	smpsNoAttack
 	dc.b	nG6, $05
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nG6, $05
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nE6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nE6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
 	dc.b	nE6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
 	dc.b	nC6, $04
-	smpsSetVol       $48
 	dc.b	nG5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
 	dc.b	nG5, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nG5, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       -1
 	dc.b	nAb4, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nAb4, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nAb5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nAb5, $01
-	smpsSetVol       $48
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $04
-	smpsSetVol       $48
 	dc.b	nEb6, $05
-	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nEb6, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nEb6, $05
 	dc.b	smpsNoAttack
 	dc.b	nEb6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
-	dc.b	nEb6, $05
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nEb6, $06
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -5
 	dc.b	nEb6, $05
 	dc.b	nRst, $03
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nBb4, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -2
 	dc.b	nBb4, $04
-	smpsSetVol       $48
 	dc.b	nBb5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nBb5, $01
-	smpsSetVol       $48
 	dc.b	nD6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nD6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       -2
 	dc.b	nF6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nF6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nF6, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nF6, $06
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
 	dc.b	nF6, $05
-	smpsSetVol       $20
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nF6, $06
+	smpsPSGAlterVol       -1
 	dc.b	nRst, $03
-	smpsSetVol       $48
 	dc.b	nC5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC5, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC5, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       -3
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nC6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       -2
 	dc.b	nE6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nE6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nE6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
 	dc.b	nC6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nG6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nG6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nG6, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
 	dc.b	nG6, $05
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nE6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
 	dc.b	nE6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
 	dc.b	nE6, $04
-	smpsSetVol       $48
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
 	dc.b	nC6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nG5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nG5, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nG5, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nAb4, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nAb4, $04
-	smpsSetVol       $48
 	dc.b	nAb5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nAb5, $01
-	smpsSetVol       $48
+	smpsPSGAlterVol       -4
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nC6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $05
-	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nEb6, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
+	dc.b	nEb6, $05
 	dc.b	smpsNoAttack
 	dc.b	nEb6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
 	dc.b	nEb6, $05
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nEb6, $06
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nEb6, $05
+	smpsPSGAlterVol       $01
 	dc.b	nRst, $03
-	smpsSetVol       $48
+	smpsPSGAlterVol       -1
 	dc.b	nBb4, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nBb4, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nBb5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nBb5, $01
-	smpsSetVol       $48
 	dc.b	nD6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nD6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nF6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nF6, $06
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nF6, $05
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nF6, $06
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
 	dc.b	nF6, $05
-	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -5
+	dc.b	nF6, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nF6, $05
 	dc.b	smpsNoAttack
 	dc.b	nF6, $06
+	smpsPSGAlterVol       $01
 	dc.b	nRst, $03
-	smpsSetVol       $48
+	smpsPSGAlterVol       -2
 	dc.b	nC5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC5, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nC5, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
 	dc.b	nC6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $04
-	smpsSetVol       $48
 	dc.b	nE6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nE6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
 	dc.b	nE6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
 	dc.b	nC6, $04
-	smpsSetVol       $48
 	dc.b	nG6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nG6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nG6, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -3
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nG6, $05
-	smpsSetVol       $48
 	dc.b	nE6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nE6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
 	dc.b	nE6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nC6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -2
 	dc.b	nC6, $04
-	smpsSetVol       $48
 	dc.b	nG5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nG5, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nG5, $04
+	smpsPSGAlterVol       -8
 	smpsJump         Snd_DV2_GEN_CFZ_PSG1
 
 Snd_DV2_GEN_CFZ_PSG2:
@@ -3944,2781 +2909,1813 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $7F
 	dc.b	nRst, $7F
 	dc.b	nRst, $5C
-	smpsSetVol       $58
 	dc.b	nG4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nG4, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nG4, $03
-	smpsSetVol       $58
 	dc.b	nA4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nA4, $01
-	smpsSetVol       $58
 	dc.b	nBb4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $03
-	smpsSetVol       $58
 	dc.b	nC5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nC5, $01
-	smpsSetVol       $58
 	dc.b	nCs5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nCs5, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nCs5, $03
-	smpsSetVol       $58
 	dc.b	nG4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nG4, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nG4, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nG4, $04
-	smpsSetVol       $58
 	dc.b	nBb4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $04
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $04
-	smpsSetVol       $58
 	dc.b	nC5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nC5, $06
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nC5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nC5, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nC5, $05
-	smpsSetVol       $18
 	dc.b	smpsNoAttack
 	dc.b	nC5, $06
-	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nC5, $03
-	smpsSetVol       $58
 	dc.b	nD5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nD5, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nD5, $03
-	smpsSetVol       $58
 	dc.b	nCs5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nCs5, $01
-	smpsSetVol       $58
 	dc.b	nD5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nD5, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nD5, $03
-	smpsSetVol       $58
 	dc.b	nCs5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nCs5, $01
-	smpsSetVol       $58
 	dc.b	nD5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nD5, $01
-	smpsPSGAlterVol       $04
-	smpsSetVol       $38
-	smpsPSGAlterVol       $04
 	dc.b	smpsNoAttack
 	dc.b	nD5, $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $04
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $04
 	dc.b	nG5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -9
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -9
 	dc.b	smpsNoAttack
 	dc.b	nG5, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
 	dc.b	nG5, $05
-	smpsPSGAlterVol       -5
-	smpsSetVol       $30
-	smpsPSGAlterVol       -5
 	dc.b	smpsNoAttack
 	dc.b	nG5, $04
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
 	dc.b	nD5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nD5, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
 	dc.b	nEb5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nEb5, $04
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $04
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $04
 	dc.b	nD5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -9
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $04
 	dc.b	nD5, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
 	dc.b	nCs5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nCs5, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nCs5, $03
-	smpsSetVol       $58
 	dc.b	nD5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nD5, $06
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nD5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nD5, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nD5, $05
-	smpsSetVol       $18
 	dc.b	smpsNoAttack
 	dc.b	nD5, $06
-	smpsSetVol       $10
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -9
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $04
 	dc.b	nD5, $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -9
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -9
 	dc.b	nG4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
 	dc.b	nG4, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
 	dc.b	nG4, $03
-	smpsSetVol       $58
 	dc.b	nA4, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
 	dc.b	nA4, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
 	dc.b	nBb4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nBb4, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nBb4, $03
-	smpsPSGAlterVol       $04
-	smpsSetVol       $58
-	smpsPSGAlterVol       $04
 	dc.b	nC5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -9
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $04
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -9
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $04
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nC5, $01
-	smpsSetVol       $58
 	dc.b	nCs5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $04
 	dc.b	nCs5, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $04
 	dc.b	nCs5, $03
-	smpsSetVol       $58
 	dc.b	nG4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -9
+	smpsPSGAlterVol       $01
 	dc.b	nG4, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nG4, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nG4, $04
-	smpsSetVol       $58
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $03
 	dc.b	nBb4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -5
 	dc.b	nBb4, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nBb4, $04
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nBb4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nBb4, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nBb4, $04
-	smpsSetVol       $58
+	smpsPSGAlterVol       $01
 	dc.b	nC5, $05
-	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $04
+	dc.b	nC5, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nC5, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -9
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $04
+	dc.b	nC5, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nC5, $05
 	dc.b	smpsNoAttack
 	dc.b	nC5, $06
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nC5, $05
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nC5, $06
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nC5, $05
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nC5, $06
-	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nC5, $03
 	dc.b	nRst, $78
-	smpsSetVol       $58
 	dc.b	nG4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nG4, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nG4, $03
-	smpsSetVol       $58
 	dc.b	nA4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nA4, $01
-	smpsSetVol       $58
 	dc.b	nBb4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $03
-	smpsSetVol       $58
 	dc.b	nC5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nC5, $01
-	smpsSetVol       $58
 	dc.b	nCs5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nCs5, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -9
 	dc.b	nCs5, $03
-	smpsPSGAlterVol       -9
-	smpsSetVol       $58
-	smpsPSGAlterVol       -9
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $04
 	dc.b	nG4, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       -9
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
 	dc.b	nG4, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -1
 	dc.b	nG4, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -2
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -4
 	smpsPSGAlterVol       -1
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nG4, $04
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -4
 	smpsPSGAlterVol       -1
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nBb4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -2
-	dc.b	nBb4, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nBb4, $05
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -1
-	dc.b	nBb4, $04
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nBb4, $05
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nBb4, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nBb4, $05
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -1
-	dc.b	nBb4, $04
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	dc.b	nC5, $05
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nC5, $06
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -6
-	dc.b	nC5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nC5, $06
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $03
 	smpsPSGAlterVol       -5
+	dc.b	nBb4, $01
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nBb4, $04
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	dc.b	nBb4, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nBb4, $01
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nBb4, $04
+	smpsPSGAlterVol       $01
 	dc.b	nC5, $05
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
-	smpsSetVol       $18
+	smpsPSGAlterVol       $04
+	dc.b	nC5, $06
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
+	dc.b	nC5, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -9
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       $04
+	dc.b	nC5, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nC5, $05
 	dc.b	smpsNoAttack
 	dc.b	nC5, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $10
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	nC5, $03
-	smpsSetVol       $58
 	dc.b	nD5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -5
 	dc.b	nD5, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nD5, $03
-	smpsSetVol       $58
 	dc.b	nCs5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -3
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -3
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nCs5, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
 	dc.b	nD5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nD5, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nD5, $03
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
 	dc.b	nCs5, $05
-	smpsPSGAlterVol       -5
-	smpsSetVol       $50
-	smpsPSGAlterVol       -5
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nCs5, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
 	dc.b	nD5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nD5, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nD5, $03
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
 	dc.b	nG5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nG5, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nG5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -8
-	smpsSetVol       $30
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -8
 	dc.b	smpsNoAttack
 	dc.b	nG5, $04
-	smpsSetVol       $58
 	dc.b	nD5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nD5, $01
-	smpsSetVol       $58
 	dc.b	nEb5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nEb5, $04
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
 	dc.b	nD5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nD5, $01
-	smpsSetVol       $58
 	dc.b	nCs5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nCs5, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nCs5, $03
-	smpsSetVol       $58
 	dc.b	nD5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nD5, $06
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nD5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nD5, $06
-	smpsPSGAlterVol       -1
-	smpsSetVol       $38
-	smpsPSGAlterVol       -1
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nD5, $05
-	smpsSetVol       $18
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -2
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
 	dc.b	nD5, $06
-	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nD5, $03
-	smpsSetVol       $58
 	dc.b	nG4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nG4, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nG4, $03
-	smpsSetVol       $58
 	dc.b	nA4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nA4, $01
-	smpsSetVol       $58
 	dc.b	nBb4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $03
-	smpsSetVol       $58
 	dc.b	nC5, $05
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsSetVol       $50
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nC5, $01
-	smpsSetVol       $58
 	dc.b	nCs5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -2
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -2
 	dc.b	smpsNoAttack
 	dc.b	nCs5, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nCs5, $03
-	smpsPSGAlterVol       -1
-	smpsSetVol       $58
-	smpsPSGAlterVol       -1
 	dc.b	nG4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nG4, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nG4, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nG4, $04
-	smpsSetVol       $58
 	dc.b	nBb4, $05
-	smpsPSGAlterVol       -1
-	smpsSetVol       $50
-	smpsPSGAlterVol       -1
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nBb4, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $30
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $04
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nBb4, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nBb4, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nBb4, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $04
-	smpsSetVol       $58
 	dc.b	nC5, $05
-	smpsPSGAlterVol       -8
-	smpsSetVol       $50
-	smpsPSGAlterVol       -8
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -9
+	dc.b	nC5, $05
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nC5, $06
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       -1
 	smpsPSGAlterVol       $01
 	dc.b	nC5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC5, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nC5, $05
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -5
-	dc.b	nC5, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $10
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
 	dc.b	nC5, $03
 	smpsPSGAlterVol       $01
 	dc.b	nRst, $7F
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -2
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
 	dc.b	nRst, $1D
 	smpsPSGAlterVol       $01
-	smpsSetVol       $58
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
 	smpsPSGAlterVol       $01
 	dc.b	nEb5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nEb5, $04
-	smpsSetVol       $58
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -2
 	dc.b	nG5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       $01
 	dc.b	nG5, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
 	dc.b	nBb5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
 	dc.b	nBb5, $04
-	smpsPSGAlterVol       -1
-	smpsSetVol       $58
-	smpsPSGAlterVol       -1
 	dc.b	nD6, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nD6, $06
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -1
 	dc.b	nD6, $04
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
 	dc.b	nBb5, $05
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -1
 	dc.b	nBb5, $01
 	smpsPSGAlterVol       $01
 	dc.b	nRst, $03
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
 	dc.b	nBb5, $03
 	dc.b	nRst, $0C
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
 	dc.b	nBb5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nBb5, $01
-	smpsPSGAlterVol       $01
 	dc.b	nRst, $33
-	smpsSetVol       $58
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nEb5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -6
 	dc.b	nEb5, $04
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
 	dc.b	nG5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nG5, $01
-	smpsPSGAlterVol       -9
-	smpsSetVol       $58
-	smpsPSGAlterVol       -9
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nBb5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -4
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -4
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -5
 	smpsPSGAlterVol       $01
 	dc.b	nBb5, $04
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
 	dc.b	nD6, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nD6, $06
-	smpsPSGAlterVol       -6
-	smpsSetVol       $48
-	smpsPSGAlterVol       -6
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
 	dc.b	nD6, $04
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $03
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $03
 	dc.b	nC6, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $03
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $03
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -4
-	dc.b	nC6, $01
 	smpsPSGAlterVol       $01
+	dc.b	nC6, $01
 	dc.b	nRst, $03
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	nC6, $03
-	smpsPSGAlterVol       $02
-	dc.b	nRst, $0C
-	smpsPSGAlterVol       -6
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	dc.b	nC6, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $03
+	dc.b	nRst, $0C
+	smpsPSGAlterVol       $01
+	dc.b	nC6, $05
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nC6, $01
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -4
 	smpsPSGAlterVol       $01
 	dc.b	nRst, $09
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	dc.b	nG5, $05
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nG5, $06
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nG5, $05
-	smpsPSGAlterVol       $02
-	smpsSetVol       $40
-	smpsPSGAlterVol       $02
-	dc.b	smpsNoAttack
-	dc.b	nG5, $06
-	smpsPSGAlterVol       -6
-	smpsSetVol       $38
-	smpsPSGAlterVol       -6
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nG5, $05
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsSetVol       $30
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	dc.b	nG5, $06
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $03
 	smpsPSGAlterVol       -3
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsSetVol       $28
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       -3
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
+	dc.b	nG5, $05
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       $01
+	dc.b	nG5, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nG5, $05
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nG5, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nG5, $06
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nG5, $03
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -6
 	dc.b	nRst, $09
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $03
-	smpsSetVol       $58
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $03
 	dc.b	nD5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
+	dc.b	nD5, $05
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nD5, $06
-	smpsPSGAlterVol       $02
-	smpsSetVol       $48
-	smpsPSGAlterVol       $02
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -6
 	dc.b	nD5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $03
-	dc.b	nD5, $06
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nD5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $30
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
 	dc.b	nD5, $03
-	smpsSetVol       $58
 	dc.b	nB5, $05
-	smpsPSGAlterVol       -6
-	smpsSetVol       $50
-	smpsPSGAlterVol       -6
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nB5, $06
-	smpsPSGAlterVol       $03
-	smpsSetVol       $48
-	smpsPSGAlterVol       $03
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nB5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -4
 	dc.b	nB5, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nB5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $30
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nB5, $03
-	smpsSetVol       $58
+	smpsPSGAlterVol       -8
 	dc.b	nG5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $02
 	dc.b	nG5, $06
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nG5, $05
-	smpsPSGAlterVol       -6
-	smpsSetVol       $40
-	smpsPSGAlterVol       -6
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -5
 	dc.b	nG5, $05
-	smpsSetVol       $58
 	dc.b	nBb5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $03
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -5
 	dc.b	nBb5, $06
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nBb5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nBb5, $06
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -1
 	smpsPSGAlterVol       $01
 	dc.b	nBb5, $05
-	smpsPSGAlterVol       -1
-	smpsSetVol       $30
-	smpsPSGAlterVol       -1
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nBb5, $03
-	smpsPSGAlterVol       -1
-	smpsSetVol       $58
-	smpsPSGAlterVol       -1
 	dc.b	smpsNoAttack
 	dc.b	nBb5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nBb5, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nBb5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nBb5, $06
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       -4
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nBb5, $05
-	smpsPSGAlterVol       -2
-	smpsSetVol       $30
-	smpsPSGAlterVol       -2
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
 	dc.b	nBb5, $06
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
-	smpsSetVol       $28
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nBb5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $20
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nBb5, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $18
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nBb5, $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nBb5, $03
-	smpsPSGAlterVol       -5
 	dc.b	nRst, $06
 	dc.b	nBb5, $03
-	smpsPSGAlterVol       $01
 	dc.b	nRst, $0C
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
 	dc.b	nBb5, $05
-	smpsPSGAlterVol       -2
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       -2
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nBb5, $01
-	smpsPSGAlterVol       -2
 	dc.b	nRst, $33
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	dc.b	nEb5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -2
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -2
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
 	smpsPSGAlterVol       -1
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -2
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
+	dc.b	nEb5, $05
+	dc.b	smpsNoAttack
 	dc.b	nEb5, $04
-	smpsSetVol       $58
 	dc.b	nG5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nG5, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -3
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -3
-	smpsPSGAlterVol       $01
 	dc.b	nBb5, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -2
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -2
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nBb5, $04
-	smpsSetVol       $58
 	dc.b	nD6, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -2
 	dc.b	nD6, $06
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nD6, $04
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
 	dc.b	nBb5, $05
-	smpsPSGAlterVol       -2
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       -2
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
 	dc.b	nBb5, $01
-	smpsPSGAlterVol       -1
-	smpsPSGAlterVol       $01
 	dc.b	nRst, $03
-	smpsPSGAlterVol       -1
-	smpsSetVol       $58
-	smpsPSGAlterVol       -1
 	dc.b	nBb5, $03
 	dc.b	nRst, $0C
-	smpsPSGAlterVol       $01
 	dc.b	nBb5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nBb5, $01
 	dc.b	nRst, $33
+	smpsPSGAlterVol       -1
 	smpsPSGAlterVol       $01
-	smpsSetVol       $58
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       -1
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
 	dc.b	nEb5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nEb5, $04
-	smpsSetVol       $58
 	dc.b	nG5, $05
-	smpsPSGAlterVol       -4
-	smpsSetVol       $50
-	smpsPSGAlterVol       -4
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
-	dc.b	nG5, $01
-	smpsSetVol       $58
-	dc.b	nBb5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -2
-	dc.b	nBb5, $04
-	smpsSetVol       $58
-	dc.b	nD6, $05
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
+	dc.b	nG5, $01
+	dc.b	nBb5, $05
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nBb5, $04
+	dc.b	nD6, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
 	dc.b	nD6, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nD6, $04
-	smpsPSGAlterVol       -1
-	smpsSetVol       $58
-	smpsPSGAlterVol       -1
 	dc.b	nC6, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nC6, $01
-	smpsPSGAlterVol       $01
 	dc.b	nRst, $03
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
 	dc.b	nC6, $03
+	smpsPSGAlterVol       $01
 	dc.b	nRst, $0C
-	smpsPSGAlterVol       $01
 	dc.b	nC6, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
 	dc.b	nC6, $01
 	dc.b	nRst, $09
-	smpsPSGAlterVol       -5
-	smpsSetVol       $58
-	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       $01
 	dc.b	nF5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nF5, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -2
-	dc.b	nF5, $05
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nF5, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nF5, $05
-	smpsPSGAlterVol       -2
-	smpsSetVol       $30
-	smpsPSGAlterVol       -2
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nF5, $06
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nF5, $05
-	smpsPSGAlterVol       -2
-	smpsSetVol       $20
-	smpsPSGAlterVol       -2
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nF5, $06
-	smpsSetVol       $18
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -1
+	dc.b	nF5, $05
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nF5, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nF5, $16
 	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
 	dc.b	nBb5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nBb5, $06
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -3
-	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -3
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nBb5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -8
 	dc.b	nBb5, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -2
 	dc.b	nBb5, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nBb5, $03
-	smpsSetVol       $58
 	dc.b	nF5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -2
+	smpsPSGAlterVol       $01
 	dc.b	nF5, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nF5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -2
 	dc.b	nF5, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nF5, $05
-	smpsPSGAlterVol       -1
-	smpsSetVol       $30
-	smpsPSGAlterVol       -1
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nF5, $03
-	smpsSetVol       $58
+	smpsPSGAlterVol       -5
 	dc.b	nC5, $05
-	smpsPSGAlterVol       -1
-	smpsSetVol       $50
-	smpsPSGAlterVol       -1
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	smpsPSGAlterVol       $01
+	dc.b	nRst, $06
+	dc.b	nC5, $05
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nC5, $04
-	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
 	dc.b	nRst, $06
-	smpsSetVol       $58
 	dc.b	nC5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nC5, $04
-	dc.b	nRst, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	dc.b	nC5, $05
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nC5, $01
 	dc.b	nRst, $03
-	smpsPSGAlterVol       -4
-	smpsSetVol       $58
-	smpsPSGAlterVol       -4
 	dc.b	nC5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -5
 	dc.b	nC5, $04
-	smpsPSGAlterVol       $01
 	dc.b	nRst, $06
-	smpsPSGAlterVol       -2
-	smpsSetVol       $58
-	smpsPSGAlterVol       -2
-	dc.b	nG5, $05
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
+	dc.b	nG5, $05
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -1
 	dc.b	nG5, $06
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       $01
+	dc.b	nG5, $05
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
 	dc.b	smpsNoAttack
 	dc.b	nG5, $05
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -1
-	smpsSetVol       $40
-	smpsPSGAlterVol       -1
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nG5, $06
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nG5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $30
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nG5, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $28
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nG5, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $20
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nG5, $06
-	smpsPSGAlterVol       -5
-	smpsSetVol       $18
-	smpsPSGAlterVol       -5
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nG5, $16
-	smpsSetVol       $60
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
 	dc.b	nC5, $0A
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
 	smpsPSGAlterVol       $01
 	dc.b	nC5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -2
 	dc.b	nC5, $07
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nC5, $02
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nC5, $06
-	smpsPSGAlterVol       -2
-	smpsSetVol       $48
-	smpsPSGAlterVol       -2
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nC5, $04
-	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
-	dc.b	nC5, $05
-	smpsPSGAlterVol       -2
-	smpsSetVol       $60
-	smpsPSGAlterVol       -2
-	dc.b	smpsNoAttack
 	dc.b	nC5, $06
-	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
 	dc.b	nC5, $04
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nC5, $05
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nC5, $0A
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -3
 	smpsPSGAlterVol       $01
 	dc.b	nC5, $0C
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -2
+	smpsPSGAlterVol       $01
 	dc.b	nC5, $0A
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nC5, $08
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nC5, $08
-	smpsPSGAlterVol       -2
-	smpsSetVol       $30
-	smpsPSGAlterVol       -2
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -9
 	dc.b	nC5, $12
-	smpsSetVol       $60
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       $01
 	dc.b	nBb4, $0A
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -2
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nBb4, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	dc.b	nBb4, $07
-	smpsPSGAlterVol       -1
-	smpsSetVol       $38
-	smpsPSGAlterVol       -1
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
 	dc.b	nBb4, $02
-	smpsPSGAlterVol       -1
-	smpsSetVol       $60
-	smpsPSGAlterVol       -1
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nBb4, $06
-	smpsPSGAlterVol       -1
-	smpsSetVol       $48
-	smpsPSGAlterVol       -1
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -6
 	dc.b	nBb4, $04
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nBb4, $05
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -5
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nBb4, $06
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nBb4, $04
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	dc.b	nBb4, $04
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       $01
 	dc.b	nBb4, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nBb4, $0A
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	dc.b	nBb4, $0C
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -2
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       -6
 	dc.b	nBb4, $0A
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $03
 	dc.b	nBb4, $08
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -5
 	dc.b	nBb4, $08
-	smpsPSGAlterVol       -1
-	smpsSetVol       $30
-	smpsPSGAlterVol       -1
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nBb4, $12
-	smpsSetVol       $60
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       $01
 	dc.b	nAb4, $0A
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nAb4, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
 	dc.b	nAb4, $07
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nAb4, $02
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nAb4, $06
-	smpsPSGAlterVol       -5
-	smpsSetVol       $48
-	smpsPSGAlterVol       -5
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nAb4, $04
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $02
+	dc.b	nAb4, $05
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -6
+	dc.b	nAb4, $04
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	dc.b	nAb4, $05
-	smpsPSGAlterVol       -2
-	smpsSetVol       $60
-	smpsPSGAlterVol       -2
 	dc.b	smpsNoAttack
-	dc.b	nAb4, $06
+	smpsPSGAlterVol       -5
 	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nAb4, $04
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -2
-	dc.b	nAb4, $05
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $03
 	dc.b	nAb4, $0A
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -2
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nAb4, $0C
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nAb4, $0A
-	smpsPSGAlterVol       -1
-	smpsSetVol       $48
-	smpsPSGAlterVol       -1
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nAb4, $08
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	dc.b	nAb4, $08
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -5
 	smpsPSGAlterVol       -3
+	smpsPSGAlterVol       $03
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	dc.b	nAb4, $0A
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       $01
+	dc.b	nAb4, $08
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       -6
+	smpsPSGAlterVol       $01
+	dc.b	nAb4, $08
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nAb4, $12
+	smpsPSGAlterVol       -4
 	smpsPSGAlterVol       $01
-	smpsSetVol       $60
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	dc.b	nF4, $0A
-	smpsPSGAlterVol       -2
-	smpsSetVol       $58
-	smpsPSGAlterVol       -2
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nF4, $08
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $02
 	dc.b	nF4, $04
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -2
+	smpsPSGAlterVol       -6
 	dc.b	nF4, $02
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -7
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nF4, $0A
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nF4, $0C
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nF4, $02
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nF4, $06
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nF4, $06
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
 	dc.b	nG4, $06
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nG4, $03
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -6
 	dc.b	nG4, $06
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nG4, $04
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $03
 	dc.b	nG4, $05
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nG4, $0A
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       -4
 	dc.b	nG4, $0B
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
+	smpsPSGAlterVol       -4
 	dc.b	nG4, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nG4, $0A
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nG4, $04
-	smpsSetVol       $60
+	smpsPSGAlterVol       $01
 	dc.b	nC5, $0A
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nC5, $07
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
 	dc.b	nC5, $02
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nC5, $06
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nC5, $04
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nC5, $05
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -6
 	dc.b	nC5, $06
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -5
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nC5, $04
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC5, $05
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $03
 	dc.b	nC5, $0A
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -5
 	dc.b	nC5, $0C
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nC5, $0A
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nC5, $08
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC5, $08
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC5, $12
-	smpsSetVol       $60
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nBb4, $0A
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
 	dc.b	nBb4, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $07
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nBb4, $02
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
 	dc.b	nBb4, $06
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $04
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nBb4, $05
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nBb4, $06
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $04
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nBb4, $05
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $0A
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nBb4, $0C
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
+	smpsPSGAlterVol       $01
 	dc.b	nBb4, $0A
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nBb4, $08
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
 	dc.b	nBb4, $08
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
 	dc.b	nBb4, $12
-	smpsSetVol       $60
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
 	dc.b	nAb4, $0A
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nAb4, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nAb4, $07
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nAb4, $02
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nAb4, $06
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nAb4, $04
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nAb4, $05
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nAb4, $06
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -5
 	dc.b	nAb4, $04
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nAb4, $05
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nAb4, $0A
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nAb4, $0C
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
+	smpsPSGAlterVol       $01
 	dc.b	nAb4, $0A
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nAb4, $08
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
+	smpsPSGAlterVol       $01
 	dc.b	nAb4, $08
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nAb4, $12
-	smpsSetVol       $60
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -2
+	smpsPSGAlterVol       $01
 	dc.b	nF4, $0A
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
 	dc.b	nF4, $08
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nF4, $04
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nF4, $02
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nF4, $0A
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -3
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nF4, $0C
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
 	dc.b	nF4, $02
-	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nF4, $06
 	dc.b	smpsNoAttack
 	dc.b	nF4, $06
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nF4, $06
+	smpsPSGAlterVol       $01
 	dc.b	nG4, $06
+	smpsPSGAlterVol       -2
 	dc.b	nRst, $03
+	smpsPSGAlterVol       $01
 	dc.b	nG4, $06
 	dc.b	nRst, $09
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -2
 	dc.b	nG4, $0A
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nG4, $0C
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
 	dc.b	nG4, $0A
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nG4, $07
+	smpsPSGAlterVol       -1
 	dc.b	nRst, $03
+	smpsPSGAlterVol       $01
 	dc.b	nAb4, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nAb4, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nAb5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nAb5, $01
-	smpsSetVol       $48
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $04
-	smpsSetVol       $48
 	dc.b	nEb6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nEb6, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
 	dc.b	nEb6, $06
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $05
 	dc.b	nRst, $03
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nBb4, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
 	dc.b	nBb4, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nBb4, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       -1
 	dc.b	nBb5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nBb5, $01
-	smpsSetVol       $48
 	dc.b	nD6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
 	dc.b	nD6, $04
-	smpsSetVol       $48
 	dc.b	nF6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nF6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nF6, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nF6, $06
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nF6, $05
-	smpsSetVol       $20
 	dc.b	smpsNoAttack
 	dc.b	nF6, $06
+	smpsPSGAlterVol       $01
 	dc.b	nRst, $03
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nC5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nC5, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nC5, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       -5
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nC6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nE6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
 	dc.b	nE6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nE6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $04
-	smpsSetVol       $48
 	dc.b	nG6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
 	dc.b	nG6, $06
-	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nG6, $05
 	dc.b	smpsNoAttack
 	dc.b	nG6, $05
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nG6, $05
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nE6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
 	dc.b	nE6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nE6, $04
-	smpsSetVol       $48
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
 	dc.b	nC6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $04
-	smpsSetVol       $48
 	dc.b	nG5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nG5, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -3
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nG5, $01
 	dc.b	nRst, $03
-	smpsSetVol       $48
 	dc.b	nAb4, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nAb4, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       -2
 	dc.b	nAb5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nAb5, $01
-	smpsSetVol       $48
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $04
-	smpsSetVol       $48
 	dc.b	nEb6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
 	dc.b	nEb6, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $06
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
 	dc.b	nEb6, $05
+	smpsPSGAlterVol       $01
 	dc.b	nRst, $03
-	smpsSetVol       $48
+	smpsPSGAlterVol       -2
 	dc.b	nBb4, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nBb4, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       -1
 	dc.b	nBb5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nBb5, $01
-	smpsSetVol       $48
+	smpsPSGAlterVol       -1
 	dc.b	nD6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nD6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nF6, $05
-	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
+	dc.b	nF6, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nF6, $05
 	dc.b	smpsNoAttack
 	dc.b	nF6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nF6, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
-	dc.b	nF6, $06
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nF6, $05
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nF6, $06
 	dc.b	nRst, $03
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nC5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nC5, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nC5, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       -4
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nC6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nE6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
 	dc.b	nE6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nE6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       -1
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $04
-	smpsSetVol       $48
 	dc.b	nG6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
 	dc.b	nG6, $06
-	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nG6, $05
 	dc.b	smpsNoAttack
 	dc.b	nG6, $05
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nG6, $05
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nE6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nE6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nE6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nC6, $04
-	smpsSetVol       $48
 	dc.b	nG5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -5
 	dc.b	nG5, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nG5, $01
 	dc.b	nRst, $03
-	smpsSetVol       $48
 	dc.b	nAb4, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nAb4, $04
-	smpsSetVol       $48
 	dc.b	nAb5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
 	dc.b	nAb5, $01
-	smpsSetVol       $48
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $04
-	smpsSetVol       $48
 	dc.b	nEb6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
 	dc.b	nEb6, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $06
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
 	dc.b	nEb6, $05
+	smpsPSGAlterVol       $01
 	dc.b	nRst, $03
-	smpsSetVol       $48
+	smpsPSGAlterVol       -2
 	dc.b	nBb4, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nBb4, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       -1
 	dc.b	nBb5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nBb5, $01
-	smpsSetVol       $48
 	dc.b	nD6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nD6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nF6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nF6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -3
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nF6, $05
-	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nF6, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
+	dc.b	nF6, $05
 	dc.b	smpsNoAttack
 	dc.b	nF6, $06
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nF6, $05
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nF6, $06
+	smpsPSGAlterVol       $01
 	dc.b	nRst, $03
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nC5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nC5, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
 	dc.b	nC5, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nC6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       -2
 	dc.b	nE6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nE6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
 	dc.b	nE6, $04
-	smpsSetVol       $48
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
 	dc.b	nC6, $04
-	smpsSetVol       $48
 	dc.b	nG6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nG6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
 	dc.b	nG6, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nG6, $05
-	smpsSetVol       $48
 	dc.b	nE6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nE6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nE6, $04
-	smpsSetVol       $48
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nC6, $04
-	smpsSetVol       $48
 	dc.b	nG5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -4
 	dc.b	nG5, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nG5, $01
 	dc.b	nRst, $03
-	smpsSetVol       $48
 	dc.b	nAb4, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nAb4, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       -2
 	dc.b	nAb5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nAb5, $01
-	smpsSetVol       $48
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -1
 	dc.b	nC6, $04
-	smpsSetVol       $48
 	dc.b	nEb6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -1
 	dc.b	nEb6, $05
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $06
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nEb6, $05
 	dc.b	nRst, $03
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nBb4, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nBb4, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nBb4, $04
-	smpsSetVol       $48
 	dc.b	nBb5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nBb5, $01
-	smpsSetVol       $48
 	dc.b	nD6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nD6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       -5
 	dc.b	nF6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nF6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nF6, $05
-	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	dc.b	nF6, $06
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
+	dc.b	nF6, $05
 	dc.b	smpsNoAttack
 	dc.b	nF6, $06
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nF6, $05
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nF6, $06
+	smpsPSGAlterVol       $01
 	dc.b	nRst, $03
-	smpsSetVol       $48
 	dc.b	nC5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC5, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
 	dc.b	nC5, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nC6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       -2
 	dc.b	nE6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nE6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nE6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       -1
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $04
-	smpsSetVol       $48
 	dc.b	nG6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nG6, $06
-	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -3
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nG6, $05
 	dc.b	smpsNoAttack
 	dc.b	nG6, $05
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nG6, $05
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nE6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -2
 	dc.b	nE6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nE6, $04
-	smpsSetVol       $48
+	smpsPSGAlterVol       $01
 	dc.b	nC6, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nC6, $06
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -2
 	dc.b	nC6, $04
-	smpsSetVol       $48
 	dc.b	nG5, $05
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	dc.b	nG5, $04
+	smpsPSGAlterVol       -7
 	smpsJump         Snd_DV2_GEN_CFZ_PSG2
 
 Snd_DV2_GEN_CFZ_PSG3:
@@ -6727,2342 +4724,2114 @@ Snd_DV2_GEN_CFZ_PSG3:
 	; treats period 0 as period 1, the clock the Casino Forest VGM writes.
 	smpsPSGform      $E7
 	dc.b	nRst, $0F
-	smpsSetVol       $60
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $16
 	smpsPSGAlterVol       $03
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $16
-	smpsSetVol       $60
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $16
 	smpsPSGAlterVol       -10
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $16
-	smpsSetVol       $60
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
 	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsPSGAlterVol       -10
+	dc.b	nRst, $16
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $16
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -10
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $16
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $16
 	smpsPSGAlterVol       -10
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $16
-	smpsSetVol       $60
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -10
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $16
-	smpsSetVol       $60
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
 	smpsPSGAlterVol       -10
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $01
-	smpsSetVol       $38
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $16
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $16
 	smpsPSGAlterVol       -10
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $16
-	smpsSetVol       $60
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -10
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $16
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $16
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -10
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $16
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $16
 	smpsPSGAlterVol       -10
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $01
-	smpsSetVol       $28
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $16
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $16
 	smpsPSGAlterVol       -10
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $16
-	smpsSetVol       $60
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       -10
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	smpsSetVol       $18
-	smpsPSGAlterVol       -10
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $16
-	smpsSetVol       $60
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -10
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	smpsSetVol       $10
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $16
-	smpsSetVol       $60
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -10
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $16
-	smpsSetVol       $60
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -10
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $16
-	smpsSetVol       $60
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -10
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $16
-	smpsSetVol       $60
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $16
-	smpsSetVol       $60
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -10
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $16
-	smpsSetVol       $60
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $16
-	smpsSetVol       $60
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       -10
-	smpsSetVol       $48
-	smpsPSGAlterVol       -10
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $16
-	smpsSetVol       $60
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $16
-	smpsSetVol       $60
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -10
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $16
-	smpsSetVol       $60
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $16
-	smpsSetVol       $60
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       -10
-	smpsSetVol       $48
-	smpsPSGAlterVol       -10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $16
-	smpsSetVol       $60
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $07
-	smpsSetVol       $68
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -10
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -10
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       -10
-	smpsSetVol       $68
-	smpsPSGAlterVol       -10
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -10
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       -10
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       -10
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -11
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $30
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $28
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $28
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $30
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $30
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $28
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -11
-	smpsSetVol       $28
-	smpsPSGAlterVol       -11
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -10
 	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	smpsSetVol       $30
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -10
-	smpsSetVol       $48
-	smpsPSGAlterVol       -10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -10
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -10
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
-	smpsSetVol       $50
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -11
-	smpsSetVol       $28
-	smpsPSGAlterVol       -11
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $28
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $30
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $30
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $28
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $30
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $18
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -10
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       -8
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -10
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsSetVol       $08
-	smpsPSGAlterVol       -8
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -10
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
-	smpsSetVol       $60
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $28
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $10
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $16
-	smpsSetVol       $60
+	smpsPSGAlterVol       -10
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $18
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	nRst, $16
-	smpsSetVol       $60
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       -12
-	smpsSetVol       $18
-	smpsPSGAlterVol       -12
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	nRst, $16
-	smpsSetVol       $60
+	smpsPSGAlterVol       -10
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -12
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $10
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $07
-	smpsSetVol       $68
+	smpsPSGAlterVol       -11
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -12
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -11
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -10
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -10
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -10
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -11
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nRst, $09
+	smpsPSGAlterVol       -8
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
@@ -9074,7 +6843,878 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsPSGAlterVol       -8
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsSetVol       $38
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nRst, $09
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nRst, $09
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nRst, $09
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nRst, $09
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nRst, $09
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nRst, $09
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
@@ -9086,152 +7726,11 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsPSGAlterVol       -8
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $28
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -12
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $28
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -12
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $28
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -12
-	smpsSetVol       $48
-	smpsPSGAlterVol       -12
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
@@ -9240,370 +7739,170 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -12
-	smpsSetVol       $38
-	smpsPSGAlterVol       -12
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $30
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $28
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -12
-	smpsSetVol       $38
-	smpsPSGAlterVol       -12
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $30
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -12
-	smpsSetVol       $48
-	smpsPSGAlterVol       -12
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $30
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -12
-	smpsSetVol       $40
-	smpsPSGAlterVol       -12
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $30
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -12
-	smpsSetVol       $40
-	smpsPSGAlterVol       -12
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $30
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -12
-	smpsSetVol       $50
-	smpsPSGAlterVol       -12
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -8
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $30
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -8
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
 	smpsPSGAlterVol       -8
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
@@ -9617,95 +7916,33 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsSetVol       $28
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -12
-	smpsSetVol       $40
-	smpsPSGAlterVol       -12
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -12
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
@@ -9714,43 +7951,37 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsSetVol       $40
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -12
-	dc.b	nMaxPSG1, $02
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
@@ -9759,119 +7990,39 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $48
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $28
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -12
-	smpsSetVol       $48
-	smpsPSGAlterVol       -12
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	smpsPSGAlterVol       -12
-	smpsSetVol       $58
-	smpsPSGAlterVol       -12
-	dc.b	smpsNoAttack
+	dc.b	nRst, $09
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
@@ -9880,458 +8031,245 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       -12
-	smpsSetVol       $58
-	smpsPSGAlterVol       -12
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $30
-	smpsPSGAlterVol       -8
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -12
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -12
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       -12
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       -12
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $16
 	smpsPSGAlterVol       -11
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $16
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $16
 	smpsPSGAlterVol       -10
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -10
-	smpsSetVol       $38
-	smpsPSGAlterVol       -10
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $07
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $0C
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -10
 	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	smpsSetVol       $30
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $07
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $03
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -10
 	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsSetVol       $40
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -10
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $07
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $0C
 	smpsPSGAlterVol       -3
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
@@ -10341,236 +8279,226 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -7
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -11
-	smpsSetVol       $68
-	smpsPSGAlterVol       -11
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $07
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       -10
+	smpsPSGAlterVol       -7
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -3
 	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -7
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	smpsSetVol       $30
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $03
 	smpsPSGAlterVol       -11
-	smpsSetVol       $40
-	smpsPSGAlterVol       -11
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsSetVol       $30
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -7
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $07
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
 	smpsPSGAlterVol       -3
-	smpsSetVol       $30
-	smpsPSGAlterVol       -3
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsSetVol       $28
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -7
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
+	dc.b	nRst, $0C
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -11
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
@@ -10579,157 +8507,683 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -10
 	smpsPSGAlterVol       -7
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -3
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $07
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -7
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -11
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -7
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $03
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsPSGAlterVol       -3
+	dc.b	nRst, $07
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -7
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $0C
+	smpsPSGAlterVol       -11
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       -10
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
 	smpsPSGAlterVol       -7
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -3
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -7
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $07
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -11
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -7
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $03
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -3
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -7
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $07
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -11
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -10
+	smpsPSGAlterVol       -7
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $0C
+	smpsPSGAlterVol       -3
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -7
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -11
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nRst, $07
+	smpsPSGAlterVol       -7
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $01
+	smpsPSGAlterVol       -3
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $03
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -7
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -11
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $07
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       -10
+	smpsPSGAlterVol       -7
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -3
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -7
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $0C
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
 	smpsPSGAlterVol       -11
-	smpsSetVol       $30
-	smpsPSGAlterVol       -11
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -7
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $07
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -3
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       -3
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
@@ -10737,223 +9191,232 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -7
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $03
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -11
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -10
+	smpsPSGAlterVol       -7
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -3
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $07
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
 	smpsPSGAlterVol       -7
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -11
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -3
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -11
 	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $0C
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsSetVol       $10
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       -7
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $07
+	smpsPSGAlterVol       -3
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -7
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -11
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nRst, $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	smpsPSGAlterVol       $01
@@ -10962,739 +9425,382 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsSetVol       $08
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
+	dc.b	nRst, $03
 	smpsPSGAlterVol       -10
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       -3
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       -3
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -7
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -11
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $20
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $10
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -3
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -7
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $07
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -11
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -7
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $0C
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -3
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -11
-	smpsSetVol       $30
-	smpsPSGAlterVol       -11
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -7
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	smpsPSGAlterVol       $02
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $07
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -11
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -10
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       -7
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -10
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -3
-	dc.b	nMaxPSG1, $02
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -11
-	smpsSetVol       $28
-	smpsPSGAlterVol       -11
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $18
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
+	dc.b	nRst, $03
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -3
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $28
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	smpsSetVol       $20
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -11
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -10
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -10
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -3
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -7
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -11
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -3
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       -3
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $48
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
 	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -11
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -10
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -3
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $28
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $07
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -11
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsSetVol       $48
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       -3
-	smpsSetVol       $10
-	smpsPSGAlterVol       -3
-	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nRst, $09
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
@@ -11704,7 +9810,6 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsSetVol       $68
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
@@ -11712,223 +9817,28 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -11
-	smpsSetVol       $38
-	smpsPSGAlterVol       -11
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       -10
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       -3
-	smpsSetVol       $08
-	smpsPSGAlterVol       -3
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -7
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $02
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -11
-	smpsSetVol       $28
-	smpsPSGAlterVol       -11
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -12
-	smpsSetVol       $30
-	smpsPSGAlterVol       -12
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -12
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -12
 	dc.b	nMaxPSG1, $01
@@ -11945,335 +9855,150 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       -12
-	smpsSetVol       $30
-	smpsPSGAlterVol       -12
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
-	smpsSetVol       $68
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	smpsPSGAlterVol       -12
-	smpsSetVol       $60
-	smpsPSGAlterVol       -12
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -12
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $20
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
-	smpsSetVol       $68
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
 	smpsPSGAlterVol       -12
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -12
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -12
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -12
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $30
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -12
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	nRst, $09
-	smpsSetVol       $68
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
 	smpsPSGAlterVol       -12
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $30
+	dc.b	nRst, $09
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
@@ -12282,38 +10007,39 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $28
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
 	smpsPSGAlterVol       -12
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       -12
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
@@ -12323,385 +10049,34 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -12
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -12
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -12
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -12
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $28
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -12
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -12
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -12
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $28
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -12
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -12
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $30
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $20
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
 	smpsPSGAlterVol       -12
-	smpsSetVol       $68
-	smpsPSGAlterVol       -12
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
@@ -12710,314 +10085,514 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -12
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $60
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -12
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $28
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
 	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $68
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -12
-	smpsSetVol       $48
-	smpsPSGAlterVol       -12
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $40
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       -12
-	smpsSetVol       $10
-	smpsPSGAlterVol       -12
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $08
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nRst, $09
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $68
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       -12
-	smpsSetVol       $40
-	smpsPSGAlterVol       -12
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $38
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $28
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -12
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $58
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       -12
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	nMaxPSG1, $02
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	smpsSetVol       $20
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	dc.b	nRst, $09
-	smpsSetVol       $68
+	smpsPSGAlterVol       -12
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
 	smpsPSGAlterVol       -12
-	smpsSetVol       $60
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
 	smpsPSGAlterVol       -12
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	smpsPSGAlterVol       -12
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	smpsPSGAlterVol       -12
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	smpsPSGAlterVol       -12
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	smpsPSGAlterVol       -12
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	smpsPSGAlterVol       -12
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	smpsPSGAlterVol       -12
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	smpsPSGAlterVol       -12
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	smpsPSGAlterVol       -12
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	smpsPSGAlterVol       -12
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $01
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
@@ -13028,33 +10603,351 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
-	smpsSetVol       $50
-	smpsPSGAlterVol       $01
-	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
 	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
 	smpsPSGAlterVol       -12
-	smpsSetVol       $28
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
 	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	nRst, $09
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $01
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       -12
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	smpsPSGAlterVol       $01
+	smpsPSGAlterVol       $01
+	dc.b	nMaxPSG1, $02
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
@@ -13062,2944 +10955,10 @@ Snd_DV2_GEN_CFZ_PSG3:
 	smpsPSGAlterVol       $01
 	smpsPSGAlterVol       $01
 	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nMaxPSG1, $02
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	smpsPSGAlterVol       -9
-	smpsSetVol       $10
-	smpsPSGAlterVol       -9
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $60
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $16
-	smpsSetVol       $60
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $16
-	smpsSetVol       $60
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $16
-	smpsSetVol       $60
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $07
-	smpsSetVol       $60
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $0C
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $07
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $01
-	smpsSetVol       $60
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $03
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $07
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $0C
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $07
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $01
-	smpsSetVol       $60
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $03
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $07
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $0C
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $07
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $01
-	smpsSetVol       $60
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $03
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $07
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $0C
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $07
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $01
-	smpsSetVol       $60
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $03
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $07
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $0C
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $07
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $01
-	smpsSetVol       $60
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $03
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $07
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $0C
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $07
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $01
-	smpsSetVol       $60
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $03
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $07
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $0C
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $07
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $01
-	smpsSetVol       $60
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $03
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $07
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $0C
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $07
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $01
-	smpsSetVol       $60
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $03
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $07
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $20
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $18
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $10
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $08
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	dc.b	nRst, $09
-	smpsSetVol       $68
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $60
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
-	smpsSetVol       $58
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $50
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $48
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $40
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $38
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $30
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $02
-	smpsSetVol       $28
-	dc.b	smpsNoAttack
-	dc.b	nMaxPSG1, $01
 	smpsJump         Snd_DV2_GEN_CFZ_PSG3
 
