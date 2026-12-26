@@ -1114,8 +1114,7 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nD4, $06, smpsNoAttack, nC4, $08, nRst, $01, nBb3, $06, smpsNoAttack, nA3, $08
 	dc.b	nRst, $01, nG3, $06, smpsNoAttack, nFs3, $08, nRst, $01, nD3, $06, nRst, $09
 	smpsPan          panCentre, $00
-	smpsSetvoice     $05
-	smpsAlterVol       $0A
+	smpsAlterVol       $FC
 	dc.b	nBb4, $06, smpsNoAttack, nA4, $08, nRst, $01, nG4, $06, smpsNoAttack, nFs4, $08
 	dc.b	nRst, $01, nEb4, $06, smpsNoAttack, nD4, $08, nRst, $01, nBb3, $06, nRst, $09
 	smpsPan          panLeft, $00
@@ -1171,6 +1170,7 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nG3, $72, smpsNoAttack, nEb3, $1B, nRst, $09, nEb3, $51, nRst, $03, nF3, $1B
 	dc.b	nRst, $09, nF3, $51, nRst, $03, nF3, $36, nRst, $0C, nG3, $30
 	dc.b	nRst, $0C
+	smpsAlterVol       $05
 	smpsSetvoice     $0D
 	smpsAlterVol       $01
 	dc.b	nAb3, $27, nRst, $0F, nB3, $33, nRst, $0F
