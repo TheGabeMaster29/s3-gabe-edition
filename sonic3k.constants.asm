@@ -529,16 +529,18 @@ S3D_Kit_Table			ds.b S3D_TrackCount
 Jingle_Kit_Table		ds.b Jingle_Count
 	if Sonic3_Complete
 S3K_Ver_Table			ds.b S3K_VerCount	; SRAM shadow in $44 tail (replaces slack)
-	if GameOptions_PadTailBytes+S3K_VerShadowBytes>GameOptions_PadBudget
-		fatal "Game Options pad: $\{GameOptions_PadTailBytes+S3K_VerShadowBytes} exceeds $\{GameOptions_PadBudget}"
+Sound_options_page		ds.b 1	; 0 music/driver page, 1 gameplay page
+	if GameOptions_PadTailBytes+S3K_VerShadowBytes+1>GameOptions_PadBudget
+		fatal "Game Options pad: $\{GameOptions_PadTailBytes+S3K_VerShadowBytes+1} exceeds $\{GameOptions_PadBudget}"
 	endif
 	if GameOptions_PadTailBytes>GameOptions_PadBudget
 		fatal "Game Options tail: $\{GameOptions_PadTailBytes} exceeds $\{GameOptions_PadBudget}"
 	endif
 	endif
-			ds.b (GameOptions_PadBudget-GameOptions_PadTailBytes-S3K_VerShadowBytes)
+			ds.b (GameOptions_PadBudget-GameOptions_PadTailBytes-S3K_VerShadowBytes-1)
 	else
-			ds.b ($44-(4+SongKit_Count+4))
+Sound_options_page		ds.b 1	; 0 music/driver page, 1 gameplay page
+			ds.b ($44-(4+SongKit_Count+4)-1)
 	endif
 Saved_data :=			*		; S3 uses a different address
 				ds.b $54		; saved data from 1 player mode

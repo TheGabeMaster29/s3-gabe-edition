@@ -1,11 +1,12 @@
 ; ---------------------------------------------------------------------------
-; Game Options — one page on the stock Sound Options open/draw path.
+; Game Options — two pages on the stock Sound Options open/draw path.
 ; S3&K / Complete only.
 ;
-; Rows: Music Event: <name>, Version, Drum Kit (per shared picker index),
-;       REV FREQ (that same index), Enable FM6, Z80 No Attack,
-;       Delay First Frame, Z80 DAC Interrupts, SFX REV FREQ,
-;       Comp Title Card, Hardcore Mode, Sound Test, Back.
+; Page 1: Music Track, Music Version, Drum Kit (per shared picker index),
+;         REV FREQ (that same index), Enable FM6, Z80 No Attack,
+;         Delay First Frame, Z80 DAC Interrupts, SFX REV FREQ,
+;         Sound Test, Next, Back.
+; Page 2: Comp Title Card, Hardcore Mode, Back.
 ; Campaign + 2P share one picker. Kits: Song_Kit_Table ↔ FeRAM.
 ; ---------------------------------------------------------------------------
 
@@ -19,19 +20,21 @@ SoundOpt_Delay = 6
     if SMPS_Z80DACInterrupts
 SoundOpt_DACInt = 7
 SoundOpt_SFXRev = 8
-SoundOpt_TitleCard = 9
-SoundOpt_Hardcore = 10
-SoundOpt_SoundTest = 11
-SoundOpt_Back = 12
-SoundOpt_Rows = 13
-    else
-SoundOpt_SFXRev = 7
-SoundOpt_TitleCard = 8
-SoundOpt_Hardcore = 9
-SoundOpt_SoundTest = 10
+SoundOpt_SoundTest = 9
+SoundOpt_Next = 10
 SoundOpt_Back = 11
 SoundOpt_Rows = 12
+    else
+SoundOpt_SFXRev = 7
+SoundOpt_SoundTest = 8
+SoundOpt_Next = 9
+SoundOpt_Back = 10
+SoundOpt_Rows = 11
     endif
+SoundOpt2_TitleCard = 0
+SoundOpt2_Hardcore = 1
+SoundOpt2_Back = 2
+SoundOpt2_Rows = 3
 
 ; Each row is centered on the 40-column plane: start = (40 - width) / 2.
 ; An odd width leaves the extra blank column on the right. Width is the
@@ -234,14 +237,25 @@ SoundOptions_Main:
 		move.b	(Ctrl_1_pressed).w,d0
 		btst	#button_start,d0
 		beq.s	.checkb
+		tst.b	(Sound_options_page).w
+		bne.s	.startpage2
+		cmpi.b	#SoundOpt_Next,(Sound_options_cursor).w
+		beq.w	SoundOptions_GotoPage2
 		cmpi.b	#SoundOpt_Back,(Sound_options_cursor).w
 		beq.w	SoundOptions_Exit
+		bra.s	.checkb
+
+.startpage2:
+		cmpi.b	#SoundOpt2_Back,(Sound_options_cursor).w
+		beq.w	SoundOptions_GotoPage1
 
 .checkb:
 		btst	#button_B,d0
 		beq.s	SoundOptions_Draw
-		; Music Event row: B = zone-step back (handled in LevelNav).
+		; Music Track row: B = zone-step back (handled in LevelNav).
 		; Sound Test: B = −$10 (stock). Otherwise B leaves.
+		tst.b	(Sound_options_page).w
+		bne.w	SoundOptions_Exit
 		cmpi.b	#SoundOpt_Level,(Sound_options_cursor).w
 		beq.s	SoundOptions_Draw
 		cmpi.b	#SoundOpt_SoundTest,(Sound_options_cursor).w
@@ -295,6 +309,7 @@ SoundOptions_Exit:
 ; here (DAC sync is C-play / kit audition only).
 SoundOptions_InitState:
 		clr.b	(Sound_options_cursor).w
+		clr.b	(Sound_options_page).w
 		; Angel Island 1. The picker index is not saved, so a value that
 		; used to land on Main Menu opens here.
 		clr.b	(Game_options_level_index).w
@@ -539,19 +554,24 @@ SoundOptions_Controls:
 		move.b	(Ctrl_1).w,d1
 		andi.b	#button_up_mask|button_down_mask,d1
 		beq.w	SoundOptions_Adjust
+		move.w	d1,-(sp)
+		bsr.w	SoundOptions_RowCount
+		move.w	d1,d2
+		move.w	(sp)+,d1
 		moveq	#0,d0
 		move.b	(Sound_options_cursor).w,d0
 		btst	#button_up,d1
 		beq.s	.down
 		subq.b	#1,d0
 		bcc.s	.down
-		moveq	#SoundOpt_Rows-1,d0
+		move.w	d2,d0
+		subq.b	#1,d0
 
 .down:
 		btst	#button_down,d1
 		beq.s	.store
 		addq.b	#1,d0
-		cmpi.b	#SoundOpt_Rows,d0
+		cmp.b	d2,d0
 		blo.s	.store
 		moveq	#0,d0
 
@@ -562,11 +582,26 @@ SoundOptions_Controls:
 
 ; ---------------------------------------------------------------------------
 
+; d1.w = selectable rows on the open page.
+SoundOptions_RowCount:
+		moveq	#SoundOpt_Rows,d1
+		tst.b	(Sound_options_page).w
+		beq.s	.done
+		moveq	#SoundOpt2_Rows,d1
+.done:
+		rts
+
+; ---------------------------------------------------------------------------
+
 SoundOptions_Adjust:
 		moveq	#0,d0
 		move.b	(Sound_options_cursor).w,d0
+		tst.b	(Sound_options_page).w
+		bne.s	.page2
 		cmpi.b	#SoundOpt_SoundTest,d0
 		beq.w	SoundOptions_SoundTest
+		cmpi.b	#SoundOpt_Next,d0
+		beq.s	SoundOptions_AdjustDone
 		cmpi.b	#SoundOpt_Back,d0
 		beq.s	SoundOptions_AdjustDone
 		cmpi.b	#SoundOpt_Level,d0
@@ -594,11 +629,14 @@ SoundOptions_Adjust:
 		lea	(RevFreq_SFX).w,a1
 		cmpi.b	#SoundOpt_SFXRev,d0
 		beq.s	SoundOptions_Flip
+		bra.s	SoundOptions_AdjustDone
+
+.page2:
 		lea	(Comp_TitleCard).w,a1
-		cmpi.b	#SoundOpt_TitleCard,d0
+		cmpi.b	#SoundOpt2_TitleCard,d0
 		beq.s	SoundOptions_Flip
 		lea	(Hardcore_Mode).w,a1
-		cmpi.b	#SoundOpt_Hardcore,d0
+		cmpi.b	#SoundOpt2_Hardcore,d0
 		beq.s	SoundOptions_Flip
 
 SoundOptions_AdjustDone:
@@ -610,13 +648,35 @@ SoundOptions_Flip:
 		andi.b	#button_left_mask|button_right_mask,d1
 		beq.s	.done
 		eori.b	#1,(a1)
-		lea	(Hardcore_Mode).w,a2
-		cmpa.l	a2,a1
-		bne.s	.done
-		jsr	(DriverOptions_Save).l
 
 .done:
 		rts
+; ---------------------------------------------------------------------------
+
+; Fade out on the current page, swap pages while the screen is black,
+; then fade in. BuildPlane returns here, so this stays inside SoundOptions.
+SoundOptions_GotoPage2:
+		jsr	(Pal_FadeToBlack).l
+		move.b	#1,(Sound_options_page).w
+		clr.b	(Sound_options_cursor).w
+		bra.s	SoundOptions_ShowPage
+
+SoundOptions_GotoPage1:
+		jsr	(Pal_FadeToBlack).l
+		clr.b	(Sound_options_page).w
+		move.b	#SoundOpt_Next,(Sound_options_cursor).w
+
+SoundOptions_ShowPage:
+		bsr.w	SoundOptions_BuildPlane
+		move	#$2700,sr
+		moveq	#palette_line_0,d3
+		bsr.w	SoundOptions_DrawAll
+		move.w	#palette_line_3,d3
+		bsr.w	SoundOptions_DrawSelected
+		move	#$2300,sr
+		bsr.w	SoundOptions_BiasScroll
+		jsr	(Pal_FadeFromBlack).l
+		bra.w	SoundOptions_Main
 ; ---------------------------------------------------------------------------
 
 ; Left/Right step one entry and stop at the first and last row.
@@ -2309,6 +2369,8 @@ SoundOptions_SoundTest:
 ; =============== S U B R O U T I N E =======================================
 
 SoundOptions_StampValues:
+		tst.b	(Sound_options_page).w
+		bne.w	SoundOptions_StampPage2
 		bsr.w	SoundOptions_StampVersion
 		bsr.w	SoundOptions_StampLevelName
 		; Kit for the shared picker index (never the global DAC alone).
@@ -2409,28 +2471,6 @@ SoundOptions_StampValues:
 		moveq	#3,d1
 		bsr.w	SoundOptions_PlaceRow
 		bsr.w	SoundOptions_Copy3
-		; Comp Title Card
-		moveq	#0,d0
-		move.b	(Comp_TitleCard).w,d0
-		andi.b	#1,d0
-		bsr.w	SoundOptions_NameOff
-		lea	(OnOff_Names).l,a0
-		lea	(a0,d0.w),a0
-		moveq	#SoundOpt_TitleCard,d0
-		moveq	#3,d1
-		bsr.w	SoundOptions_PlaceRow
-		bsr.w	SoundOptions_Copy3
-		; Hardcore Mode
-		moveq	#0,d0
-		move.b	(Hardcore_Mode).w,d0
-		andi.b	#1,d0
-		bsr.w	SoundOptions_NameOff
-		lea	(OnOff_Names).l,a0
-		lea	(a0,d0.w),a0
-		moveq	#SoundOpt_Hardcore,d0
-		moveq	#3,d1
-		bsr.w	SoundOptions_PlaceRow
-		bsr.w	SoundOptions_Copy3
 		; Sound Test *XX*
 		moveq	#SoundOpt_SoundTest,d0
 		moveq	#4,d1
@@ -2447,10 +2487,40 @@ SoundOptions_StampValues:
 		moveq	#0,d0
 		move.b	(SoundOpt_Star).l,d0
 		move.w	d0,(a1)
+		moveq	#SoundOpt_Next,d0
+		moveq	#0,d1
+		bsr.w	SoundOptions_PlaceRow
 		moveq	#SoundOpt_Back,d0
 		moveq	#0,d1
 		bra.w	SoundOptions_PlaceRow
 ; End of function SoundOptions_StampValues
+
+SoundOptions_StampPage2:
+		; Comp Title Card
+		moveq	#0,d0
+		move.b	(Comp_TitleCard).w,d0
+		andi.b	#1,d0
+		bsr.w	SoundOptions_NameOff
+		lea	(OnOff_Names).l,a0
+		lea	(a0,d0.w),a0
+		moveq	#SoundOpt2_TitleCard,d0
+		moveq	#3,d1
+		bsr.w	SoundOptions_PlaceRow
+		bsr.w	SoundOptions_Copy3
+		; Hardcore Mode
+		moveq	#0,d0
+		move.b	(Hardcore_Mode).w,d0
+		andi.b	#1,d0
+		bsr.w	SoundOptions_NameOff
+		lea	(OnOff_Names).l,a0
+		lea	(a0,d0.w),a0
+		moveq	#SoundOpt2_Hardcore,d0
+		moveq	#3,d1
+		bsr.w	SoundOptions_PlaceRow
+		bsr.w	SoundOptions_Copy3
+		moveq	#SoundOpt2_Back,d0
+		moveq	#0,d1
+		bra.w	SoundOptions_PlaceRow
 
 ; ---------------------------------------------------------------------------
 ; Center "MUSIC EVENT: " + the current name. Campaign names come from
@@ -2473,7 +2543,8 @@ SoundOptions_StampLevelName:
 .noact:
 		bsr.w	SoundOptions_CenterCol		; d0 = column
 		moveq	#0,d1
-		move.b	(SoundOptions_Lines).l,d1
+		bsr.w	SoundOptions_LineTable
+		move.b	(a2),d1
 		mulu.w	#SoundOpt_PlaneWidth*2,d1
 		lea	(RAM_start).l,a2
 		adda.w	d1,a2
@@ -2620,6 +2691,10 @@ SoundOptions_CenterCol:
 ; Preserves d0. Clobbers d1/d2.
 SoundOptions_LabelPtr:
 		lea	(SoundOptions_Text).l,a0
+		tst.b	(Sound_options_page).w
+		beq.s	.table
+		lea	(SoundOptions_Text2).l,a0
+.table:
 		tst.w	d0
 		beq.s	.got
 		move.w	d0,d1
@@ -2652,8 +2727,10 @@ SoundOptions_PlaceRow:
 		move.w	d0,-(sp)		; row, CenterCol reuses d0
 		bsr.w	SoundOptions_CenterCol
 		move.w	(sp)+,d4
-		lea	(SoundOptions_Lines).l,a1
-		move.b	(a1,d4.w),d4
+		move.w	d0,-(sp)		; start column, LineOf reuses d0
+		move.w	d4,d0
+		bsr.w	SoundOptions_LineOf
+		move.w	(sp)+,d0
 		andi.w	#$FF,d4
 		mulu.w	#SoundOpt_PlaneWidth*2,d4
 		lea	(RAM_start).l,a1
@@ -2739,13 +2816,15 @@ SoundOptions_HexDigit:
 ; white then yellow in the same frame (yellow/white flicker on level change
 ; and on the stuck Version row).
 SoundOptions_DrawAll:
+		bsr.w	SoundOptions_RowCount
+		move.w	d1,d7
 		moveq	#0,d6
 		move.b	(Sound_options_cursor).w,d6
-		cmpi.b	#SoundOpt_Rows,d6
+		cmp.b	d7,d6
 		blo.s	.cursorok
 		moveq	#0,d6
 .cursorok:
-		lea	(SoundOptions_Lines).l,a2
+		bsr.w	SoundOptions_LineTable
 		moveq	#0,d5
 
 .row:
@@ -2753,12 +2832,12 @@ SoundOptions_DrawAll:
 		beq.s	.skip
 		moveq	#0,d4
 		move.b	(a2,d5.w),d4
-		movem.l	d5-d6,-(sp)
+		movem.l	d5-d7/a2,-(sp)
 		bsr.w	SoundOptions_DrawRow
-		movem.l	(sp)+,d5-d6
+		movem.l	(sp)+,d5-d7/a2
 .skip:
 		addq.w	#1,d5
-		cmpi.w	#SoundOpt_Rows,d5
+		cmp.w	d7,d5
 		blo.s	.row
 		rts
 ; End of function SoundOptions_DrawAll
@@ -2768,16 +2847,16 @@ SoundOptions_DrawAll:
 
 
 SoundOptions_DrawSelected:
+		bsr.w	SoundOptions_RowCount
 		moveq	#0,d0
 		move.b	(Sound_options_cursor).w,d0
-		cmpi.b	#SoundOpt_Rows,d0
+		cmp.b	d1,d0
 		blo.s	.ok
 		moveq	#0,d0
 		move.b	d0,(Sound_options_cursor).w
 .ok:
-		moveq	#0,d4
-		lea	(SoundOptions_Lines).l,a2
-		move.b	(a2,d0.w),d4
+		bsr.w	SoundOptions_LineOf
+		; d4 = nametable line from LineOf
 
 ; d3 = palette to add. d4 = nametable line.
 ; The whole visible line is copied so a centered row is drawn wherever
@@ -2807,33 +2886,47 @@ SoundOptions_DrawRow:
 ; End of function SoundOptions_DrawRow
 
 ; ---------------------------------------------------------------------------
-; Rows are one blank line apart. The tile block is centered on the
-; 28-line plane: top margin is (28 - block) / 2, spare line on the
-; bottom. Glyph ink does not fill the tile, so that placement left the
-; ink 4px high (measured y 41–174: 41px above, 49px below). One more
-; tile row would swap those margins. SoundOptions_BiasScroll moves
-; plane A down 4px so the ink margins meet. A new row recenters the
-; tile block because the start line comes from SoundOpt_Rows. Every
-; stamp and the highlight read this table. There is no cursor sprite.
+; Page 1 keeps the old every-other-line pitch, then leaves a blank line
+; before SFX REV FREQ, and another before NEXT. BACK stays on line 25.
+; Page 2 starts COMP TITLE CARD and HARDCORE MODE on the same lines as
+; the first two page-1 rows, and BACK on that same last line.
+; Glyph ink sits 4px high in the tile, so SoundOptions_BiasScroll moves
+; plane A down 4px. Every stamp and the highlight read these tables.
 SoundOptions_BiasScroll:
 		move.w	#256-4,(V_scroll_value_FG).w	; 32-tile plane, content down 4px
 		clr.w	(V_scroll_value_BG).w
 		rts
-SoundOpt_PlaneLines = 28
-SoundOpt_LinePitch = 2
-SoundOpt_BlockLines = SoundOpt_LinePitch*(SoundOpt_Rows-1)+1
-	if SoundOpt_BlockLines>SoundOpt_PlaneLines
-		fatal "Game Options rows do not fit the plane"
-	endif
-SoundOpt_FirstLine = (SoundOpt_PlaneLines-SoundOpt_BlockLines)/2
+
+; a2 = line table for the open page. Clobbers nothing else.
+SoundOptions_LineTable:
+		lea	(SoundOptions_Lines).l,a2
+		tst.b	(Sound_options_page).w
+		beq.s	.done
+		lea	(SoundOptions_Lines2).l,a2
+.done:
+		rts
+
+; d0.w = row. Returns d4.w = nametable line. Clobbers a2.
+SoundOptions_LineOf:
+		bsr.s	SoundOptions_LineTable
+		moveq	#0,d4
+		move.b	(a2,d0.w),d4
+		rts
+
 SoundOptions_Lines:
-ol set SoundOpt_FirstLine
-	rept SoundOpt_Rows
-		dc.b ol
-ol set ol+SoundOpt_LinePitch
-	endm
+		dc.b	1,3,5,7,9,11,13
+    if SMPS_Z80DACInterrupts
+		dc.b	15
+    endif
+		dc.b	18,20,23,25
 	if (*-SoundOptions_Lines)<>SoundOpt_Rows
 		fatal "SoundOptions_Lines count"
+	endif
+		even
+SoundOptions_Lines2:
+		dc.b	1,3,25
+	if (*-SoundOptions_Lines2)<>SoundOpt2_Rows
+		fatal "SoundOptions_Lines2 count"
 	endif
 		even
 ; Row labels, one per SoundOpt_* index. Index 0 is a placeholder: the
@@ -2852,9 +2945,12 @@ SoundOptions_Text:
 		levselstr "Z80 DAC INTERRUPTS:"
     endif
 		levselstr "SFX REV FREQ:"
+		levselstr "SOUND TEST"
+		levselstr "NEXT"
+		levselstr "BACK"
+SoundOptions_Text2:
 		levselstr "COMP TITLE CARD:"
 		levselstr "HARDCORE MODE:"
-		levselstr "SOUND TEST"
 		levselstr "BACK"
 
 SoundOptions_MusicPrefix:	levselstr "MUSIC TRACK: "
