@@ -62130,7 +62130,10 @@ loc_2D716:
 		move.b	(Apparent_zone_and_act).w,d0		; Otherwise, just use current zone
 		cmpi.b	#$18,d0
 		bne.s	loc_2D746_GHZ
-		moveq	#0,d0				; GHZ has no title-card art yet
+		lea	(ArtKosM_GHZTitleCard).l,a1
+		move.w	#tiles_to_bytes($54D),d2
+		jsr	(Queue_Kos_Module).l
+		bra.s	TitleCard_InitCommon
 loc_2D746_GHZ:
 
 loc_2D746:
@@ -62344,7 +62347,8 @@ Obj_TitleCardName:
 		move.b	(Apparent_zone).w,d0
 		cmpi.b	#$18,d0
 		bne.s	loc_2D934_GHZName
-		moveq	#0,d0				; GHZ uses the Angel Island name frame until it has its own card
+		move.b	#21,mapping_frame(a0)		; GREEN HILL
+		bra.s	loc_2D956
 loc_2D934_GHZName:
 		add.b	d0,mapping_frame(a0)
 		moveq	#$D,d0

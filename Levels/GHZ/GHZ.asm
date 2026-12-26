@@ -228,6 +228,9 @@ GHZ1_Sprites:
 GHZ1_Rings:
 		binclude "Levels/GHZ/Ring Pos/1.bin"
 		even
+ArtKosM_GHZTitleCard:
+		binclude "Levels/GHZ/Title Card/Title Card.kosm"
+		even
 ArtUnc_GHZFlower1:
 		binclude "Levels/GHZ/Tiles/Animated/Flower Large.unc"
 		even

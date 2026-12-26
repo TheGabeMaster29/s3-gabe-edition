@@ -20,6 +20,7 @@ Map_TitleCard_:
 		dc.w Map_TitleCard_Competition-Map_TitleCard_
 		dc.w Map_TitleCard_Bonus-Map_TitleCard_
 		dc.w Map_TitleCard_Stage-Map_TitleCard_
+		dc.w Map_TitleCard_GHZ-Map_TitleCard_
 Map_TitleCard_Blank:dc.w 0
 Map_TitleCard_Banner:dc.w $10
 		dc.b  $58,   9, $85, $10, $FF, $E8
@@ -222,3 +223,13 @@ Map_TitleCard_Stage:dc.w 5
 		dc.b    0,   6, $85, $4D,   0, $20
 		dc.b    0,   6, $85, $59,   0, $30
 		dc.b    0,   6, $85, $1C,   0, $40
+Map_TitleCard_GHZ:dc.w 9
+		dc.b    0,   6, $85, $4D, $FF, $C0
+		dc.b    0,   6, $85, $53, $FF, $D0
+		dc.b    0,   6, $85, $59, $FF, $E0
+		dc.b    0,   6, $85, $59, $FF, $F0
+		dc.b    0,   6, $85, $5F,   0,   0
+		dc.b    0,   6, $85, $65,   0, $18
+		dc.b    0,   2, $85, $6B,   0, $28
+		dc.b    0,   2, $85, $6E,   0, $30
+		dc.b    0,   2, $85, $6E,   0, $38
