@@ -1,4 +1,5 @@
-; DV2 GEN CFZ — Casino Forest GEN. vgm2smps v0.9.0 + track flatten (stable pitches); FM2/FM4/DAC/PSG3 VGM-phrased.
+; DV2 GEN CFZ — experimental rip restored (no flatten); FM4 intro grid; retranslators.
+
 
 Snd_DV2_GEN_CFZ_Header:
 	smpsHeaderStartSong 3
@@ -614,7 +615,6 @@ Snd_DV2_GEN_CFZ_Voices:
 
 
 Snd_DV2_GEN_CFZ_DAC:
-
 	dc.b	dKickS3, $01, nRst, $1D, dKickS3, $01, nRst, $1D, dKickS3, $01, nRst, $1D
 	dc.b	dKickS3, $01, nRst, $1D, dKickS3, $01, nRst, $1D, dKickS3, $01, nRst, $1D
 	dc.b	dKickS3, $01, nRst, $1D, dKickS3, $01, nRst, $1D, dKickS3, $01, nRst, $1D
@@ -717,10 +717,113 @@ Snd_DV2_GEN_CFZ_DAC:
 	dc.b	dKickS3, $01, nRst, $05, dSnareS3, $01, nRst, $08, dSnareS3, $01, nRst, $05
 	smpsJump         Snd_DV2_GEN_CFZ_DAC
 
-
+Snd_DV2_GEN_CFZ_FM1:
+	smpsPan          panCentre, $00
+	smpsSetvoice     $00
+	dc.b	nG2, $06, nRst, $09, nG2, $06, nRst, $09, nBb2, $09, smpsNoAttack, nC3, $06
+	dc.b	nRst, $09, nCs3, $06, nRst, $09, nC3, $06, nRst, $09, nBb2, $06
+	dc.b	nRst, $09, nG2, $06, smpsNoAttack, nF2, $0C, nRst, $03, nG2, $06, nRst, $09
+	dc.b	nG2, $06, nRst, $03, nG2, $06, smpsNoAttack, nBb2, $09, smpsNoAttack, nC3, $06
+	dc.b	nRst, $09, nCs3, $06, nRst, $09, nC3, $06, nRst, $09, nBb2, $06
+	dc.b	nRst, $09, nG2, $06, smpsNoAttack, nF2, $0C, nRst, $03, nG2, $06, nRst, $09
+	dc.b	nG2, $06, nRst, $09, nBb2, $09, smpsNoAttack, nC3, $06, nRst, $09, nCs3, $06
+	dc.b	nRst, $09, nC3, $06, nRst, $09, nBb2, $06, nRst, $09, nG2, $06, smpsNoAttack
+	dc.b	nF2, $0C, nRst, $03, nD2, $06, nRst, $36, nD2, $06, nRst, $36
+	dc.b	nD2, $06, nRst, $36, nCs2, $06, nRst, $03, nCs2, $09, nRst, $06
+	dc.b	nD2, $0C, nRst, $18, nG2, $06, nRst, $09, nG2, $06, nRst, $09
+	dc.b	nBb2, $09, smpsNoAttack, nC3, $06, nRst, $09, nCs3, $06, nRst, $09, nC3, $06
+	dc.b	nRst, $09, nBb2, $06, nRst, $09, nG2, $06, smpsNoAttack, nF2, $0C, nRst, $03
+	dc.b	nG2, $06, nRst, $09, nG2, $06, nRst, $03, nG2, $06, smpsNoAttack, nBb2, $09, smpsNoAttack
+	dc.b	nC3, $06, nRst, $09, nCs3, $06, nRst, $09, nC3, $06, nRst, $09
+	dc.b	nBb2, $06, nRst, $09, nG2, $06, smpsNoAttack, nF2, $0C, nRst, $03, nG2, $06
+	dc.b	nRst, $09, nG2, $06, nRst, $09, nBb2, $09, smpsNoAttack, nC3, $06, nRst, $09
+	dc.b	nCs3, $06, nRst, $09, nC3, $06, nRst, $09, nBb2, $06, nRst, $09
+	dc.b	nG2, $06, smpsNoAttack, nF2, $0C, nRst, $03, nD2, $06, nRst, $30, nD2, $06, smpsNoAttack
+	dc.b	nCs3, $06, nRst, $03, nCs3, $09, nRst, $06, nD3, $0C, nRst, $18
+	dc.b	nG2, $06, nRst, $09, nG2, $06, nRst, $09, nBb2, $09, smpsNoAttack, nC3, $06
+	dc.b	nRst, $09, nCs3, $06, nRst, $09, nC3, $06, nRst, $09, nBb2, $06
+	dc.b	nRst, $09, nG2, $06, smpsNoAttack, nF2, $0C, nRst, $03, nG2, $06, nRst, $09
+	dc.b	nG2, $06, nRst, $03, nG2, $06, smpsNoAttack, nBb2, $09, smpsNoAttack, nC3, $06
+	dc.b	nRst, $09, nCs3, $06, nRst, $09, nC3, $06, nRst, $09, nBb2, $06
+	dc.b	nRst, $09, nG2, $06, smpsNoAttack, nF2, $0C, nRst, $03, nG2, $06, nRst, $09
+	dc.b	nG2, $06, nRst, $09, nBb2, $09, smpsNoAttack, nC3, $06, nRst, $09, nCs3, $06
+	dc.b	nRst, $09, nC3, $06, nRst, $09, nBb2, $06, nRst, $09, nG2, $06, smpsNoAttack
+	dc.b	nF2, $0C, nRst, $03
+	smpsSetvoice     $01
+	dc.b	nD3, $06, nRst, $09, nD3, $06, nRst, $09, nD3, $06, nRst, $03
+	dc.b	nD3, $06, nRst, $09, nD3, $06, nRst, $36
+	smpsSetvoice     $00
+	dc.b	nEb3, $06, nRst, $0F, nEb3, $06, nRst, $09, nEb3, $09, smpsNoAttack, nC3, $06
+	dc.b	nRst, $09, nEb3, $06, nRst, $09, nEb3, $06, smpsNoAttack, nBb2, $0F, smpsNoAttack
+	dc.b	nEb3, $0F, smpsNoAttack, nE3, $09, smpsNoAttack, nF3, $06, nRst, $0F, nF3, $06
+	dc.b	nRst, $09, nF3, $09, smpsNoAttack, nC3, $06, nRst, $09, nF3, $06, nRst, $09
+	dc.b	nF3, $06, smpsNoAttack, nC3, $0F, smpsNoAttack, nF3, $0F, smpsNoAttack, nFs3, $09, smpsNoAttack
+	dc.b	nG3, $06, nRst, $0F, nG3, $06, nRst, $09, nG3, $09, smpsNoAttack, nD3, $09
+	dc.b	nRst, $06, nG3, $06, nRst, $09, nG3, $06, smpsNoAttack, nD3, $0F, smpsNoAttack
+	dc.b	nG3, $0F, smpsNoAttack, nD3, $0F, smpsNoAttack, nG3, $06, nRst, $09, nG3, $06
+	dc.b	nRst, $09, nG3, $0F, smpsNoAttack, nA3, $09, smpsNoAttack, nBb3, $06, nRst, $09
+	dc.b	nBb3, $06, smpsNoAttack, nA3, $0F, smpsNoAttack, nG3, $0F, smpsNoAttack, nF3, $09, smpsNoAttack
+	dc.b	nEb3, $06, nRst, $0F, nEb3, $06, nRst, $09, nEb3, $09, smpsNoAttack, nC3, $06
+	dc.b	nRst, $09, nEb3, $06, nRst, $09, nEb3, $06, smpsNoAttack, nBb2, $0F, smpsNoAttack
+	dc.b	nEb3, $0F, smpsNoAttack, nBb2, $09, smpsNoAttack, nF3, $06, nRst, $0F, nF3, $06
+	dc.b	nRst, $09, nF3, $09, smpsNoAttack, nC3, $06, nRst, $09, nF3, $06, nRst, $09
+	dc.b	nF3, $06, smpsNoAttack, nC3, $0F, smpsNoAttack, nF3, $0F, smpsNoAttack, nC3, $09, smpsNoAttack
+	dc.b	nF3, $15, smpsNoAttack, nC4, $09, smpsNoAttack, nF3, $18, nRst, $06, nF3, $06, smpsNoAttack
+	dc.b	nG2, $09, smpsNoAttack, nG3, $06, smpsNoAttack, nEb3, $09, smpsNoAttack, nG2, $24, smpsNoAttack
+	dc.b	nAb2, $06, nRst, $09, nAb2, $06, nRst, $09, nAb2, $06, nRst, $03
+	dc.b	nAb2, $09, nRst, $06, nB2, $21, nRst, $03, nG2, $1B, nRst, $03
+	smpsSetvoice     $02
+	dc.b	nC3, $0F, nRst, $09, nC3, $06, smpsNoAttack, nG2, $0F, nRst, $09, nG2, $06, smpsNoAttack
+	dc.b	nC2, $10, smpsNoAttack, nD2, $01, smpsNoAttack, nEb2, $01, smpsNoAttack, nE2, $01, smpsNoAttack
+	dc.b	nF2, $01, smpsNoAttack, nG2, $0A, smpsNoAttack, nAb2, $01, smpsNoAttack, nA2, $01, smpsNoAttack
+	dc.b	nBb2, $01, smpsNoAttack, nB2, $01, smpsNoAttack, nC3, $0B, smpsNoAttack, nB2, $0F, smpsNoAttack
+	dc.b	nBb2, $0F, nRst, $09, nBb2, $06, smpsNoAttack, nG2, $0F, nRst, $09, nG2, $06
+	dc.b	nRst, $09, nBb2, $06, smpsNoAttack, nG2, $0F, smpsNoAttack, nAb2, $01, smpsNoAttack, nA2, $01, smpsNoAttack
+	dc.b	nBb2, $0D, smpsNoAttack, nA2, $0F, smpsNoAttack, nAb2, $0F, nRst, $09, nAb2, $06, smpsNoAttack
+	dc.b	nEb2, $0F, nRst, $09, nEb2, $06, nRst, $09, nBb1, $06, smpsNoAttack, nB1, $01, smpsNoAttack
+	dc.b	nC2, $02, smpsNoAttack, nD2, $01, smpsNoAttack, nEb2, $0B, smpsNoAttack, nE2, $01, smpsNoAttack
+	dc.b	nFs2, $01, smpsNoAttack, nG2, $01, smpsNoAttack, nAb2, $0C, smpsNoAttack, nG2, $0F, smpsNoAttack
+	dc.b	nF2, $0F, smpsNoAttack, nC2, $10, smpsNoAttack, nD2, $01, smpsNoAttack, nEb2, $01, smpsNoAttack
+	dc.b	nE2, $01, smpsNoAttack, nF2, $0B, smpsNoAttack, nFs2, $0F, smpsNoAttack, nG2, $06, nRst, $03
+	dc.b	nG2, $06, nRst, $09, nAb2, $01, smpsNoAttack, nA2, $01, smpsNoAttack, nBb2, $01, smpsNoAttack
+	dc.b	nB2, $03, smpsNoAttack, nF3, $09, smpsNoAttack, nEb3, $06, smpsNoAttack, nD3, $09, smpsNoAttack
+	dc.b	nBb2, $07, smpsNoAttack, nB2, $03, smpsNoAttack, nC3, $0B, nRst, $09, nC3, $06, smpsNoAttack
+	dc.b	nG2, $0F, nRst, $09, nG2, $06, smpsNoAttack, nC2, $10, smpsNoAttack, nD2, $01, smpsNoAttack
+	dc.b	nEb2, $01, smpsNoAttack, nE2, $01, smpsNoAttack, nF2, $01, smpsNoAttack, nG2, $0A, smpsNoAttack
+	dc.b	nAb2, $01, smpsNoAttack, nA2, $01, smpsNoAttack, nBb2, $01, smpsNoAttack, nB2, $01, smpsNoAttack
+	dc.b	nC3, $0B, smpsNoAttack, nB2, $0F, smpsNoAttack, nBb2, $0F, nRst, $09, nBb2, $06, smpsNoAttack
+	dc.b	nG2, $0F, nRst, $09, nG2, $06, nRst, $09, nBb2, $06, smpsNoAttack, nG2, $0F, smpsNoAttack
+	dc.b	nAb2, $01, smpsNoAttack, nA2, $01, smpsNoAttack, nBb2, $0D, smpsNoAttack, nA2, $0F, smpsNoAttack
+	dc.b	nAb2, $0F, nRst, $09, nAb2, $06, smpsNoAttack, nEb2, $0F, nRst, $09, nEb2, $06
+	dc.b	nRst, $09, nBb1, $06, smpsNoAttack, nB1, $01, smpsNoAttack, nC2, $02, smpsNoAttack, nD2, $01, smpsNoAttack
+	dc.b	nEb2, $0B, smpsNoAttack, nE2, $01, smpsNoAttack, nFs2, $01, smpsNoAttack, nG2, $01, smpsNoAttack
+	dc.b	nAb2, $0C, smpsNoAttack, nG2, $0F, smpsNoAttack, nF2, $0F, smpsNoAttack, nC2, $10, smpsNoAttack
+	dc.b	nD2, $01, smpsNoAttack, nEb2, $01, smpsNoAttack, nE2, $01, smpsNoAttack, nF2, $0B, smpsNoAttack
+	dc.b	nFs2, $0F, smpsNoAttack, nG2, $06, nRst, $03, nG2, $06, nRst, $09, nAb2, $01, smpsNoAttack
+	dc.b	nA2, $01, smpsNoAttack, nBb2, $01, smpsNoAttack, nB2, $03, smpsNoAttack, nF3, $09, smpsNoAttack
+	dc.b	nEb3, $06, smpsNoAttack, nD3, $09, smpsNoAttack, nBb2, $06, smpsNoAttack
+	smpsSetvoice     $00
+	dc.b	nAb2, $0C, nRst, $03, nAb2, $06, nRst, $09, nEb3, $0F, nRst, $09
+	dc.b	nBb2, $09, nRst, $06, nBb2, $06, smpsNoAttack, nD3, $0F, smpsNoAttack, nF3, $0F, smpsNoAttack
+	dc.b	nD3, $0F, smpsNoAttack, nC3, $06, nRst, $09, nC3, $06, nRst, $09, nC3, $09, smpsNoAttack
+	dc.b	nG2, $0F, smpsNoAttack, nC3, $06, nRst, $09, nC3, $06, smpsNoAttack, nG2, $0F, smpsNoAttack
+	dc.b	nC3, $0F, smpsNoAttack, nBb2, $0F, smpsNoAttack, nAb2, $0C, nRst, $03, nAb2, $06
+	dc.b	nRst, $09, nEb3, $0F, nRst, $09, nBb2, $09, nRst, $06, nBb2, $06, smpsNoAttack
+	dc.b	nD3, $0F, smpsNoAttack, nF3, $0F, smpsNoAttack, nD3, $0F, smpsNoAttack, nC3, $06, nRst, $09
+	dc.b	nC3, $06, nRst, $09, nC3, $09, smpsNoAttack, nG2, $0F, smpsNoAttack, nC3, $06
+	dc.b	nRst, $09, nC3, $06, smpsNoAttack, nG2, $0F, smpsNoAttack, nC3, $0F, smpsNoAttack, nBb2, $0F, smpsNoAttack
+	dc.b	nAb2, $0C, nRst, $03, nAb2, $06, nRst, $09, nEb3, $0F, nRst, $09
+	dc.b	nBb2, $09, nRst, $06, nBb2, $06, smpsNoAttack, nD3, $0F, smpsNoAttack, nF3, $0F, smpsNoAttack
+	dc.b	nD3, $0F, smpsNoAttack, nC3, $06, nRst, $09, nC3, $06, nRst, $09, nC3, $09, smpsNoAttack
+	dc.b	nG2, $0F, smpsNoAttack, nC3, $06, nRst, $09, nC3, $06, smpsNoAttack, nG2, $0F, smpsNoAttack
+	dc.b	nC3, $0F, smpsNoAttack, nBb2, $0F, smpsNoAttack, nAb2, $0C, nRst, $03, nAb2, $06
+	dc.b	nRst, $09, nEb3, $0F, nRst, $09, nBb2, $09, nRst, $06, nBb2, $06, smpsNoAttack
+	dc.b	nD3, $0F, smpsNoAttack, nF3, $0F, smpsNoAttack, nD3, $0F, smpsNoAttack, nC3, $06, nRst, $09
+	dc.b	nC3, $06, nRst, $09, nC3, $09, smpsNoAttack, nG2, $0F, smpsNoAttack, nC3, $06
+	dc.b	nRst, $09, nC3, $06, smpsNoAttack, nG2, $0F, smpsNoAttack, nC3, $0F, smpsNoAttack, nBb2, $0F
+	smpsJump         Snd_DV2_GEN_CFZ_FM1
 
 Snd_DV2_GEN_CFZ_FM2:
-
 	smpsPan          panCentre, $00
 	smpsSetvoice     $03
 	dc.b	nG3, $0C, nRst, $03, nG3, $0C, nRst, $03, nBb3, $09, smpsNoAttack, nC4, $0C
@@ -818,10 +921,137 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $06, nF4, $12, nRst, $06, nE4, $15, smpsNoAttack, nC4, $4B
 	smpsJump         Snd_DV2_GEN_CFZ_FM2
 
-
+Snd_DV2_GEN_CFZ_FM3:
+	smpsPan          panLeft, $00
+	smpsSetvoice     $0D
+	dc.b	nG2, $0C, nRst, $03, nG2, $0C, nRst, $03, nBb2, $09, smpsNoAttack, nC3, $0C
+	dc.b	nRst, $03, nCs3, $0C, nRst, $03, nC3, $0C, nRst, $03, nBb2, $0C
+	dc.b	nRst, $03, nG2, $06, smpsNoAttack, nF2, $0C, nRst, $03, nG2, $0C, nRst, $03
+	dc.b	nG2, $0C, nRst, $03, nBb2, $09, smpsNoAttack, nC3, $0C, nRst, $03, nCs3, $0C
+	dc.b	nRst, $03, nC3, $0C, nRst, $03, nBb2, $0C, nRst, $03, nG2, $06, smpsNoAttack
+	dc.b	nF2, $0C, nRst, $03, nG2, $0C, nRst, $03, nG2, $0C, nRst, $03
+	dc.b	nBb2, $09, smpsNoAttack, nC3, $0C, nRst, $03, nCs3, $0C, nRst, $03, nC3, $0C
+	dc.b	nRst, $03, nBb2, $0C, nRst, $03, nG2, $06, smpsNoAttack, nF2, $0C, nRst, $0C
+	smpsSetvoice     $0E
+	dc.b	nBb4, $06, smpsNoAttack, nA4, $08, nRst, $01, nG4, $06, smpsNoAttack, nFs4, $08
+	dc.b	nRst, $01, nEb4, $06, smpsNoAttack, nD4, $08, nRst, $01, nBb3, $06, nRst, $09
+	smpsPan          panCentre, $00
+	smpsSetvoice     $0F
+	dc.b	nD5, $06, smpsNoAttack, nC5, $08, nRst, $01, nBb4, $06, smpsNoAttack, nA4, $08
+	dc.b	nRst, $01, nG4, $06, smpsNoAttack, nFs4, $08, nRst, $01, nD4, $06, nRst, $09
+	dc.b	nBb4, $06, smpsNoAttack, nA4, $08, nRst, $01, nG4, $06, smpsNoAttack, nFs4, $08
+	dc.b	nRst, $01, nEb4, $06, smpsNoAttack, nD4, $08, nRst, $01, nBb3, $06
+	smpsPan          panLeft, $00
+	smpsSetvoice     $10
+	dc.b	nE5, $06, nRst, $03, nE5, $06, nRst, $09, nFs5, $0C, nRst, $18
+	smpsSetvoice     $11
+	dc.b	nG3, $09, smpsNoAttack, nA3, $06, smpsNoAttack, nBb3, $09, smpsNoAttack, nC4, $06, smpsNoAttack
+	dc.b	nCs4, $09, smpsNoAttack, nG3, $06, nRst, $09, nBb3, $08, nRst, $07, nBb3, $08
+	dc.b	nRst, $07, nC4, $0C
+	smpsPan          panCentre, $00
+	smpsSetvoice     $12
+	dc.b	nC4, $0F, nRst, $09
+	smpsPan          panLeft, $00
+	smpsSetvoice     $11
+	dc.b	nD4, $08, nRst, $01, nCs4, $06, smpsNoAttack, nD4, $08, nRst, $01, nCs4, $06, smpsNoAttack
+	dc.b	nD4, $08, nRst, $01, nG4, $06, nRst, $09, nD4, $06, smpsNoAttack, nEb4, $09, smpsNoAttack
+	dc.b	nD4, $06, smpsNoAttack, nCs4, $08, nRst, $01, nD4, $0C
+	smpsPan          panCentre, $00
+	smpsSetvoice     $12
+	dc.b	nD4, $0F, nRst, $09
+	smpsPan          panLeft, $00
+	smpsSetvoice     $11
+	dc.b	nG3, $09, smpsNoAttack, nA3, $06, smpsNoAttack, nBb3, $09, smpsNoAttack, nC4, $06, smpsNoAttack
+	dc.b	nCs4, $09, smpsNoAttack, nG3, $06, nRst, $09, nBb3, $08, nRst, $07, nBb3, $08
+	dc.b	nRst, $07, nC4, $0C
+	smpsPan          panCentre, $00
+	smpsSetvoice     $12
+	dc.b	nC4, $0F, nRst, $12
+	smpsSetvoice     $0F
+	dc.b	nBb4, $06, smpsNoAttack, nA4, $08, nRst, $01, nG4, $06, smpsNoAttack, nFs4, $08
+	dc.b	nRst, $01, nEb4, $06, smpsNoAttack, nD4, $08, nRst, $01, nBb3, $06
+	smpsPan          panLeft, $00
+	smpsSetvoice     $10
+	dc.b	nE5, $06, nRst, $03, nE5, $06, nRst, $09, nFs5, $0C, nRst, $18
+	smpsSetvoice     $11
+	dc.b	nG3, $09, smpsNoAttack, nA3, $06, smpsNoAttack, nBb3, $09, smpsNoAttack, nC4, $06, smpsNoAttack
+	dc.b	nCs4, $09, smpsNoAttack, nG3, $06, nRst, $09, nBb3, $08, nRst, $07, nBb3, $08
+	dc.b	nRst, $07, nC4, $0C
+	smpsPan          panCentre, $00
+	smpsSetvoice     $12
+	dc.b	nC4, $0F, nRst, $09
+	smpsPan          panLeft, $00
+	smpsSetvoice     $11
+	dc.b	nD4, $08, nRst, $01, nCs4, $06, smpsNoAttack, nD4, $08, nRst, $01, nCs4, $06, smpsNoAttack
+	dc.b	nD4, $08, nRst, $01, nG4, $06, nRst, $09, nD4, $06, smpsNoAttack, nEb4, $09, smpsNoAttack
+	dc.b	nD4, $06, smpsNoAttack, nCs4, $08, nRst, $01, nD4, $0C
+	smpsPan          panCentre, $00
+	smpsSetvoice     $12
+	dc.b	nD4, $0F, nRst, $09
+	smpsPan          panLeft, $00
+	smpsSetvoice     $11
+	dc.b	nG3, $09, smpsNoAttack, nA3, $06, smpsNoAttack, nBb3, $09, smpsNoAttack, nC4, $06, smpsNoAttack
+	dc.b	nCs4, $09, smpsNoAttack, nG3, $06, nRst, $09, nBb3, $08, nRst, $07, nBb3, $08
+	dc.b	nRst, $07, nC4, $0C
+	smpsPan          panCentre, $00
+	smpsSetvoice     $12
+	dc.b	nC4, $0F, nRst, $18
+	smpsSetvoice     $13
+	dc.b	nA4, $09, nRst, $06, nA4, $06, nRst, $03, nA4, $06, nRst, $09
+	dc.b	nA4, $06, nRst, $06
+	smpsPan          panLeft, $00
+	smpsSetvoice     $14
+	dc.b	nG4, $06, nRst, $09, nA4, $06, nRst, $09, nBb4, $09, smpsNoAttack, nC5, $0B
+	dc.b	nRst, $04, nD5, $42, smpsNoAttack, nG4, $06, nRst, $09, nA4, $06, nRst, $09
+	dc.b	nBb4, $09, smpsNoAttack, nC5, $0B, nRst, $04, nD5, $42, smpsNoAttack, nG4, $06
+	dc.b	nRst, $09, nA4, $06, nRst, $09, nBb4, $09, smpsNoAttack, nC5, $30, nRst, $03
+	dc.b	nB4, $5A, smpsNoAttack, nC5, $18, nRst, $06, nD5, $18, nRst, $06, nF5, $06
+	dc.b	nRst, $09, nEb5, $06, nRst, $09, nD5, $09, smpsNoAttack, nC5, $0B, nRst, $04
+	dc.b	nD5, $42, smpsNoAttack, nF5, $06, nRst, $09, nEb5, $06, nRst, $09, nD5, $09, smpsNoAttack
+	dc.b	nC5, $0B, nRst, $04, nD5, $42, smpsNoAttack, nF5, $06, nRst, $09, nF5, $06
+	dc.b	nRst, $09, nG5, $09, smpsNoAttack, nA5, $0B, nRst, $04, nBb5, $33, smpsNoAttack
+	dc.b	nAb5, $09, smpsNoAttack, nG5, $06, smpsNoAttack, nF5, $1E, smpsNoAttack, nG5, $1E, smpsNoAttack
+	dc.b	nBb5, $06, nRst, $09, nBb5, $06, nRst, $09, nBb5, $06, nRst, $03
+	dc.b	nBb5, $09, nRst, $06, nB5, $3C
+	smpsPan          panCentre, $00
+	smpsSetvoice     $15
+	dc.b	nEb4, $09, smpsNoAttack, nC4, $06, smpsNoAttack, nBb3, $08, nRst, $01, nC4, $06
+	dc.b	nRst, $09, nEb4, $06, nRst, $09, nG3, $2A, nRst, $09, nBb3, $06
+	dc.b	nRst, $09, nC4, $09, nRst, $06, nC4, $06, nRst, $03, nC4, $06
+	dc.b	nRst, $09, nEb4, $06, nRst, $09, nG3, $2A, nRst, $09, nBb3, $06
+	dc.b	nRst, $09, nEb4, $09, smpsNoAttack, nC4, $06, smpsNoAttack, nBb3, $08, nRst, $01
+	dc.b	nC4, $06, nRst, $09, nEb4, $06, nRst, $09, nAb3, $2A, nRst, $09
+	dc.b	nC4, $06, nRst, $09, nC4, $09, smpsNoAttack, nG3, $06, smpsNoAttack, nF3, $08
+	dc.b	nRst, $01, nA3, $18, nRst, $06, nF3, $06, smpsNoAttack, nC4, $06, nRst, $03
+	dc.b	nC4, $06, nRst, $09, nB3, $24, smpsNoAttack, nG3, $09, smpsNoAttack, nF3, $06, smpsNoAttack
+	dc.b	nG3, $08, nRst, $01, nBb3, $06, nRst, $09, nBb3, $06, nRst, $09
+	dc.b	nC4, $24, smpsNoAttack, nG3, $06, nRst, $09, nBb3, $06, nRst, $09
+	smpsSetvoice     $16
+	dc.b	nF4, $09, nRst, $06, nF4, $06, nRst, $03, nF4, $06, nRst, $09
+	dc.b	nG4, $06, nRst, $09
+	smpsSetvoice     $0B
+	dc.b	nEb4, $2A, nRst, $09, nF4, $06, nRst, $09, nG4, $09, smpsNoAttack, nF4, $06, smpsNoAttack
+	dc.b	nEb4, $08, nRst, $01, nF4, $06, nRst, $09, nG4, $06, nRst, $09
+	dc.b	nEb4, $2A, nRst, $09, nF4, $06, nRst, $09, nG4, $09, smpsNoAttack, nF4, $06, smpsNoAttack
+	dc.b	nEb4, $08, nRst, $01, nF4, $18, nRst, $06, nEb4, $06, smpsNoAttack, nF4, $06
+	dc.b	nRst, $03, nF4, $06, nRst, $09, nD4, $24, nRst, $0F
+	smpsPan          panLeft, $00
+	smpsSetvoice     $17
+	dc.b	nAb3, $06, nRst, $09, nC4, $09, smpsNoAttack, nAb3, $09, nRst, $06, nD4, $0C
+	dc.b	nRst, $09, nD4, $06, nRst, $09, nD4, $06, nRst, $09, nD4, $09
+	dc.b	nRst, $06, nC4, $12, nRst, $06, nC4, $15, smpsNoAttack, nE4, $4B, nRst, $0F
+	dc.b	nAb3, $06, nRst, $09, nC4, $09, smpsNoAttack, nAb3, $09, nRst, $06, nD4, $0C
+	dc.b	nRst, $09, nD4, $06, nRst, $09, nD4, $06, nRst, $09, nD4, $09
+	dc.b	nRst, $06, nC4, $12, nRst, $06, nC4, $15, smpsNoAttack, nG3, $4B, nRst, $0F
+	dc.b	nAb3, $06, nRst, $09, nC4, $09, smpsNoAttack, nAb3, $09, nRst, $06, nD4, $0C
+	dc.b	nRst, $09, nD4, $06, nRst, $09, nD4, $06, nRst, $09, nD4, $09
+	dc.b	nRst, $06, nC4, $12, nRst, $06, nC4, $15, smpsNoAttack, nE4, $4B, nRst, $0F
+	dc.b	nAb3, $06, nRst, $09, nC4, $09, smpsNoAttack, nAb3, $09, nRst, $06, nD4, $0C
+	dc.b	nRst, $09, nD4, $06, nRst, $09, nD4, $06, nRst, $09, nD4, $09
+	dc.b	nRst, $06, nC4, $12, nRst, $06, nC4, $15, smpsNoAttack, nG3, $4B
+	smpsJump         Snd_DV2_GEN_CFZ_FM3
 
 Snd_DV2_GEN_CFZ_FM4:
-
 	smpsPan          panCentre, $00
 	smpsSetvoice     $18
 	dc.b	nC1, $0F, nC1, $0F, nC1, $0F, nC1, $09
@@ -924,9 +1154,3853 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $06, nF4, $12, nRst, $06, nE4, $15, smpsNoAttack, nC4, $42
 	smpsJump         Snd_DV2_GEN_CFZ_FM4
 
+Snd_DV2_GEN_CFZ_FM5:
+	smpsPan          panCentre, $00
+	smpsSetvoice     $21
+	dc.b	nG2, $0F, smpsNoAttack, nG3, $09, smpsNoAttack, nG2, $06, smpsNoAttack, nBb3, $0F, smpsNoAttack
+	dc.b	nC2, $09, smpsNoAttack, nG3, $0F, smpsNoAttack, nC2, $06, smpsNoAttack, nG3, $09, smpsNoAttack
+	dc.b	nD2, $06, smpsNoAttack, nF3, $09, smpsNoAttack, nD3, $06, smpsNoAttack, nF3, $0F, smpsNoAttack
+	dc.b	nG2, $0F, smpsNoAttack, nG3, $09, smpsNoAttack, nG2, $06, smpsNoAttack, nBb3, $0F, smpsNoAttack
+	dc.b	nC2, $09, smpsNoAttack, nG3, $0F, smpsNoAttack, nC2, $06, smpsNoAttack, nG3, $09, smpsNoAttack
+	dc.b	nC3, $06, smpsNoAttack, nBb3, $0F, smpsNoAttack, nG3, $0F, smpsNoAttack, nG2, $0F, smpsNoAttack
+	dc.b	nG3, $09, smpsNoAttack, nG2, $06, smpsNoAttack, nBb3, $0F, smpsNoAttack, nC2, $09, smpsNoAttack
+	dc.b	nG3, $0F, smpsNoAttack, nC2, $06, smpsNoAttack, nG3, $09, smpsNoAttack, nD2, $06, smpsNoAttack
+	dc.b	nF3, $09, smpsNoAttack, nD3, $06, smpsNoAttack, nF3, $0F, nRst, $09
+	smpsPan          panRight, $00
+	dc.b	nD4, $06, smpsNoAttack, nC4, $09, smpsNoAttack, nBb3, $06, smpsNoAttack, nA3, $09, smpsNoAttack
+	dc.b	nG3, $06, smpsNoAttack, nFs3, $09, smpsNoAttack, nD3, $06, nRst, $45, nD4, $06, smpsNoAttack
+	dc.b	nC4, $09, smpsNoAttack, nBb3, $06, smpsNoAttack, nA3, $09, smpsNoAttack, nG3, $06, smpsNoAttack
+	dc.b	nFs3, $09, smpsNoAttack, nD3, $06, smpsNoAttack, nG3, $06, nRst, $03, nG3, $06
+	dc.b	nRst, $09, nA3, $0C, nRst, $18, nG2, $0F, smpsNoAttack, nG3, $09, smpsNoAttack
+	dc.b	nG2, $06, smpsNoAttack, nBb3, $0F, smpsNoAttack, nC2, $09, smpsNoAttack, nG3, $0F, smpsNoAttack
+	dc.b	nC2, $06, smpsNoAttack, nG3, $09, smpsNoAttack, nD2, $06, smpsNoAttack, nF3, $09, smpsNoAttack
+	dc.b	nD3, $06, smpsNoAttack, nF3, $0F, smpsNoAttack, nG2, $0F, smpsNoAttack, nG3, $09, smpsNoAttack
+	dc.b	nG2, $06, smpsNoAttack, nBb3, $0F, smpsNoAttack, nC2, $09, smpsNoAttack, nG3, $0F, smpsNoAttack
+	dc.b	nC2, $06, smpsNoAttack, nG3, $09, smpsNoAttack, nC3, $06, smpsNoAttack, nC4, $09, smpsNoAttack
+	dc.b	nBb3, $06, smpsNoAttack, nG3, $0F, smpsNoAttack, nG2, $0F, smpsNoAttack, nG3, $09, smpsNoAttack
+	dc.b	nG2, $06, smpsNoAttack, nBb3, $0F, smpsNoAttack, nC2, $09, smpsNoAttack, nG3, $0F, smpsNoAttack
+	dc.b	nC2, $06, smpsNoAttack, nG3, $09, smpsNoAttack, nD2, $06, smpsNoAttack, nF3, $09, smpsNoAttack
+	dc.b	nD3, $06, smpsNoAttack, nF3, $0F, nRst, $09, nD4, $06, smpsNoAttack, nC4, $09, smpsNoAttack
+	dc.b	nBb3, $06, smpsNoAttack, nA3, $09, smpsNoAttack, nG3, $06, smpsNoAttack, nFs3, $09, smpsNoAttack
+	dc.b	nD3, $06, smpsNoAttack, nG3, $06, nRst, $03, nG3, $06, nRst, $09, nA3, $0C
+	dc.b	nRst, $18, nG2, $0F, smpsNoAttack, nG3, $09, smpsNoAttack, nG2, $06, smpsNoAttack, nBb3, $0F, smpsNoAttack
+	dc.b	nC2, $09, smpsNoAttack, nG3, $0F, smpsNoAttack, nC2, $06, smpsNoAttack, nG3, $09, smpsNoAttack
+	dc.b	nD2, $06, smpsNoAttack, nF3, $09, smpsNoAttack, nD3, $06, smpsNoAttack, nF3, $0F, smpsNoAttack
+	dc.b	nG2, $0F, smpsNoAttack, nG3, $09, smpsNoAttack, nG2, $06, smpsNoAttack, nBb3, $0F, smpsNoAttack
+	dc.b	nC2, $09, smpsNoAttack, nG3, $0F, smpsNoAttack, nC2, $06, smpsNoAttack, nG3, $09, smpsNoAttack
+	dc.b	nC3, $06, smpsNoAttack, nC4, $09, smpsNoAttack, nBb3, $06, smpsNoAttack, nG3, $0F, smpsNoAttack
+	dc.b	nG2, $0F, smpsNoAttack, nG3, $09, smpsNoAttack, nG2, $06, smpsNoAttack, nBb3, $0F, smpsNoAttack
+	dc.b	nC2, $09, smpsNoAttack, nG3, $0F, smpsNoAttack, nC2, $06, smpsNoAttack, nG3, $09, smpsNoAttack
+	dc.b	nD2, $06, smpsNoAttack, nF3, $09, smpsNoAttack, nD3, $06, smpsNoAttack, nF3, $0F, nRst, $0F
+	smpsSetvoice     $1A
+	dc.b	nA4, $09, nRst, $06, nA4, $06, nRst, $03, nA4, $06, nRst, $09
+	dc.b	nA4, $06, nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F
+	dc.b	smpsNoAttack, nRst, $7A
+	smpsSetvoice     $22
+	dc.b	nBb4, $09, smpsNoAttack, nG4, $0F, smpsNoAttack, nA4, $42, smpsNoAttack
+	smpsSetvoice     $23
+	dc.b	nC5, $06, nRst, $09, nC5, $06, nRst, $09, nD5, $09, smpsNoAttack, nF5, $09
+	dc.b	nRst, $06, nF5, $33, smpsNoAttack, nEb5, $09, smpsNoAttack, nD5, $3C, nRst, $06
+	dc.b	nEb5, $06, nRst, $09, nEb5, $06, nRst, $09, nEb5, $06, nRst, $03
+	dc.b	nEb5, $06, nRst, $09, nF5, $2D, nRst, $15
+	smpsSetvoice     $24
+	dc.b	nEb5, $09, smpsNoAttack, nC5, $06, smpsNoAttack, nBb4, $08, nRst, $01, nC5, $06
+	dc.b	nRst, $09, nEb5, $06, nRst, $09, nG4, $2A, nRst, $09, nBb4, $06
+	dc.b	nRst, $09, nC5, $09, nRst, $06, nC5, $06, nRst, $03, nC5, $06
+	dc.b	nRst, $09, nEb5, $06, nRst, $09, nG4, $2A, nRst, $09, nBb4, $06
+	dc.b	nRst, $09, nEb5, $09, smpsNoAttack, nC5, $06, smpsNoAttack, nBb4, $08, nRst, $01
+	dc.b	nC5, $06, nRst, $09, nEb5, $06, nRst, $09, nAb4, $2A, nRst, $09
+	dc.b	nC5, $06, nRst, $09, nC5, $09, smpsNoAttack, nG4, $06, smpsNoAttack, nF4, $08
+	dc.b	nRst, $01, nA4, $18, nRst, $06, nF4, $06, smpsNoAttack, nC5, $06, nRst, $03
+	dc.b	nC5, $06, nRst, $09, nB4, $24, smpsNoAttack, nG4, $09, smpsNoAttack, nF4, $06, smpsNoAttack
+	dc.b	nG4, $08, nRst, $01, nBb4, $06, nRst, $09, nBb4, $06, nRst, $09
+	dc.b	nC5, $24, smpsNoAttack, nG4, $06, nRst, $09, nBb4, $06, nRst, $09, nF5, $09
+	dc.b	nRst, $06, nF5, $06, nRst, $03, nF5, $06, nRst, $09, nG5, $06
+	dc.b	nRst, $09, nEb5, $2A, nRst, $09, nF5, $06, nRst, $09, nG5, $09, smpsNoAttack
+	dc.b	nF5, $06, smpsNoAttack, nEb5, $08, nRst, $01, nF5, $06, nRst, $09, nG5, $06
+	dc.b	nRst, $09, nEb5, $2A, nRst, $09, nF5, $06, nRst, $09, nG5, $09, smpsNoAttack
+	dc.b	nF5, $06, smpsNoAttack, nEb5, $08, nRst, $01, nF5, $18, nRst, $06, nEb5, $06, smpsNoAttack
+	dc.b	nF5, $06, nRst, $03, nF5, $06, nRst, $09, nD5, $24, nRst, $0F
+	smpsSetvoice     $21
+	dc.b	nAb3, $06, nRst, $09, nC4, $09, smpsNoAttack, nAb3, $09, nRst, $06, nD4, $0C
+	dc.b	nRst, $09, nD4, $06, nRst, $09, nD4, $06, nRst, $09, nD4, $09
+	dc.b	nRst, $06, nC4, $12, nRst, $06, nC4, $15, smpsNoAttack, nE4, $4B, nRst, $0F
+	dc.b	nAb3, $06, nRst, $09, nC4, $09, smpsNoAttack, nAb3, $09, nRst, $06, nD4, $0C
+	dc.b	nRst, $09, nD4, $06, nRst, $09, nD4, $06, nRst, $09, nD4, $09
+	dc.b	nRst, $06, nC4, $12, nRst, $06, nC4, $15, smpsNoAttack, nG3, $4B, nRst, $0F
+	dc.b	nAb3, $06, nRst, $09, nC4, $09, smpsNoAttack, nAb3, $09, nRst, $06, nD4, $0C
+	dc.b	nRst, $09, nD4, $06, nRst, $09, nD4, $06, nRst, $09, nD4, $09
+	dc.b	nRst, $06, nC4, $12, nRst, $06, nC4, $15, smpsNoAttack, nE4, $4B, nRst, $0F
+	dc.b	nAb3, $06, nRst, $09, nC4, $09, smpsNoAttack, nAb3, $09, nRst, $06, nD4, $0C
+	dc.b	nRst, $09, nD4, $06, nRst, $09, nD4, $06, nRst, $09, nD4, $09
+	dc.b	nRst, $06, nC4, $12, nRst, $06, nC4, $15, smpsNoAttack, nG3, $4B
+	smpsJump         Snd_DV2_GEN_CFZ_FM5
+
+Snd_DV2_GEN_CFZ_FM6:
+	smpsPan          panCentre, $00
+	dc.b	nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $6C
+	smpsPan          panLeft, $00
+	smpsSetvoice     $25
+	dc.b	nD4, $06, smpsNoAttack, nC4, $08, nRst, $01, nBb3, $06, smpsNoAttack, nA3, $08
+	dc.b	nRst, $01, nG3, $06, smpsNoAttack, nFs3, $08, nRst, $01, nD3, $06, nRst, $18
+	smpsPan          panCentre, $00
+	dc.b	nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $18
+	smpsPan          panLeft, $00
+	dc.b	nD4, $06, smpsNoAttack, nC4, $08, nRst, $01, nBb3, $06, smpsNoAttack, nA3, $08
+	dc.b	nRst, $01, nG3, $06, smpsNoAttack, nFs3, $08, nRst, $01
+	smpsPan          panCentre, $00
+	dc.b	nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F
+	dc.b	smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F
+	dc.b	smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F
+	dc.b	smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F
+	dc.b	smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F
+	dc.b	smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7F
+	dc.b	smpsNoAttack, nRst, $7F, smpsNoAttack, nRst, $7C
+	smpsJump         Snd_DV2_GEN_CFZ_FM6
+
+Snd_DV2_GEN_CFZ_PSG1:
+	dc.b	nRst, $7F
+	dc.b	nRst, $7F
+	dc.b	nRst, $7F
+	dc.b	nRst, $7F
+	dc.b	nRst, $5C
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $03
+	smpsSetVol       $58
+	dc.b	nA4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nA4, $01
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $03
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $01
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $03
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG4, $04
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nC5, $03
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nG5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG5, $04
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $58
+	dc.b	nEb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $04
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $03
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $03
+	smpsSetVol       $58
+	dc.b	nA4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nA4, $01
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $03
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $01
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $03
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG4, $04
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nC5, $03
+	dc.b	nRst, $78
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $03
+	smpsSetVol       $58
+	dc.b	nA4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nA4, $01
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $03
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $01
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $03
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG4, $04
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nC5, $03
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nG5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG5, $04
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $58
+	dc.b	nEb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $04
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $03
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $03
+	smpsSetVol       $58
+	dc.b	nA4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nA4, $01
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $03
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $01
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $03
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG4, $04
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nC5, $03
+	dc.b	nRst, $72
+	smpsSetVol       $68
+	dc.b	nD5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $68
+	dc.b	nEb5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $04
+	smpsSetVol       $68
+	dc.b	nG5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	smpsSetVol       $68
+	dc.b	nBb5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $04
+	smpsSetVol       $68
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $01
+	dc.b	nRst, $03
+	smpsSetVol       $68
+	dc.b	nD6, $03
+	dc.b	nRst, $0C
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nF5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nF5, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nF5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nF5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nF5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF5, $03
+	smpsSetVol       $68
+	dc.b	nEb5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $04
+	smpsSetVol       $68
+	dc.b	nG5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	smpsSetVol       $68
+	dc.b	nBb5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $04
+	smpsSetVol       $68
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $01
+	dc.b	nRst, $03
+	smpsSetVol       $68
+	dc.b	nD6, $03
+	dc.b	nRst, $0C
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nC6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nC6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $03
+	smpsSetVol       $68
+	dc.b	nD5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $68
+	dc.b	nB5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nB5, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nB5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nB5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nB5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nB5, $03
+	smpsSetVol       $68
+	dc.b	nG5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG5, $03
+	smpsSetVol       $68
+	dc.b	nC6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nC6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $03
+	smpsSetVol       $68
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nD6, $01
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nD6, $03
+	dc.b	nRst, $06
+	dc.b	nD6, $03
+	dc.b	nRst, $0C
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nEb5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $03
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $04
+	smpsSetVol       $68
+	dc.b	nG5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	smpsSetVol       $68
+	dc.b	nBb5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $04
+	smpsSetVol       $68
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $01
+	dc.b	nRst, $03
+	smpsSetVol       $68
+	dc.b	nD6, $03
+	dc.b	nRst, $0C
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nF5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nF5, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nF5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nF5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nF5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF5, $03
+	smpsSetVol       $68
+	dc.b	nEb5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $04
+	smpsSetVol       $68
+	dc.b	nG5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	smpsSetVol       $68
+	dc.b	nBb5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $04
+	smpsSetVol       $68
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $68
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $01
+	dc.b	nRst, $03
+	smpsSetVol       $68
+	dc.b	nD6, $03
+	dc.b	nRst, $0C
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $01
+	dc.b	nRst, $09
+	smpsSetVol       $68
+	dc.b	nAb5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $03
+	smpsSetVol       $68
+	dc.b	nC6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nC6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $03
+	smpsSetVol       $68
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD6, $03
+	smpsSetVol       $68
+	dc.b	nBb5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $03
+	smpsSetVol       $68
+	dc.b	nEb6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	dc.b	nRst, $06
+	smpsSetVol       $68
+	dc.b	nEb6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	dc.b	nRst, $06
+	smpsSetVol       $68
+	dc.b	nEb6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $01
+	dc.b	nRst, $03
+	smpsSetVol       $68
+	dc.b	nEb6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	dc.b	nRst, $06
+	smpsSetVol       $68
+	dc.b	nD6, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nD6, $16
+	smpsSetVol       $58
+	dc.b	nEb6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $07
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $02
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0C
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $08
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $08
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $12
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $07
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $02
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0C
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $08
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $08
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $12
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $07
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $02
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0C
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $08
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $08
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $12
+	smpsSetVol       $58
+	dc.b	nBb5, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $08
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $04
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $02
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $0C
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $06
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $06
+	dc.b	nB5, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nB5, $03
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nB5, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nB5, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nB5, $05
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nB5, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nB5, $0B
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nB5, $01
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nB5, $0A
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nB5, $04
+	smpsSetVol       $58
+	dc.b	nEb6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $07
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $02
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0C
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $08
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $08
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $12
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $07
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $02
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0C
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $08
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $08
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $12
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $07
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $02
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0C
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $0A
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $08
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $08
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $12
+	smpsSetVol       $58
+	dc.b	nC6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC6, $08
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nC6, $02
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nC6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC6, $0C
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC6, $02
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $68
+	dc.b	nG5, $06
+	dc.b	nEb6, $06
+	dc.b	nRst, $03
+	dc.b	nEb6, $06
+	dc.b	nRst, $09
+	dc.b	nD6, $0A
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nD6, $0C
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nD6, $0A
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD6, $04
+	smpsSetVol       $48
+	dc.b	nAb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $04
+	smpsSetVol       $48
+	dc.b	nAb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $01
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nEb6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nBb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $48
+	dc.b	nBb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	smpsSetVol       $48
+	dc.b	nD6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD6, $04
+	smpsSetVol       $48
+	dc.b	nF6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG5, $04
+	smpsSetVol       $48
+	dc.b	nAb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $04
+	smpsSetVol       $48
+	dc.b	nAb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $01
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nEb6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nBb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $48
+	dc.b	nBb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	smpsSetVol       $48
+	dc.b	nD6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD6, $04
+	smpsSetVol       $48
+	dc.b	nF6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG5, $04
+	smpsSetVol       $48
+	dc.b	nAb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $04
+	smpsSetVol       $48
+	dc.b	nAb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $01
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nEb6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nBb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $48
+	dc.b	nBb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	smpsSetVol       $48
+	dc.b	nD6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD6, $04
+	smpsSetVol       $48
+	dc.b	nF6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG5, $04
+	smpsSetVol       $48
+	dc.b	nAb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $04
+	smpsSetVol       $48
+	dc.b	nAb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $01
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nEb6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nBb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $48
+	dc.b	nBb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	smpsSetVol       $48
+	dc.b	nD6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD6, $04
+	smpsSetVol       $48
+	dc.b	nF6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG5, $04
+	smpsJump         Snd_DV2_GEN_CFZ_PSG1
+
+Snd_DV2_GEN_CFZ_PSG2:
+	dc.b	nRst, $7F
+	dc.b	nRst, $7F
+	dc.b	nRst, $7F
+	dc.b	nRst, $7F
+	dc.b	nRst, $5C
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $03
+	smpsSetVol       $58
+	dc.b	nA4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nA4, $01
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $03
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $01
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $03
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG4, $04
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nC5, $03
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nG5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG5, $04
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $58
+	dc.b	nEb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $04
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $03
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $03
+	smpsSetVol       $58
+	dc.b	nA4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nA4, $01
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $03
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $01
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $03
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG4, $04
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nC5, $03
+	dc.b	nRst, $78
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $03
+	smpsSetVol       $58
+	dc.b	nA4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nA4, $01
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $03
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $01
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $03
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG4, $04
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nC5, $03
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nG5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG5, $04
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $58
+	dc.b	nEb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $04
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $01
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $03
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $03
+	smpsSetVol       $58
+	dc.b	nA4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nA4, $01
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $03
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $01
+	smpsSetVol       $58
+	dc.b	nCs5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nCs5, $03
+	smpsSetVol       $58
+	dc.b	nG4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG4, $04
+	smpsSetVol       $58
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $10
+	dc.b	smpsNoAttack
+	dc.b	nC5, $03
+	dc.b	nRst, $7F
+	dc.b	nRst, $1D
+	smpsSetVol       $58
+	dc.b	nEb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $04
+	smpsSetVol       $58
+	dc.b	nG5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	smpsSetVol       $58
+	dc.b	nBb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $04
+	smpsSetVol       $58
+	dc.b	nD6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD6, $04
+	smpsSetVol       $58
+	dc.b	nBb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	dc.b	nRst, $03
+	smpsSetVol       $58
+	dc.b	nBb5, $03
+	dc.b	nRst, $0C
+	dc.b	nBb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	dc.b	nRst, $33
+	smpsSetVol       $58
+	dc.b	nEb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $04
+	smpsSetVol       $58
+	dc.b	nG5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	smpsSetVol       $58
+	dc.b	nBb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $04
+	smpsSetVol       $58
+	dc.b	nD6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD6, $04
+	smpsSetVol       $58
+	dc.b	nC6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC6, $01
+	dc.b	nRst, $03
+	smpsSetVol       $58
+	dc.b	nC6, $03
+	dc.b	nRst, $0C
+	dc.b	nC6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC6, $01
+	dc.b	nRst, $09
+	smpsSetVol       $58
+	dc.b	nG5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nG5, $03
+	dc.b	nRst, $09
+	smpsSetVol       $58
+	dc.b	nD5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nD5, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nD5, $03
+	smpsSetVol       $58
+	dc.b	nB5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nB5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nB5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nB5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nB5, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nB5, $03
+	smpsSetVol       $58
+	dc.b	nG5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	smpsSetVol       $58
+	dc.b	nBb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $03
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $05
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $06
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $03
+	dc.b	nRst, $06
+	dc.b	nBb5, $03
+	dc.b	nRst, $0C
+	dc.b	nBb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	dc.b	nRst, $33
+	smpsSetVol       $58
+	dc.b	nEb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $04
+	smpsSetVol       $58
+	dc.b	nG5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	smpsSetVol       $58
+	dc.b	nBb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $04
+	smpsSetVol       $58
+	dc.b	nD6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD6, $04
+	smpsSetVol       $58
+	dc.b	nBb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	dc.b	nRst, $03
+	smpsSetVol       $58
+	dc.b	nBb5, $03
+	dc.b	nRst, $0C
+	dc.b	nBb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	dc.b	nRst, $33
+	smpsSetVol       $58
+	dc.b	nEb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nEb5, $04
+	smpsSetVol       $58
+	dc.b	nG5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	smpsSetVol       $58
+	dc.b	nBb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $04
+	smpsSetVol       $58
+	dc.b	nD6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nD6, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nD6, $04
+	smpsSetVol       $58
+	dc.b	nC6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC6, $01
+	dc.b	nRst, $03
+	smpsSetVol       $58
+	dc.b	nC6, $03
+	dc.b	nRst, $0C
+	dc.b	nC6, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC6, $01
+	dc.b	nRst, $09
+	smpsSetVol       $58
+	dc.b	nF5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nF5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nF5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF5, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nF5, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nF5, $05
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nF5, $06
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nF5, $16
+	smpsSetVol       $58
+	dc.b	nBb5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $03
+	smpsSetVol       $58
+	dc.b	nF5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nF5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nF5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF5, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nF5, $03
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	dc.b	nRst, $06
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	dc.b	nRst, $06
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $01
+	dc.b	nRst, $03
+	smpsSetVol       $58
+	dc.b	nC5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	dc.b	nRst, $06
+	smpsSetVol       $58
+	dc.b	nG5, $05
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nG5, $05
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $18
+	dc.b	smpsNoAttack
+	dc.b	nG5, $16
+	smpsSetVol       $60
+	dc.b	nC5, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $07
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $02
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nC5, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nC5, $0C
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $0A
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $08
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $08
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nC5, $12
+	smpsSetVol       $60
+	dc.b	nBb4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $07
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $02
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $0C
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $0A
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $08
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $08
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $12
+	smpsSetVol       $60
+	dc.b	nAb4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $07
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $02
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $04
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $04
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $0C
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $0A
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $08
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $08
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $12
+	smpsSetVol       $60
+	dc.b	nF4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nF4, $08
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF4, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF4, $02
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nF4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nF4, $0C
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nF4, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF4, $06
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nF4, $06
+	dc.b	nG4, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nG4, $03
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nG4, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nG4, $04
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG4, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nG4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nG4, $0B
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG4, $0A
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG4, $04
+	smpsSetVol       $60
+	dc.b	nC5, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $07
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $02
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nC5, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nC5, $0C
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nC5, $0A
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nC5, $08
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $08
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nC5, $12
+	smpsSetVol       $60
+	dc.b	nBb4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $07
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $02
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $0C
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $0A
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $08
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $08
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $12
+	smpsSetVol       $60
+	dc.b	nAb4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $07
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $02
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $04
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $06
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $04
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $05
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $0C
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $0A
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $08
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $08
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $12
+	smpsSetVol       $60
+	dc.b	nF4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nF4, $08
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF4, $04
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF4, $02
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nF4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nF4, $0C
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nF4, $02
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF4, $06
+	smpsSetVol       $60
+	dc.b	smpsNoAttack
+	dc.b	nF4, $06
+	dc.b	nG4, $06
+	dc.b	nRst, $03
+	dc.b	nG4, $06
+	dc.b	nRst, $09
+	dc.b	nG4, $0A
+	smpsSetVol       $58
+	dc.b	smpsNoAttack
+	dc.b	nG4, $0C
+	smpsSetVol       $50
+	dc.b	smpsNoAttack
+	dc.b	nG4, $0A
+	smpsSetVol       $48
+	dc.b	smpsNoAttack
+	dc.b	nG4, $07
+	dc.b	nRst, $03
+	dc.b	nAb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $04
+	smpsSetVol       $48
+	dc.b	nAb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $01
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nEb6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nBb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $48
+	dc.b	nBb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	smpsSetVol       $48
+	dc.b	nD6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD6, $04
+	smpsSetVol       $48
+	dc.b	nF6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nAb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $04
+	smpsSetVol       $48
+	dc.b	nAb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $01
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nEb6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nBb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $48
+	dc.b	nBb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	smpsSetVol       $48
+	dc.b	nD6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD6, $04
+	smpsSetVol       $48
+	dc.b	nF6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nAb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $04
+	smpsSetVol       $48
+	dc.b	nAb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $01
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nEb6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nBb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $48
+	dc.b	nBb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	smpsSetVol       $48
+	dc.b	nD6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD6, $04
+	smpsSetVol       $48
+	dc.b	nF6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG5, $01
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nAb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb4, $04
+	smpsSetVol       $48
+	dc.b	nAb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nAb5, $01
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nEb6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nEb6, $05
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nBb4, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nBb4, $04
+	smpsSetVol       $48
+	dc.b	nBb5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nBb5, $01
+	smpsSetVol       $48
+	dc.b	nD6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nD6, $04
+	smpsSetVol       $48
+	dc.b	nF6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	smpsSetVol       $28
+	dc.b	smpsNoAttack
+	dc.b	nF6, $05
+	smpsSetVol       $20
+	dc.b	smpsNoAttack
+	dc.b	nF6, $06
+	dc.b	nRst, $03
+	smpsSetVol       $48
+	dc.b	nC5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC5, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC5, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $30
+	dc.b	smpsNoAttack
+	dc.b	nG6, $05
+	smpsSetVol       $48
+	dc.b	nE6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nE6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nE6, $04
+	smpsSetVol       $48
+	dc.b	nC6, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nC6, $06
+	smpsSetVol       $38
+	dc.b	smpsNoAttack
+	dc.b	nC6, $04
+	smpsSetVol       $48
+	dc.b	nG5, $05
+	smpsSetVol       $40
+	dc.b	smpsNoAttack
+	dc.b	nG5, $04
+	smpsJump         Snd_DV2_GEN_CFZ_PSG2
 
 Snd_DV2_GEN_CFZ_PSG3:
-
 	; Simon Wai noise used nA5, which this driver clocks at period $10.
 	; nMaxPSG / nMaxPSG1 select the table's trailing 0. The Genesis PSG
 	; treats period 0 as period 1, the clock the Casino Forest VGM writes.
@@ -7169,2400 +11243,4 @@ Snd_DV2_GEN_CFZ_PSG3:
 	dc.b	smpsNoAttack
 	dc.b	nMaxPSG1, $01
 	smpsJump         Snd_DV2_GEN_CFZ_PSG3
-
-Snd_DV2_GEN_CFZ_FM1:
-
-	smpsSetvoice	0
-	smpsModSet	1, 2, 0, 8
-	smpsPan		panCentre, 0
-	smpsAlterVol	9
-	smpsAlterVol	3
-	smpsAlterVol	-3
-	smpsAlterVol	-1
-	smpsAlterVol	1
-	smpsAlterVol	-9
-
-	dc.b	nG2, $06, nRst, $09, nG2, $06, nRst, $09, nA2, $09, nC3, $06
-	dc.b	nRst, $09, nC3, $06, nRst, $09, nC3, $06, nRst, $09, nA2, $06
-	dc.b	nRst, $09, nG2, $06, nE2, $0C, nRst, $03, nG2, $06, nRst, $09
-	dc.b	nG2, $06, nRst, $03, nG2, $06, nA2, $09, nC3, $06, nRst, $09
-	dc.b	nC3, $06, nRst, $09, nC3, $06, nRst, $09, nA2, $06, nRst, $09
-	dc.b	nG2, $06, nE2, $0C, nRst, $03, nG2, $06, nRst, $09, nG2, $06
-	dc.b	nRst, $09, nA2, $09, nC3, $06, nRst, $09, nC3, $06, nRst, $09
-	dc.b	nC3, $06, nRst, $09, nA2, $06, nRst, $09, nG2, $06, nE2, $0C
-	dc.b	nRst, $03, nD2, $06, nRst, $36, nD2, $06, nRst, $36, nD2, $06
-	dc.b	nRst, $36, nC2, $06, nRst, $03, nC2, $09, nRst, $06, nD2, $0C
-	dc.b	nRst, $18, nG2, $06, nRst, $09, nG2, $06, nRst, $09, nA2, $09
-	dc.b	nC3, $06, nRst, $09, nC3, $06, nRst, $09, nC3, $06, nRst, $09
-	dc.b	nA2, $06, nRst, $09, nG2, $06, nE2, $0C, nRst, $03, nG2, $06
-	dc.b	nRst, $09, nG2, $06, nRst, $03, nG2, $06, nA2, $09, nC3, $06
-	dc.b	nRst, $09, nC3, $06, nRst, $09, nC3, $06, nRst, $09, nA2, $06
-	dc.b	nRst, $09, nG2, $06, nE2, $0C, nRst, $03, nG2, $06, nRst, $09
-	dc.b	nG2, $06, nRst, $09, nA2, $09, nC3, $06, nRst, $09, nC3, $06
-	dc.b	nRst, $09, nC3, $06, nRst, $09, nA2, $06, nRst, $09, nG2, $06
-	dc.b	nE2, $0C, nRst, $03, nD2, $06, nRst, $30, nD2, $06, nC3, $06
-	dc.b	nRst, $03, nC3, $09, nRst, $06, nD3, $0C, nRst, $18, nG2, $06
-	dc.b	nRst, $09, nG2, $06, nRst, $09, nA2, $09, nC3, $06, nRst, $09
-	dc.b	nC3, $06, nRst, $09, nC3, $06, nRst, $09, nA2, $06, nRst, $09
-	dc.b	nG2, $06, nE2, $0C, nRst, $03, nG2, $06, nRst, $09, nG2, $06
-	dc.b	nRst, $03, nG2, $06, nA2, $09, nC3, $06, nRst, $09, nC3, $06
-	dc.b	nRst, $09, nC3, $06, nRst, $09, nA2, $06, nRst, $09, nG2, $06
-	dc.b	nE2, $0C, nRst, $03, nG2, $06, nRst, $09, nG2, $06, nRst, $09
-	dc.b	nA2, $09, nC3, $06, nRst, $09, nC3, $06, nRst, $09, nC3, $06
-	dc.b	nRst, $09, nA2, $06, nRst, $09, nG2, $06, nE2, $0C, nRst, $03
-	dc.b	nD3, $06, nRst, $09, nD3, $06, nRst, $09, nD3, $06, nRst, $03
-	dc.b	nD3, $06, nRst, $09, nD3, $06, nRst, $36, nDs3, $06, nRst, $0F
-	dc.b	nDs3, $06, nRst, $09, nDs3, $09, nC3, $06, nRst, $09, nDs3, $06
-	dc.b	nRst, $09, nDs3, $06, nA2, $0F, nDs3, $0F, nD3, $09, nE3, $06
-	dc.b	nRst, $0F, nE3, $06, nRst, $09, nE3, $09, nC3, $06, nRst, $09
-	dc.b	nE3, $06, nRst, $09, nE3, $06, nC3, $0F, nE3, $0F, nF3, $09
-	dc.b	nG3, $06, nRst, $0F, nG3, $06, nRst, $09, nG3, $09, nD3, $09
-	dc.b	nRst, $06, nG3, $06, nRst, $09, nG3, $06, nD3, $0F, nG3, $0F
-	dc.b	nD3, $0F, nG3, $06, nRst, $09, nG3, $06, nRst, $09, nG3, $0F
-	dc.b	nGs3, $09, nA3, $06, nRst, $09, nA3, $06, nGs3, $0F, nG3, $0F
-	dc.b	nE3, $09, nDs3, $06, nRst, $0F, nDs3, $06, nRst, $09, nDs3, $09
-	dc.b	nC3, $06, nRst, $09, nDs3, $06, nRst, $09, nDs3, $06, nA2, $0F
-	dc.b	nDs3, $0F, nA2, $09, nE3, $06, nRst, $0F, nE3, $06, nRst, $09
-	dc.b	nE3, $09, nC3, $06, nRst, $09, nE3, $06, nRst, $09, nE3, $06
-	dc.b	nC3, $0F, nE3, $0F, nC3, $09, nE3, $15, nC4, $09, nE3, $18
-	dc.b	nRst, $06, nE3, $06, nG2, $09, nG3, $06, nDs3, $09, nG2, $2A
-	dc.b	nRst, $09, nG2, $06, nRst, $09, nG2, $06, nRst, $03, nG2, $09
-	dc.b	nRst, $06, nAs2, $21, nRst, $03, nG2, $1B, nRst, $03, nC3, $0F
-	dc.b	nRst, $09, nC3, $06, nG2, $0F, nRst, $09, nG2, $06, nC2, $10
-	dc.b	nG0, $01, nCs2, $01, nDs3, $01, nF4, $01, nAs0, $01, nG2, $09
-	dc.b	nAs2, $02, nG2, $01, nC2, $01, nC7, $01, nAs7, $0A, nAs2, $0F
-	dc.b	nA2, $0F, nRst, $09, nA2, $06, nG2, $0F, nRst, $09, nG2, $06
-	dc.b	nRst, $09, nA2, $06, nG2, $0F, nAs2, $02, nG2, $01, nA2, $0C
-	dc.b	nGs2, $0F, nG2, $0F, nRst, $09, nG2, $06, nDs2, $0F, nRst, $09
-	dc.b	nDs2, $06, nRst, $09, nA1, $06, nD1, $01, nD6, $02, nG0, $01
-	dc.b	nCs2, $01, nDs2, $0A, nF3, $01, nF0, $01, nC1, $01, nDs1, $01
-	dc.b	nG2, $1A, nE2, $0F, nC2, $10, nG0, $01, nCs2, $01, nDs3, $01
-	dc.b	nE2, $0B, nF2, $0F, nG2, $06, nRst, $03, nG2, $06, nRst, $09
-	dc.b	nAs2, $02, nG2, $01, nC2, $01, nAs2, $02, nE3, $09, nDs3, $06
-	dc.b	nD3, $09, nA2, $06, nA4, $01, nD1, $01, nD3, $01, nD5, $01
-	dc.b	nD7, $01, nAs7, $0A, nRst, $09, nC3, $06, nG2, $0F, nRst, $09
-	dc.b	nG2, $06, nC2, $10, nG0, $01, nCs2, $01, nDs3, $01, nF4, $01
-	dc.b	nAs0, $01, nG2, $09, nAs2, $02, nG2, $01, nC2, $01, nC7, $01
-	dc.b	nAs7, $0A, nAs2, $0F, nA2, $0F, nRst, $09, nA2, $06, nG2, $0F
-	dc.b	nRst, $09, nG2, $06, nRst, $09, nA2, $06, nG2, $0F, nAs2, $02
-	dc.b	nG2, $01, nA2, $0C, nGs2, $0F, nG2, $0F, nRst, $09, nG2, $06
-	dc.b	nDs2, $0F, nRst, $09, nDs2, $06, nRst, $09, nA1, $06, nD1, $01
-	dc.b	nD6, $02, nG0, $01, nCs2, $01, nDs2, $0A, nF3, $01, nF0, $01
-	dc.b	nC1, $01, nDs1, $01, nG2, $1A, nE2, $0F, nC2, $10, nG0, $01
-	dc.b	nCs2, $01, nDs3, $01, nE2, $0B, nF2, $0F, nG2, $06, nRst, $03
-	dc.b	nG2, $06, nRst, $09, nAs2, $02, nG2, $01, nC2, $01, nAs2, $02
-	dc.b	nE3, $09, nDs3, $06, nD3, $09, nA2, $06, nG2, $0C, nRst, $03
-	dc.b	nG2, $06, nRst, $09, nDs3, $0F, nRst, $09, nA2, $09, nRst, $06
-	dc.b	nA2, $06, nD3, $0F, nE3, $0F, nD3, $0F, nC3, $06, nRst, $09
-	dc.b	nC3, $06, nRst, $09, nC3, $09, nG2, $0F, nC3, $06, nRst, $09
-	dc.b	nC3, $06, nG2, $0F, nC3, $0F, nA2, $0F, nG2, $0C, nRst, $03
-	dc.b	nG2, $06, nRst, $09, nDs3, $0F, nRst, $09, nA2, $09, nRst, $06
-	dc.b	nA2, $06, nD3, $0F, nE3, $0F, nD3, $0F, nC3, $06, nRst, $09
-	dc.b	nC3, $06, nRst, $09, nC3, $09, nG2, $0F, nC3, $06, nRst, $09
-	dc.b	nC3, $06, nG2, $0F, nC3, $0F, nA2, $0F, nG2, $0C, nRst, $03
-	dc.b	nG2, $06, nRst, $09, nDs3, $0F, nRst, $09, nA2, $09, nRst, $06
-	dc.b	nA2, $06, nD3, $0F, nE3, $0F, nD3, $0F, nC3, $06, nRst, $09
-	dc.b	nC3, $06, nRst, $09, nC3, $09, nG2, $0F, nC3, $06, nRst, $09
-	dc.b	nC3, $06, nG2, $0F, nC3, $0F, nA2, $0F, nG2, $0C, nRst, $03
-	dc.b	nG2, $06, nRst, $09, nDs3, $0F, nRst, $09, nA2, $09, nRst, $06
-	dc.b	nA2, $06, nD3, $0F, nE3, $0F, nD3, $0F, nC3, $06, nRst, $09
-	dc.b	nC3, $06, nRst, $09, nC3, $09, nG2, $0F, nC3, $06, nRst, $09
-	dc.b	nC3, $06, nG2, $0F, nC3, $0F, nA2, $0F
-	smpsJump	Snd_DV2_GEN_CFZ_FM1
-
-Snd_DV2_GEN_CFZ_FM3:
-
-	smpsSetvoice	2
-	smpsModSet	1, 2, 0, 8
-	smpsPan		panLeft, 0
-	smpsAlterVol	27
-	smpsSetvoice	6
-	smpsAlterVol	-2
-	smpsPan		panCentre, 0
-	smpsAlterVol	-6
-	smpsPan		panLeft, 0
-	smpsAlterVol	-2
-	smpsSetvoice	8
-	smpsAlterVol	2
-	smpsSetvoice	9
-	smpsPan		panCentre, 0
-	smpsAlterVol	3
-	smpsSetvoice	8
-	smpsPan		panLeft, 0
-	smpsAlterVol	-3
-	smpsSetvoice	9
-	smpsPan		panCentre, 0
-	smpsAlterVol	3
-	smpsSetvoice	8
-	smpsPan		panLeft, 0
-	smpsAlterVol	-3
-	smpsSetvoice	9
-	smpsPan		panCentre, 0
-	smpsAlterVol	3
-	smpsSetvoice	6
-	smpsAlterVol	-3
-	smpsPan		panLeft, 0
-	smpsAlterVol	-2
-	smpsSetvoice	8
-	smpsAlterVol	2
-	smpsSetvoice	9
-	smpsPan		panCentre, 0
-	smpsAlterVol	3
-	smpsSetvoice	8
-	smpsPan		panLeft, 0
-	smpsAlterVol	-3
-	smpsSetvoice	9
-	smpsPan		panCentre, 0
-	smpsAlterVol	3
-	smpsSetvoice	8
-	smpsPan		panLeft, 0
-	smpsAlterVol	-3
-	smpsSetvoice	9
-	smpsPan		panCentre, 0
-	smpsAlterVol	3
-	smpsSetvoice	6
-	smpsAlterVol	-2
-	smpsSetvoice	10
-	smpsPan		panLeft, 0
-	smpsAlterVol	1
-	smpsSetvoice	5
-	smpsPan		panCentre, 0
-	smpsAlterVol	-9
-	smpsAlterVol	5
-	smpsAlterVol	-4
-	smpsSetvoice	11
-	smpsPan		panLeft, 0
-	smpsAlterVol	7
-	smpsSetvoice	0
-	smpsPan		panCentre, 0
-	smpsAlterVol	-20
-
-	dc.b	nG2, $0C, nRst, $03, nG2, $0C, nRst, $03, nA2, $09, nC3, $0C
-	dc.b	nRst, $03, nC3, $0C, nRst, $03, nC3, $0C, nRst, $03, nA2, $0C
-	dc.b	nRst, $03, nG2, $06, nE2, $0C, nRst, $03, nG2, $0C, nRst, $03
-	dc.b	nG2, $0C, nRst, $03, nA2, $09, nC3, $0C, nRst, $03, nC3, $0C
-	dc.b	nRst, $03, nC3, $0C, nRst, $03, nA2, $0C, nRst, $03, nG2, $06
-	dc.b	nE2, $0C, nRst, $03, nG2, $0C, nRst, $03, nG2, $0C, nRst, $03
-	dc.b	nA2, $09, nC3, $0C, nRst, $03, nC3, $0C, nRst, $03, nC3, $0C
-	dc.b	nRst, $03, nA2, $0C, nRst, $03, nG2, $06, nE2, $0C, nRst, $0C
-	dc.b	nA4, $06, nGs4, $08, nRst, $01, nG4, $06, nF4, $08, nRst, $01
-	dc.b	nDs4, $06, nD4, $08, nRst, $01, nA3, $06, nRst, $09, nD5, $06
-	dc.b	nC5, $08, nRst, $01, nA4, $06, nGs4, $08, nRst, $01, nG4, $06
-	dc.b	nF4, $08, nRst, $01, nD4, $06, nRst, $09, nA4, $01, nD5, $01
-	dc.b	nFs5, $01, nA5, $01, nAs5, $01, nA5, $01, nGs4, $01, nCs5, $01
-	dc.b	nF5, $01, nGs5, $01, nA5, $01, nGs5, $01, nF5, $01, nC5, $01
-	dc.b	nRst, $01, nG4, $01, nC5, $01, nE5, $01, nG5, $01, nGs5, $01
-	dc.b	nG5, $01, nF4, $01, nAs4, $01, nD5, $01, nF5, $01, nFs5, $01
-	dc.b	nF5, $01, nD5, $01, nA4, $01, nRst, $01, nDs4, $01, nGs4, $01
-	dc.b	nC5, $01, nDs5, $01, nE5, $01, nDs5, $01, nD4, $01, nG4, $01
-	dc.b	nB4, $01, nD5, $01, nDs5, $01, nD5, $01, nB4, $01, nFs4, $01
-	dc.b	nRst, $01, nA3, $01, nD4, $01, nFs4, $01, nA4, $01, nAs4, $01
-	dc.b	nA4, $01, nD5, $06, nRst, $03, nD5, $06, nRst, $09, nF5, $0C
-	dc.b	nRst, $18, nG3, $09, nGs3, $06, nA3, $09, nC4, $0F, nG3, $06
-	dc.b	nRst, $09, nA3, $08, nRst, $07, nA3, $08, nRst, $07, nC4, $1B
-	dc.b	nRst, $09, nD4, $08, nRst, $01, nC4, $06, nD4, $08, nRst, $01
-	dc.b	nC4, $06, nD4, $08, nRst, $01, nG4, $06, nRst, $09, nD4, $06
-	dc.b	nDs4, $09, nD4, $06, nC4, $08, nRst, $01, nD4, $1B, nRst, $09
-	dc.b	nG3, $09, nGs3, $06, nA3, $09, nC4, $0F, nG3, $06, nRst, $09
-	dc.b	nA3, $08, nRst, $07, nA3, $08, nRst, $07, nC4, $1B, nRst, $12
-	dc.b	nA4, $01, nD5, $01, nFs5, $01, nA5, $01, nAs5, $01, nA5, $01
-	dc.b	nGs4, $01, nCs5, $01, nF5, $01, nGs5, $01, nA5, $01, nGs5, $01
-	dc.b	nF5, $01, nC5, $01, nRst, $01, nG4, $01, nC5, $01, nE5, $01
-	dc.b	nG5, $01, nGs5, $01, nG5, $01, nF4, $01, nAs4, $01, nD5, $01
-	dc.b	nF5, $01, nFs5, $01, nF5, $01, nD5, $01, nA4, $01, nRst, $01
-	dc.b	nDs4, $01, nGs4, $01, nC5, $01, nDs5, $01, nE5, $01, nDs5, $01
-	dc.b	nD4, $01, nG4, $01, nB4, $01, nD5, $01, nDs5, $01, nD5, $01
-	dc.b	nB4, $01, nFs4, $01, nRst, $01, nA3, $01, nD4, $01, nFs4, $01
-	dc.b	nA4, $01, nAs4, $01, nA4, $01, nD5, $06, nRst, $03, nD5, $06
-	dc.b	nRst, $09, nF5, $0C, nRst, $18, nG3, $09, nGs3, $06, nA3, $09
-	dc.b	nC4, $0F, nG3, $06, nRst, $09, nA3, $08, nRst, $07, nA3, $08
-	dc.b	nRst, $07, nC4, $1B, nRst, $09, nD4, $08, nRst, $01, nC4, $06
-	dc.b	nD4, $08, nRst, $01, nC4, $06, nD4, $08, nRst, $01, nG4, $06
-	dc.b	nRst, $09, nD4, $06, nDs4, $09, nD4, $06, nC4, $08, nRst, $01
-	dc.b	nD4, $1B, nRst, $09, nG3, $09, nGs3, $06, nA3, $09, nC4, $0F
-	dc.b	nG3, $06, nRst, $09, nA3, $08, nRst, $07, nA3, $08, nRst, $07
-	dc.b	nC4, $1B, nRst, $18, nGs4, $01, nA4, $01, nB4, $01, nC5, $03
-	dc.b	nB4, $01, nA4, $01, nG4, $01, nRst, $06, nGs4, $01, nA4, $01
-	dc.b	nB4, $01, nC5, $03, nRst, $03, nGs4, $01, nA4, $01, nB4, $01
-	dc.b	nC5, $03, nRst, $09, nGs4, $01, nA4, $01, nB4, $01, nC5, $03
-	dc.b	nRst, $06, nG4, $01, nD5, $01, nG5, $01, nGs5, $01, nE5, $01
-	dc.b	nGs4, $01, nRst, $09, nGs4, $01, nDs5, $01, nGs5, $01, nA5, $01
-	dc.b	nF5, $01, nA4, $01, nRst, $09, nA4, $01, nE5, $01, nA5, $01
-	dc.b	nAs5, $01, nFs5, $01, nAs4, $01, nD4, $01, nA3, $01, nG3, $01
-	dc.b	nAs7, $0B, nRst, $04, nD5, $01, nA5, $01, nD6, $01, nDs6, $01
-	dc.b	nB5, $01, nDs5, $01, nG4, $01, nD4, $01, nC4, $01, nDs4, $01
-	dc.b	nAs4, $01, nFs5, $01, nC6, $01, nDs6, $01, nCs6, $01, nG5, $01
-	dc.b	nB4, $01, nE4, $01, nC4, $01, nCs4, $01, nFs4, $01, nD5, $01
-	dc.b	nAs5, $01, nD6, $01, nDs6, $01, nAs5, $01, nDs5, $01, nG4, $01
-	dc.b	nCs4, $01, nC4, $01, nDs4, $01, nAs4, $01, nFs5, $01, nCs6, $01
-	dc.b	nDs6, $01, nCs6, $01, nG5, $01, nB4, $01, nE4, $01, nC4, $01
-	dc.b	nCs4, $01, nG4, $01, nD5, $01, nAs5, $01, nDs6, $02, nAs5, $01
-	dc.b	nDs5, $01, nG4, $01, nCs4, $01, nC4, $01, nE4, $01, nB4, $01
-	dc.b	nG5, $01, nCs6, $01, nDs6, $01, nCs6, $01, nFs5, $01, nAs4, $01
-	dc.b	nDs4, $01, nC4, $01, nCs4, $01, nG4, $01, nDs5, $01, nAs5, $01
-	dc.b	nDs6, $01, nG4, $01, nD5, $01, nG5, $01, nGs5, $01, nE5, $01
-	dc.b	nGs4, $01, nRst, $09, nGs4, $01, nDs5, $01, nGs5, $01, nA5, $01
-	dc.b	nF5, $01, nA4, $01, nRst, $09, nA4, $01, nE5, $01, nA5, $01
-	dc.b	nAs5, $01, nFs5, $01, nAs4, $01, nD4, $01, nA3, $01, nG3, $01
-	dc.b	nAs7, $0B, nRst, $04, nD5, $01, nA5, $01, nD6, $01, nDs6, $01
-	dc.b	nB5, $01, nDs5, $01, nG4, $01, nD4, $01, nC4, $01, nDs4, $01
-	dc.b	nAs4, $01, nFs5, $01, nC6, $01, nDs6, $01, nCs6, $01, nG5, $01
-	dc.b	nB4, $01, nE4, $01, nC4, $01, nCs4, $01, nFs4, $01, nD5, $01
-	dc.b	nAs5, $01, nD6, $01, nDs6, $01, nAs5, $01, nDs5, $01, nG4, $01
-	dc.b	nCs4, $01, nC4, $01, nDs4, $01, nAs4, $01, nFs5, $01, nCs6, $01
-	dc.b	nDs6, $01, nCs6, $01, nG5, $01, nB4, $01, nE4, $01, nC4, $01
-	dc.b	nCs4, $01, nG4, $01, nD5, $01, nAs5, $01, nDs6, $02, nAs5, $01
-	dc.b	nDs5, $01, nG4, $01, nCs4, $01, nC4, $01, nE4, $01, nB4, $01
-	dc.b	nG5, $01, nCs6, $01, nDs6, $01, nCs6, $01, nFs5, $01, nAs4, $01
-	dc.b	nDs4, $01, nC4, $01, nCs4, $01, nG4, $01, nDs5, $01, nAs5, $01
-	dc.b	nDs6, $01, nG4, $01, nD5, $01, nG5, $01, nGs5, $01, nE5, $01
-	dc.b	nGs4, $01, nRst, $09, nGs4, $01, nDs5, $01, nGs5, $01, nA5, $01
-	dc.b	nF5, $01, nA4, $01, nRst, $09, nA4, $01, nE5, $01, nA5, $01
-	dc.b	nAs5, $01, nFs5, $01, nAs4, $01, nD4, $01, nA3, $01, nG3, $01
-	dc.b	nAs7, $30, nRst, $03, nAs4, $01, nF5, $01, nAs5, $01, nB5, $01
-	dc.b	nG5, $01, nB4, $01, nDs4, $01, nAs3, $01, nGs3, $01, nB3, $01
-	dc.b	nFs4, $01, nD5, $01, nGs5, $01, nB5, $01, nA5, $01, nDs5, $01
-	dc.b	nG4, $01, nC4, $01, nGs3, $01, nA3, $01, nD4, $01, nAs4, $01
-	dc.b	nFs5, $01, nAs5, $01, nB5, $01, nFs5, $01, nB4, $01, nDs4, $01
-	dc.b	nA3, $01, nGs3, $01, nB3, $01, nFs4, $01, nD5, $01, nA5, $01
-	dc.b	nB5, $01, nA5, $01, nDs5, $01, nG4, $01, nC4, $01, nGs3, $01
-	dc.b	nA3, $01, nDs4, $01, nAs4, $01, nFs5, $01, nB5, $02, nFs5, $01
-	dc.b	nB4, $01, nDs4, $01, nA3, $01, nGs3, $01, nC4, $01, nG4, $01
-	dc.b	nDs5, $01, nA5, $01, nB5, $01, nA5, $01, nD5, $01, nFs4, $01
-	dc.b	nB3, $01, nGs3, $01, nA3, $01, nDs4, $01, nB4, $01, nFs5, $01
-	dc.b	nB5, $01, nAs5, $01, nFs5, $01, nAs4, $01, nD4, $01, nA3, $01
-	dc.b	nGs3, $01, nC4, $01, nG4, $01, nDs5, $01, nA5, $01, nB5, $01
-	dc.b	nGs5, $01, nD5, $01, nFs4, $01, nB3, $01, nGs3, $01, nAs3, $01
-	dc.b	nDs4, $01, nB4, $01, nG5, $01, nB5, $01, nAs5, $01, nF5, $01
-	dc.b	nAs4, $01, nAs7, $18, nRst, $06, nD5, $01, nA5, $01, nD6, $01
-	dc.b	nDs6, $01, nB5, $01, nDs5, $01, nG4, $01, nD4, $01, nC4, $01
-	dc.b	nDs4, $01, nAs4, $01, nFs5, $01, nC6, $01, nDs6, $01, nCs6, $01
-	dc.b	nG5, $01, nB4, $01, nE4, $01, nC4, $01, nCs4, $01, nFs4, $01
-	dc.b	nD5, $01, nAs5, $01, nD6, $01, nRst, $06, nE5, $01, nB5, $01
-	dc.b	nE6, $01, nF6, $01, nCs6, $01, nF5, $01, nRst, $09, nDs5, $01
-	dc.b	nAs5, $01, nDs6, $01, nE6, $01, nC6, $01, nE5, $01, nRst, $09
-	dc.b	nD5, $01, nA5, $01, nD6, $01, nDs6, $01, nB5, $01, nDs5, $01
-	dc.b	nG4, $01, nD4, $01, nC4, $01, nAs7, $0B, nRst, $04, nD5, $01
-	dc.b	nA5, $01, nD6, $01, nDs6, $01, nB5, $01, nDs5, $01, nG4, $01
-	dc.b	nD4, $01, nC4, $01, nDs4, $01, nAs4, $01, nFs5, $01, nC6, $01
-	dc.b	nDs6, $01, nCs6, $01, nG5, $01, nB4, $01, nE4, $01, nC4, $01
-	dc.b	nCs4, $01, nFs4, $01, nD5, $01, nAs5, $01, nD6, $01, nDs6, $01
-	dc.b	nAs5, $01, nDs5, $01, nG4, $01, nCs4, $01, nC4, $01, nDs4, $01
-	dc.b	nAs4, $01, nFs5, $01, nCs6, $01, nDs6, $01, nCs6, $01, nG5, $01
-	dc.b	nB4, $01, nE4, $01, nC4, $01, nCs4, $01, nG4, $01, nD5, $01
-	dc.b	nAs5, $01, nDs6, $02, nAs5, $01, nDs5, $01, nG4, $01, nCs4, $01
-	dc.b	nC4, $01, nE4, $01, nB4, $01, nG5, $01, nCs6, $01, nDs6, $01
-	dc.b	nCs6, $01, nFs5, $01, nAs4, $01, nDs4, $01, nC4, $01, nCs4, $01
-	dc.b	nG4, $01, nDs5, $01, nAs5, $01, nDs6, $01, nE5, $01, nB5, $01
-	dc.b	nE6, $01, nF6, $01, nCs6, $01, nF5, $01, nRst, $09, nDs5, $01
-	dc.b	nAs5, $01, nDs6, $01, nE6, $01, nC6, $01, nE5, $01, nRst, $09
-	dc.b	nD5, $01, nA5, $01, nD6, $01, nDs6, $01, nB5, $01, nDs5, $01
-	dc.b	nG4, $01, nD4, $01, nC4, $01, nAs7, $0B, nRst, $04, nD5, $01
-	dc.b	nA5, $01, nD6, $01, nDs6, $01, nB5, $01, nDs5, $01, nG4, $01
-	dc.b	nD4, $01, nC4, $01, nDs4, $01, nAs4, $01, nFs5, $01, nC6, $01
-	dc.b	nDs6, $01, nCs6, $01, nG5, $01, nB4, $01, nE4, $01, nC4, $01
-	dc.b	nCs4, $01, nFs4, $01, nD5, $01, nAs5, $01, nD6, $01, nDs6, $01
-	dc.b	nAs5, $01, nDs5, $01, nG4, $01, nCs4, $01, nC4, $01, nDs4, $01
-	dc.b	nAs4, $01, nFs5, $01, nCs6, $01, nDs6, $01, nCs6, $01, nG5, $01
-	dc.b	nB4, $01, nE4, $01, nC4, $01, nCs4, $01, nG4, $01, nD5, $01
-	dc.b	nAs5, $01, nDs6, $02, nAs5, $01, nDs5, $01, nG4, $01, nCs4, $01
-	dc.b	nC4, $01, nE4, $01, nB4, $01, nG5, $01, nCs6, $01, nDs6, $01
-	dc.b	nCs6, $01, nFs5, $01, nAs4, $01, nDs4, $01, nC4, $01, nCs4, $01
-	dc.b	nG4, $01, nDs5, $01, nAs5, $01, nDs6, $01, nE5, $01, nB5, $01
-	dc.b	nE6, $01, nF6, $01, nCs6, $01, nF5, $01, nRst, $09, nE5, $01
-	dc.b	nB5, $01, nE6, $01, nF6, $01, nCs6, $01, nF5, $01, nRst, $09
-	dc.b	nG5, $01, nD6, $01, nG6, $01, nGs6, $01, nE6, $01, nGs5, $01
-	dc.b	nC5, $01, nG4, $01, nF4, $01, nGs5, $01, nDs6, $01, nGs6, $01
-	dc.b	nA6, $01, nF6, $01, nA5, $01, nCs5, $01, nGs4, $01, nFs4, $01
-	dc.b	nA4, $01, nE5, $01, nRst, $04, nA5, $01, nE6, $01, nA6, $01
-	dc.b	nAs6, $01, nFs6, $01, nAs5, $01, nD5, $01, nA4, $01, nG4, $01
-	dc.b	nAs4, $01, nF5, $01, nCs6, $01, nG6, $01, nAs6, $01, nGs6, $01
-	dc.b	nD6, $01, nFs5, $01, nB4, $01, nG4, $01, nGs4, $01, nCs5, $01
-	dc.b	nA5, $01, nF6, $01, nA6, $01, nAs6, $01, nF6, $01, nAs5, $01
-	dc.b	nD5, $01, nGs4, $01, nG4, $01, nAs4, $01, nF5, $01, nCs6, $01
-	dc.b	nGs6, $01, nAs6, $01, nGs6, $01, nD6, $01, nFs5, $01, nB4, $01
-	dc.b	nG4, $01, nGs4, $01, nD5, $01, nA5, $01, nF6, $01, nAs6, $02
-	dc.b	nF6, $01, nAs5, $01, nD5, $01, nGs4, $01, nG4, $01, nG5, $01
-	dc.b	nD6, $01, nG6, $01, nGs6, $01, nE6, $01, nGs5, $01, nC5, $01
-	dc.b	nG4, $01, nF4, $01, nG5, $01, nD6, $01, nG6, $01, nGs6, $01
-	dc.b	nE6, $01, nGs5, $01, nE5, $01, nB5, $01, nE6, $01, nF6, $01
-	dc.b	nCs6, $01, nF5, $01, nA4, $01, nE4, $01, nD4, $01, nF4, $01
-	dc.b	nC5, $01, nGs5, $01, nD6, $01, nF6, $01, nDs6, $01, nA5, $01
-	dc.b	nCs5, $01, nFs4, $01, nD4, $01, nDs4, $01, nGs4, $01, nE5, $01
-	dc.b	nC6, $01, nE6, $01, nF6, $01, nC6, $01, nF5, $01, nA4, $01
-	dc.b	nDs4, $01, nD4, $01, nG5, $01, nD6, $01, nG6, $01, nGs6, $01
-	dc.b	nE6, $01, nGs5, $01, nC5, $01, nG4, $01, nF4, $01, nGs4, $01
-	dc.b	nDs5, $01, nB5, $01, nF6, $01, nGs6, $01, nFs6, $01, nC6, $01
-	dc.b	nE5, $01, nA4, $01, nF4, $01, nFs4, $01, nB4, $01, nG5, $01
-	dc.b	nDs6, $01, nG6, $01, nGs6, $01, nDs6, $01, nGs5, $01, nC5, $01
-	dc.b	nFs4, $01, nF4, $01, nA5, $01, nE6, $01, nA6, $01, nAs6, $01
-	dc.b	nFs6, $01, nAs5, $01, nRst, $09, nA5, $01, nE6, $01, nA6, $01
-	dc.b	nAs6, $01, nFs6, $01, nAs5, $01, nRst, $09, nA5, $01, nE6, $01
-	dc.b	nA6, $01, nAs6, $01, nFs6, $01, nAs5, $01, nRst, $03, nA5, $01
-	dc.b	nE6, $01, nA6, $01, nAs6, $01, nFs6, $01, nAs5, $01, nD5, $01
-	dc.b	nA4, $01, nG4, $01, nRst, $06, nAs5, $01, nF6, $01, nAs6, $01
-	dc.b	nB6, $01, nG6, $01, nB5, $01, nDs5, $01, nAs4, $01, nGs4, $01
-	dc.b	nB4, $01, nFs5, $01, nD6, $01, nGs6, $01, nB6, $01, nA6, $01
-	dc.b	nDs6, $01, nG5, $01, nC5, $01, nGs4, $01, nA4, $01, nD5, $01
-	dc.b	nAs5, $01, nFs6, $01, nAs6, $01, nB6, $01, nFs6, $01, nB5, $01
-	dc.b	nDs5, $01, nA4, $01, nGs4, $01, nB4, $01, nFs5, $01, nD6, $01
-	dc.b	nA6, $01, nB6, $01, nA6, $01, nDs6, $01, nG5, $01, nC5, $01
-	dc.b	nGs4, $01, nA4, $01, nDs5, $01, nAs5, $01, nFs6, $01, nB6, $02
-	dc.b	nFs6, $01, nB5, $01, nDs5, $01, nA4, $01, nGs4, $01, nC5, $01
-	dc.b	nG5, $01, nDs6, $01, nA6, $01, nB6, $01, nA6, $01, nD6, $01
-	dc.b	nFs5, $01, nB4, $01, nDs4, $09, nC4, $06, nA3, $08, nRst, $01
-	dc.b	nC4, $06, nRst, $09, nDs4, $06, nRst, $09, nG3, $10, nC4, $01
-	dc.b	nDs4, $02, nCs4, $01, nGs3, $01, nD3, $01, nB2, $01, nA2, $01
-	dc.b	nB2, $01, nE3, $01, nA3, $01, nD4, $01, nE4, $01, nD4, $01
-	dc.b	nAs3, $01, nF3, $01, nC3, $01, nAs2, $02, nD3, $01, nG3, $06
-	dc.b	nRst, $09, nA3, $06, nRst, $09, nC4, $09, nRst, $06, nC4, $06
-	dc.b	nRst, $03, nC4, $06, nRst, $09, nDs4, $06, nRst, $09, nG3, $10
-	dc.b	nC4, $01, nDs4, $02, nCs4, $01, nGs3, $01, nD3, $01, nB2, $01
-	dc.b	nA2, $01, nB2, $01, nE3, $01, nA3, $01, nD4, $01, nE4, $01
-	dc.b	nD4, $01, nAs3, $01, nF3, $01, nC3, $01, nAs2, $02, nD3, $01
-	dc.b	nG3, $06, nRst, $09, nA3, $06, nRst, $09, nDs4, $09, nC4, $06
-	dc.b	nA3, $08, nRst, $01, nC4, $06, nRst, $09, nDs4, $06, nRst, $09
-	dc.b	nG3, $10, nC4, $01, nDs4, $02, nCs4, $01, nGs3, $01, nD3, $01
-	dc.b	nB2, $01, nA2, $01, nB2, $01, nE3, $01, nA3, $01, nD4, $01
-	dc.b	nE4, $01, nD4, $01, nAs3, $01, nF3, $01, nC3, $01, nAs2, $02
-	dc.b	nD3, $01, nG3, $06, nRst, $09, nC4, $06, nRst, $09, nC4, $09
-	dc.b	nG3, $06, nE3, $08, nRst, $01, nGs3, $10, nCs4, $01, nE4, $02
-	dc.b	nD4, $01, nA3, $01, nDs3, $01, nC3, $01, nAs2, $01, nRst, $06
-	dc.b	nE3, $06, nC4, $06, nRst, $03, nC4, $06, nRst, $09, nAs3, $10
-	dc.b	nDs4, $01, nFs4, $02, nE4, $01, nB3, $01, nF3, $01, nD3, $01
-	dc.b	nC3, $01, nD3, $01, nG3, $01, nC4, $01, nF4, $01, nG4, $01
-	dc.b	nF4, $01, nCs4, $01, nGs3, $01, nDs3, $01, nCs3, $02, nF3, $01
-	dc.b	nG3, $09, nE3, $06, nG3, $08, nRst, $01, nA3, $06, nRst, $09
-	dc.b	nA3, $06, nRst, $09, nC4, $0F, nAs7, $15, nG3, $06, nRst, $09
-	dc.b	nA3, $06, nRst, $09, nG5, $09, nRst, $06, nG5, $06, nRst, $03
-	dc.b	nG5, $06, nRst, $09, nB5, $06, nRst, $09, nDs4, $10, nGs4, $01
-	dc.b	nB4, $02, nA4, $01, nE4, $01, nAs3, $01, nG3, $01, nF3, $01
-	dc.b	nG3, $01, nC4, $01, nF4, $01, nAs4, $01, nC5, $01, nAs4, $01
-	dc.b	nFs4, $01, nCs4, $01, nGs3, $01, nFs3, $02, nAs3, $01, nDs4, $06
-	dc.b	nRst, $09, nE4, $06, nRst, $09, nG4, $09, nE4, $06, nDs4, $08
-	dc.b	nRst, $01, nE4, $06, nRst, $09, nG4, $06, nRst, $09, nDs4, $10
-	dc.b	nGs4, $01, nB4, $02, nA4, $01, nE4, $01, nAs3, $01, nG3, $01
-	dc.b	nF3, $01, nG3, $01, nC4, $01, nF4, $01, nAs4, $01, nC5, $01
-	dc.b	nAs4, $01, nFs4, $01, nCs4, $01, nGs3, $01, nFs3, $02, nAs3, $01
-	dc.b	nDs4, $06, nRst, $09, nE4, $06, nRst, $09, nG4, $09, nE4, $06
-	dc.b	nDs4, $08, nRst, $01, nE4, $10, nA4, $01, nC5, $02, nAs4, $01
-	dc.b	nF4, $01, nB3, $01, nGs3, $01, nFs3, $01, nRst, $06, nDs4, $06
-	dc.b	nE4, $06, nRst, $03, nE4, $06, nRst, $09, nD4, $10, nG4, $01
-	dc.b	nAs4, $02, nGs4, $01, nDs4, $01, nA3, $01, nFs3, $01, nE3, $01
-	dc.b	nFs3, $01, nB3, $01, nE4, $01, nA4, $01, nB4, $01, nA4, $01
-	dc.b	nF4, $01, nC4, $01, nG3, $01, nF3, $02, nA3, $01, nRst, $0F
-	dc.b	nG3, $06, nRst, $09, nC4, $09, nG3, $09, nRst, $06, nD4, $0C
-	dc.b	nRst, $09, nD4, $06, nRst, $09, nD4, $06, nRst, $09, nD4, $09
-	dc.b	nRst, $06, nC4, $12, nRst, $06, nC4, $15, nD4, $4B, nRst, $0F
-	dc.b	nG3, $06, nRst, $09, nC4, $09, nG3, $09, nRst, $06, nD4, $0C
-	dc.b	nRst, $09, nD4, $06, nRst, $09, nD4, $06, nRst, $09, nD4, $09
-	dc.b	nRst, $06, nC4, $12, nRst, $06, nC4, $15, nG3, $4B, nRst, $0F
-	dc.b	nG3, $06, nRst, $09, nC4, $09, nG3, $09, nRst, $06, nD4, $0C
-	dc.b	nRst, $09, nD4, $06, nRst, $09, nD4, $06, nRst, $09, nD4, $09
-	dc.b	nRst, $06, nC4, $12, nRst, $06, nC4, $15, nD4, $4B, nRst, $0F
-	dc.b	nG3, $06, nRst, $09, nC4, $09, nG3, $09, nRst, $06, nD4, $0C
-	dc.b	nRst, $09, nD4, $06, nRst, $09, nD4, $06, nRst, $09, nD4, $09
-	dc.b	nRst, $06, nC4, $12, nRst, $06, nC4, $15, nG3, $4B
-	smpsJump	Snd_DV2_GEN_CFZ_FM3
-
-Snd_DV2_GEN_CFZ_FM5:
-
-	smpsSetvoice	4
-	smpsModSet	1, 2, 0, 8
-	smpsPan		panCentre, 0
-	smpsAlterVol	26
-	smpsPan		panRight, 0
-	smpsSetvoice	5
-	smpsAlterVol	-5
-	smpsSetvoice	12
-	smpsAlterVol	3
-	smpsSetvoice	10
-	smpsAlterVol	1
-	smpsSetvoice	13
-	smpsAlterVol	-5
-	smpsSetvoice	4
-	smpsAlterVol	6
-	smpsSetvoice	0
-	smpsPan		panCentre, 0
-	smpsAlterVol	-26
-
-	dc.b	nG2, $0F, nG3, $09, nG2, $06, nA3, $0F, nC2, $09, nG3, $0F
-	dc.b	nC2, $06, nG3, $09, nD2, $06, nE3, $09, nD3, $06, nE3, $0F
-	dc.b	nG2, $0F, nG3, $09, nG2, $06, nA3, $0F, nC2, $09, nG3, $0F
-	dc.b	nC2, $06, nG3, $09, nC3, $06, nA3, $0F, nG3, $0F, nG2, $0F
-	dc.b	nG3, $09, nG2, $06, nA3, $0F, nC2, $09, nG3, $0F, nC2, $06
-	dc.b	nG3, $09, nD2, $06, nE3, $09, nD3, $06, nE3, $0F, nRst, $09
-	dc.b	nD4, $06, nC4, $09, nA3, $06, nGs3, $09, nG3, $06, nF3, $09
-	dc.b	nD3, $06, nRst, $45, nD4, $06, nC4, $09, nA3, $06, nGs3, $09
-	dc.b	nG3, $06, nF3, $09, nD3, $06, nG3, $06, nRst, $03, nG3, $06
-	dc.b	nRst, $09, nGs3, $0C, nRst, $18, nG2, $0F, nG3, $09, nG2, $06
-	dc.b	nA3, $0F, nC2, $09, nG3, $0F, nC2, $06, nG3, $09, nD2, $06
-	dc.b	nE3, $09, nD3, $06, nE3, $0F, nG2, $0F, nG3, $09, nG2, $06
-	dc.b	nA3, $0F, nC2, $09, nG3, $0F, nC2, $06, nG3, $09, nC3, $06
-	dc.b	nC4, $09, nA3, $06, nG3, $0F, nG2, $0F, nG3, $09, nG2, $06
-	dc.b	nA3, $0F, nC2, $09, nG3, $0F, nC2, $06, nG3, $09, nD2, $06
-	dc.b	nE3, $09, nD3, $06, nE3, $0F, nRst, $09, nD4, $06, nC4, $09
-	dc.b	nA3, $06, nGs3, $09, nG3, $06, nF3, $09, nD3, $06, nG3, $06
-	dc.b	nRst, $03, nG3, $06, nRst, $09, nGs3, $0C, nRst, $18, nG2, $0F
-	dc.b	nG3, $09, nG2, $06, nA3, $0F, nC2, $09, nG3, $0F, nC2, $06
-	dc.b	nG3, $09, nD2, $06, nE3, $09, nD3, $06, nE3, $0F, nG2, $0F
-	dc.b	nG3, $09, nG2, $06, nA3, $0F, nC2, $09, nG3, $0F, nC2, $06
-	dc.b	nG3, $09, nC3, $06, nC4, $09, nA3, $06, nG3, $0F, nG2, $0F
-	dc.b	nG3, $09, nG2, $06, nA3, $0F, nC2, $09, nG3, $0F, nC2, $06
-	dc.b	nG3, $09, nD2, $06, nE3, $09, nD3, $06, nE3, $0F, nRst, $0F
-	dc.b	nGs4, $09, nRst, $06, nGs4, $06, nRst, $03, nGs4, $06, nRst, $09
-	dc.b	nGs4, $06, nRst, $00, nA4, $09, nG4, $0F, nGs4, $42, nC5, $06
-	dc.b	nRst, $09, nC5, $06, nRst, $09, nD5, $09, nE5, $09, nRst, $06
-	dc.b	nE5, $33, nDs5, $09, nD5, $3C, nRst, $06, nDs5, $06, nRst, $09
-	dc.b	nDs5, $06, nRst, $09, nDs5, $06, nRst, $03, nDs5, $06, nRst, $09
-	dc.b	nE5, $2D, nRst, $15, nDs5, $09, nC5, $06, nA4, $08, nRst, $01
-	dc.b	nC5, $06, nRst, $09, nDs5, $06, nRst, $09, nG4, $10, nGs4, $01
-	dc.b	nAs4, $01, nB4, $03, nAs4, $01, nGs4, $01, nFs4, $01, nE4, $01
-	dc.b	nDs4, $01, nD4, $03, nE4, $01, nF4, $01, nG4, $01, nA4, $01
-	dc.b	nAs4, $01, nB4, $02, nG4, $06, nRst, $09, nA4, $06, nRst, $09
-	dc.b	nC5, $09, nRst, $06, nC5, $06, nRst, $03, nC5, $06, nRst, $09
-	dc.b	nDs5, $06, nRst, $09, nG4, $10, nGs4, $01, nAs4, $01, nB4, $03
-	dc.b	nAs4, $01, nGs4, $01, nFs4, $01, nE4, $01, nDs4, $01, nD4, $03
-	dc.b	nE4, $01, nF4, $01, nG4, $01, nA4, $01, nAs4, $01, nB4, $02
-	dc.b	nG4, $06, nRst, $09, nA4, $06, nRst, $09, nDs5, $09, nC5, $06
-	dc.b	nA4, $08, nRst, $01, nC5, $06, nRst, $09, nDs5, $06, nRst, $09
-	dc.b	nG4, $10, nGs4, $01, nAs4, $01, nB4, $03, nAs4, $01, nGs4, $01
-	dc.b	nFs4, $01, nE4, $01, nDs4, $01, nD4, $03, nE4, $01, nF4, $01
-	dc.b	nG4, $01, nA4, $01, nAs4, $01, nB4, $02, nG4, $06, nRst, $09
-	dc.b	nC5, $06, nRst, $09, nC5, $09, nG4, $06, nE4, $08, nRst, $01
-	dc.b	nGs4, $10, nA4, $01, nB4, $01, nC5, $03, nB4, $01, nA4, $01
-	dc.b	nG4, $01, nRst, $06, nE4, $06, nC5, $06, nRst, $03, nC5, $06
-	dc.b	nRst, $09, nAs4, $10, nB4, $01, nCs5, $01, nD5, $03, nCs5, $01
-	dc.b	nB4, $01, nA4, $01, nG4, $01, nFs4, $01, nF4, $03, nG4, $01
-	dc.b	nGs4, $01, nAs4, $01, nC5, $01, nCs5, $01, nD5, $02, nG4, $09
-	dc.b	nE4, $06, nG4, $08, nRst, $01, nA4, $06, nRst, $09, nA4, $06
-	dc.b	nRst, $09, nC5, $0F, nAs7, $15, nG4, $06, nRst, $09, nA4, $06
-	dc.b	nRst, $09, nAs4, $09, nRst, $06, nAs4, $06, nRst, $03, nAs4, $06
-	dc.b	nRst, $09, nB4, $06, nRst, $09, nDs5, $10, nE5, $01, nFs5, $01
-	dc.b	nG5, $03, nFs5, $01, nE5, $01, nD5, $01, nC5, $01, nB4, $01
-	dc.b	nAs4, $03, nC5, $01, nCs5, $01, nDs5, $01, nF5, $01, nFs5, $01
-	dc.b	nG5, $02, nDs5, $06, nRst, $09, nE5, $06, nRst, $09, nG5, $09
-	dc.b	nE5, $06, nDs5, $08, nRst, $01, nE5, $06, nRst, $09, nG5, $06
-	dc.b	nRst, $09, nDs5, $10, nE5, $01, nFs5, $01, nG5, $03, nFs5, $01
-	dc.b	nE5, $01, nD5, $01, nC5, $01, nB4, $01, nAs4, $03, nC5, $01
-	dc.b	nCs5, $01, nDs5, $01, nF5, $01, nFs5, $01, nG5, $02, nDs5, $06
-	dc.b	nRst, $09, nE5, $06, nRst, $09, nG5, $09, nE5, $06, nDs5, $08
-	dc.b	nRst, $01, nE5, $10, nF5, $01, nG5, $01, nGs5, $03, nG5, $01
-	dc.b	nF5, $01, nDs5, $01, nRst, $06, nDs5, $06, nE5, $06, nRst, $03
-	dc.b	nE5, $06, nRst, $09, nD5, $10, nDs5, $01, nF5, $01, nFs5, $03
-	dc.b	nF5, $01, nDs5, $01, nCs5, $01, nB4, $01, nAs4, $01, nA4, $03
-	dc.b	nB4, $01, nC5, $01, nD5, $01, nE5, $01, nF5, $01, nFs5, $02
-	dc.b	nRst, $0F, nG3, $06, nRst, $09, nC4, $09, nG3, $09, nRst, $06
-	dc.b	nD4, $0C, nRst, $09, nD4, $06, nRst, $09, nD4, $06, nRst, $09
-	dc.b	nD4, $09, nRst, $06, nC4, $12, nRst, $06, nC4, $15, nD4, $4B
-	dc.b	nRst, $0F, nG3, $06, nRst, $09, nC4, $09, nG3, $09, nRst, $06
-	dc.b	nD4, $0C, nRst, $09, nD4, $06, nRst, $09, nD4, $06, nRst, $09
-	dc.b	nD4, $09, nRst, $06, nC4, $12, nRst, $06, nC4, $15, nG3, $4B
-	dc.b	nRst, $0F, nG3, $06, nRst, $09, nC4, $09, nG3, $09, nRst, $06
-	dc.b	nD4, $0C, nRst, $09, nD4, $06, nRst, $09, nD4, $06, nRst, $09
-	dc.b	nD4, $09, nRst, $06, nC4, $12, nRst, $06, nC4, $15, nD4, $4B
-	dc.b	nRst, $0F, nG3, $06, nRst, $09, nC4, $09, nG3, $09, nRst, $06
-	dc.b	nD4, $0C, nRst, $09, nD4, $06, nRst, $09, nD4, $06, nRst, $09
-	dc.b	nD4, $09, nRst, $06, nC4, $12, nRst, $06, nC4, $15, nG3, $4B
-	smpsJump	Snd_DV2_GEN_CFZ_FM5
-
-Snd_DV2_GEN_CFZ_FM6:
-
-	smpsSetvoice	6
-	smpsModSet	1, 2, 0, 8
-	smpsPan		panLeft, 0
-	smpsAlterVol	27
-	smpsSetvoice	0
-	smpsPan		panCentre, 0
-	smpsAlterVol	-27
-
-	dc.b	nRst, $00, nD4, $06, nC4, $08, nRst, $01, nA3, $06, nGs3, $08
-	dc.b	nRst, $01, nG3, $06, nF3, $08, nRst, $01, nD3, $06, nRst, $00
-	dc.b	nD4, $06, nC4, $08, nRst, $01, nA3, $06, nGs3, $08, nRst, $01
-	dc.b	nG3, $06, nF3, $08, nRst, $00
-	smpsJump	Snd_DV2_GEN_CFZ_FM6
-
-Snd_DV2_GEN_CFZ_PSG1:
-
-	smpsPSGAlterVol	4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-9
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-9
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-9
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-9
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-9
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-11
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-6
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-6
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-6
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-8
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-6
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-6
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-6
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-6
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	2
-	smpsPSGAlterVol	-6
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	2
-	smpsPSGAlterVol	-6
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	2
-	smpsPSGAlterVol	-6
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-3
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-6
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	2
-	smpsPSGAlterVol	-6
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	2
-	smpsPSGAlterVol	-6
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	2
-	smpsPSGAlterVol	-6
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-7
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-8
-
-	dc.b	nRst, $00, nG2, $01, nFs2, $01, nF2, $02, nG2, $01, nDs1, $01
-	dc.b	nE1, $01, nF1, $01, nE1, $01, nA2, $01, nGs2, $01, nG2, $02
-	dc.b	nA2, $01, nG1, $02, nAs2, $01, nA2, $01, nAs2, $01, nG1, $01
-	dc.b	nGs1, $01, nAs1, $02, nA1, $01, nC3, $01, nB2, $01, nAs2, $01
-	dc.b	nB2, $01, nC3, $01, nC2, $02, nCs3, $03, nC2, $01, nCs2, $01
-	dc.b	nD2, $01, nDs2, $01, nD2, $01, nG2, $01, nFs2, $01, nF2, $02
-	dc.b	nG2, $01, nDs1, $01, nE1, $01, nF1, $01, nE1, $01, nG2, $01
-	dc.b	nFs2, $01, nF2, $02, nG2, $01, nDs1, $01, nG1, $01, nAs2, $01
-	dc.b	nA2, $01, nAs2, $01, nG1, $01, nGs1, $01, nAs1, $02, nA1, $01
-	dc.b	nG1, $01, nAs2, $01, nA2, $01, nAs2, $01, nG1, $01, nGs1, $01
-	dc.b	nG1, $01, nAs2, $01, nA2, $01, nAs2, $01, nG1, $01, nGs1, $01
-	dc.b	nAs1, $02, nA1, $01, nG1, $01, nAs2, $01, nA2, $01, nAs2, $01
-	dc.b	nG1, $01, nGs1, $01, nC3, $01, nB2, $01, nAs2, $01, nB2, $01
-	dc.b	nC3, $01, nC2, $01, nD2, $02, nCs2, $01, nC3, $01, nB2, $01
-	dc.b	nAs2, $01, nB2, $01, nC3, $01, nC2, $01, nD2, $02, nCs2, $01
-	dc.b	nC3, $01, nB2, $01, nAs2, $01, nB2, $01, nC3, $01, nC2, $01
-	dc.b	nD2, $02, nCs2, $01, nC3, $01, nB2, $01, nAs2, $01, nB2, $01
-	dc.b	nC3, $01, nC2, $01, nD2, $02, nCs2, $01, nD3, $01, nCs3, $03
-	dc.b	nD3, $01, nDs2, $01, nE2, $01, nF2, $01, nE2, $01, nC2, $01
-	dc.b	nCs3, $03, nC2, $01, nCs2, $01, nD3, $01, nCs3, $03, nD3, $01
-	dc.b	nDs2, $01, nE2, $01, nF2, $01, nE2, $01, nC2, $01, nCs3, $03
-	dc.b	nC2, $01, nCs2, $01, nD3, $01, nCs3, $03, nD3, $01, nDs2, $01
-	dc.b	nE2, $01, nF2, $01, nE2, $01, nG3, $02, nFs3, $02, nG3, $01
-	dc.b	nB2, $01, nC3, $03, nG3, $02, nFs3, $02, nG3, $01, nB2, $01
-	dc.b	nD3, $01, nCs3, $03, nD3, $01, nDs2, $01, nDs3, $01, nD3, $03
-	dc.b	nDs3, $01, nF2, $01, nFs2, $01, nG2, $01, nFs2, $01, nD3, $01
-	dc.b	nCs3, $03, nD3, $01, nDs2, $01, nC2, $01, nCs3, $03, nC2, $01
-	dc.b	nCs2, $01, nD2, $01, nDs2, $01, nD2, $01, nD3, $01, nCs3, $03
-	dc.b	nD3, $01, nDs2, $01, nE2, $01, nF2, $01, nE2, $01, nD3, $01
-	dc.b	nCs3, $03, nD3, $01, nDs2, $01, nE2, $01, nF2, $01, nE2, $01
-	dc.b	nD3, $01, nCs3, $03, nD3, $01, nDs2, $01, nE2, $01, nF2, $01
-	dc.b	nE2, $01, nD3, $01, nCs3, $03, nD3, $01, nDs2, $01, nE2, $01
-	dc.b	nF2, $01, nE2, $01, nG2, $01, nFs2, $01, nF2, $02, nG2, $01
-	dc.b	nDs1, $01, nE1, $01, nF1, $01, nE1, $01, nA2, $01, nGs2, $01
-	dc.b	nG2, $02, nA2, $01, nG1, $02, nAs2, $01, nA2, $01, nAs2, $01
-	dc.b	nG1, $01, nGs1, $01, nAs1, $02, nA1, $01, nC3, $01, nB2, $01
-	dc.b	nAs2, $01, nB2, $01, nC3, $01, nC2, $02, nCs3, $03, nC2, $01
-	dc.b	nCs2, $01, nD2, $01, nDs2, $01, nD2, $01, nG2, $01, nFs2, $01
-	dc.b	nF2, $02, nG2, $01, nDs1, $01, nE1, $01, nF1, $01, nE1, $01
-	dc.b	nG2, $01, nFs2, $01, nF2, $02, nG2, $01, nDs1, $01, nG1, $01
-	dc.b	nAs2, $01, nA2, $01, nAs2, $01, nG1, $01, nGs1, $01, nAs1, $02
-	dc.b	nA1, $01, nG1, $01, nAs2, $01, nA2, $01, nAs2, $01, nG1, $01
-	dc.b	nGs1, $01, nG1, $01, nAs2, $01, nA2, $01, nAs2, $01, nG1, $01
-	dc.b	nGs1, $01, nAs1, $02, nA1, $01, nG1, $01, nAs2, $01, nA2, $01
-	dc.b	nAs2, $01, nG1, $01, nGs1, $01, nC3, $01, nB2, $01, nAs2, $01
-	dc.b	nB2, $01, nC3, $01, nC2, $01, nD2, $02, nCs2, $01, nC3, $01
-	dc.b	nB2, $01, nAs2, $01, nB2, $01, nC3, $01, nC2, $01, nD2, $02
-	dc.b	nCs2, $01, nC3, $01, nB2, $01, nAs2, $01, nB2, $01, nC3, $01
-	dc.b	nC2, $01, nD2, $02, nCs2, $01, nC3, $01, nB2, $01, nAs2, $01
-	dc.b	nB2, $01, nC3, $01, nC2, $01, nD2, $02, nCs2, $01, nRst, $78
-	dc.b	nG2, $01, nFs2, $01, nF2, $02, nG2, $01, nDs1, $01, nE1, $01
-	dc.b	nF1, $01, nE1, $01, nA2, $01, nGs2, $01, nG2, $02, nA2, $01
-	dc.b	nG1, $02, nAs2, $01, nA2, $01, nAs2, $01, nG1, $01, nGs1, $01
-	dc.b	nAs1, $02, nA1, $01, nC3, $01, nB2, $01, nAs2, $01, nB2, $01
-	dc.b	nC3, $01, nC2, $02, nCs3, $03, nC2, $01, nCs2, $01, nD2, $01
-	dc.b	nDs2, $01, nD2, $01, nG2, $01, nFs2, $01, nF2, $02, nG2, $01
-	dc.b	nDs1, $01, nE1, $01, nF1, $01, nE1, $01, nG2, $01, nFs2, $01
-	dc.b	nF2, $02, nG2, $01, nDs1, $01, nG1, $01, nAs2, $01, nA2, $01
-	dc.b	nAs2, $01, nG1, $01, nGs1, $01, nAs1, $02, nA1, $01, nG1, $01
-	dc.b	nAs2, $01, nA2, $01, nAs2, $01, nG1, $01, nGs1, $01, nG1, $01
-	dc.b	nAs2, $01, nA2, $01, nAs2, $01, nG1, $01, nGs1, $01, nAs1, $02
-	dc.b	nA1, $01, nG1, $01, nAs2, $01, nA2, $01, nAs2, $01, nG1, $01
-	dc.b	nGs1, $01, nC3, $01, nB2, $01, nAs2, $01, nB2, $01, nC3, $01
-	dc.b	nC2, $01, nD2, $02, nCs2, $01, nC3, $01, nB2, $01, nAs2, $01
-	dc.b	nB2, $01, nC3, $01, nC2, $01, nD2, $02, nCs2, $01, nC3, $01
-	dc.b	nB2, $01, nAs2, $01, nB2, $01, nC3, $01, nC2, $01, nD2, $02
-	dc.b	nCs2, $01, nC3, $01, nB2, $01, nAs2, $01, nB2, $01, nC3, $01
-	dc.b	nC2, $01, nD2, $02, nCs2, $01, nD3, $01, nCs3, $03, nD3, $01
-	dc.b	nDs2, $01, nE2, $01, nF2, $01, nE2, $01, nC2, $01, nCs3, $03
-	dc.b	nC2, $01, nCs2, $01, nD3, $01, nCs3, $03, nD3, $01, nDs2, $01
-	dc.b	nE2, $01, nF2, $01, nE2, $01, nC2, $01, nCs3, $03, nC2, $01
-	dc.b	nCs2, $01, nD3, $01, nCs3, $03, nD3, $01, nDs2, $01, nE2, $01
-	dc.b	nF2, $01, nE2, $01, nG3, $02, nFs3, $02, nG3, $01, nB2, $01
-	dc.b	nC3, $03, nG3, $02, nFs3, $02, nG3, $01, nB2, $01, nD3, $01
-	dc.b	nCs3, $03, nD3, $01, nDs2, $01, nDs3, $01, nD3, $03, nDs3, $01
-	dc.b	nF2, $01, nFs2, $01, nG2, $01, nFs2, $01, nD3, $01, nCs3, $03
-	dc.b	nD3, $01, nDs2, $01, nC2, $01, nCs3, $03, nC2, $01, nCs2, $01
-	dc.b	nD2, $01, nDs2, $01, nD2, $01, nD3, $01, nCs3, $03, nD3, $01
-	dc.b	nDs2, $01, nE2, $01, nF2, $01, nE2, $01, nD3, $01, nCs3, $03
-	dc.b	nD3, $01, nDs2, $01, nE2, $01, nF2, $01, nE2, $01, nD3, $01
-	dc.b	nCs3, $03, nD3, $01, nDs2, $01, nE2, $01, nF2, $01, nE2, $01
-	dc.b	nD3, $01, nCs3, $03, nD3, $01, nDs2, $01, nE2, $01, nF2, $01
-	dc.b	nE2, $01, nG2, $01, nFs2, $01, nF2, $02, nG2, $01, nDs1, $01
-	dc.b	nE1, $01, nF1, $01, nE1, $01, nA2, $01, nGs2, $01, nG2, $02
-	dc.b	nA2, $01, nG1, $02, nAs2, $01, nA2, $01, nAs2, $01, nG1, $01
-	dc.b	nGs1, $01, nAs1, $02, nA1, $01, nC3, $01, nB2, $01, nAs2, $01
-	dc.b	nB2, $01, nC3, $01, nC2, $02, nCs3, $03, nC2, $01, nCs2, $01
-	dc.b	nD2, $01, nDs2, $01, nD2, $01, nG2, $01, nFs2, $01, nF2, $02
-	dc.b	nG2, $01, nDs1, $01, nE1, $01, nF1, $01, nE1, $01, nG2, $01
-	dc.b	nFs2, $01, nF2, $02, nG2, $01, nDs1, $01, nG1, $01, nAs2, $01
-	dc.b	nA2, $01, nAs2, $01, nG1, $01, nGs1, $01, nAs1, $02, nA1, $01
-	dc.b	nG1, $01, nAs2, $01, nA2, $01, nAs2, $01, nG1, $01, nGs1, $01
-	dc.b	nG1, $01, nAs2, $01, nA2, $01, nAs2, $01, nG1, $01, nGs1, $01
-	dc.b	nAs1, $02, nA1, $01, nG1, $01, nAs2, $01, nA2, $01, nAs2, $01
-	dc.b	nG1, $01, nGs1, $01, nC3, $01, nB2, $01, nAs2, $01, nB2, $01
-	dc.b	nC3, $01, nC2, $01, nD2, $02, nCs2, $01, nC3, $01, nB2, $01
-	dc.b	nAs2, $01, nB2, $01, nC3, $01, nC2, $01, nD2, $02, nCs2, $01
-	dc.b	nC3, $01, nB2, $01, nAs2, $01, nB2, $01, nC3, $01, nC2, $01
-	dc.b	nD2, $02, nCs2, $01, nC3, $01, nB2, $01, nAs2, $01, nB2, $01
-	dc.b	nC3, $01, nC2, $01, nD2, $02, nCs2, $01, nRst, $72, nD3, $01
-	dc.b	nCs3, $02, nD3, $01, nDs2, $01, nF2, $01, nE2, $01, nD3, $01
-	dc.b	nCs3, $02, nD3, $01, nE2, $01, nF2, $01, nE2, $01, nD3, $01
-	dc.b	nCs3, $02, nD3, $01, nE2, $01, nF2, $01, nE2, $01, nD3, $01
-	dc.b	nCs3, $02, nD3, $01, nE2, $01, nF2, $01, nE2, $01, nD3, $01
-	dc.b	nCs3, $02, nD3, $01, nE2, $01, nF2, $01, nE2, $01, nD3, $01
-	dc.b	nDs3, $01, nD3, $02, nDs3, $01, nF2, $01, nFs2, $02, nDs3, $01
-	dc.b	nD3, $01, nG3, $01, nFs3, $02, nG3, $01, nB2, $01, nC3, $01
-	dc.b	nAs3, $02, nA3, $01, nAs3, $01, nDs3, $01, nE3, $02, nAs3, $02
-	dc.b	nD4, $04, nGs3, $01, nA3, $01, nGs3, $01, nD4, $04, nGs3, $01
-	dc.b	nA3, $01, nGs3, $01, nD4, $04, nGs3, $01, nA3, $01, nGs3, $01
-	dc.b	nD4, $04, nGs3, $01, nA3, $01, nRst, $03, nD4, $03, nRst, $0C
-	dc.b	nD4, $04, nGs3, $01, nA3, $01, nRst, $09, nF3, $01, nE3, $02
-	dc.b	nF3, $01, nGs2, $01, nA2, $02, nF3, $01, nE3, $02, nF3, $01
-	dc.b	nGs2, $01, nA2, $02, nF3, $01, nE3, $02, nF3, $01, nGs2, $01
-	dc.b	nA2, $02, nF3, $01, nE3, $02, nF3, $01, nGs2, $01, nA2, $02
-	dc.b	nF3, $01, nE3, $02, nF3, $01, nGs2, $01, nA2, $02, nF3, $01
-	dc.b	nDs3, $01, nD3, $02, nDs3, $01, nF2, $01, nFs2, $02, nDs3, $01
-	dc.b	nD3, $01, nG3, $01, nFs3, $02, nG3, $01, nB2, $01, nC3, $01
-	dc.b	nAs3, $02, nA3, $01, nAs3, $01, nDs3, $01, nE3, $02, nAs3, $02
-	dc.b	nD4, $04, nGs3, $01, nA3, $01, nGs3, $01, nD4, $04, nGs3, $01
-	dc.b	nA3, $01, nGs3, $01, nD4, $04, nGs3, $01, nA3, $01, nGs3, $01
-	dc.b	nD4, $04, nGs3, $01, nA3, $01, nRst, $03, nD4, $03, nRst, $0C
-	dc.b	nD4, $04, nGs3, $01, nA3, $01, nRst, $09, nC4, $04, nFs3, $01
-	dc.b	nG3, $01, nFs3, $01, nC4, $04, nFs3, $01, nG3, $01, nFs3, $01
-	dc.b	nC4, $04, nFs3, $01, nG3, $01, nFs3, $01, nC4, $04, nFs3, $01
-	dc.b	nG3, $01, nFs3, $01, nC4, $04, nFs3, $01, nG3, $01, nFs3, $01
-	dc.b	nC4, $01, nD3, $01, nCs3, $02, nD3, $01, nDs2, $01, nF2, $01
-	dc.b	nE2, $01, nD3, $01, nCs3, $02, nD3, $01, nE2, $01, nF2, $01
-	dc.b	nE2, $01, nD3, $01, nCs3, $02, nD3, $01, nE2, $01, nF2, $01
-	dc.b	nE2, $01, nD3, $01, nCs3, $02, nD3, $01, nE2, $01, nF2, $01
-	dc.b	nE2, $01, nD3, $01, nCs3, $01, nB3, $02, nAs3, $01, nB3, $01
-	dc.b	nE3, $01, nF3, $02, nB3, $02, nAs3, $01, nB3, $01, nE3, $01
-	dc.b	nF3, $02, nB3, $02, nAs3, $01, nB3, $01, nE3, $01, nF3, $01
-	dc.b	nE3, $01, nB3, $02, nAs3, $01, nB3, $01, nE3, $01, nF3, $01
-	dc.b	nE3, $01, nB3, $02, nG3, $01, nFs3, $02, nG3, $01, nB2, $01
-	dc.b	nC3, $02, nG3, $01, nFs3, $02, nG3, $01, nB2, $01, nC3, $02
-	dc.b	nG3, $01, nFs3, $02, nG3, $01, nB2, $01, nC3, $02, nG3, $01
-	dc.b	nFs3, $02, nG3, $01, nB2, $01, nC3, $02, nG3, $01, nFs3, $01
-	dc.b	nC4, $04, nFs3, $01, nG3, $01, nFs3, $01, nC4, $04, nFs3, $01
-	dc.b	nG3, $01, nFs3, $01, nC4, $04, nFs3, $01, nG3, $01, nFs3, $01
-	dc.b	nC4, $04, nFs3, $01, nG3, $01, nFs3, $01, nC4, $02, nD4, $04
-	dc.b	nGs3, $01, nA3, $01, nGs3, $01, nD4, $04, nGs3, $01, nA3, $01
-	dc.b	nGs3, $01, nD4, $04, nGs3, $01, nA3, $01, nGs3, $01, nD4, $04
-	dc.b	nGs3, $01, nA3, $01, nGs3, $01, nD4, $04, nGs3, $01, nA3, $01
-	dc.b	nGs3, $01, nD4, $04, nGs3, $01, nA3, $01, nGs3, $01, nD4, $06
-	dc.b	nRst, $06, nD4, $03, nRst, $0C, nD4, $04, nGs3, $01, nA3, $01
-	dc.b	nRst, $09, nDs3, $01, nD3, $02, nDs3, $01, nF2, $01, nFs2, $02
-	dc.b	nDs3, $01, nD3, $02, nDs3, $01, nF2, $01, nG2, $01, nFs2, $01
-	dc.b	nDs3, $01, nD3, $02, nDs3, $01, nF2, $01, nG2, $01, nFs2, $01
-	dc.b	nDs3, $01, nD3, $02, nDs3, $01, nF2, $01, nG2, $01, nFs2, $01
-	dc.b	nDs3, $01, nD3, $02, nDs3, $01, nFs2, $01, nG2, $01, nFs2, $01
-	dc.b	nDs3, $02, nD3, $02, nDs3, $01, nF2, $01, nFs2, $02, nDs3, $01
-	dc.b	nD3, $01, nG3, $01, nFs3, $02, nG3, $01, nB2, $01, nC3, $01
-	dc.b	nAs3, $02, nA3, $01, nAs3, $01, nDs3, $01, nE3, $02, nAs3, $02
-	dc.b	nD4, $04, nGs3, $01, nA3, $01, nGs3, $01, nD4, $04, nGs3, $01
-	dc.b	nA3, $01, nGs3, $01, nD4, $04, nGs3, $01, nA3, $01, nGs3, $01
-	dc.b	nD4, $04, nGs3, $01, nA3, $01, nRst, $03, nD4, $03, nRst, $0C
-	dc.b	nD4, $04, nGs3, $01, nA3, $01, nRst, $09, nF3, $01, nE3, $02
-	dc.b	nF3, $01, nGs2, $01, nA2, $02, nF3, $01, nE3, $02, nF3, $01
-	dc.b	nGs2, $01, nA2, $02, nF3, $01, nE3, $02, nF3, $01, nGs2, $01
-	dc.b	nA2, $02, nF3, $01, nE3, $02, nF3, $01, nGs2, $01, nA2, $02
-	dc.b	nF3, $01, nE3, $02, nF3, $01, nGs2, $01, nA2, $02, nF3, $01
-	dc.b	nDs3, $01, nD3, $02, nDs3, $01, nF2, $01, nFs2, $02, nDs3, $01
-	dc.b	nD3, $01, nG3, $01, nFs3, $02, nG3, $01, nB2, $01, nC3, $01
-	dc.b	nAs3, $02, nA3, $01, nAs3, $01, nDs3, $01, nE3, $02, nAs3, $02
-	dc.b	nD4, $04, nGs3, $01, nA3, $01, nGs3, $01, nD4, $04, nGs3, $01
-	dc.b	nA3, $01, nGs3, $01, nD4, $04, nGs3, $01, nA3, $01, nGs3, $01
-	dc.b	nD4, $04, nGs3, $01, nA3, $01, nRst, $03, nD4, $03, nRst, $0C
-	dc.b	nD4, $04, nGs3, $01, nA3, $01, nRst, $09, nGs3, $01, nG3, $02
-	dc.b	nGs3, $01, nC3, $01, nCs3, $02, nGs3, $01, nG3, $02, nGs3, $01
-	dc.b	nC3, $01, nCs3, $02, nGs3, $01, nG3, $02, nGs3, $01, nC3, $01
-	dc.b	nCs3, $02, nGs3, $01, nG3, $02, nGs3, $01, nC3, $01, nCs3, $02
-	dc.b	nGs3, $01, nG3, $02, nGs3, $01, nC3, $01, nCs3, $02, nGs3, $01
-	dc.b	nC4, $04, nFs3, $01, nG3, $01, nFs3, $01, nC4, $04, nFs3, $01
-	dc.b	nG3, $01, nFs3, $01, nC4, $04, nFs3, $01, nG3, $01, nFs3, $01
-	dc.b	nC4, $04, nFs3, $01, nG3, $01, nFs3, $01, nC4, $02, nD4, $04
-	dc.b	nGs3, $01, nA3, $01, nGs3, $01, nD4, $04, nGs3, $01, nA3, $01
-	dc.b	nGs3, $01, nD4, $04, nGs3, $01, nA3, $01, nGs3, $01, nD4, $04
-	dc.b	nGs3, $01, nA3, $01, nGs3, $01, nD4, $02, nAs3, $02, nA3, $01
-	dc.b	nAs3, $01, nDs3, $01, nE3, $02, nAs3, $02, nA3, $01, nAs3, $01
-	dc.b	nDs3, $01, nE3, $02, nAs3, $02, nA3, $01, nAs3, $01, nDs3, $01
-	dc.b	nE3, $02, nAs3, $02, nA3, $01, nAs3, $01, nDs3, $01, nE3, $02
-	dc.b	nAs3, $02, nDs4, $04, nAs3, $03, nDs4, $02, nRst, $06, nDs4, $04
-	dc.b	nAs3, $03, nDs4, $02, nRst, $06, nDs4, $04, nAs3, $02, nRst, $03
-	dc.b	nDs4, $04, nAs3, $03, nDs4, $02, nRst, $06, nD4, $04, nGs3, $01
-	dc.b	nA3, $01, nGs3, $01, nD4, $04, nGs3, $01, nA3, $01, nGs3, $01
-	dc.b	nD4, $04, nGs3, $01, nA3, $01, nGs3, $01, nD4, $04, nGs3, $01
-	dc.b	nA3, $01, nGs3, $01, nD4, $04, nGs3, $01, nA3, $01, nGs3, $01
-	dc.b	nD4, $04, nGs3, $01, nA3, $01, nGs3, $01, nD4, $04, nGs3, $01
-	dc.b	nA3, $01, nGs3, $01, nD4, $04, nGs3, $01, nA3, $01, nGs3, $01
-	dc.b	nD4, $04, nGs3, $01, nA3, $01, nGs3, $01, nD4, $03, nDs4, $0C
-	dc.b	nAs3, $02, nB3, $01, nAs3, $02, nDs4, $05, nAs3, $02, nDs4, $0C
-	dc.b	nAs3, $02, nB3, $01, nDs4, $0C, nAs3, $02, nB3, $01, nDs4, $0F
-	dc.b	nAs3, $02, nB3, $01, nAs3, $02, nDs4, $05, nAs3, $02, nB3, $01
-	dc.b	nAs3, $02, nDs4, $06, nAs3, $02, nB3, $01, nAs3, $02, nDs4, $05
-	dc.b	nAs3, $02, nB3, $01, nAs3, $02, nDs4, $06, nAs3, $02, nB3, $01
-	dc.b	nAs3, $02, nDs4, $10, nAs3, $02, nB3, $01, nAs3, $02, nDs4, $05
-	dc.b	nAs3, $02, nDs4, $0C, nAs3, $02, nB3, $01, nDs4, $0C, nAs3, $02
-	dc.b	nB3, $01, nDs4, $0F, nAs3, $02, nB3, $01, nAs3, $02, nDs4, $05
-	dc.b	nAs3, $02, nB3, $01, nAs3, $02, nDs4, $06, nAs3, $02, nB3, $01
-	dc.b	nAs3, $02, nDs4, $05, nAs3, $02, nB3, $01, nAs3, $02, nDs4, $06
-	dc.b	nAs3, $02, nB3, $01, nAs3, $02, nDs4, $10, nAs3, $02, nB3, $01
-	dc.b	nAs3, $02, nDs4, $05, nAs3, $02, nDs4, $0C, nAs3, $02, nB3, $01
-	dc.b	nDs4, $0C, nAs3, $02, nB3, $01, nDs4, $0F, nAs3, $02, nB3, $01
-	dc.b	nAs3, $02, nDs4, $05, nAs3, $02, nB3, $01, nAs3, $02, nDs4, $06
-	dc.b	nAs3, $02, nB3, $01, nAs3, $02, nDs4, $05, nAs3, $02, nB3, $01
-	dc.b	nAs3, $02, nDs4, $06, nAs3, $02, nB3, $01, nAs3, $02, nDs4, $04
-	dc.b	nAs3, $08, nA3, $02, nAs3, $02, nDs3, $01, nE3, $03, nDs3, $01
-	dc.b	nAs3, $02, nA3, $01, nAs3, $02, nDs3, $02, nAs3, $08, nA3, $02
-	dc.b	nAs3, $02, nDs3, $01, nE3, $03, nDs3, $01, nAs3, $02, nA3, $01
-	dc.b	nAs3, $02, nDs3, $02, nE3, $02, nDs3, $01, nAs3, $02, nA3, $01
-	dc.b	nAs3, $06, nB3, $23, nAs3, $02, nB3, $02, nE3, $01, nF3, $03
-	dc.b	nE3, $01, nB3, $02, nAs3, $01, nB3, $02, nE3, $02, nF3, $02
-	dc.b	nE3, $01, nB3, $02, nAs3, $02, nB3, $02, nDs4, $0C, nAs3, $02
-	dc.b	nB3, $01, nAs3, $02, nDs4, $05, nAs3, $02, nDs4, $0C, nAs3, $02
-	dc.b	nB3, $01, nDs4, $0C, nAs3, $02, nB3, $01, nDs4, $0F, nAs3, $02
-	dc.b	nB3, $01, nAs3, $02, nDs4, $05, nAs3, $02, nB3, $01, nAs3, $02
-	dc.b	nDs4, $06, nAs3, $02, nB3, $01, nAs3, $02, nDs4, $05, nAs3, $02
-	dc.b	nB3, $01, nAs3, $02, nDs4, $06, nAs3, $02, nB3, $01, nAs3, $02
-	dc.b	nDs4, $10, nAs3, $02, nB3, $01, nAs3, $02, nDs4, $05, nAs3, $02
-	dc.b	nDs4, $0C, nAs3, $02, nB3, $01, nDs4, $0C, nAs3, $02, nB3, $01
-	dc.b	nDs4, $0F, nAs3, $02, nB3, $01, nAs3, $02, nDs4, $05, nAs3, $02
-	dc.b	nB3, $01, nAs3, $02, nDs4, $06, nAs3, $02, nB3, $01, nAs3, $02
-	dc.b	nDs4, $05, nAs3, $02, nB3, $01, nAs3, $02, nDs4, $06, nAs3, $02
-	dc.b	nB3, $01, nAs3, $02, nDs4, $10, nAs3, $02, nB3, $01, nAs3, $02
-	dc.b	nDs4, $05, nAs3, $02, nDs4, $0C, nAs3, $02, nB3, $01, nDs4, $0C
-	dc.b	nAs3, $02, nB3, $01, nDs4, $0F, nAs3, $02, nB3, $01, nAs3, $02
-	dc.b	nDs4, $05, nAs3, $02, nB3, $01, nAs3, $02, nDs4, $06, nAs3, $02
-	dc.b	nB3, $01, nAs3, $02, nDs4, $05, nAs3, $02, nB3, $01, nAs3, $02
-	dc.b	nDs4, $06, nAs3, $02, nB3, $01, nAs3, $02, nDs4, $04, nC4, $0C
-	dc.b	nFs3, $01, nG3, $02, nFs3, $02, nC4, $02, nB3, $01, nC4, $02
-	dc.b	nFs3, $02, nC4, $0C, nFs3, $01, nG3, $02, nFs3, $02, nC4, $02
-	dc.b	nB3, $01, nC4, $02, nFs3, $02, nG3, $02, nFs3, $01, nC4, $03
-	dc.b	nG3, $01, nFs3, $02, nG3, $01, nB2, $01, nC3, $01, nDs4, $04
-	dc.b	nAs3, $02, nRst, $03, nDs4, $04, nAs3, $02, nRst, $09, nD4, $04
-	dc.b	nGs3, $01, nA3, $01, nGs3, $01, nD4, $04, nGs3, $01, nA3, $01
-	dc.b	nGs3, $01, nD4, $04, nGs3, $01, nA3, $01, nGs3, $01, nD4, $04
-	dc.b	nGs3, $01, nA3, $01, nGs3, $01, nD4, $04, nGs3, $01, nA3, $01
-	dc.b	nGs3, $01, nD4, $01, nGs2, $09, nGs3, $06, nC4, $09, nDs4, $1B
-	dc.b	nRst, $03, nG1, $0F, nAs3, $06, nD4, $09, nF4, $21, nRst, $03
-	dc.b	nC3, $0F, nC4, $0F, nE4, $0F, nC4, $09, nG4, $15, nE4, $0F
-	dc.b	nC4, $0F, nG3, $0F, nGs2, $09, nGs3, $06, nC4, $09, nDs4, $1B
-	dc.b	nRst, $03, nG1, $0F, nAs3, $06, nD4, $09, nF4, $21, nRst, $03
-	dc.b	nC3, $0F, nC4, $0F, nE4, $0F, nC4, $09, nG4, $15, nE4, $0F
-	dc.b	nC4, $0F, nG3, $0F, nGs2, $09, nGs3, $06, nC4, $09, nDs4, $1B
-	dc.b	nRst, $03, nG1, $0F, nAs3, $06, nD4, $09, nF4, $21, nRst, $03
-	dc.b	nC3, $0F, nC4, $0F, nE4, $0F, nC4, $09, nG4, $15, nE4, $0F
-	dc.b	nC4, $0F, nG3, $0F, nGs2, $09, nGs3, $06, nC4, $09, nDs4, $1B
-	dc.b	nRst, $03, nG1, $0F, nAs3, $06, nD4, $09, nF4, $21, nRst, $03
-	dc.b	nC3, $0F, nC4, $0F, nE4, $0F, nC4, $09, nG4, $15, nE4, $0F
-	dc.b	nC4, $0F, nG3, $0F
-	smpsJump	Snd_DV2_GEN_CFZ_PSG1
-
-Snd_DV2_GEN_CFZ_PSG2:
-
-	smpsPSGAlterVol	4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-9
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-9
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-9
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-9
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-9
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-9
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-6
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-8
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-8
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-9
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	2
-	smpsPSGAlterVol	-6
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	2
-	smpsPSGAlterVol	-6
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	2
-	smpsPSGAlterVol	-6
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-3
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-6
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	2
-	smpsPSGAlterVol	-6
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	2
-	smpsPSGAlterVol	-6
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	2
-	smpsPSGAlterVol	-6
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	3
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-4
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-5
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-3
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-2
-	smpsPSGAlterVol	1
-	smpsPSGAlterVol	-7
-
-	dc.b	nRst, $00, nG2, $01, nE2, $01, nDs2, $01, nF2, $01, nD1, $01
-	dc.b	nFs1, $01, nG1, $01, nF1, $01, nG2, $01, nA2, $01, nG2, $01
-	dc.b	nFs2, $01, nG2, $01, nFs1, $01, nA1, $01, nG1, $01, nA2, $01
-	dc.b	nGs2, $01, nA2, $01, nGs1, $01, nB1, $01, nC2, $01, nB1, $01
-	dc.b	nG1, $01, nC3, $01, nAs2, $01, nA2, $01, nAs2, $01, nC2, $01
-	dc.b	nDs2, $01, nC2, $01, nC3, $01, nB2, $01, nC3, $01, nCs2, $01
-	dc.b	nE2, $01, nF2, $01, nDs2, $01, nC2, $01, nG2, $01, nE2, $01
-	dc.b	nDs2, $01, nF2, $01, nD1, $01, nFs1, $01, nG1, $01, nF1, $01
-	dc.b	nG2, $01, nE2, $01, nDs2, $01, nF2, $01, nDs1, $01, nFs1, $01
-	dc.b	nG1, $02, nA2, $01, nGs2, $01, nA2, $01, nGs1, $01, nB1, $01
-	dc.b	nC2, $01, nB1, $01, nG1, $01, nA2, $01, nGs2, $01, nA2, $01
-	dc.b	nGs1, $01, nB1, $01, nC2, $01, nG1, $01, nA2, $01, nGs2, $01
-	dc.b	nA2, $01, nGs1, $01, nB1, $01, nC2, $01, nB1, $01, nG1, $01
-	dc.b	nA2, $01, nGs2, $01, nA2, $01, nGs1, $01, nB1, $01, nC2, $01
-	dc.b	nC3, $01, nAs2, $01, nA2, $01, nAs2, $01, nC2, $01, nDs2, $01
-	dc.b	nE2, $01, nD2, $01, nC3, $01, nAs2, $01, nA2, $01, nB2, $01
-	dc.b	nC2, $01, nDs2, $01, nE2, $01, nD2, $01, nC3, $01, nAs2, $01
-	dc.b	nA2, $01, nB2, $01, nCs2, $01, nDs2, $01, nE2, $01, nCs2, $01
-	dc.b	nB2, $01, nAs2, $01, nA2, $01, nB2, $01, nCs2, $01, nDs2, $02
-	dc.b	nCs2, $01, nB2, $01, nA2, $01, nAs2, $01, nC3, $01, nD3, $01
-	dc.b	nC3, $02, nCs3, $01, nDs2, $01, nF2, $01, nFs2, $01, nF2, $01
-	dc.b	nD3, $01, nC2, $01, nC3, $01, nB2, $01, nC3, $01, nCs2, $01
-	dc.b	nE2, $01, nD3, $01, nC3, $02, nCs3, $01, nDs2, $01, nF2, $01
-	dc.b	nFs2, $01, nF2, $01, nD3, $01, nC2, $01, nC3, $01, nB2, $01
-	dc.b	nC3, $01, nCs2, $01, nE2, $01, nD3, $01, nC3, $02, nCs3, $01
-	dc.b	nDs2, $01, nF2, $01, nFs2, $01, nF2, $01, nD3, $01, nG3, $01
-	dc.b	nFs3, $01, nF3, $01, nFs3, $01, nB2, $01, nCs3, $02, nC3, $01
-	dc.b	nG3, $01, nFs3, $01, nF3, $01, nFs3, $01, nB2, $01, nCs3, $02
-	dc.b	nD3, $01, nC3, $02, nCs3, $01, nDs2, $01, nF2, $01, nDs3, $01
-	dc.b	nD3, $01, nCs3, $01, nD3, $01, nF2, $01, nG2, $01, nGs2, $01
-	dc.b	nG2, $01, nDs3, $01, nD3, $01, nC3, $02, nCs3, $01, nDs2, $01
-	dc.b	nF2, $01, nC2, $01, nC3, $01, nB2, $01, nC3, $01, nCs2, $01
-	dc.b	nE2, $01, nF2, $01, nDs2, $01, nC2, $01, nD3, $01, nC3, $02
-	dc.b	nCs3, $01, nDs2, $01, nF2, $01, nFs2, $01, nF2, $01, nD3, $01
-	dc.b	nC3, $02, nCs3, $01, nDs2, $01, nFs2, $02, nF2, $01, nD3, $01
-	dc.b	nC3, $02, nCs3, $01, nE2, $01, nFs2, $02, nE2, $01, nD3, $01
-	dc.b	nC3, $02, nCs3, $01, nE2, $01, nFs2, $02, nE2, $01, nCs3, $01
-	dc.b	nC3, $02, nD3, $01, nG2, $01, nE2, $01, nDs2, $01, nF2, $01
-	dc.b	nD1, $01, nFs1, $01, nG1, $01, nF1, $01, nG2, $01, nA2, $01
-	dc.b	nG2, $01, nFs2, $01, nG2, $01, nFs1, $01, nA1, $01, nG1, $01
-	dc.b	nA2, $01, nGs2, $01, nA2, $01, nGs1, $01, nB1, $01, nC2, $01
-	dc.b	nB1, $01, nG1, $01, nC3, $01, nAs2, $01, nA2, $01, nAs2, $01
-	dc.b	nC2, $01, nDs2, $01, nC2, $01, nC3, $01, nB2, $01, nC3, $01
-	dc.b	nCs2, $01, nE2, $01, nF2, $01, nDs2, $01, nC2, $01, nG2, $01
-	dc.b	nE2, $01, nDs2, $01, nF2, $01, nD1, $01, nFs1, $01, nG1, $01
-	dc.b	nF1, $01, nG2, $01, nE2, $01, nDs2, $01, nF2, $01, nDs1, $01
-	dc.b	nFs1, $01, nG1, $02, nA2, $01, nGs2, $01, nA2, $01, nGs1, $01
-	dc.b	nB1, $01, nC2, $01, nB1, $01, nG1, $01, nA2, $01, nGs2, $01
-	dc.b	nA2, $01, nGs1, $01, nB1, $01, nC2, $01, nG1, $01, nA2, $01
-	dc.b	nGs2, $01, nA2, $01, nGs1, $01, nB1, $01, nC2, $01, nB1, $01
-	dc.b	nG1, $01, nA2, $01, nGs2, $01, nA2, $01, nGs1, $01, nB1, $01
-	dc.b	nC2, $01, nC3, $01, nAs2, $01, nA2, $01, nAs2, $01, nC2, $01
-	dc.b	nDs2, $01, nE2, $01, nD2, $01, nC3, $01, nAs2, $01, nA2, $01
-	dc.b	nB2, $01, nC2, $01, nDs2, $01, nE2, $01, nD2, $01, nC3, $01
-	dc.b	nAs2, $01, nA2, $01, nB2, $01, nCs2, $01, nDs2, $01, nE2, $01
-	dc.b	nCs2, $01, nB2, $01, nAs2, $01, nA2, $01, nB2, $01, nCs2, $01
-	dc.b	nDs2, $02, nCs2, $01, nB2, $01, nA2, $01, nAs2, $01, nC3, $01
-	dc.b	nRst, $78, nG2, $01, nE2, $01, nDs2, $01, nF2, $01, nD1, $01
-	dc.b	nFs1, $01, nG1, $01, nF1, $01, nG2, $01, nA2, $01, nG2, $01
-	dc.b	nFs2, $01, nG2, $01, nFs1, $01, nA1, $01, nG1, $01, nA2, $01
-	dc.b	nGs2, $01, nA2, $01, nGs1, $01, nB1, $01, nC2, $01, nB1, $01
-	dc.b	nG1, $01, nC3, $01, nAs2, $01, nA2, $01, nAs2, $01, nC2, $01
-	dc.b	nDs2, $01, nC2, $01, nC3, $01, nB2, $01, nC3, $01, nCs2, $01
-	dc.b	nE2, $01, nF2, $01, nDs2, $01, nC2, $01, nG2, $01, nE2, $01
-	dc.b	nDs2, $01, nF2, $01, nD1, $01, nFs1, $01, nG1, $01, nF1, $01
-	dc.b	nG2, $01, nE2, $01, nDs2, $01, nF2, $01, nDs1, $01, nFs1, $01
-	dc.b	nG1, $02, nA2, $01, nGs2, $01, nA2, $01, nGs1, $01, nB1, $01
-	dc.b	nC2, $01, nB1, $01, nG1, $01, nA2, $01, nGs2, $01, nA2, $01
-	dc.b	nGs1, $01, nB1, $01, nC2, $01, nG1, $01, nA2, $01, nGs2, $01
-	dc.b	nA2, $01, nGs1, $01, nB1, $01, nC2, $01, nB1, $01, nG1, $01
-	dc.b	nA2, $01, nGs2, $01, nA2, $01, nGs1, $01, nB1, $01, nC2, $01
-	dc.b	nC3, $01, nAs2, $01, nA2, $01, nAs2, $01, nC2, $01, nDs2, $01
-	dc.b	nE2, $01, nD2, $01, nC3, $01, nAs2, $01, nA2, $01, nB2, $01
-	dc.b	nC2, $01, nDs2, $01, nE2, $01, nD2, $01, nC3, $01, nAs2, $01
-	dc.b	nA2, $01, nB2, $01, nCs2, $01, nDs2, $01, nE2, $01, nCs2, $01
-	dc.b	nB2, $01, nAs2, $01, nA2, $01, nB2, $01, nCs2, $01, nDs2, $02
-	dc.b	nCs2, $01, nB2, $01, nA2, $01, nAs2, $01, nC3, $01, nD3, $01
-	dc.b	nC3, $02, nCs3, $01, nDs2, $01, nF2, $01, nFs2, $01, nF2, $01
-	dc.b	nD3, $01, nC2, $01, nC3, $01, nB2, $01, nC3, $01, nCs2, $01
-	dc.b	nE2, $01, nD3, $01, nC3, $02, nCs3, $01, nDs2, $01, nF2, $01
-	dc.b	nFs2, $01, nF2, $01, nD3, $01, nC2, $01, nC3, $01, nB2, $01
-	dc.b	nC3, $01, nCs2, $01, nE2, $01, nD3, $01, nC3, $02, nCs3, $01
-	dc.b	nDs2, $01, nF2, $01, nFs2, $01, nF2, $01, nD3, $01, nG3, $01
-	dc.b	nFs3, $01, nF3, $01, nFs3, $01, nB2, $01, nCs3, $02, nC3, $01
-	dc.b	nG3, $01, nFs3, $01, nF3, $01, nFs3, $01, nB2, $01, nCs3, $02
-	dc.b	nD3, $01, nC3, $02, nCs3, $01, nDs2, $01, nF2, $01, nDs3, $01
-	dc.b	nD3, $01, nCs3, $01, nD3, $01, nF2, $01, nG2, $01, nGs2, $01
-	dc.b	nG2, $01, nDs3, $01, nD3, $01, nC3, $02, nCs3, $01, nDs2, $01
-	dc.b	nF2, $01, nC2, $01, nC3, $01, nB2, $01, nC3, $01, nCs2, $01
-	dc.b	nE2, $01, nF2, $01, nDs2, $01, nC2, $01, nD3, $01, nC3, $02
-	dc.b	nCs3, $01, nDs2, $01, nF2, $01, nFs2, $01, nF2, $01, nD3, $01
-	dc.b	nC3, $02, nCs3, $01, nDs2, $01, nFs2, $02, nF2, $01, nD3, $01
-	dc.b	nC3, $02, nCs3, $01, nE2, $01, nFs2, $02, nE2, $01, nD3, $01
-	dc.b	nC3, $02, nCs3, $01, nE2, $01, nFs2, $02, nE2, $01, nCs3, $01
-	dc.b	nC3, $02, nD3, $01, nG2, $01, nE2, $01, nDs2, $01, nF2, $01
-	dc.b	nD1, $01, nFs1, $01, nG1, $01, nF1, $01, nG2, $01, nA2, $01
-	dc.b	nG2, $01, nFs2, $01, nG2, $01, nFs1, $01, nA1, $01, nG1, $01
-	dc.b	nA2, $01, nGs2, $01, nA2, $01, nGs1, $01, nB1, $01, nC2, $01
-	dc.b	nB1, $01, nG1, $01, nC3, $01, nAs2, $01, nA2, $01, nAs2, $01
-	dc.b	nC2, $01, nDs2, $01, nC2, $01, nC3, $01, nB2, $01, nC3, $01
-	dc.b	nCs2, $01, nE2, $01, nF2, $01, nDs2, $01, nC2, $01, nG2, $01
-	dc.b	nE2, $01, nDs2, $01, nF2, $01, nD1, $01, nFs1, $01, nG1, $01
-	dc.b	nF1, $01, nG2, $01, nE2, $01, nDs2, $01, nF2, $01, nDs1, $01
-	dc.b	nFs1, $01, nG1, $02, nA2, $01, nGs2, $01, nA2, $01, nGs1, $01
-	dc.b	nB1, $01, nC2, $01, nB1, $01, nG1, $01, nA2, $01, nGs2, $01
-	dc.b	nA2, $01, nGs1, $01, nB1, $01, nC2, $01, nG1, $01, nA2, $01
-	dc.b	nGs2, $01, nA2, $01, nGs1, $01, nB1, $01, nC2, $01, nB1, $01
-	dc.b	nG1, $01, nA2, $01, nGs2, $01, nA2, $01, nGs1, $01, nB1, $01
-	dc.b	nC2, $01, nC3, $01, nAs2, $01, nA2, $01, nAs2, $01, nC2, $01
-	dc.b	nDs2, $01, nE2, $01, nD2, $01, nC3, $01, nAs2, $01, nA2, $01
-	dc.b	nB2, $01, nC2, $01, nDs2, $01, nE2, $01, nD2, $01, nC3, $01
-	dc.b	nAs2, $01, nA2, $01, nB2, $01, nCs2, $01, nDs2, $01, nE2, $01
-	dc.b	nCs2, $01, nB2, $01, nAs2, $01, nA2, $01, nB2, $01, nCs2, $01
-	dc.b	nDs2, $02, nCs2, $01, nB2, $01, nA2, $01, nAs2, $01, nC3, $01
-	dc.b	nRst, $9C, nCs3, $01, nC3, $02, nCs3, $01, nD3, $01, nDs3, $02
-	dc.b	nCs3, $01, nC3, $01, nFs3, $01, nF3, $02, nFs3, $01, nG3, $01
-	dc.b	nB2, $01, nA3, $02, nGs3, $01, nA3, $01, nAs3, $01, nDs3, $02
-	dc.b	nA3, $02, nD4, $04, nGs3, $03, nD4, $04, nGs3, $01, nA3, $01
-	dc.b	nGs3, $01, nD4, $01, nAs3, $06, nRst, $03, nAs3, $03, nRst, $0C
-	dc.b	nAs3, $06, nRst, $33, nCs3, $01, nC3, $02, nCs3, $01, nD3, $01
-	dc.b	nDs3, $02, nCs3, $01, nC3, $01, nFs3, $01, nF3, $02, nFs3, $01
-	dc.b	nG3, $01, nB2, $01, nA3, $02, nGs3, $01, nA3, $01, nAs3, $01
-	dc.b	nDs3, $02, nA3, $02, nD4, $04, nGs3, $03, nD4, $04, nGs3, $01
-	dc.b	nA3, $01, nGs3, $01, nD4, $01, nC4, $06, nRst, $03, nC4, $03
-	dc.b	nRst, $0C, nC4, $06, nRst, $09, nG3, $24, nRst, $09, nCs3, $01
-	dc.b	nC3, $02, nCs3, $01, nD3, $01, nE2, $01, nDs2, $01, nCs3, $01
-	dc.b	nC3, $02, nCs3, $01, nD3, $01, nE2, $01, nDs2, $01, nCs3, $01
-	dc.b	nC3, $02, nCs3, $01, nDs2, $01, nE2, $01, nDs2, $01, nCs3, $01
-	dc.b	nC3, $02, nCs3, $01, nDs2, $01, nE2, $01, nDs2, $01, nCs3, $01
-	dc.b	nC3, $01, nAs3, $04, nB3, $01, nE3, $02, nAs3, $04, nB3, $01
-	dc.b	nE3, $02, nAs3, $04, nB3, $01, nE3, $01, nB3, $01, nAs3, $04
-	dc.b	nB3, $01, nE3, $01, nB3, $01, nAs3, $02, nFs3, $01, nF3, $02
-	dc.b	nFs3, $01, nG3, $01, nB2, $02, nFs3, $01, nF3, $02, nFs3, $01
-	dc.b	nG3, $01, nB2, $02, nFs3, $01, nF3, $02, nFs3, $01, nG3, $01
-	dc.b	nB2, $02, nAs3, $4E, nRst, $06, nAs3, $03, nRst, $0C, nAs3, $06
-	dc.b	nRst, $33, nCs3, $01, nC3, $02, nCs3, $01, nD3, $01, nDs3, $02
-	dc.b	nCs3, $01, nC3, $01, nFs3, $01, nF3, $02, nFs3, $01, nG3, $01
-	dc.b	nB2, $01, nA3, $02, nGs3, $01, nA3, $01, nAs3, $01, nDs3, $02
-	dc.b	nA3, $02, nD4, $04, nGs3, $03, nD4, $04, nGs3, $01, nA3, $01
-	dc.b	nGs3, $01, nD4, $01, nAs3, $06, nRst, $03, nAs3, $03, nRst, $0C
-	dc.b	nAs3, $06, nRst, $33, nCs3, $01, nC3, $02, nCs3, $01, nD3, $01
-	dc.b	nDs3, $02, nCs3, $01, nC3, $01, nFs3, $01, nF3, $02, nFs3, $01
-	dc.b	nG3, $01, nB2, $01, nA3, $02, nGs3, $01, nA3, $01, nAs3, $01
-	dc.b	nDs3, $02, nA3, $02, nD4, $04, nGs3, $03, nD4, $04, nGs3, $01
-	dc.b	nA3, $01, nGs3, $01, nD4, $01, nC4, $06, nRst, $03, nC4, $03
-	dc.b	nRst, $0C, nC4, $06, nRst, $09, nF3, $42, nAs3, $1E, nF3, $1E
-	dc.b	nC3, $09, nRst, $06, nC3, $09, nRst, $06, nC3, $06, nRst, $03
-	dc.b	nC3, $09, nRst, $06, nG3, $42, nC3, $01, nB2, $01, nAs2, $01
-	dc.b	nB2, $01, nC3, $01, nC2, $01, nD2, $02, nCs2, $01, nC3, $01
-	dc.b	nB2, $01, nAs2, $01, nB2, $01, nC3, $01, nC2, $01, nD2, $02
-	dc.b	nCs2, $01, nC3, $01, nB2, $01, nAs2, $01, nB2, $01, nC3, $01
-	dc.b	nC2, $01, nC3, $01, nB2, $01, nAs2, $01, nB2, $01, nC3, $01
-	dc.b	nC2, $01, nD2, $02, nCs2, $01, nC3, $01, nB2, $01, nAs2, $01
-	dc.b	nB2, $01, nC3, $01, nC2, $01, nC3, $01, nB2, $01, nAs2, $01
-	dc.b	nB2, $01, nC3, $01, nC2, $01, nD2, $02, nCs2, $01, nC3, $01
-	dc.b	nB2, $01, nAs2, $01, nB2, $01, nC3, $01, nC2, $01, nC3, $01
-	dc.b	nB2, $01, nAs2, $01, nB2, $01, nC3, $01, nC2, $01, nD2, $02
-	dc.b	nCs2, $01, nC3, $01, nB2, $01, nAs2, $01, nB2, $01, nC3, $01
-	dc.b	nC2, $01, nD2, $02, nCs2, $01, nC3, $01, nB2, $01, nAs2, $01
-	dc.b	nB2, $01, nC3, $01, nC2, $01, nD2, $02, nCs2, $01, nC3, $01
-	dc.b	nB2, $01, nAs2, $01, nB2, $01, nC3, $01, nC2, $01, nD2, $02
-	dc.b	nCs2, $01, nC3, $01, nB2, $01, nAs2, $01, nB2, $01, nC3, $01
-	dc.b	nC2, $01, nD2, $02, nCs2, $01, nC3, $01, nB2, $01, nAs2, $01
-	dc.b	nB2, $01, nC3, $01, nCs2, $01, nD2, $02, nCs2, $01, nC3, $01
-	dc.b	nB2, $01, nAs2, $01, nB2, $01, nC3, $01, nCs2, $01, nD2, $02
-	dc.b	nCs2, $01, nC3, $01, nB2, $01, nAs2, $01, nG1, $01, nAs2, $01
-	dc.b	nA2, $01, nAs2, $01, nG1, $01, nGs1, $01, nAs1, $02, nA1, $01
-	dc.b	nG1, $01, nAs2, $01, nA2, $01, nAs2, $01, nG1, $01, nGs1, $01
-	dc.b	nAs1, $02, nA1, $01, nG1, $01, nAs2, $01, nA2, $01, nAs2, $01
-	dc.b	nG1, $01, nA1, $01, nG1, $01, nAs2, $01, nA2, $01, nAs2, $01
-	dc.b	nG1, $01, nGs1, $01, nAs1, $02, nA1, $01, nG1, $01, nAs2, $01
-	dc.b	nA2, $01, nAs2, $01, nG1, $01, nGs1, $01, nG1, $01, nAs2, $01
-	dc.b	nA2, $01, nAs2, $01, nG1, $01, nGs1, $01, nAs1, $02, nA1, $01
-	dc.b	nG1, $01, nAs2, $01, nA2, $01, nAs2, $01, nG1, $01, nGs1, $01
-	dc.b	nG1, $01, nAs2, $01, nA2, $01, nAs2, $01, nG1, $01, nGs1, $01
-	dc.b	nAs1, $02, nA1, $01, nG1, $01, nAs2, $01, nA2, $01, nAs2, $01
-	dc.b	nG1, $01, nGs1, $01, nAs1, $02, nA1, $01, nG1, $01, nAs2, $01
-	dc.b	nA2, $01, nAs2, $01, nG1, $01, nA1, $01, nAs1, $02, nA1, $01
-	dc.b	nG1, $01, nAs2, $01, nA2, $01, nAs2, $01, nG1, $01, nA1, $01
-	dc.b	nAs1, $02, nA1, $01, nG1, $01, nAs2, $01, nA2, $01, nAs2, $01
-	dc.b	nG1, $01, nA1, $01, nAs1, $02, nA1, $01, nG1, $01, nAs2, $01
-	dc.b	nA2, $01, nAs2, $01, nG1, $01, nA1, $01, nAs1, $02, nA1, $01
-	dc.b	nG1, $01, nAs2, $01, nA2, $01, nAs2, $01, nG1, $01, nA1, $01
-	dc.b	nAs1, $02, nA1, $01, nG1, $01, nAs2, $01, nA2, $01, nGs2, $01
-	dc.b	nG2, $01, nFs2, $02, nGs2, $01, nF1, $01, nFs1, $01, nG1, $01
-	dc.b	nF1, $01, nGs2, $01, nG2, $01, nFs2, $02, nGs2, $01, nF1, $01
-	dc.b	nFs1, $02, nF1, $01, nGs2, $01, nG2, $01, nFs2, $02, nGs2, $01
-	dc.b	nF1, $01, nGs2, $01, nG2, $01, nFs2, $02, nGs2, $01, nF1, $01
-	dc.b	nFs1, $01, nG1, $01, nF1, $01, nGs2, $01, nG2, $01, nFs2, $02
-	dc.b	nGs2, $01, nF1, $01, nGs2, $01, nG2, $01, nFs2, $02, nGs2, $01
-	dc.b	nF1, $01, nFs1, $01, nG1, $01, nF1, $01, nGs2, $01, nG2, $01
-	dc.b	nFs2, $02, nGs2, $01, nF1, $01, nGs2, $01, nG2, $01, nFs2, $02
-	dc.b	nGs2, $01, nF1, $01, nFs1, $01, nG1, $01, nF1, $01, nGs2, $01
-	dc.b	nG2, $01, nFs2, $02, nGs2, $01, nF1, $01, nFs1, $02, nF1, $01
-	dc.b	nGs2, $01, nG2, $01, nFs2, $02, nGs2, $01, nF1, $01, nFs1, $02
-	dc.b	nF1, $01, nGs2, $01, nG2, $01, nFs2, $02, nGs2, $01, nF1, $01
-	dc.b	nFs1, $02, nF1, $01, nGs2, $01, nG2, $01, nFs2, $02, nGs2, $01
-	dc.b	nF1, $01, nFs1, $02, nF1, $01, nGs2, $01, nG2, $01, nFs2, $02
-	dc.b	nGs2, $01, nF1, $01, nFs1, $02, nF1, $01, nGs2, $01, nG2, $01
-	dc.b	nFs2, $02, nGs2, $01, nF1, $01, nFs1, $02, nF1, $01, nGs2, $01
-	dc.b	nG2, $01, nFs2, $01, nF2, $01, nE2, $01, nD2, $01, nDs2, $01
-	dc.b	nE2, $01, nB0, $01, nCs1, $02, nC1, $01, nF2, $01, nDs2, $01
-	dc.b	nD2, $01, nDs2, $01, nF2, $01, nB0, $01, nCs1, $02, nC1, $01
-	dc.b	nF2, $01, nDs2, $01, nD2, $01, nDs2, $01, nF2, $01, nB0, $01
-	dc.b	nF2, $01, nE2, $01, nD2, $01, nDs2, $01, nE2, $01, nB0, $01
-	dc.b	nCs1, $02, nC1, $01, nF2, $01, nDs2, $01, nD2, $01, nDs2, $01
-	dc.b	nF2, $01, nB0, $01, nCs1, $02, nC1, $01, nF2, $01, nDs2, $01
-	dc.b	nD2, $01, nDs2, $01, nF2, $01, nB0, $01, nCs1, $02, nC1, $01
-	dc.b	nF2, $01, nDs2, $01, nD2, $01, nF2, $01, nE2, $01, nD2, $01
-	dc.b	nDs2, $01, nE2, $01, nB0, $01, nG2, $01, nFs2, $01, nF2, $02
-	dc.b	nG2, $01, nDs1, $01, nE1, $01, nF1, $01, nE1, $01, nG2, $01
-	dc.b	nFs2, $01, nF2, $02, nG2, $01, nDs1, $01, nE1, $01, nF1, $01
-	dc.b	nE1, $01, nG2, $01, nFs2, $01, nF2, $02, nG2, $01, nDs1, $01
-	dc.b	nG2, $01, nFs2, $01, nF2, $02, nG2, $01, nDs1, $01, nE1, $01
-	dc.b	nF1, $01, nE1, $01, nG2, $01, nFs2, $01, nF2, $02, nG2, $01
-	dc.b	nDs1, $01, nE1, $01, nF1, $01, nE1, $01, nG2, $01, nFs2, $01
-	dc.b	nF2, $02, nG2, $01, nDs1, $01, nE1, $01, nF1, $01, nDs1, $01
-	dc.b	nG2, $01, nFs2, $01, nF2, $02, nG2, $01, nDs1, $01, nE1, $01
-	dc.b	nF1, $01, nDs1, $01, nC3, $01, nB2, $01, nAs2, $01, nB2, $01
-	dc.b	nC3, $01, nC2, $01, nD2, $02, nCs2, $01, nC3, $01, nB2, $01
-	dc.b	nAs2, $01, nB2, $01, nC3, $01, nC2, $01, nD2, $02, nCs2, $01
-	dc.b	nC3, $01, nB2, $01, nAs2, $01, nB2, $01, nC3, $01, nC2, $01
-	dc.b	nC3, $01, nB2, $01, nAs2, $01, nB2, $01, nC3, $01, nC2, $01
-	dc.b	nD2, $02, nCs2, $01, nC3, $01, nB2, $01, nAs2, $01, nB2, $01
-	dc.b	nC3, $01, nC2, $01, nC3, $01, nB2, $01, nAs2, $01, nB2, $01
-	dc.b	nC3, $01, nC2, $01, nD2, $02, nCs2, $01, nC3, $01, nB2, $01
-	dc.b	nAs2, $01, nB2, $01, nC3, $01, nC2, $01, nC3, $01, nB2, $01
-	dc.b	nAs2, $01, nB2, $01, nC3, $01, nC2, $01, nD2, $02, nCs2, $01
-	dc.b	nC3, $01, nB2, $01, nAs2, $01, nB2, $01, nC3, $01, nC2, $01
-	dc.b	nD2, $02, nCs2, $01, nC3, $01, nB2, $01, nAs2, $01, nB2, $01
-	dc.b	nC3, $01, nC2, $01, nD2, $02, nCs2, $01, nC3, $01, nB2, $01
-	dc.b	nAs2, $01, nB2, $01, nC3, $01, nC2, $01, nD2, $02, nCs2, $01
-	dc.b	nC3, $01, nB2, $01, nAs2, $01, nB2, $01, nC3, $01, nC2, $01
-	dc.b	nD2, $02, nCs2, $01, nC3, $01, nB2, $01, nAs2, $01, nB2, $01
-	dc.b	nC3, $01, nCs2, $01, nD2, $02, nCs2, $01, nC3, $01, nB2, $01
-	dc.b	nAs2, $01, nB2, $01, nC3, $01, nCs2, $01, nD2, $02, nCs2, $01
-	dc.b	nC3, $01, nB2, $01, nAs2, $01, nG1, $01, nAs2, $01, nA2, $01
-	dc.b	nAs2, $01, nG1, $01, nGs1, $01, nAs1, $02, nA1, $01, nG1, $01
-	dc.b	nAs2, $01, nA2, $01, nAs2, $01, nG1, $01, nGs1, $01, nAs1, $02
-	dc.b	nA1, $01, nG1, $01, nAs2, $01, nA2, $01, nAs2, $01, nG1, $01
-	dc.b	nA1, $01, nG1, $01, nAs2, $01, nA2, $01, nAs2, $01, nG1, $01
-	dc.b	nGs1, $01, nAs1, $02, nA1, $01, nG1, $01, nAs2, $01, nA2, $01
-	dc.b	nAs2, $01, nG1, $01, nGs1, $01, nG1, $01, nAs2, $01, nA2, $01
-	dc.b	nAs2, $01, nG1, $01, nGs1, $01, nAs1, $02, nA1, $01, nG1, $01
-	dc.b	nAs2, $01, nA2, $01, nAs2, $01, nG1, $01, nGs1, $01, nG1, $01
-	dc.b	nAs2, $01, nA2, $01, nAs2, $01, nG1, $01, nGs1, $01, nAs1, $02
-	dc.b	nA1, $01, nG1, $01, nAs2, $01, nA2, $01, nAs2, $01, nG1, $01
-	dc.b	nGs1, $01, nAs1, $02, nA1, $01, nG1, $01, nAs2, $01, nA2, $01
-	dc.b	nAs2, $01, nG1, $01, nA1, $01, nAs1, $02, nA1, $01, nG1, $01
-	dc.b	nAs2, $01, nA2, $01, nAs2, $01, nG1, $01, nA1, $01, nAs1, $02
-	dc.b	nA1, $01, nG1, $01, nAs2, $01, nA2, $01, nAs2, $01, nG1, $01
-	dc.b	nA1, $01, nAs1, $02, nA1, $01, nG1, $01, nAs2, $01, nA2, $01
-	dc.b	nAs2, $01, nG1, $01, nA1, $01, nAs1, $02, nA1, $01, nG1, $01
-	dc.b	nAs2, $01, nA2, $01, nAs2, $01, nG1, $01, nA1, $01, nAs1, $02
-	dc.b	nA1, $01, nG1, $01, nAs2, $01, nA2, $01, nGs2, $01, nG2, $01
-	dc.b	nFs2, $02, nGs2, $01, nF1, $01, nFs1, $01, nG1, $01, nF1, $01
-	dc.b	nGs2, $01, nG2, $01, nFs2, $02, nGs2, $01, nF1, $01, nFs1, $02
-	dc.b	nF1, $01, nGs2, $01, nG2, $01, nFs2, $02, nGs2, $01, nF1, $01
-	dc.b	nGs2, $01, nG2, $01, nFs2, $02, nGs2, $01, nF1, $01, nFs1, $01
-	dc.b	nG1, $01, nF1, $01, nGs2, $01, nG2, $01, nFs2, $02, nGs2, $01
-	dc.b	nF1, $01, nGs2, $01, nG2, $01, nFs2, $02, nGs2, $01, nF1, $01
-	dc.b	nFs1, $01, nG1, $01, nF1, $01, nGs2, $01, nG2, $01, nFs2, $02
-	dc.b	nGs2, $01, nF1, $01, nGs2, $01, nG2, $01, nFs2, $02, nGs2, $01
-	dc.b	nF1, $01, nFs1, $01, nG1, $01, nF1, $01, nGs2, $01, nG2, $01
-	dc.b	nFs2, $02, nGs2, $01, nF1, $01, nFs1, $02, nF1, $01, nGs2, $01
-	dc.b	nG2, $01, nFs2, $02, nGs2, $01, nF1, $01, nFs1, $02, nF1, $01
-	dc.b	nGs2, $01, nG2, $01, nFs2, $02, nGs2, $01, nF1, $01, nFs1, $02
-	dc.b	nF1, $01, nGs2, $01, nG2, $01, nFs2, $02, nGs2, $01, nF1, $01
-	dc.b	nFs1, $02, nF1, $01, nGs2, $01, nG2, $01, nFs2, $02, nGs2, $01
-	dc.b	nF1, $01, nFs1, $02, nF1, $01, nGs2, $01, nG2, $01, nFs2, $02
-	dc.b	nGs2, $01, nF1, $01, nFs1, $02, nF1, $01, nGs2, $01, nG2, $01
-	dc.b	nFs2, $01, nF2, $01, nE2, $01, nD2, $01, nDs2, $01, nE2, $01
-	dc.b	nB0, $01, nCs1, $02, nC1, $01, nF2, $01, nDs2, $01, nD2, $01
-	dc.b	nDs2, $01, nF2, $01, nB0, $01, nCs1, $02, nC1, $01, nF2, $01
-	dc.b	nDs2, $01, nD2, $01, nDs2, $01, nF2, $01, nB0, $01, nF2, $01
-	dc.b	nE2, $01, nD2, $01, nDs2, $01, nE2, $01, nB0, $01, nCs1, $02
-	dc.b	nC1, $01, nF2, $01, nDs2, $01, nD2, $01, nDs2, $01, nF2, $01
-	dc.b	nB0, $01, nCs1, $02, nC1, $01, nF2, $01, nDs2, $01, nD2, $01
-	dc.b	nDs2, $01, nF2, $01, nB0, $01, nCs1, $02, nC1, $01, nF2, $01
-	dc.b	nDs2, $01, nD2, $01, nF2, $01, nE2, $01, nD2, $01, nDs2, $01
-	dc.b	nE2, $01, nB0, $01, nG2, $01, nFs2, $01, nF2, $02, nG2, $01
-	dc.b	nDs1, $01, nRst, $03, nG2, $01, nFs2, $01, nF2, $02, nG2, $01
-	dc.b	nDs1, $01, nRst, $09, nG2, $01, nFs2, $01, nF2, $02, nG2, $01
-	dc.b	nDs1, $01, nE1, $01, nF1, $01, nE1, $01, nG2, $01, nFs2, $01
-	dc.b	nF2, $02, nG2, $01, nDs1, $01, nE1, $01, nF1, $01, nE1, $01
-	dc.b	nG2, $01, nFs2, $01, nF2, $02, nG2, $01, nDs1, $01, nE1, $01
-	dc.b	nF1, $01, nDs1, $01, nG2, $01, nFs2, $01, nF2, $02, nG2, $01
-	dc.b	nDs1, $01, nE1, $01, nF1, $01, nDs1, $01, nG2, $01, nFs2, $01
-	dc.b	nF2, $01, nRst, $03, nF2, $09, nFs3, $06, nB3, $09, nD4, $1B
-	dc.b	nRst, $03, nGs2, $0F, nA3, $06, nCs4, $09, nE4, $21, nRst, $03
-	dc.b	nA2, $0F, nB3, $0F, nDs4, $0F, nB3, $09, nG4, $15, nDs4, $0F
-	dc.b	nB3, $0F, nF3, $0C, nRst, $03, nF2, $09, nFs3, $06, nB3, $09
-	dc.b	nD4, $1B, nRst, $03, nGs2, $0F, nA3, $06, nCs4, $09, nE4, $21
-	dc.b	nRst, $03, nA2, $0F, nB3, $0F, nDs4, $0F, nB3, $09, nG4, $15
-	dc.b	nDs4, $0F, nB3, $0F, nF3, $0C, nRst, $03, nF2, $09, nFs3, $06
-	dc.b	nB3, $09, nD4, $1B, nRst, $03, nGs2, $0F, nA3, $06, nCs4, $09
-	dc.b	nE4, $21, nRst, $03, nA2, $0F, nB3, $0F, nDs4, $0F, nB3, $09
-	dc.b	nG4, $15, nDs4, $0F, nB3, $0F, nF3, $0C, nRst, $03, nF2, $09
-	dc.b	nFs3, $06, nB3, $09, nD4, $1B, nRst, $03, nGs2, $0F, nA3, $06
-	dc.b	nCs4, $09, nE4, $21, nRst, $03, nA2, $0F, nB3, $0F, nDs4, $0F
-	dc.b	nB3, $09, nG4, $15, nDs4, $0F, nB3, $0F, nF3, $09
-	smpsJump	Snd_DV2_GEN_CFZ_PSG2
 
