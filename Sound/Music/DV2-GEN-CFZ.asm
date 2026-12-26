@@ -8,12 +8,12 @@ Snd_DV2_GEN_CFZ_Header:
 	smpsHeaderTempo	$01, $00
 
 	smpsHeaderDAC	Snd_DV2_GEN_CFZ_DAC
-	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM1_Retranslator,	$00, $00
-	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM2_Retranslator,	$00, $00
-	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM3_Retranslator,	$00, $00
-	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM4_Retranslator,	$00, $00
-	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM5_Retranslator,	$00, $00
-	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM6_Retranslator,	$00, $00
+	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM1_Retranslator,	$00, $02
+	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM2_Retranslator,	$00, $01
+	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM3_Retranslator,	$00, $02
+	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM4_Retranslator,	$00, $01
+	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM5_Retranslator,	$00, $02
+	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM6_Retranslator,	$00, $01
 	smpsHeaderPSG	Snd_DV2_GEN_CFZ_PSG1_Retranslator,	$E8, $00, $00, $00
 	smpsHeaderPSG	Snd_DV2_GEN_CFZ_PSG2_Retranslator,	$E8, $00, $00, $00
 	smpsHeaderPSG	Snd_DV2_GEN_CFZ_PSG3_Retranslator,	$00, $00, $00, $00
@@ -54,7 +54,7 @@ Snd_DV2_GEN_CFZ_Voices:
 	smpsVcDecayRate2       6, 11,  0,  0
 	smpsVcDecayLevel       0,  0,  0,  3
 	smpsVcReleaseRate      7, 15,  6, 10
-	smpsVcTotalLevel         0,  31,  18,  20
+	smpsVcTotalLevel         0,  33,  20,  22
 
 ; Voice $01
 	smpsVcAlgorithm      4
@@ -69,7 +69,7 @@ Snd_DV2_GEN_CFZ_Voices:
 	smpsVcDecayRate2       0,  0,  4,  4
 	smpsVcDecayLevel       0,  0,  1,  1
 	smpsVcReleaseRate      7,  7,  0,  0
-	smpsVcTotalLevel        8,   9,  12,  17
+	smpsVcTotalLevel       10,  11,  14,  19
 
 ; Voice $02
 	smpsVcAlgorithm      5
@@ -84,7 +84,7 @@ Snd_DV2_GEN_CFZ_Voices:
 	smpsVcDecayRate2       0,  0,  0,  0
 	smpsVcDecayLevel       1,  2,  2,  2
 	smpsVcReleaseRate     11, 11, 11, 11
-	smpsVcTotalLevel       11,  24,  20,  16
+	smpsVcTotalLevel       13,  26,  22,  18
 
 ; Voice $03
 	smpsVcAlgorithm      3
@@ -99,7 +99,7 @@ Snd_DV2_GEN_CFZ_Voices:
 	smpsVcDecayRate2       0,  0,  0,  0
 	smpsVcDecayLevel       0,  0, 10,  0
 	smpsVcReleaseRate     15, 11,  9, 10
-	smpsVcTotalLevel       18,   2,  11,  41
+	smpsVcTotalLevel       20,   4,  13,  43
 
 ; Voice $04
 
@@ -118,7 +118,7 @@ Snd_DV2_GEN_CFZ_Voices:
 	smpsVcDecayRate2       7,  0,  0,  0
 	smpsVcDecayLevel       0,  0,  1,  1
 	smpsVcReleaseRate      8,  0,  0,  4
-	smpsVcTotalLevel        8,   0,  42,  15
+	smpsVcTotalLevel       10,   0,  44,  17
 
 ; Voice $07
 
@@ -137,7 +137,7 @@ Snd_DV2_GEN_CFZ_Voices:
 	smpsVcDecayRate2       0,  0,  0,  0
 	smpsVcDecayLevel       0,  4,  1,  1
 	smpsVcReleaseRate      5,  0,  0,  7
-	smpsVcTotalLevel        3,  32,  31,  15
+	smpsVcTotalLevel        5,  34,  33,  17
 
 ; Voice $0A
 	smpsVcAlgorithm      2
@@ -152,7 +152,7 @@ Snd_DV2_GEN_CFZ_Voices:
 	smpsVcDecayRate2       0,  0,  0,  0
 	smpsVcDecayLevel       0, 15,  1,  1
 	smpsVcReleaseRate      5, 15,  8,  2
-	smpsVcTotalLevel       10,  30,  31,  10
+	smpsVcTotalLevel       12,  32,  33,  12
 
 ; Voice $0B
 	smpsVcAlgorithm      5
@@ -167,7 +167,7 @@ Snd_DV2_GEN_CFZ_Voices:
 	smpsVcDecayRate2       6,  0,  0,  0
 	smpsVcDecayLevel       0,  1,  0,  2
 	smpsVcReleaseRate      6,  7,  5,  2
-	smpsVcTotalLevel       20,  22,  12,  19
+	smpsVcTotalLevel       22,  24,  14,  21
 
 ; Voice $0C
 	smpsVcAlgorithm      1
@@ -182,7 +182,7 @@ Snd_DV2_GEN_CFZ_Voices:
 	smpsVcDecayRate2       3,  0,  0,  0
 	smpsVcDecayLevel       1,  0,  0,  0
 	smpsVcReleaseRate      7,  8,  1,  3
-	smpsVcTotalLevel        5,  24,  27,  18
+	smpsVcTotalLevel        7,  26,  29,  20
 
 ; Voice $0D
 	smpsVcAlgorithm      4
@@ -197,7 +197,7 @@ Snd_DV2_GEN_CFZ_Voices:
 	smpsVcDecayRate2      31, 19, 31,  5
 	smpsVcDecayLevel       8,  5, 10,  2
 	smpsVcReleaseRate     15, 15, 15, 15
-	smpsVcTotalLevel        5,   4,   0,   0
+	smpsVcTotalLevel        7,   6,   0,   0
 
 Snd_DV2_GEN_CFZ_DAC:
 
@@ -403,9 +403,9 @@ Snd_DV2_GEN_CFZ_DAC:
 	dc.b	dKickS3, $01, nRst, $05, dSnareS3, $01, nRst, $08, dSnareS3, $01, nRst, $05
 	smpsJump         Snd_DV2_GEN_CFZ_DAC
 Snd_DV2_GEN_CFZ_FM1:
-	smpsAlterVol       $2B
+	smpsAlterVol       $1C
 	smpsSetvoice     $00
-	smpsAlterVol       $2B
+	smpsAlterVol       $1C
 	dc.b	nG2, $03
 	dc.b	nRst, $0C
 	dc.b	nG2, $03
@@ -611,7 +611,7 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nDs3, $03
 	dc.b	nRst, $0C
 	dc.b	nDs3, $03
-	smpsAlterVol       $2F
+	smpsAlterVol       $16
 	dc.b	nRst, $06
 	dc.b	nC2, $03
 	dc.b	nRst, $0C
@@ -632,7 +632,7 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nF3, $03
 	dc.b	nRst, $06
 	dc.b	nC2, $03
-	smpsAlterVol       $29
+	smpsAlterVol       $10
 	dc.b	nRst, $0C
 	dc.b	nF3, $03
 	dc.b	nRst, $0C
@@ -771,7 +771,7 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nAs2, $03
 	dc.b	nRst, $03
 	dc.b	nG2, $03
-	smpsAlterVol       $2B
+	smpsAlterVol       $12
 	dc.b	nRst, $15
 	dc.b	nG2, $03
 	dc.b	nRst, $0C
@@ -919,7 +919,7 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nRst, $06
 	dc.b	nG2, $09
 	dc.b	nRst, $06
-	smpsAlterVol       $2D
+	smpsAlterVol       $14
 	dc.b	nC2, $03
 	dc.b	nRst, $0C
 	dc.b	nC2, $03
@@ -1037,15 +1037,17 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nC2, $03
 	dc.b	nRst, $0C
 	dc.b	nAs2, $03
-	smpsAlterVol       $23
+	smpsAlterVol       $0A
 	dc.b	nRst, $12
 	smpsJump         Snd_DV2_GEN_CFZ_FM1
 
-	smpsAlterVol       $35
+
+
+	smpsAlterVol       $2D
 Snd_DV2_GEN_CFZ_FM2:
-	smpsAlterVol       $3F
+	smpsAlterVol       $34
 	smpsSetvoice     $02
-	smpsAlterVol       $3F
+	smpsAlterVol       $34
 	dc.b	nG3, $03
 	dc.b	nRst, $0C
 	dc.b	nG3, $03
@@ -1085,7 +1087,7 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nG3, $03
 	dc.b	nRst, $0C
 	dc.b	nG3, $03
-	smpsAlterVol       $14
+	smpsAlterVol       $05
 	dc.b	nRst, $0C
 	dc.b	nAs3, $03
 	dc.b	nRst, $06
@@ -1093,7 +1095,7 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $0C
 	dc.b	nCs4, $03
 	dc.b	nRst, $0C
-	smpsAlterVol       $2A
+	smpsAlterVol       $1B
 	dc.b	nC3, $03
 	dc.b	nRst, $0C
 	dc.b	nAs3, $03
@@ -1101,7 +1103,7 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nG3, $03
 	dc.b	nRst, $03
 	dc.b	nF3, $03
-	smpsAlterVol       $15
+	smpsAlterVol       $06
 	dc.b	nRst, $15
 	smpsPan             panCentre, $00
 	smpsSetvoice     $09
@@ -1133,7 +1135,7 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nFs4, $03
 	dc.b	nRst, $06
 	dc.b	nD4, $03
-	smpsAlterVol       $24
+	smpsAlterVol       $15
 	dc.b	nRst, $0C
 	dc.b	nD5, $03
 	dc.b	nRst, $03
@@ -1214,9 +1216,9 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $0C
 	dc.b	nC4, $03
 	dc.b	nRst, $2A
-	smpsAlterVol       $20
+	smpsAlterVol       $11
 	smpsSetvoice     $09
-	smpsAlterVol       $20
+	smpsAlterVol       $11
 	dc.b	nD5, $03
 	dc.b	nRst, $03
 	dc.b	nC4, $03
@@ -1249,7 +1251,7 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nCs5, $03
 	dc.b	nRst, $06
 	dc.b	nG4, $03
-	smpsAlterVol       $2E
+	smpsAlterVol       $15
 	dc.b	nRst, $0C
 	dc.b	nAs4, $03
 	dc.b	nRst, $0C
@@ -1324,7 +1326,7 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nAs4, $03
 	dc.b	nRst, $06
 	dc.b	nC4, $03
-	smpsAlterVol       $30
+	smpsAlterVol       $17
 	dc.b	nRst, $0C
 	dc.b	nD5, $03
 	dc.b	nRst, $3F
@@ -1389,7 +1391,7 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nAs5, $03
 	dc.b	nRst, $06
 	dc.b	nAs5, $03
-	smpsAlterVol       $23
+	smpsAlterVol       $0A
 	dc.b	nRst, $0C
 	dc.b	nB5, $03
 	dc.b	nRst, $3F
@@ -1455,7 +1457,7 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nDs4, $03
 	dc.b	nRst, $0C
 	dc.b	nD4, $03
-	smpsAlterVol       $2E
+	smpsAlterVol       $15
 	dc.b	nRst, $21
 	dc.b	nC3, $03
 	dc.b	nRst, $06
@@ -1484,7 +1486,7 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nAs4, $03
 	dc.b	nRst, $21
 	dc.b	nC4, $03
-	smpsAlterVol       $2D
+	smpsAlterVol       $14
 	dc.b	nRst, $0C
 	dc.b	nD5, $03
 	dc.b	nRst, $0C
@@ -1600,17 +1602,19 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nE4, $03
 	dc.b	nRst, $12
 	dc.b	nC3, $03
-	smpsAlterVol       $1E
+	smpsAlterVol       $05
 	dc.b	nRst, $4E
 	smpsJump         Snd_DV2_GEN_CFZ_FM2
 
-	smpsAlterVol       $2F
+
+
+	smpsAlterVol       $27
 Snd_DV2_GEN_CFZ_FM3:
-	smpsAlterVol       $3D
+	smpsAlterVol       $2E
 	smpsPan             panCentre, $00
-	smpsAlterVol       $3D
+	smpsAlterVol       $2E
 	smpsSetvoice     $02
-	smpsAlterVol       $3D
+	smpsAlterVol       $2E
 	dc.b	nG2, $03
 	dc.b	nRst, $0C
 	dc.b	nG2, $03
@@ -1702,7 +1706,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nAs4, $03
 	dc.b	nRst, $03
 	dc.b	nA4, $03
-	smpsAlterVol       $20
+	smpsAlterVol       $11
 	dc.b	nRst, $06
 	dc.b	nG4, $03
 	dc.b	nRst, $03
@@ -1720,7 +1724,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nE5, $03
 	dc.b	nRst, $0C
 	dc.b	nFs5, $03
-	smpsAlterVol       $1C
+	smpsAlterVol       $0D
 	dc.b	nRst, $21
 	smpsPan             panCentre, $00
 	smpsSetvoice     $02
@@ -1738,7 +1742,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $0C
 	dc.b	nAs3, $03
 	dc.b	nRst, $0C
-	smpsAlterVol       $20
+	smpsAlterVol       $11
 	dc.b	nAs3, $03
 	dc.b	nRst, $0C
 	dc.b	nC3, $03
@@ -1753,7 +1757,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nCs4, $03
 	dc.b	nRst, $03
 	dc.b	nD4, $03
-	smpsAlterVol       $24
+	smpsAlterVol       $15
 	dc.b	nRst, $06
 	dc.b	nG4, $03
 	dc.b	nRst, $0C
@@ -1779,12 +1783,12 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nCs4, $03
 	dc.b	nRst, $06
 	dc.b	nG3, $03
-	smpsAlterVol       $25
+	smpsAlterVol       $16
 	dc.b	nRst, $0C
 	dc.b	nAs3, $03
 	dc.b	nRst, $0C
 	dc.b	nAs3, $03
-	smpsAlterVol       $1F
+	smpsAlterVol       $10
 	dc.b	nRst, $0C
 	dc.b	nC3, $03
 	dc.b	nRst, $2A
@@ -1810,14 +1814,14 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nE5, $03
 	dc.b	nRst, $0C
 	dc.b	nFs5, $03
-	smpsAlterVol       $25
+	smpsAlterVol       $16
 	dc.b	nRst, $21
 	smpsPan             panCentre, $00
 	smpsSetvoice     $02
 	dc.b	nG3, $03
 	dc.b	nRst, $06
 	dc.b	nA3, $03
-	smpsAlterVol       $29
+	smpsAlterVol       $10
 	dc.b	nRst, $03
 	dc.b	nAs3, $03
 	dc.b	nRst, $06
@@ -1837,7 +1841,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nD4, $03
 	dc.b	nRst, $06
 	dc.b	nCs4, $03
-	smpsAlterVol       $2F
+	smpsAlterVol       $16
 	dc.b	nRst, $03
 	dc.b	nD4, $03
 	dc.b	nRst, $06
@@ -1849,8 +1853,8 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $0C
 	dc.b	nD4, $03
 	dc.b	nRst, $03
-	smpsAlterVol       $29
-	smpsAlterVol       $2A
+	smpsAlterVol       $10
+	smpsAlterVol       $11
 	dc.b	nDs4, $03
 	dc.b	nRst, $06
 	dc.b	nD4, $03
@@ -1866,7 +1870,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nAs3, $03
 	dc.b	nRst, $06
-	smpsAlterVol       $2E
+	smpsAlterVol       $15
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nCs4, $03
@@ -1884,7 +1888,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $0C
 	dc.b	nA4, $03
 	dc.b	nRst, $06
-	smpsAlterVol       $2F
+	smpsAlterVol       $16
 	dc.b	nA4, $03
 	dc.b	nRst, $0C
 	dc.b	nA4, $03
@@ -1892,7 +1896,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	smpsPan             panCentre, $00
 	smpsSetvoice     $0B
 	dc.b	nG4, $03
-	smpsAlterVol       $29
+	smpsAlterVol       $10
 	dc.b	nRst, $0C
 	dc.b	nA4, $03
 	dc.b	nRst, $0C
@@ -1905,13 +1909,13 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nG4, $03
 	dc.b	nRst, $0C
 	dc.b	nA4, $03
-	smpsAlterVol       $2F
+	smpsAlterVol       $16
 	dc.b	nRst, $0C
 	dc.b	nAs4, $03
 	dc.b	nRst, $06
 	dc.b	nC4, $03
 	dc.b	nRst, $0C
-	smpsAlterVol       $29
+	smpsAlterVol       $10
 	dc.b	nD5, $03
 	dc.b	nRst, $3F
 	dc.b	nG4, $03
@@ -1923,11 +1927,11 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nC4, $03
 	dc.b	nRst, $0C
 	dc.b	nC4, $03
-	smpsAlterVol       $2F
+	smpsAlterVol       $16
 	dc.b	nRst, $21
 	dc.b	nB4, $03
-	smpsAlterVol       $2A
-	smpsAlterVol       $2D
+	smpsAlterVol       $11
+	smpsAlterVol       $14
 	dc.b	nRst, $57
 	dc.b	nC4, $03
 	dc.b	nRst, $1B
@@ -1952,7 +1956,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nC4, $03
 	dc.b	nRst, $0C
 	dc.b	nD5, $03
-	smpsAlterVol       $23
+	smpsAlterVol       $0A
 	dc.b	nRst, $3F
 	dc.b	nF5, $03
 	dc.b	nRst, $0C
@@ -2034,7 +2038,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $06
 	dc.b	nG3, $03
 	dc.b	nRst, $03
-	smpsAlterVol       $31
+	smpsAlterVol       $18
 	dc.b	nF3, $03
 	dc.b	nRst, $06
 	dc.b	nA3, $03
@@ -2043,7 +2047,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $06
-	smpsAlterVol       $28
+	smpsAlterVol       $0F
 	dc.b	nC3, $03
 	dc.b	nRst, $0C
 	dc.b	nB3, $03
@@ -2089,7 +2093,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nG4, $03
 	dc.b	nRst, $0C
 	dc.b	nDs4, $03
-	smpsAlterVol       $33
+	smpsAlterVol       $1A
 	dc.b	nRst, $21
 	dc.b	nDs4, $03
 	dc.b	nRst, $0C
@@ -2195,15 +2199,17 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nC3, $03
 	dc.b	nRst, $12
 	dc.b	nG3, $03
-	smpsAlterVol       $18
+	smpsAlterVol       $00
 	dc.b	nRst, $4E
 	smpsJump         Snd_DV2_GEN_CFZ_FM3
 
-	smpsAlterVol       $23
+
+
+	smpsAlterVol       $1B
 Snd_DV2_GEN_CFZ_FM4:
-	smpsAlterVol       $31
+	smpsAlterVol       $22
 	smpsSetvoice     $0D
-	smpsAlterVol       $31
+	smpsAlterVol       $22
 	dc.b	nC0, $03
 	dc.b	nRst, $0C
 	dc.b	nC0, $03
@@ -2231,7 +2237,7 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nC0, $03
 	dc.b	nRst, $0C
 	dc.b	nC0, $03
-	smpsAlterVol       $2C
+	smpsAlterVol       $1D
 	dc.b	nRst, $0C
 	dc.b	nC0, $09
 	dc.b	nRst, $0C
@@ -2240,7 +2246,7 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nC0, $03
 	dc.b	nRst, $0C
 	dc.b	nC0, $03
-	smpsAlterVol       $1E
+	smpsAlterVol       $0F
 	dc.b	nRst, $0C
 	dc.b	nC0, $03
 	dc.b	nRst, $0C
@@ -2251,10 +2257,10 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nC0, $03
 	dc.b	nRst, $0C
 	dc.b	nC0, $09
-	smpsAlterVol       $23
+	smpsAlterVol       $14
 	dc.b	nRst, $0C
 	dc.b	nC0, $03
-	smpsAlterVol       $1A
+	smpsAlterVol       $0B
 	dc.b	nRst, $15
 	smpsPan             panCentre, $00
 	smpsSetvoice     $09
@@ -2272,9 +2278,9 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $06
 	dc.b	nD3, $03
 	dc.b	nRst, $0C
-	smpsAlterVol       $2A
+	smpsAlterVol       $1B
 	smpsPan             panLeft, $00
-	smpsAlterVol       $2A
+	smpsAlterVol       $1B
 	dc.b	nAs4, $03
 	dc.b	nRst, $03
 	dc.b	nA4, $03
@@ -2351,7 +2357,7 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nCs5, $03
 	dc.b	nRst, $06
 	dc.b	nD5, $03
-	smpsAlterVol       $1A
+	smpsAlterVol       $0B
 	dc.b	nRst, $21
 	dc.b	nG4, $03
 	dc.b	nRst, $06
@@ -2363,7 +2369,7 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nCs5, $03
 	dc.b	nRst, $06
-	smpsAlterVol       $2A
+	smpsAlterVol       $1B
 	dc.b	nG4, $03
 	dc.b	nRst, $0C
 	dc.b	nAs4, $03
@@ -2425,7 +2431,7 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nD5, $03
 	dc.b	nRst, $06
 	dc.b	nG5, $03
-	smpsAlterVol       $27
+	smpsAlterVol       $0E
 	dc.b	nRst, $0C
 	dc.b	nD5, $03
 	dc.b	nRst, $03
@@ -2447,7 +2453,7 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nCs5, $03
 	dc.b	nRst, $06
-	smpsAlterVol       $28
+	smpsAlterVol       $0F
 	dc.b	nG4, $03
 	dc.b	nRst, $0C
 	dc.b	nAs4, $03
@@ -2494,7 +2500,7 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nF3, $03
 	dc.b	nRst, $3F
 	dc.b	nG3, $03
-	smpsAlterVol       $31
+	smpsAlterVol       $18
 	dc.b	nRst, $39
 	dc.b	nGs3, $03
 	dc.b	nRst, $33
@@ -2583,7 +2589,7 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nF5, $03
 	dc.b	nRst, $0C
 	dc.b	nF5, $03
-	smpsAlterVol       $2D
+	smpsAlterVol       $14
 	dc.b	nRst, $06
 	dc.b	nF5, $03
 	dc.b	nRst, $0C
@@ -2624,7 +2630,7 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nDs6, $03
 	dc.b	nRst, $06
 	dc.b	nDs6, $03
-	smpsAlterVol       $2B
+	smpsAlterVol       $12
 	dc.b	nRst, $0C
 	dc.b	nD6, $03
 	dc.b	nRst, $39
@@ -2712,15 +2718,17 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nE4, $03
 	dc.b	nRst, $12
 	dc.b	nC3, $03
-	smpsAlterVol       $1A
+	smpsAlterVol       $01
 	dc.b	nRst, $45
 	smpsJump         Snd_DV2_GEN_CFZ_FM4
 
-	smpsAlterVol       $2E
+
+
+	smpsAlterVol       $26
 Snd_DV2_GEN_CFZ_FM5:
-	smpsAlterVol       $3C
+	smpsAlterVol       $2D
 	smpsSetvoice     $03
-	smpsAlterVol       $3C
+	smpsAlterVol       $2D
 	dc.b	nG2, $03
 	dc.b	nRst, $0C
 	dc.b	nG3, $03
@@ -2998,11 +3006,11 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nA4, $03
 	dc.b	nRst, $0C
 	dc.b	nA4, $03
-	smpsAlterVol       $27
+	smpsAlterVol       $0E
 	dc.b	nRst, $FF
-	smpsAlterVol       $2F
+	smpsAlterVol       $16
 	dc.b	nRst, $FF
-	smpsAlterVol       $2D
+	smpsAlterVol       $14
 	dc.b	nRst, $7B
 	smpsSetvoice     $0B
 	dc.b	nAs4, $03
@@ -3024,7 +3032,7 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nDs5, $03
 	dc.b	nRst, $06
 	dc.b	nD5, $09
-	smpsAlterVol       $27
+	smpsAlterVol       $0E
 	dc.b	nRst, $1B
 	dc.b	nD5, $03
 	dc.b	nRst, $1B
@@ -3154,7 +3162,7 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nDs5, $03
 	dc.b	nRst, $06
 	dc.b	nF5, $03
-	smpsAlterVol       $32
+	smpsAlterVol       $19
 	dc.b	nRst, $1B
 	dc.b	nDs5, $03
 	dc.b	nRst, $03
@@ -3248,9 +3256,11 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nC3, $03
 	dc.b	nRst, $12
 	dc.b	nG3, $03
-	smpsAlterVol       $12
+	smpsAlterVol       $00
 	dc.b	nRst, $4E
 	smpsJump         Snd_DV2_GEN_CFZ_FM5
+
+
 
 Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nC3, $03
@@ -3454,7 +3464,7 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $06
 	dc.b	nC3, $03
 	dc.b	nRst, $0C
-	smpsAlterVol       $3F
+	smpsAlterVol       $2E
 	dc.b	nCs4, $03
 	dc.b	nRst, $0C
 	dc.b	nCs4, $03
@@ -3856,9 +3866,11 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nCs4, $03
 	dc.b	nRst, $06
 	dc.b	nCs4, $03
-	smpsAlterVol       $11
+	smpsAlterVol       $00
 	dc.b	nRst, $09
 	smpsJump         Snd_DV2_GEN_CFZ_FM6
+
+
 
 Snd_DV2_GEN_CFZ_PSG1:
 	dc.b	nRst, $03
