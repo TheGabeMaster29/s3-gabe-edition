@@ -1029,7 +1029,15 @@ Snd_DV2_GEN_CFZ_FM3:
 Snd_DV2_GEN_CFZ_FM4:
 	smpsPan          panCentre, $00
 	smpsSetvoice     $18
-	dc.b	nC1, $7F, smpsNoAttack, nC1, $7F, smpsNoAttack, nC1, $6A, nRst, $09
+	dc.b	nC3, $0E, nG4, $07, nG4, $0D, nAs5, $01, nC4, $0E, nG5, $05
+	dc.b	nG5, $05, nD4, $0E, nD5, $07, nF5, $0E, nG4, $07, nG4, $0D
+	dc.b	nAs5, $01, nC4, $0E, nG5, $05, nG5, $05, nC5, $0E, nAs5, $07
+	dc.b	nG5, $0E, nG4, $07, nG4, $0D, nAs5, $01, nC4, $0E, nG5, $05
+	dc.b	nG5, $05, nD4, $0E, nD5, $07, nF5, $05, nD6, $01, nC6, $05
+	dc.b	nAs5, $07, nA5, $05, nG5, $01, nFs5, $05, nD5, $05, nD5, $01
+	dc.b	nD5, $05, nD5, $07, nD5, $05, nD5, $01, nD5, $05, nD5, $06
+	dc.b	nD6, $01, nC6, $06, nAs5, $08, nA5, $06, nG5, $01, nFs5, $06
+	dc.b	nD5, $05, nRst, $17, nRst, $09
 	smpsPan          panLeft, $00
 	smpsSetvoice     $19
 	dc.b	nD4, $06, smpsNoAttack, nC4, $08, nRst, $01, nBb3, $06, smpsNoAttack, nA3, $08
