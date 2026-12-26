@@ -2,8 +2,11 @@
 ; Origins LBZ2: 1103 notes, Old Bank, piccolo at the middle voice switch.
 ; MDTravis: the redundant smpsSetvoice $03 becomes the piccolo on Origins.
 ; Old Bank voices chosen against the Origins reference:
-;   FM1/FM2 $04, FM3/FM5 $0F lead, FM4 $13 bass,
+;   FM1/FM2 $04, FM3/FM5 $20 lead, FM4 $13 bass,
 ;   middle FM3/FM5 $0D piccolo. No rebuilt patches.
+;   $0F was a flute and did not match the reference lead.
+;   FM3/FM5 volumes raised from $16/$1A to $0C/$10 so the quieter $20 lead
+;   keeps about the same melody level as the previous Origins mix.
 
 Snd_LBZ2_Origins_Header:
 	smpsHeaderStartSong 3
@@ -13,9 +16,9 @@ Snd_LBZ2_Origins_Header:
 	smpsHeaderDAC       Snd_LBZ2_Proto_DAC
 	smpsHeaderFM        Snd_LBZ2_Proto_FM1,	$0C, $1F
 	smpsHeaderFM        Snd_LBZ2_Proto_FM2,	$0C, $1F
-	smpsHeaderFM        Snd_LBZ2_Origins_FM3,	$18, $16
+	smpsHeaderFM        Snd_LBZ2_Origins_FM3,	$18, $0C
 	smpsHeaderFM        Snd_LBZ2_Origins_FM4,	$18, $0E
-	smpsHeaderFM        Snd_LBZ2_Origins_FM5,	$0C, $1A
+	smpsHeaderFM        Snd_LBZ2_Origins_FM5,	$0C, $10
 	smpsHeaderPSG       Snd_LBZ2_Proto_PSG1,	$F4, $04, $00, sTone_0C
 	smpsHeaderPSG       Snd_LBZ2_Proto_PSG2,	$F4, $04, $00, sTone_0C
 	smpsHeaderPSG       Snd_LBZ2_Proto_PSG3,	$00, $04, $00, sTone_0C
@@ -24,7 +27,7 @@ Snd_LBZ2_Origins_Header:
 
 ; FM3 full proto channel (no retail join found)
 Snd_LBZ2_Origins_FM3:
-	smpsSetvoice        $0F
+	smpsSetvoice        $20
 	smpsDetune          $FE
 	smpsModSet          $0F, $01, $06, $06
 	dc.b	nC3, $16, nRst, $02, nG3, $10, nRst, $02, nC4, $04, nRst, $08
@@ -62,7 +65,7 @@ Snd_LBZ2_Origins_FM3:
 	dc.b	$04, nRst, $02, nG4, $04, nRst, $02, nA4, $04, nRst, $02, nBb4
 	dc.b	$0A, nRst, $02, nC5, $0A, nRst, $02, nA4, $22, nRst, $02, nG4
 	dc.b	$08, nRst, $04, nG4, $64, nRst, $02
-	smpsSetvoice        $0F
+	smpsSetvoice        $20
 	smpsDetune          $FE
 	smpsModSet          $0F, $01, $06, $06
 	dc.b	nD3, $06, nE3, nF3, nG3, nA3, nB3, nD4, nEb4, $0A, nRst, $0E
@@ -96,7 +99,7 @@ Snd_LBZ2_Origins_FM5:
 	smpsFMAlterVol      $08
 
 Snd_LBZ2_Origins_Jump00:
-	smpsSetvoice        $0F
+	smpsSetvoice        $20
 	smpsDetune          $02
 	smpsModSet          $0F, $01, $06, $06
 	dc.b	nC3, $16, nRst, $02, nG3, $10, nRst, $02, nC4, $04, nRst, $08
@@ -134,7 +137,7 @@ Snd_LBZ2_Origins_Jump00:
 	dc.b	$04, nRst, $02, nG4, $04, nRst, $02, nA4, $04, nRst, $02, nBb4
 	dc.b	$0A, nRst, $02, nC5, $0A, nRst, $02, nA4, $22, nRst, $02, nG4
 	dc.b	$08, nRst, $04, nG4, $64, nRst, $02
-	smpsSetvoice        $0F
+	smpsSetvoice        $20
 	smpsDetune          $02
 	smpsModSet          $0F, $01, $06, $06
 	dc.b	nD3, $06, nE3, nF3, nG3, nA3, nB3, nD4, nEb4, $0A, nRst, $0E
