@@ -131,13 +131,15 @@ def build_layout(fg: list[list[int]], bg: list[list[int]]) -> bytes:
     return bytes(out)
 
 
-def deinterleave_solid(data: bytes) -> bytes:
+def to_s3_solid(data: bytes) -> bytes:
+    # S3 collision is two $600-byte paths. Each block is a pad byte plus the
+    # collision index, and FindFloor reads the table from an odd pointer.
     blocks = len(data) // 2
     path1 = bytearray(0x600)
     path2 = bytearray(0x600)
-    for i in range(min(blocks, 0x600)):
-        path1[i] = data[i * 2]
-        path2[i] = data[i * 2 + 1]
+    for i in range(min(blocks, 0x300)):
+        path1[i * 2 + 1] = data[i * 2]
+        path2[i * 2 + 1] = data[i * 2 + 1]
     return bytes(path1 + path2)
 
 
@@ -168,7 +170,7 @@ def main() -> None:
     blocks = open(os.path.join(ghz, "Blocks/Primary.unc"), "rb").read()
     compress_kos(blocks, os.path.join(DST, "Blocks/Primary.kos"))
 
-    solid = deinterleave_solid(open(os.path.join(ghz, "Collision/Primary.unc"), "rb").read())
+    solid = to_s3_solid(open(os.path.join(ghz, "Collision/Primary.unc"), "rb").read())
     os.makedirs(os.path.join(DST, "Collision"), exist_ok=True)
     open(os.path.join(DST, "Collision/1.bin"), "wb").write(solid)
 
@@ -177,8 +179,10 @@ def main() -> None:
         open(os.path.join(DST, "Collision", name), "wb").write(open(os.path.join(misc, name), "rb").read())
 
     pal = open(os.path.join(ghz, "Palettes/Green Hill Zone.pal"), "rb").read()
+    if len(pal) != 0x60:
+        raise RuntimeError(f"GHZ palette must be 96 bytes, got {len(pal)}")
     os.makedirs(os.path.join(DST, "Palettes"), exist_ok=True)
-    open(os.path.join(DST, "Palettes/1.bin"), "wb").write(pal[0x20:0x80])
+    open(os.path.join(DST, "Palettes/1.bin"), "wb").write(pal)
 
     os.makedirs(os.path.join(DST, "Start Location/Sonic"), exist_ok=True)
     os.makedirs(os.path.join(DST, "Start Location/Knuckles"), exist_ok=True)

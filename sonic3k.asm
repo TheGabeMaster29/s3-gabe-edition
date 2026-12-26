@@ -38048,8 +38048,8 @@ LevelSizes:	;     xstart    xend  ystart    yend	; Level
 		dc.w       0,  $1880,      0,   $B20	; HPZ
 		dc.w       0,  $6000,    $20,    $20	; DEZ Boss
 		dc.w   $1500,  $1640,   $320,   $320	; Special Stage Arena (HPZ)
-		dc.w    $100,  $26BF,      0,   $400	; GHZ1
-		dc.w    $100,  $26BF,      0,   $400	; GHZ2 unused
+		dc.w    $100,  $26BF,      0,   $300	; GHZ1
+		dc.w    $100,  $26BF,      0,   $300	; GHZ2 unused
 ; ---------------------------------------------------------------------------
 
 loc_1BE46:
@@ -53754,6 +53754,11 @@ word_27718:
 
 
 Animate_Tiles:
+		cmpi.b	#$18,(Current_zone).w
+		bne.s	Animate_Tiles_Normal
+		lea	(AniPLC_GHZ).l,a2
+		jmp	(AnimateTiles_DoAniPLC).l
+Animate_Tiles_Normal:
 		moveq	#0,d0
 		move.w	(Current_zone_and_act).w,d0
 		ror.b	#1,d0
@@ -181066,6 +181071,7 @@ PLCLoad_Animals_Index:
 		dc.w PLC_Animals_LRZ3-PLCLoad_Animals_Index
 		dc.w PLC_Animals_LRZ3-PLCLoad_Animals_Index
 		dc.w PLC_Animals_LRZ3-PLCLoad_Animals_Index
+		dc.w PLC_Animals_GHZ-PLCLoad_Animals_Index
 PLC_Animals_AIZ: plrlistheader
 		plreq ArtTile_Animals1, ArtNem_BlueFlicky
 		plreq ArtTile_Animals2, ArtNem_Chicken
@@ -181135,6 +181141,11 @@ PLC_Animals_LRZ3: plrlistheader
 		plreq ArtTile_Animals1, ArtNem_BlueFlicky
 		plreq ArtTile_Animals2, ArtNem_Chicken
 PLC_Animals_LRZ3_End
+
+PLC_Animals_GHZ: plrlistheader
+		plreq ArtTile_Animals1, ArtNem_BlueFlicky
+		plreq ArtTile_Animals2, ArtNem_Chicken
+PLC_Animals_GHZ_End
 ; ---------------------------------------------------------------------------
 
 AddRings:
