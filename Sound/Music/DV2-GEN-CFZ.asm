@@ -1,5 +1,5 @@
-; DV2 GEN CFZ — imported from DefleMask patterns/instruments (Casino Forest GEN.dmf).
-; Not converted from VGM. Legacy DefleMask Linux here cannot export (see internal note).
+; DV2 GEN CFZ — imported from DefleMask (Casino Forest GEN.dmf): patterns, macros, effects.
+; Not converted from bundled VGM.
 
 Snd_DV2_GEN_CFZ_Header:
 	smpsHeaderStartSong 3
@@ -405,7 +405,7 @@ Snd_DV2_GEN_CFZ_DAC:
 
 Snd_DV2_GEN_CFZ_FM1:
 	smpsSetvoice     $00
-	smpsAlterVol       $0F
+	smpsAlterVol       $F9
 	dc.b	nG2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -446,8 +446,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nG2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -488,8 +486,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nG2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -526,8 +522,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nG2, $03
 	dc.b	nRst, $03
 	dc.b	nF2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -553,8 +547,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nD2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -614,8 +606,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nG2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -656,8 +646,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nG2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -698,8 +686,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nG2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -736,8 +722,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nG2, $03
 	dc.b	nRst, $03
 	dc.b	nF2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -782,6 +766,84 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nG2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nG2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nAs2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nCs3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nAs2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nG2, $03
+	dc.b	nRst, $03
+	dc.b	nF2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nG2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nG2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nG2, $03
+	dc.b	nRst, $03
+	dc.b	nAs2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nCs3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nAs2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nG2, $03
+	dc.b	nRst, $03
+	dc.b	nF2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nG2, $03
@@ -824,93 +886,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG2, $03
-	dc.b	nRst, $03
-	dc.b	nAs2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nCs3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nAs2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG2, $03
-	dc.b	nRst, $03
-	dc.b	nF2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nAs2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nCs3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nAs2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG2, $03
-	dc.b	nRst, $03
-	dc.b	nF2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	smpsAlterVol       $0F
 	dc.b	nD3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -949,11 +924,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	smpsAlterVol       $0F
 	dc.b	nDs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -992,8 +962,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nE3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nF3, $03
@@ -1036,8 +1004,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nFs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nG3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -1076,8 +1042,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nD3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -1120,8 +1084,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nF3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nDs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -1162,8 +1124,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nAs2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nF3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -1202,8 +1162,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nF3, $03
 	dc.b	nRst, $03
 	dc.b	nC2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nF3, $03
@@ -1288,9 +1246,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	smpsAlterVol       $0F
 	dc.b	nC2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -1327,8 +1282,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nB2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -1373,8 +1326,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nGs2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -1411,8 +1362,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nG2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -1457,8 +1406,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nRst, $03
 	dc.b	nAs2, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nAs2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -1495,8 +1442,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nB2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -1541,8 +1486,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nGs2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -1579,8 +1522,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nG2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -1625,9 +1566,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nRst, $03
 	dc.b	nAs2, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	smpsAlterVol       $0F
 	dc.b	nGs2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -1668,8 +1606,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -1706,92 +1642,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nAs2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nGs2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nGs2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nDs3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nAs2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nAs2, $03
-	dc.b	nRst, $03
-	dc.b	nD3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nD3, $03
-	dc.b	nRst, $03
-	dc.b	nF3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nD3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG2, $03
-	dc.b	nRst, $03
-	dc.b	nG2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC2, $03
-	dc.b	nRst, $03
-	dc.b	nG2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nAs2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -1836,8 +1686,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -1874,8 +1722,6 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nAs2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -1918,6 +1764,84 @@ Snd_DV2_GEN_CFZ_FM1:
 	dc.b	nD3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nG2, $03
+	dc.b	nRst, $03
+	dc.b	nG2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC2, $03
+	dc.b	nRst, $03
+	dc.b	nG2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nAs2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nGs2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nGs2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nDs3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nAs2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nAs2, $03
+	dc.b	nRst, $03
+	dc.b	nD3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nD3, $03
+	dc.b	nRst, $03
+	dc.b	nF3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nD3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -1968,7 +1892,7 @@ Snd_DV2_GEN_CFZ_FM1:
 
 Snd_DV2_GEN_CFZ_FM2:
 	smpsSetvoice     $02
-	smpsAlterVol       $0D
+	smpsAlterVol       $FB
 	dc.b	nG3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -2005,50 +1929,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nG3, $03
 	dc.b	nRst, $03
 	dc.b	nF3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nAs3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nCs4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nAs3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG3, $03
-	dc.b	nRst, $03
-	dc.b	nF3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -2093,13 +1973,52 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nG3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nG3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nAs3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nCs4, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nAs3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nG3, $03
+	dc.b	nRst, $03
+	dc.b	nF3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	smpsPan             panCentre, $00
 	smpsSetvoice     $09
-	smpsAlterVol       $0E
+	smpsAlterVol       $FA
 	dc.b	nD5, $03
 	dc.b	nRst, $03
 	dc.b	nC4, $03
@@ -2120,7 +2039,8 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsAlterVol       $0D
+	smpsPan             panLeft, $00
+	smpsAlterVol       $FB
 	dc.b	nD5, $03
 	dc.b	nRst, $03
 	dc.b	nC4, $03
@@ -2141,9 +2061,7 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	smpsAlterVol       $0F
+	smpsAlterVol       $F9
 	dc.b	nD5, $03
 	dc.b	nRst, $03
 	dc.b	nC4, $03
@@ -2170,8 +2088,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -2184,7 +2100,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	smpsSetvoice     $01
-	smpsAlterVol       $0F
 	dc.b	nG4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -2214,8 +2129,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -2267,8 +2180,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nG4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -2312,10 +2223,7 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	smpsSetvoice     $09
-	smpsAlterVol       $0F
 	dc.b	nD5, $03
 	dc.b	nRst, $03
 	dc.b	nC4, $03
@@ -2353,10 +2261,7 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	smpsSetvoice     $01
-	smpsAlterVol       $0F
 	dc.b	nG4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -2386,8 +2291,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -2439,8 +2342,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nG4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -2470,8 +2371,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -2523,10 +2422,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nD5, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -2567,8 +2462,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nD5, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -2605,8 +2498,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -2653,8 +2544,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -2693,8 +2582,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nD5, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -2731,8 +2618,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -2773,8 +2658,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nA5, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -2861,8 +2744,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	smpsSetvoice     $09
 	dc.b	nG4, $03
 	dc.b	nRst, $03
@@ -2904,8 +2785,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nF4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -2942,8 +2821,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nDs4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -2984,8 +2861,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nD4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -3030,8 +2905,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -3072,8 +2945,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nF4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -3092,7 +2963,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsAlterVol       $0F
 	dc.b	nAs4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -3115,8 +2985,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nDs5, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -3153,8 +3021,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nD5, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -3188,8 +3054,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nD5, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -3207,7 +3071,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	smpsSetvoice     $0C
-	smpsAlterVol       $0F
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -3239,8 +3102,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nG4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -3290,8 +3151,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -3323,8 +3182,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nG4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -3374,8 +3231,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -3407,8 +3262,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nG4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -3458,8 +3311,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -3491,8 +3342,6 @@ Snd_DV2_GEN_CFZ_FM2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nG4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -3542,8 +3391,91 @@ Snd_DV2_GEN_CFZ_FM2:
 	smpsJump         Snd_DV2_GEN_CFZ_FM2
 
 Snd_DV2_GEN_CFZ_FM3:
+	smpsPan             panCentre, $00
 	smpsSetvoice     $02
-	smpsAlterVol       $0E
+	smpsAlterVol       $FA
+	dc.b	nG2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nG2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nAs2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nCs3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nAs2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nG2, $03
+	dc.b	nRst, $03
+	dc.b	nF2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	smpsPan             panCentre, $00
+	dc.b	nG2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nG2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nAs2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nCs3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nAs2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nG2, $03
+	dc.b	nRst, $03
+	dc.b	nF2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	smpsPan             panCentre, $00
 	dc.b	nG2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -3586,95 +3518,9 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nG2, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nAs2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nCs3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nAs2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG2, $03
-	dc.b	nRst, $03
-	dc.b	nF2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nAs2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nCs3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nAs2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG2, $03
-	dc.b	nRst, $03
-	dc.b	nF2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	smpsPan             panCentre, $00
 	smpsSetvoice     $06
-	smpsAlterVol       $0E
 	dc.b	nAs4, $03
 	dc.b	nRst, $03
 	dc.b	nA4, $03
@@ -3695,7 +3541,8 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsAlterVol       $0F
+	smpsPan             panLeft, $00
+	smpsAlterVol       $F9
 	dc.b	nD5, $03
 	dc.b	nRst, $03
 	dc.b	nC4, $03
@@ -3716,8 +3563,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	smpsPan             panLeft, $00
 	dc.b	nAs4, $03
 	dc.b	nRst, $03
 	dc.b	nA4, $03
@@ -3735,7 +3581,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nAs3, $03
 	dc.b	nRst, $03
-	smpsAlterVol       $0F
+	smpsPan             panCentre, $00
 	dc.b	nE5, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -3756,10 +3602,8 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	smpsPan             panCentre, $00
 	smpsSetvoice     $02
-	smpsAlterVol       $0F
 	dc.b	nG3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -3792,7 +3636,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsAlterVol       $0F
+	smpsPan             panLeft, $00
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -3801,9 +3645,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	smpsAlterVol       $0F
+	smpsPan             panCentre, $00
 	dc.b	nD4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -3836,7 +3678,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsAlterVol       $0F
+	smpsPan             panLeft, $00
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -3845,9 +3687,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	smpsAlterVol       $0F
+	smpsPan             panCentre, $00
 	dc.b	nG3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -3880,7 +3720,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsAlterVol       $0F
+	smpsPan             panLeft, $00
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -3892,8 +3732,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	smpsPan             panLeft, $00
 	smpsSetvoice     $06
 	dc.b	nAs4, $03
 	dc.b	nRst, $03
@@ -3912,7 +3751,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nAs3, $03
 	dc.b	nRst, $03
-	smpsAlterVol       $0F
+	smpsPan             panCentre, $00
 	dc.b	nE5, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -3933,10 +3772,8 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	smpsPan             panCentre, $00
 	smpsSetvoice     $02
-	smpsAlterVol       $0F
 	dc.b	nG3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -3969,7 +3806,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsAlterVol       $0F
+	smpsPan             panLeft, $00
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -3978,9 +3815,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	smpsAlterVol       $0F
+	smpsPan             panCentre, $00
 	dc.b	nD4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -4013,7 +3848,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsAlterVol       $0F
+	smpsPan             panLeft, $00
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -4022,9 +3857,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	smpsAlterVol       $0F
+	smpsPan             panCentre, $00
 	dc.b	nG3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -4057,9 +3890,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsAlterVol       $0F
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	smpsPan             panLeft, $00
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -4074,7 +3905,6 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	smpsSetvoice     $06
-	smpsAlterVol       $0F
 	dc.b	nA4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -4092,8 +3922,8 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	smpsPan             panCentre, $00
 	smpsSetvoice     $0B
-	smpsAlterVol       $0F
 	dc.b	nG4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -4108,10 +3938,6 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -4156,8 +3982,6 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nD5, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -4194,8 +4018,6 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -4242,8 +4064,6 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -4282,8 +4102,6 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nD5, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -4320,8 +4138,6 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -4362,8 +4178,6 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nA5, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -4448,8 +4262,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	smpsPan             panLeft, $00
 	smpsSetvoice     $09
 	dc.b	nDs4, $03
 	dc.b	nRst, $03
@@ -4491,8 +4304,6 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -4533,8 +4344,6 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nDs4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -4571,8 +4380,6 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -4617,8 +4424,6 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nG3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -4659,9 +4464,6 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	smpsAlterVol       $0F
 	dc.b	nF4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -4680,7 +4482,6 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsAlterVol       $0F
 	dc.b	nDs4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -4699,8 +4500,6 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nF4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -4741,8 +4540,6 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nF4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -4792,10 +4589,9 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	smpsPan             panCentre, $00
 	smpsSetvoice     $0C
-	smpsAlterVol       $0E
+	smpsAlterVol       $FA
 	dc.b	nGs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -4827,8 +4623,6 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nD4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -4878,8 +4672,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	smpsPan             panCentre, $00
 	dc.b	nGs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -4911,8 +4704,6 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nD4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -4962,8 +4753,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	smpsPan             panCentre, $00
 	dc.b	nGs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -4995,8 +4785,6 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nD4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -5046,8 +4834,7 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	smpsPan             panCentre, $00
 	dc.b	nGs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -5079,8 +4866,6 @@ Snd_DV2_GEN_CFZ_FM3:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nD4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -5131,7 +4916,7 @@ Snd_DV2_GEN_CFZ_FM3:
 
 Snd_DV2_GEN_CFZ_FM4:
 	smpsSetvoice     $0D
-	smpsAlterVol       $0F
+	smpsAlterVol       $F9
 	dc.b	nC0, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -5168,50 +4953,6 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC0, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC0, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC0, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC0, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC0, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC0, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC0, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC0, $03
-	dc.b	nRst, $03
-	dc.b	nC0, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC0, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -5256,13 +4997,52 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC0, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC0, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC0, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC0, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC0, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC0, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC0, $03
+	dc.b	nRst, $03
+	dc.b	nC0, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC0, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	smpsPan             panCentre, $00
 	smpsSetvoice     $09
-	smpsAlterVol       $0D
+	smpsAlterVol       $FB
 	dc.b	nD4, $03
 	dc.b	nRst, $03
 	dc.b	nC3, $03
@@ -5283,7 +5063,8 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsAlterVol       $0E
+	smpsPan             panLeft, $00
+	smpsAlterVol       $FA
 	dc.b	nAs4, $03
 	dc.b	nRst, $03
 	dc.b	nA4, $03
@@ -5304,9 +5085,7 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	smpsAlterVol       $0E
+	smpsPan             panCentre, $00
 	dc.b	nAs5, $03
 	dc.b	nRst, $03
 	dc.b	nA5, $03
@@ -5324,7 +5103,8 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nAs4, $03
 	dc.b	nRst, $03
-	smpsAlterVol       $0F
+	smpsPan             panLeft, $00
+	smpsAlterVol       $F9
 	dc.b	nE4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -5347,10 +5127,7 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	smpsSetvoice     $01
-	smpsAlterVol       $0F
 	dc.b	nG4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -5380,8 +5157,6 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -5433,8 +5208,6 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nG4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -5476,10 +5249,9 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	smpsPan             panCentre, $00
 	smpsSetvoice     $09
-	smpsAlterVol       $0E
+	smpsAlterVol       $FA
 	dc.b	nAs5, $03
 	dc.b	nRst, $03
 	dc.b	nA5, $03
@@ -5497,7 +5269,8 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nAs4, $03
 	dc.b	nRst, $03
-	smpsAlterVol       $0F
+	smpsPan             panLeft, $00
+	smpsAlterVol       $F9
 	dc.b	nE4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -5520,10 +5293,7 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	smpsSetvoice     $01
-	smpsAlterVol       $0F
 	dc.b	nG4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -5553,8 +5323,6 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -5606,8 +5374,6 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nG4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -5651,8 +5417,7 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	smpsPan             panCentre, $00
 	smpsSetvoice     $09
 	dc.b	nD5, $03
 	dc.b	nRst, $03
@@ -5687,12 +5452,8 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	smpsPan             panLeft, $00
 	smpsSetvoice     $0C
-	smpsAlterVol       $0F
 	dc.b	nDs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -5733,8 +5494,6 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nF3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -5748,8 +5507,6 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nF3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -5819,8 +5576,6 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nG3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -5859,8 +5614,7 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	smpsPan             panLeft, $00
 	dc.b	nDs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -5901,8 +5655,6 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nF3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -5916,8 +5668,6 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nF3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -5987,7 +5737,6 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsAlterVol       $0F
 	dc.b	nGs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -6028,10 +5777,8 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	smpsPan             panCentre, $00
 	smpsSetvoice     $0A
-	smpsAlterVol       $0F
 	dc.b	nG5, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -6072,8 +5819,6 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nF5, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -6110,8 +5855,6 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nDs5, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -6152,8 +5895,6 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nD5, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -6198,8 +5939,6 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -6240,8 +5979,6 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nF5, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -6260,7 +5997,6 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsAlterVol       $0F
 	dc.b	nAs5, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -6283,8 +6019,6 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nDs6, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -6321,8 +6055,6 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nD6, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -6375,10 +6107,8 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	smpsPan             panCentre, $00
 	smpsSetvoice     $0C
-	smpsAlterVol       $0F
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -6410,8 +6140,6 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nG4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -6461,8 +6189,7 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	smpsPan             panCentre, $00
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -6494,8 +6221,6 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nG4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -6545,8 +6270,7 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	smpsPan             panCentre, $00
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -6578,8 +6302,6 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nG4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -6629,8 +6351,7 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	smpsPan             panCentre, $00
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -6662,8 +6383,6 @@ Snd_DV2_GEN_CFZ_FM4:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nG4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -6711,7 +6430,7 @@ Snd_DV2_GEN_CFZ_FM4:
 
 Snd_DV2_GEN_CFZ_FM5:
 	smpsSetvoice     $03
-	smpsAlterVol       $0F
+	smpsAlterVol       $F9
 	dc.b	nG2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -6748,8 +6467,6 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nD3, $03
 	dc.b	nRst, $03
 	dc.b	nF3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -6794,8 +6511,6 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nG2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -6839,8 +6554,7 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	smpsPan             panRight, $00
 	dc.b	nD4, $03
 	dc.b	nRst, $03
 	dc.b	nC3, $03
@@ -6872,176 +6586,6 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nD4, $03
-	dc.b	nRst, $03
-	dc.b	nC3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nAs3, $03
-	dc.b	nRst, $03
-	dc.b	nA3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG3, $03
-	dc.b	nRst, $03
-	dc.b	nFs3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nD3, $03
-	dc.b	nRst, $03
-	dc.b	nG3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nA3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG2, $03
-	dc.b	nRst, $03
-	dc.b	nAs3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC1, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC1, $03
-	dc.b	nRst, $03
-	dc.b	nG3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nD2, $03
-	dc.b	nRst, $03
-	dc.b	nF3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nD3, $03
-	dc.b	nRst, $03
-	dc.b	nF3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG2, $03
-	dc.b	nRst, $03
-	dc.b	nAs3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC1, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC1, $03
-	dc.b	nRst, $03
-	dc.b	nG3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC2, $03
-	dc.b	nRst, $03
-	dc.b	nC3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nAs3, $03
-	dc.b	nRst, $03
-	dc.b	nG3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG2, $03
-	dc.b	nRst, $03
-	dc.b	nAs3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC1, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC1, $03
-	dc.b	nRst, $03
-	dc.b	nG3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nD2, $03
-	dc.b	nRst, $03
-	dc.b	nF3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nD3, $03
-	dc.b	nRst, $03
-	dc.b	nF3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -7088,8 +6632,6 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nG2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -7126,8 +6668,6 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nD3, $03
 	dc.b	nRst, $03
 	dc.b	nF3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -7172,6 +6712,84 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nG2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nG3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nG2, $03
+	dc.b	nRst, $03
+	dc.b	nAs3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC1, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nG3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC1, $03
+	dc.b	nRst, $03
+	dc.b	nG3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nD2, $03
+	dc.b	nRst, $03
+	dc.b	nF3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nD3, $03
+	dc.b	nRst, $03
+	dc.b	nF3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nD4, $03
+	dc.b	nRst, $03
+	dc.b	nC3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nAs3, $03
+	dc.b	nRst, $03
+	dc.b	nA3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nG3, $03
+	dc.b	nRst, $03
+	dc.b	nFs3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nD3, $03
+	dc.b	nRst, $03
+	dc.b	nG3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nG3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nA3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nG2, $03
@@ -7212,6 +6830,84 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nF3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nG2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nG3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nG2, $03
+	dc.b	nRst, $03
+	dc.b	nAs3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC1, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nG3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC1, $03
+	dc.b	nRst, $03
+	dc.b	nG3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC2, $03
+	dc.b	nRst, $03
+	dc.b	nC3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nAs3, $03
+	dc.b	nRst, $03
+	dc.b	nG3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nG2, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nG3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nG2, $03
+	dc.b	nRst, $03
+	dc.b	nAs3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC1, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nG3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC1, $03
+	dc.b	nRst, $03
+	dc.b	nG3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nD2, $03
+	dc.b	nRst, $03
+	dc.b	nF3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nD3, $03
+	dc.b	nRst, $03
+	dc.b	nF3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -7222,7 +6918,7 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	smpsSetvoice     $09
-	smpsAlterVol       $0E
+	smpsAlterVol       $FA
 	dc.b	nA4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -7237,18 +6933,6 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nA4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -7461,13 +7145,11 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	smpsSetvoice     $0B
-	smpsAlterVol       $0F
+	smpsAlterVol       $F9
 	dc.b	nAs4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nG4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -7494,7 +7176,6 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsAlterVol       $0F
 	dc.b	nC4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -7513,8 +7194,6 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nF5, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -7576,8 +7255,6 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nF5, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -7600,7 +7277,6 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	smpsSetvoice     $0A
-	smpsAlterVol       $0F
 	dc.b	nDs5, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -7641,8 +7317,6 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -7679,8 +7353,6 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nAs4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -7721,8 +7393,6 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -7767,8 +7437,6 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nG4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -7809,8 +7477,6 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nF5, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -7851,8 +7517,6 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nG5, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -7889,8 +7553,6 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nF5, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -7940,10 +7602,8 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	smpsPan             panRight, $00
 	smpsSetvoice     $03
-	smpsAlterVol       $0F
 	dc.b	nGs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -7975,8 +7635,6 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nD4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -8026,8 +7684,7 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	smpsPan             panRight, $00
 	dc.b	nGs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -8059,8 +7716,6 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nD4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -8110,8 +7765,7 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	smpsPan             panRight, $00
 	dc.b	nGs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -8143,8 +7797,6 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nD4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -8194,8 +7846,7 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	smpsPan             panRight, $00
 	dc.b	nGs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -8227,8 +7878,6 @@ Snd_DV2_GEN_CFZ_FM5:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nD4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -8318,6 +7967,44 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC3, $03
@@ -8360,50 +8047,6 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -8444,13 +8087,12 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	smpsPan             panCentre, $00
 	smpsSetvoice     $06
-	smpsAlterVol       $0E
+	smpsAlterVol       $FA
 	dc.b	nD4, $03
 	dc.b	nRst, $03
 	dc.b	nC3, $03
@@ -8476,6 +8118,7 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	smpsPan             panLeft, $00
 	dc.b	nCs4, $03
 	dc.b	nRst, $03
 	dc.b	nCs4, $03
@@ -8487,8 +8130,6 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nCs4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
@@ -8526,50 +8167,6 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nCs4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nCs4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nCs4, $03
-	dc.b	nRst, $03
-	dc.b	nC3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nCs4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -8614,11 +8211,50 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nCs4, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nCs4, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nCs4, $03
+	dc.b	nRst, $03
+	dc.b	nC3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nCs4, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	dc.b	nC3, $03
+	dc.b	nRst, $03
+	dc.b	nRst, $03
+	smpsPan             panCentre, $00
 	dc.b	nD4, $03
 	dc.b	nRst, $03
 	dc.b	nC3, $03
@@ -8634,6 +8270,7 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nFs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	smpsPan             panLeft, $00
 	dc.b	nCs4, $03
 	dc.b	nRst, $03
 	dc.b	nCs4, $03
@@ -8656,8 +8293,6 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nCs4, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -8694,12 +8329,10 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC3, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -8736,12 +8369,10 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC3, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -8778,12 +8409,10 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC3, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -8820,12 +8449,8 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nCs4, $03
 	dc.b	nRst, $03
 	dc.b	nCs4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nCs4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -8859,8 +8484,6 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nCs4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -8908,8 +8531,6 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -8948,12 +8569,10 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC3, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -8990,10 +8609,8 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nCs4, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nCs4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -9032,10 +8649,8 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC3, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -9069,8 +8684,6 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nCs4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -9160,8 +8773,6 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nCs4, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -9198,8 +8809,6 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -9244,8 +8853,6 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -9282,12 +8889,10 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC3, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -9327,9 +8932,7 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nCs4, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -9366,12 +8969,10 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC3, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -9408,8 +9009,6 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -9454,8 +9053,6 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -9495,8 +9092,6 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nCs4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
@@ -9538,8 +9133,6 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -9576,12 +9169,10 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC3, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -9618,12 +9209,10 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC3, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -9663,9 +9252,7 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nCs4, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -9702,8 +9289,6 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -9748,8 +9333,6 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -9786,8 +9369,6 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nC3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -10037,59 +9618,77 @@ Snd_DV2_GEN_CFZ_PSG1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	smpsSetvoice     $07
-	smpsSetVol       $31
-	dc.b	nG2, $03
+	smpsSetVol       $35
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nA2, $03
+	dc.b	nA2, $01
+	dc.b	smpsNoAttack
+	dc.b	nA2, $01
+	dc.b	smpsNoAttack
+	dc.b	nA2, $01
 	dc.b	nRst, $03
-	dc.b	nAs2, $03
+	smpsSetVol       $43
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nC2, $03
+	smpsSetVol       $35
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
-	dc.b	nCs3, $03
+	smpsSetVol       $43
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nG2, $03
+	smpsSetVol       $35
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nAs2, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nAs2, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nC2, $03
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -10098,52 +9697,90 @@ Snd_DV2_GEN_CFZ_PSG1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nD3, $03
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
+	smpsSetVol       $43
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nCs3, $03
 	dc.b	nRst, $03
-	dc.b	nD3, $03
+	smpsSetVol       $35
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
+	smpsSetVol       $43
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nCs3, $03
 	dc.b	nRst, $03
-	dc.b	nD3, $03
+	smpsSetVol       $35
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nG3, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
 	dc.b	nRst, $03
+	smpsSetVol       $43
+	dc.b	nDs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs3, $01
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nD3, $03
 	dc.b	nRst, $03
-	dc.b	nDs3, $03
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
 	dc.b	nRst, $03
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
 	dc.b	nRst, $03
-	dc.b	nD3, $03
 	dc.b	nRst, $03
-	dc.b	nCs3, $03
+	smpsSetVol       $35
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nD3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -10152,54 +9789,80 @@ Snd_DV2_GEN_CFZ_PSG1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nA2, $01
+	dc.b	smpsNoAttack
+	dc.b	nA2, $01
+	dc.b	smpsNoAttack
+	dc.b	nA2, $01
 	dc.b	nRst, $03
+	smpsSetVol       $43
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nG2, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
+	smpsSetVol       $35
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nA2, $03
+	smpsSetVol       $43
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
 	dc.b	nRst, $03
-	dc.b	nAs2, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
+	smpsSetVol       $35
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nC2, $03
 	dc.b	nRst, $03
-	dc.b	nCs3, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nG2, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nAs2, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nAs2, $03
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nC2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -10208,7 +9871,6 @@ Snd_DV2_GEN_CFZ_PSG1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -10248,166 +9910,257 @@ Snd_DV2_GEN_CFZ_PSG1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nA2, $01
+	dc.b	smpsNoAttack
+	dc.b	nA2, $01
+	dc.b	smpsNoAttack
+	dc.b	nA2, $01
 	dc.b	nRst, $03
+	smpsSetVol       $43
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	smpsSetVol       $35
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
+	smpsSetVol       $43
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nG2, $03
+	smpsSetVol       $35
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nA2, $03
 	dc.b	nRst, $03
-	dc.b	nAs2, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nC2, $03
 	dc.b	nRst, $03
-	dc.b	nCs3, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nG2, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nAs2, $03
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nAs2, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nC2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
 	dc.b	nRst, $03
+	smpsSetVol       $43
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
+	smpsSetVol       $35
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
 	dc.b	nRst, $03
+	smpsSetVol       $43
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	smpsSetVol       $35
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nD3, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nCs3, $03
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
 	dc.b	nRst, $03
-	dc.b	nD3, $03
+	smpsSetVol       $43
+	dc.b	nDs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs3, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nCs3, $03
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
 	dc.b	nRst, $03
-	dc.b	nD3, $03
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nG3, $03
+	smpsSetVol       $35
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nD3, $03
 	dc.b	nRst, $03
-	dc.b	nDs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nD3, $03
 	dc.b	nRst, $03
-	dc.b	nCs3, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nD3, $03
 	dc.b	nRst, $03
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nA2, $01
+	dc.b	smpsNoAttack
+	dc.b	nA2, $01
+	dc.b	smpsNoAttack
+	dc.b	nA2, $01
 	dc.b	nRst, $03
+	smpsSetVol       $43
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	smpsSetVol       $35
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
+	smpsSetVol       $43
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
+	smpsSetVol       $35
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nG2, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nA2, $03
 	dc.b	nRst, $03
-	dc.b	nAs2, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nC2, $03
 	dc.b	nRst, $03
-	dc.b	nCs3, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nG2, $03
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nAs2, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nAs2, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nC2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -10416,7 +10169,6 @@ Snd_DV2_GEN_CFZ_PSG1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -10446,6 +10198,12 @@ Snd_DV2_GEN_CFZ_PSG1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	smpsSetVol       $3D
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -10457,99 +10215,172 @@ Snd_DV2_GEN_CFZ_PSG1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	smpsSetVol       $43
+	dc.b	nDs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
 	dc.b	nRst, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $37
-	dc.b	nD3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
-	dc.b	nDs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nG3, $03
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
+	dc.b	nF3, $01
+	dc.b	smpsNoAttack
+	dc.b	nF3, $01
+	dc.b	smpsNoAttack
+	dc.b	nF3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nD4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nD4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nD4, $03
 	dc.b	nRst, $03
+	dc.b	nDs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
 	dc.b	nRst, $03
-	dc.b	nD4, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nF3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nDs3, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
-	dc.b	nG3, $03
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nD4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nD4, $03
 	dc.b	nRst, $03
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
 	dc.b	nRst, $03
-	dc.b	nD4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nD4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nB3, $01
+	dc.b	smpsNoAttack
+	dc.b	nB3, $01
+	dc.b	smpsNoAttack
+	dc.b	nB3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -10557,31 +10388,43 @@ Snd_DV2_GEN_CFZ_PSG1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nD3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nB3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nG3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -10592,18 +10435,36 @@ Snd_DV2_GEN_CFZ_PSG1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nD4, $03
+	dc.b	nDs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -10615,71 +10476,139 @@ Snd_DV2_GEN_CFZ_PSG1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nDs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
 	dc.b	nRst, $03
-	dc.b	nD4, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nD4, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nD4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nDs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nF3, $01
+	dc.b	smpsNoAttack
+	dc.b	nF3, $01
+	dc.b	smpsNoAttack
+	dc.b	nF3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nDs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nG3, $03
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nD4, $03
 	dc.b	nRst, $03
+	dc.b	nDs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
 	dc.b	nRst, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nD4, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nD4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nD4, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nF3, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nGs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -10687,37 +10616,44 @@ Snd_DV2_GEN_CFZ_PSG1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nDs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nG3, $03
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
-	dc.b	nD4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nD4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nD4, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nD4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
-	dc.b	nGs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -10726,60 +10662,45 @@ Snd_DV2_GEN_CFZ_PSG1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nD4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nAs3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nDs4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nDs4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nDs4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nDs4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nD4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -10802,32 +10723,42 @@ Snd_DV2_GEN_CFZ_PSG1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	smpsSetvoice     $08
-	smpsSetVol       $31
-	dc.b	nDs4, $03
+	smpsSetVol       $35
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nDs4, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nDs4, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nDs4, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -10843,41 +10774,49 @@ Snd_DV2_GEN_CFZ_PSG1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $1F
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nDs4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nDs4, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nDs4, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nDs4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -10893,41 +10832,49 @@ Snd_DV2_GEN_CFZ_PSG1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $1F
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nDs4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nDs4, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nDs4, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nDs4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -10943,93 +10890,117 @@ Snd_DV2_GEN_CFZ_PSG1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $1F
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nAs3, $03
 	dc.b	nRst, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nAs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
+	smpsSetVol       $43
+	dc.b	nB3, $01
+	dc.b	smpsNoAttack
+	dc.b	nB3, $01
+	dc.b	smpsNoAttack
+	dc.b	nB3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	smpsSetVol       $35
+	dc.b	nB3, $01
+	dc.b	smpsNoAttack
+	dc.b	nB3, $01
+	dc.b	smpsNoAttack
+	dc.b	nB3, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nAs3, $03
 	dc.b	nRst, $03
-	dc.b	nB3, $03
+	dc.b	nB3, $01
+	dc.b	smpsNoAttack
+	dc.b	nB3, $01
+	dc.b	smpsNoAttack
+	dc.b	nB3, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nB3, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nB3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nDs4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nDs4, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nDs4, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nDs4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -11043,43 +11014,51 @@ Snd_DV2_GEN_CFZ_PSG1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $1F
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nDs4, $03
 	dc.b	nRst, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nDs4, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nDs4, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nDs4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -11091,45 +11070,53 @@ Snd_DV2_GEN_CFZ_PSG1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $1F
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nDs4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nDs4, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nDs4, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nDs4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -11139,14 +11126,23 @@ Snd_DV2_GEN_CFZ_PSG1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $1F
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -11154,42 +11150,37 @@ Snd_DV2_GEN_CFZ_PSG1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	smpsSetVol       $3D
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
 	dc.b	nRst, $03
+	smpsSetVol       $43
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	smpsSetVol       $28
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	smpsSetVol       $37
-	dc.b	nG3, $03
-	dc.b	nRst, $03
-	dc.b	nDs4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nDs4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nD4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -11202,16 +11193,33 @@ Snd_DV2_GEN_CFZ_PSG1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	smpsSetvoice     $07
-	smpsSetVol       $2B
-	dc.b	nGs2, $03
+	smpsSetVol       $2F
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nGs3, $03
+	smpsSetVol       $43
+	dc.b	nGs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs3, $01
 	dc.b	nRst, $03
-	dc.b	nC3, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nDs4, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -11221,17 +11229,33 @@ Snd_DV2_GEN_CFZ_PSG1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nAs2, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
-	dc.b	nD4, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nF4, $03
+	dc.b	nF4, $01
+	dc.b	smpsNoAttack
+	dc.b	nF4, $01
+	dc.b	smpsNoAttack
+	dc.b	nF4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -11243,79 +11267,145 @@ Snd_DV2_GEN_CFZ_PSG1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nE4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
+	dc.b	nG4, $01
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nG4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nE4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nG3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	smpsSetVol       $2F
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	smpsSetVol       $43
+	dc.b	nGs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs3, $01
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
-	dc.b	nGs2, $03
 	dc.b	nRst, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
-	dc.b	nGs3, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nDs4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nAs2, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nF4, $01
+	dc.b	smpsNoAttack
+	dc.b	nF4, $01
+	dc.b	smpsNoAttack
+	dc.b	nF4, $01
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
 	dc.b	nRst, $03
-	dc.b	nD4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nF4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -11323,216 +11413,366 @@ Snd_DV2_GEN_CFZ_PSG1:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nE4, $03
+	dc.b	nG4, $01
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nG4, $03
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nE4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	smpsSetVol       $2F
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nG3, $03
+	smpsSetVol       $43
+	dc.b	nGs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs3, $01
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nGs2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nGs3, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nDs4, $03
 	dc.b	nRst, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nF4, $01
+	dc.b	smpsNoAttack
+	dc.b	nF4, $01
+	dc.b	smpsNoAttack
+	dc.b	nF4, $01
 	dc.b	nRst, $03
-	dc.b	nAs2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
 	dc.b	nRst, $03
-	dc.b	nD4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nF4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
+	dc.b	nG4, $01
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nE4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nG4, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nE4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	smpsSetVol       $2F
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
+	smpsSetVol       $43
+	dc.b	nGs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs3, $01
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
-	dc.b	nG3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nGs2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nGs3, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nDs4, $03
 	dc.b	nRst, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nF4, $01
+	dc.b	smpsNoAttack
+	dc.b	nF4, $01
+	dc.b	smpsNoAttack
+	dc.b	nF4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nAs2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
 	dc.b	nRst, $03
-	dc.b	nD4, $03
 	dc.b	nRst, $03
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
-	dc.b	nF4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC2, $03
+	dc.b	nG4, $01
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nE4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nG4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nE4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG3, $03
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -11742,59 +11982,77 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	smpsSetvoice     $07
-	smpsSetVol       $31
-	dc.b	nG2, $03
+	smpsSetVol       $35
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nA2, $03
+	dc.b	nA2, $01
+	dc.b	smpsNoAttack
+	dc.b	nA2, $01
+	dc.b	smpsNoAttack
+	dc.b	nA2, $01
 	dc.b	nRst, $03
-	dc.b	nAs2, $03
+	smpsSetVol       $43
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nC2, $03
+	smpsSetVol       $35
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
-	dc.b	nCs3, $03
+	smpsSetVol       $43
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nG2, $03
+	smpsSetVol       $35
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nAs2, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nAs2, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nC2, $03
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -11803,52 +12061,90 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nD3, $03
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
+	smpsSetVol       $43
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nCs3, $03
 	dc.b	nRst, $03
-	dc.b	nD3, $03
+	smpsSetVol       $35
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
+	smpsSetVol       $43
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nCs3, $03
 	dc.b	nRst, $03
-	dc.b	nD3, $03
+	smpsSetVol       $35
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nG3, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
 	dc.b	nRst, $03
+	smpsSetVol       $43
+	dc.b	nDs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs3, $01
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nD3, $03
 	dc.b	nRst, $03
-	dc.b	nDs3, $03
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
 	dc.b	nRst, $03
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
 	dc.b	nRst, $03
-	dc.b	nD3, $03
 	dc.b	nRst, $03
-	dc.b	nCs3, $03
+	smpsSetVol       $35
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nD3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -11857,54 +12153,80 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nA2, $01
+	dc.b	smpsNoAttack
+	dc.b	nA2, $01
+	dc.b	smpsNoAttack
+	dc.b	nA2, $01
 	dc.b	nRst, $03
+	smpsSetVol       $43
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nG2, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
+	smpsSetVol       $35
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nA2, $03
+	smpsSetVol       $43
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
 	dc.b	nRst, $03
-	dc.b	nAs2, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
+	smpsSetVol       $35
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nC2, $03
 	dc.b	nRst, $03
-	dc.b	nCs3, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nG2, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nAs2, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nAs2, $03
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nC2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -11913,7 +12235,6 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -11953,166 +12274,257 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nA2, $01
+	dc.b	smpsNoAttack
+	dc.b	nA2, $01
+	dc.b	smpsNoAttack
+	dc.b	nA2, $01
 	dc.b	nRst, $03
+	smpsSetVol       $43
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	smpsSetVol       $35
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
+	smpsSetVol       $43
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nG2, $03
+	smpsSetVol       $35
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nA2, $03
 	dc.b	nRst, $03
-	dc.b	nAs2, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nC2, $03
 	dc.b	nRst, $03
-	dc.b	nCs3, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nG2, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nAs2, $03
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nAs2, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nC2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
 	dc.b	nRst, $03
+	smpsSetVol       $43
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
+	smpsSetVol       $35
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
 	dc.b	nRst, $03
+	smpsSetVol       $43
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	smpsSetVol       $35
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nD3, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nCs3, $03
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
 	dc.b	nRst, $03
-	dc.b	nD3, $03
+	smpsSetVol       $43
+	dc.b	nDs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs3, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nCs3, $03
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
 	dc.b	nRst, $03
-	dc.b	nD3, $03
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nG3, $03
+	smpsSetVol       $35
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nD3, $03
 	dc.b	nRst, $03
-	dc.b	nDs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nD3, $03
 	dc.b	nRst, $03
-	dc.b	nCs3, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nD3, $03
 	dc.b	nRst, $03
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nA2, $01
+	dc.b	smpsNoAttack
+	dc.b	nA2, $01
+	dc.b	smpsNoAttack
+	dc.b	nA2, $01
 	dc.b	nRst, $03
+	smpsSetVol       $43
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	smpsSetVol       $35
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
+	smpsSetVol       $43
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nCs3, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
+	smpsSetVol       $35
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nG2, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nA2, $03
 	dc.b	nRst, $03
-	dc.b	nAs2, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nC2, $03
 	dc.b	nRst, $03
-	dc.b	nCs3, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nG2, $03
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nAs2, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nAs2, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nC2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -12121,7 +12533,6 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $28
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -12165,97 +12576,167 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nDs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	smpsSetVol       $43
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
 	dc.b	nRst, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $31
-	dc.b	nDs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nG3, $03
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nD4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
+	dc.b	nDs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
 	dc.b	nRst, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
 	dc.b	nRst, $03
-	dc.b	nDs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nG3, $03
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nD4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
+	dc.b	smpsNoAttack
+	dc.b	nD3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nG3, $03
 	dc.b	nRst, $03
+	dc.b	nB3, $01
+	dc.b	smpsNoAttack
+	dc.b	nB3, $01
+	dc.b	smpsNoAttack
+	dc.b	nB3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -12265,13 +12746,22 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nD3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -12279,9 +12769,13 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nB3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -12289,7 +12783,6 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nG3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -12297,18 +12790,31 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
 	dc.b	nRst, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -12323,24 +12829,58 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
+	smpsSetVol       $35
+	dc.b	nDs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
+	smpsSetVol       $43
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
 	dc.b	nRst, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -12352,39 +12892,72 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nDs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nG3, $03
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nD4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nDs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
 	dc.b	nRst, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
 	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nF3, $01
+	dc.b	smpsNoAttack
+	dc.b	nF3, $01
+	dc.b	smpsNoAttack
+	dc.b	nF3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -12394,35 +12967,37 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nDs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nG3, $03
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nD4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nF3, $03
+	dc.b	nF3, $01
+	dc.b	smpsNoAttack
+	dc.b	nF3, $01
+	dc.b	smpsNoAttack
+	dc.b	nF3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -12432,59 +13007,45 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nF3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -12507,32 +13068,42 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	smpsSetvoice     $08
-	smpsSetVol       $34
-	dc.b	nC2, $03
+	smpsSetVol       $3A
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $2B
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nC2, $03
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $2B
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nC2, $03
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $2B
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nC2, $03
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -12548,41 +13119,49 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $22
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nAs2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $2B
 	dc.b	nRst, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nAs2, $03
 	dc.b	nRst, $03
-	smpsSetVol       $2B
 	dc.b	nRst, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nAs2, $03
 	dc.b	nRst, $03
-	smpsSetVol       $2B
 	dc.b	nRst, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nAs2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -12598,41 +13177,49 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $22
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nGs2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $2B
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nGs2, $03
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $2B
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nGs2, $03
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $2B
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nGs2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -12648,93 +13235,117 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $22
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nF2, $01
+	dc.b	smpsNoAttack
+	dc.b	nF2, $01
+	dc.b	smpsNoAttack
+	dc.b	nF2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nF2, $03
 	dc.b	nRst, $03
+	dc.b	nF2, $01
+	dc.b	smpsNoAttack
+	dc.b	nF2, $01
+	dc.b	smpsNoAttack
+	dc.b	nF2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $2B
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nF2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nF2, $01
+	dc.b	smpsNoAttack
+	dc.b	nF2, $01
+	dc.b	smpsNoAttack
+	dc.b	nF2, $01
 	dc.b	nRst, $03
+	smpsSetVol       $43
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	smpsSetVol       $3A
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $2B
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nF2, $03
 	dc.b	nRst, $03
-	dc.b	nG2, $03
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $2B
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nG2, $03
 	dc.b	nRst, $03
-	smpsSetVol       $2B
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nG2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $2B
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nC2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $2B
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nC2, $03
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $2B
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nC2, $03
 	dc.b	nRst, $03
-	smpsSetVol       $2B
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nC2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -12748,43 +13359,51 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $22
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nAs2, $03
 	dc.b	nRst, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $2B
 	dc.b	nRst, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nAs2, $03
 	dc.b	nRst, $03
-	smpsSetVol       $2B
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nAs2, $03
 	dc.b	nRst, $03
-	smpsSetVol       $2B
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nAs2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -12796,45 +13415,53 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $22
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nGs2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
 	dc.b	nRst, $03
-	smpsSetVol       $2B
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nGs2, $03
 	dc.b	nRst, $03
-	smpsSetVol       $2B
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nGs2, $03
 	dc.b	nRst, $03
-	smpsSetVol       $2B
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nGs2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -12844,14 +13471,23 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nF2, $01
+	dc.b	smpsNoAttack
+	dc.b	nF2, $01
+	dc.b	smpsNoAttack
+	dc.b	nF2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $22
 	dc.b	nRst, $03
+	dc.b	nF2, $01
+	dc.b	smpsNoAttack
+	dc.b	nF2, $01
+	dc.b	smpsNoAttack
+	dc.b	nF2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -12859,42 +13495,36 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nF2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nF2, $01
+	dc.b	smpsNoAttack
+	dc.b	nF2, $01
+	dc.b	smpsNoAttack
+	dc.b	nF2, $01
 	dc.b	nRst, $03
+	smpsSetVol       $43
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $2B
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nF2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	smpsSetVol       $2B
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	smpsSetVol       $34
-	dc.b	nF2, $03
-	dc.b	nRst, $03
-	dc.b	nG2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG2, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
+	dc.b	smpsNoAttack
+	dc.b	nG2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -12909,16 +13539,33 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	smpsSetvoice     $07
-	smpsSetVol       $2B
-	dc.b	nGs2, $03
+	smpsSetVol       $2F
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nGs3, $03
+	smpsSetVol       $43
+	dc.b	nGs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs3, $01
 	dc.b	nRst, $03
-	dc.b	nC3, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nDs4, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -12928,17 +13575,33 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nAs2, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
-	dc.b	nD4, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nF4, $03
+	dc.b	nF4, $01
+	dc.b	smpsNoAttack
+	dc.b	nF4, $01
+	dc.b	smpsNoAttack
+	dc.b	nF4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -12950,79 +13613,145 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nE4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
+	dc.b	nG4, $01
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nG4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nE4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nG3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	smpsSetVol       $2F
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	smpsSetVol       $43
+	dc.b	nGs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs3, $01
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
-	dc.b	nGs2, $03
 	dc.b	nRst, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
-	dc.b	nGs3, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nDs4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nAs2, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nF4, $01
+	dc.b	smpsNoAttack
+	dc.b	nF4, $01
+	dc.b	smpsNoAttack
+	dc.b	nF4, $01
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
 	dc.b	nRst, $03
-	dc.b	nD4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nF4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -13030,216 +13759,366 @@ Snd_DV2_GEN_CFZ_PSG2:
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nE4, $03
+	dc.b	nG4, $01
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nG4, $03
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nE4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	smpsSetVol       $2F
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nG3, $03
+	smpsSetVol       $43
+	dc.b	nGs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs3, $01
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nGs2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nGs3, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nDs4, $03
 	dc.b	nRst, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nF4, $01
+	dc.b	smpsNoAttack
+	dc.b	nF4, $01
+	dc.b	smpsNoAttack
+	dc.b	nF4, $01
 	dc.b	nRst, $03
-	dc.b	nAs2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
 	dc.b	nRst, $03
-	dc.b	nD4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nF4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
+	dc.b	nG4, $01
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nE4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nG4, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nE4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	smpsSetVol       $2F
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs2, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
+	smpsSetVol       $43
+	dc.b	nGs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nGs3, $01
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
+	dc.b	smpsNoAttack
+	dc.b	nDs4, $01
 	dc.b	nRst, $03
-	dc.b	nG3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nGs2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nGs3, $03
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs2, $01
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nDs4, $03
 	dc.b	nRst, $03
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
+	dc.b	smpsNoAttack
+	dc.b	nAs3, $01
 	dc.b	nRst, $03
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
+	dc.b	smpsNoAttack
+	dc.b	nD4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nF4, $01
+	dc.b	smpsNoAttack
+	dc.b	nF4, $01
+	dc.b	smpsNoAttack
+	dc.b	nF4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nAs2, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nAs3, $03
 	dc.b	nRst, $03
-	dc.b	nD4, $03
 	dc.b	nRst, $03
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
+	dc.b	smpsNoAttack
+	dc.b	nC2, $01
 	dc.b	nRst, $03
-	dc.b	nF4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC2, $03
+	dc.b	nG4, $01
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
+	dc.b	smpsNoAttack
+	dc.b	nG4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
+	dc.b	smpsNoAttack
+	dc.b	nE4, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nE4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
+	dc.b	smpsNoAttack
+	dc.b	nC3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nC3, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	dc.b	nG4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nE4, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nC3, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nG3, $03
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
+	dc.b	smpsNoAttack
+	dc.b	nG3, $01
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
@@ -13247,78 +14126,6 @@ Snd_DV2_GEN_CFZ_PSG2:
 	smpsJump         Snd_DV2_GEN_CFZ_PSG2
 
 Snd_DV2_GEN_CFZ_PSG3:
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
-	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
