@@ -4109,13 +4109,13 @@ S3K_ApplyProto:
 	lea	(S3K_VerMusSlot).l,a1
 	subi.w	#mus_AIZ1,d0
 	cmp.w	#(mus_DDZ-mus_AIZ1),d0
-	bhi.s	.pno
+	bhi.w	.pno
 	moveq	#0,d2
 	move.b	(a1,d0.w),d2
-	bmi.s	.pno
+	bmi.w	.pno
 	lea	(S3K_Ver_Table).w,a1
 	move.b	(a1,d2.w),d1
-	beq.s	.pno
+	beq.w	.pno
 	cmpi.w	#18,d2
 	bne.s	.notssz
 	cmpi.b	#2,d1
