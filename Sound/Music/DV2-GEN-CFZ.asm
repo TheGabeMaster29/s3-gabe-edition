@@ -10,7 +10,7 @@ Snd_DV2_GEN_CFZ_Header:
 	smpsHeaderDAC	Snd_DV2_GEN_CFZ_DAC
 	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM1_Retranslator,	$00, $00
 	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM2_Retranslator,	$00, $0E
-	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM3_Retranslator,	$00, $18
+	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM3_Retranslator,	$00, $1A
 	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM4_Retranslator,	$00, $0E
 	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM5_Retranslator,	$00, $00
 	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM6_Retranslator,	$00, $0E
@@ -83,7 +83,7 @@ Snd_DV2_GEN_CFZ_Voices:
 	smpsVcDecayRate2       0,  0,  0,  0
 	smpsVcDecayLevel       1,  2,  2,  2
 	smpsVcReleaseRate     11, 11, 11, 11
-	smpsVcTotalLevel        21,  34,  30,  26
+	smpsVcTotalLevel         26,  39,  35,  31
 ; Voice $03
 	smpsVcAlgorithm      3
 	smpsVcFeedback       7
@@ -116,7 +116,7 @@ Snd_DV2_GEN_CFZ_Voices:
 	smpsVcDecayRate2       7,  0,  0,  0
 	smpsVcDecayLevel       0,  0,  1,  1
 	smpsVcReleaseRate      8,  0,  0,  4
-	smpsVcTotalLevel        18,   8,  52,  25
+	smpsVcTotalLevel         23,  13,  57,  30
 ; Voice $07
 
 ; Voice $08
