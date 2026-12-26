@@ -14,8 +14,8 @@ Snd_DV2_GEN_CFZ_Header:
 	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM4_Retranslator,	$00, $00
 	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM5_Retranslator,	$00, $00
 	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM6_Retranslator,	$00, $00
-	smpsHeaderPSG	Snd_DV2_GEN_CFZ_PSG1_Retranslator,	$00, $00, $00, $00
-	smpsHeaderPSG	Snd_DV2_GEN_CFZ_PSG2_Retranslator,	$00, $00, $00, $00
+	smpsHeaderPSG	Snd_DV2_GEN_CFZ_PSG1_Retranslator,	$E8, $00, $00, $00
+	smpsHeaderPSG	Snd_DV2_GEN_CFZ_PSG2_Retranslator,	$E8, $00, $00, $00
 	smpsHeaderPSG	Snd_DV2_GEN_CFZ_PSG3_Retranslator,	$00, $00, $00, $00
 
 Snd_DV2_GEN_CFZ_FM1_Retranslator:
