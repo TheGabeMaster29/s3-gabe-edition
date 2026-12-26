@@ -7,35 +7,16 @@ Snd_DV2_GEN_CFZ_Header:
 	smpsHeaderChan	$07, $03
 	smpsHeaderTempo	$01, $00
 
-	smpsHeaderDAC	Snd_DV2_GEN_CFZ_DAC, $00, $24
-	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM1_Retranslator,	$00, $00
-	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM2_Retranslator,	$00, $00
-	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM3_Retranslator,	$00, $00
-	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM4_Retranslator,	$00, $00
-	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM5_Retranslator,	$00, $00
-	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM6_Retranslator,	$00, $00
-	smpsHeaderPSG	Snd_DV2_GEN_CFZ_PSG1_Retranslator,	$E8, $00, $00, $00
-	smpsHeaderPSG	Snd_DV2_GEN_CFZ_PSG2_Retranslator,	$E8, $00, $00, $00
-	smpsHeaderPSG	Snd_DV2_GEN_CFZ_PSG3_Retranslator,	$00, $00, $00, $00
-
-Snd_DV2_GEN_CFZ_FM1_Retranslator:
-	smpsJump	Snd_DV2_GEN_CFZ_FM1
-Snd_DV2_GEN_CFZ_FM2_Retranslator:
-	smpsJump	Snd_DV2_GEN_CFZ_FM2
-Snd_DV2_GEN_CFZ_FM3_Retranslator:
-	smpsJump	Snd_DV2_GEN_CFZ_FM3
-Snd_DV2_GEN_CFZ_FM4_Retranslator:
-	smpsJump	Snd_DV2_GEN_CFZ_FM4
-Snd_DV2_GEN_CFZ_FM5_Retranslator:
-	smpsJump	Snd_DV2_GEN_CFZ_FM5
-Snd_DV2_GEN_CFZ_FM6_Retranslator:
-	smpsJump	Snd_DV2_GEN_CFZ_FM6
-Snd_DV2_GEN_CFZ_PSG1_Retranslator:
-	smpsJump	Snd_DV2_GEN_CFZ_PSG1
-Snd_DV2_GEN_CFZ_PSG2_Retranslator:
-	smpsJump	Snd_DV2_GEN_CFZ_PSG2
-Snd_DV2_GEN_CFZ_PSG3_Retranslator:
-	smpsJump	Snd_DV2_GEN_CFZ_PSG3
+	smpsHeaderDAC	Snd_DV2_GEN_CFZ_DAC
+	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM1,	$00, $00
+	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM2,	$00, $00
+	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM3,	$00, $00
+	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM4,	$00, $00
+	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM5,	$00, $00
+	smpsHeaderFM	Snd_DV2_GEN_CFZ_FM6,	$00, $00
+	smpsHeaderPSG	Snd_DV2_GEN_CFZ_PSG1,	$E8, $00, $00, $00
+	smpsHeaderPSG	Snd_DV2_GEN_CFZ_PSG2,	$E8, $00, $00, $00
+	smpsHeaderPSG	Snd_DV2_GEN_CFZ_PSG3,	$00, $00, $00, $00
 
 Snd_DV2_GEN_CFZ_Empty:
 	smpsStop
@@ -455,9 +436,7 @@ Snd_DV2_GEN_CFZ_DAC:
 	dc.b	dKickS3, $01, nRst, $08, dSnareS3, $01, nRst, $05, dSnareS3, $01, nRst, $08
 
 	dc.b	dKickS3, $01, nRst, $05, dSnareS3, $01, nRst, $08, dSnareS3, $01, nRst, $05
-
-
-	smpsAlterVol       $19
+	smpsJump         Snd_DV2_GEN_CFZ_DAC
 Snd_DV2_GEN_CFZ_FM1:
 	smpsAlterVol       $23
 	smpsSetvoice     $00
@@ -2010,7 +1989,7 @@ Snd_DV2_GEN_CFZ_FM1:
 
 	smpsJump         Snd_DV2_GEN_CFZ_FM1
 
-	smpsAlterVol       $31
+	smpsAlterVol       $33
 Snd_DV2_GEN_CFZ_FM2:
 	smpsAlterVol       $3B
 	smpsSetvoice     $01
@@ -3521,7 +3500,7 @@ Snd_DV2_GEN_CFZ_FM2:
 
 	smpsJump         Snd_DV2_GEN_CFZ_FM2
 
-	smpsAlterVol       $2B
+	smpsAlterVol       $2D
 Snd_DV2_GEN_CFZ_FM3:
 	smpsAlterVol       $35
 	smpsPan             panCentre, $00
@@ -5075,7 +5054,7 @@ Snd_DV2_GEN_CFZ_FM3:
 
 	smpsJump         Snd_DV2_GEN_CFZ_FM3
 
-	smpsAlterVol       $1F
+	smpsAlterVol       $21
 Snd_DV2_GEN_CFZ_FM4:
 	smpsAlterVol       $29
 	smpsSetvoice     $03
@@ -6609,7 +6588,7 @@ Snd_DV2_GEN_CFZ_FM4:
 
 	smpsJump         Snd_DV2_GEN_CFZ_FM4
 
-	smpsAlterVol       $2A
+	smpsAlterVol       $2C
 Snd_DV2_GEN_CFZ_FM5:
 	smpsAlterVol       $34
 	smpsSetvoice     $04
@@ -9611,7 +9590,7 @@ Snd_DV2_GEN_CFZ_FM6:
 	dc.b	nCs4, $03
 	dc.b	nRst, $03
 	dc.b	nRst, $03
-	smpsAlterVol       -1
+	smpsAlterVol       $00
 	dc.b	nRst, $03
 
 	smpsJump         Snd_DV2_GEN_CFZ_FM6
