@@ -69,7 +69,7 @@ Snd_DV2_GEN_CFZ_Voices:
 	smpsVcDecayRate2       0,  0,  4,  4
 	smpsVcDecayLevel       0,  0,  1,  1
 	smpsVcReleaseRate      7,  7,  0,  0
-	smpsVcTotalLevel        24,  25,  28,  33
+	smpsVcTotalLevel        18,  19,  22,  27
 ; Voice $02
 	smpsVcAlgorithm      5
 	smpsVcFeedback       7
@@ -83,7 +83,7 @@ Snd_DV2_GEN_CFZ_Voices:
 	smpsVcDecayRate2       0,  0,  0,  0
 	smpsVcDecayLevel       1,  2,  2,  2
 	smpsVcReleaseRate     11, 11, 11, 11
-	smpsVcTotalLevel        27,  40,  36,  32
+	smpsVcTotalLevel        21,  34,  30,  26
 ; Voice $03
 	smpsVcAlgorithm      3
 	smpsVcFeedback       7
@@ -116,7 +116,7 @@ Snd_DV2_GEN_CFZ_Voices:
 	smpsVcDecayRate2       7,  0,  0,  0
 	smpsVcDecayLevel       0,  0,  1,  1
 	smpsVcReleaseRate      8,  0,  0,  4
-	smpsVcTotalLevel        24,  14,  58,  31
+	smpsVcTotalLevel        18,   8,  52,  25
 ; Voice $07
 
 ; Voice $08
@@ -1038,11 +1038,11 @@ Snd_DV2_GEN_CFZ_FM1:
 
 
 
-	smpsAlterVol       $21
+	smpsAlterVol       $23
 Snd_DV2_GEN_CFZ_FM2:
-	smpsAlterVol       $07
+	smpsAlterVol       $0D
 	smpsSetvoice     $02
-	smpsAlterVol       $07
+	smpsAlterVol       $0D
 	dc.b	nG3, $03
 	dc.b	nRst, $0C
 	dc.b	nG3, $03
@@ -1603,7 +1603,7 @@ Snd_DV2_GEN_CFZ_FM2:
 
 
 
-	smpsAlterVol       $1B
+	smpsAlterVol       $1D
 Snd_DV2_GEN_CFZ_FM3:
 	smpsAlterVol       $00
 	smpsPan             panCentre, $00
