@@ -55,5 +55,5 @@ SW_BOZ_Mus_BOZ_Jump02:
 	smpsPSGvoice        fTone_04
 	smpsPSGform         $E7
 	smpsModSet          $00, $01, $01, $01
-	dc.b	nF6, $03, nF6, nF6, $06
+	dc.b	nMaxPSG, $03, nMaxPSG, nMaxPSG, $06
 	smpsJump            SW_BOZ_Mus_BOZ_Jump02
