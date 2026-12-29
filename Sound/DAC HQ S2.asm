@@ -7,7 +7,7 @@
 ; stored so 32 kHz turbo is the retail pitch. Turbo ignores pitch.
 ; SnareHQ stays the older pitched file for the mid-pitch row only.
 ; Timpani, tom, and bongo use pitched TYPE_PCM rows on one file each.
-; HQ S3&K voice samples (Alexander Emenheiser pack) — HQ2 table only.
+; HQ S3&K voice samples (Alexander Emenheiser pack) — HQ2 + S3K HQ tables.
 
 		incdac	ComeOnHQ, "Sound/DAC/Sonic 2 HQ/ComeOnHQ.pcm"
 		incdac	WooHQ, "Sound/DAC/Sonic 2 HQ/WooHQ.pcm"

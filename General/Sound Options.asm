@@ -2074,7 +2074,7 @@ SoundOptions_PlayIfC:
 .done:
 		rts
 ; ---------------------------------------------------------------------------
-; Right: S3K → S1P → S2P → S2 → S2 HQ → S3K. Left is the reverse.
+; Right: S3K → S1P → S2P → S2 → S2 HQ → S3K HQ → S3K. Left is the reverse.
 ; Indexed by the stored id, not by the on-screen order.
 ; Stored ids stay 0 S3K, 1 S2, 2 S1P, 3 S2P. S2 HQ is 4. Cleared RAM
 ; is 0, so the row still opens on S3K. Left of S3K is S2 HQ.
@@ -2083,18 +2083,20 @@ SoundOptions_KitNext:
 		dc.b	DACKit_HQ2	; S2  → S2 HQ
 		dc.b	DACKit_S2P	; S1P → S2P
 		dc.b	DACKit_S12	; S2P → S2
-		dc.b	DACKit_S3K	; S2 HQ → S3K
+		dc.b	DACKit_S3KHQ	; S2 HQ → S3K HQ
+		dc.b	DACKit_S3K	; S3K HQ → S3K
 		dc.b	DACKit_NA	; N/A → N/A
 	if (*-SoundOptions_KitNext)<>(DACKit__Last+1)
 		fatal "SoundOptions_KitNext size"
 	endif
 		even
 SoundOptions_KitPrev:
-		dc.b	DACKit_HQ2	; S3K → S2 HQ
+		dc.b	DACKit_S3KHQ	; S3K → S3K HQ
 		dc.b	DACKit_S2P	; S2  → S2P
 		dc.b	DACKit_S3K	; S1P → S3K
 		dc.b	DACKit_S1P	; S2P → S1P
 		dc.b	DACKit_S12	; S2 HQ → S2
+		dc.b	DACKit_HQ2	; S3K HQ → S2 HQ
 		dc.b	DACKit_NA	; N/A → N/A
 	if (*-SoundOptions_KitPrev)<>(DACKit__Last+1)
 		fatal "SoundOptions_KitPrev size"
@@ -2964,6 +2966,7 @@ DrumKit_Names:
 		dc.b "S1P  "
 		dc.b "S2P  "
 		dc.b "S2 HQ"
+		dc.b "S3KHQ"
 		dc.b "NA   "
 	if (*-DrumKit_Names)<>(DACKit__Last+1)*5
 		fatal "DrumKit_Names size"

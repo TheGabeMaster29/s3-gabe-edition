@@ -14,7 +14,7 @@
 ; DAC_ApplyKit runs only when a new hit is sent. It does not write to the
 ; Z80, so the sample already playing finishes on the old kit.
 ;
-; Stored ids stay 0 S3K, 1 S2, 2 S1P, 3 S2P. HQ2 is 4, added at the
+; Stored ids stay 0 S3K, 1 S2, 2 S1P, 3 S2P. HQ2 is 4; S3K HQ is 5.
 ; end so a save that stored 0-3 still names those kits. The menu opens
 ; on S3K because that id is 0. Right walks S1P, S2P, S2, S2 HQ, then
 ; S3K. Left from S3K is S2 HQ. On-screen names are "S3K", "S2", "S1P",
@@ -51,6 +51,7 @@ DACKit_Lists:
 	dc.l	DACKit_ListS1P
 	dc.l	DACKit_ListS2P
 	dc.l	DACKit_ListHQ2
+	dc.l	DACKit_ListS3KHQ
 	dc.l	DACKit_ListNA
 	if (*-DACKit_Lists)/4<>(DACKit__Last+1)
 		fatal "DACKit_Lists size"
@@ -293,6 +294,11 @@ DACKit_ListHQ2:
 	kit	dMidClap,		dMidBongo_HQ2
 	kit	dMidBongo,		dMidBongo_HQ2
 	kit	dLowClap,		dLowBongo_HQ2			; MCZ 2P low bongo (live dLowBongo_S2)
+	dc.b	0
+	even
+
+; S3K HQ — retail S3 drum ids; HQ voices come from the S3KHQ sample table.
+DACKit_ListS3KHQ:
 	dc.b	0
 	even
 
