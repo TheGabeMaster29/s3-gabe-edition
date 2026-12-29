@@ -214,6 +214,11 @@ dacHQBassHeySnare:	dcSample TYPE_PCM, BassHeySnareHQ, 25012
 			; HQ very-low bongo was removed for Go Gadget. Mid HQ bongo stays for the kit.
 dacGoGadget:	dcSample	TYPE_PCM, GoGadget, 12279			; "Go! Gadget!"
 dacGoGadgetTail:	dcSample	TYPE_PCM, GoGadgetTail, 12279		; "-Gadget!"
+	; Appended so every earlier sample ID stays put. Same WoodBlock PCM
+	; as the LBZ hi/low rows. S3K maps the S2 mid bongo here.
+	if SMPS_S3DACSamples||SMPS_SKDACSamples
+dacMidWoodBlock:	dcSample	TYPE_PCM, WoodBlock, 9500		; Mid-Wood Block
+	endif
 			dc.w -1						; end marker
 
 	; The menu is the only writer of the live kit. Without it, DAC_Remap
