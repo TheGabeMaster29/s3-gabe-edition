@@ -17,5 +17,7 @@
 		incdac	ScratchHQ, "Sound/DAC/Sonic 2 HQ/Scratch.pcm"
 		incdac	TomHQ, "Sound/DAC/Sonic 2 HQ/Tom.pcm"
 		incdac	BongoHQ, "Sound/DAC/Sonic 2 HQ/Bongo.pcm"
-		; Approved 32 kHz Go+snare mix, pitch-matched for turbo playback.
+		; Approved 32 kHz Go+snare and Hey+snare mixes, pitch-matched
+		; for turbo playback. Other kits keep the older mix files.
 		incdac	GoSnareHQ, "Sound/DAC/Sonic 2 HQ/GoSnare.pcm"
+		incdac	BassHeySnareHQ, "Sound/DAC/Sonic 2 HQ/BassHeySnare.pcm"

@@ -149,7 +149,15 @@ dLowTimpani_S1P =		dacS1PLowTimpani.id
 dVLowTimpani_S1P =		dacS1PVLowTimpani.id
 	endif
 
+	if SMPS_S3DACSamples||SMPS_SKDACSamples||SMPS_S3DDACSamples
+; Bass Hey at full level plus the S3 snare at full level. Overflows are limited.
+dBassHeySnare_S3 =		dacBassHeySnareS3.id
+	endif
+
 	if SMPS_S2DACSamples
+; Same mix with the S2 snare (23784 Hz) and the prototype snare (16433 Hz).
+dBassHeySnare_S2 =		dacBassHeySnareS2.id
+dBassHeySnare_S1P =		dacBassHeySnareS1P.id
 ; Simon Wai clap, scratch, and tom. Kick/snare/timpani use dKick_S2
 ; and the other retail S2 ids above.
 dClap_S2P =			dacS2PClap.id
@@ -180,6 +188,7 @@ dHighBongo_HQ2 =		dacHQHighBongo.id
 dMidBongo_HQ2 =		dacHQMidBongo.id
 dLowBongo_HQ2 =			dacHQLowBongo.id
 dGoSnare_HQ2 =			dacHQGoSnare.id
+dBassHeySnare_HQ2 =		dacHQBassHeySnare.id
 	endif
 
 dSega =				dacE0.id
