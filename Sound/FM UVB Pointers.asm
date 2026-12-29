@@ -128,4 +128,5 @@ SongVoicePtrTableList:
 	dc.l	Snd_MHZ1_Proto_VoicePtrs
 	dc.l	Snd_MHZ2_Proto_VoicePtrs
 	dc.l	Snd_DDZ_Proto_VoicePtrs
+	dc.l	Snd_LBZ2_Origins_VoicePtrs
 	dc.l	0
