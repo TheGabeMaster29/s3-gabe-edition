@@ -342,7 +342,7 @@ Z80DAC_SampleIsSFX:
 	subi.w	#$81,d0
 	bcs.s	.no
 	mulu.w	#10,d0
-	lea	(MegaPCM_DAC_Table).l,a0
+	jsr	(DAC_KitSampleTablePtr).l
 	btst	#6,(a0,d0.w)
 	beq.s	.no
 	movea.l	(sp)+,a0
@@ -3780,6 +3780,7 @@ cfFadeInToPrevious:
 	move.b	(Sound_kit_backup).w,(DAC_DrumKit).w
 	move.b	(Sound_event_backup).w,(Sound_playing_event).w
 	move.b	(RevFreq_MusicLatchBak).w,(RevFreq_MusicLatch).w
+	jsr	(DAC_LoadKitSampleTable).l						; 1-up restore: song kit table again
     endif
 	adda.w	#4*3,sp				; Tamper return value so we don't return to caller
 	rts

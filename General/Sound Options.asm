@@ -362,6 +362,9 @@ Apply_LevelSongKit:
 		move.b	d2,(DAC_DrumKit).w
 .done:
 		movem.l	(sp)+,d0-d3/a0-a1
+		movem.l	d0-d1/a0-a1,-(sp)
+		jsr	(DAC_LoadKitSampleTable).l						; song start: this kit's table
+		movem.l	(sp)+,d0-d1/a0-a1
 		rts
 
 ; d0 = music id. Clobbers d0-d3/a0-a1. Kit byte comes back in d2.
@@ -2062,6 +2065,7 @@ SoundOptions_CycleKit:
 		cmp.b	(Sound_playing_event).w,d1
 		bne.s	SoundOptions_PlayIfC
 		move.b	d0,(DAC_DrumKit).w
+		jsr	(DAC_LoadKitSampleTable).l						; audition kit change, not a DAC hit
 SoundOptions_PlayIfC:
 		move.b	(Ctrl_1_pressed).w,d1
 		btst	#button_C,d1

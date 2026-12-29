@@ -4,8 +4,15 @@
 ; Each label's .id is a sample name in "SMPS2ASM - DAC Sample Equates.asm".
 ; Songs pick one of those names in Sound/DAC_Remap.asm. The ID that
 ; file produces is what this table, and Mega PCM, play.
+;
+; MegaPCM_DAC_Table is the id source and the DACKit_NA / remap table.
+; With the Sound Options menu, each playable kit loads its own copy.
+; Shared rows keep the same id and the same sample in every copy.
+; A kit-only replacement is a real row only in the kits that play it;
+; the other copies keep that id as TYPE_NONE so later ids do not move.
 
 MegaPCM_DAC_Table:
+
 	if SMPS_S1DACSamples||SMPS_S2DACSamples
 			; Sonic 1 & 2
 			; type	pointer	Hz
@@ -221,8 +228,1139 @@ dacMidWoodBlock:	dcSample	TYPE_PCM, WoodBlock, 9500		; Mid-Wood Block
 	endif
 			dc.w -1						; end marker
 
+
+	if SoundOptionsMenu_Enable
+; Kit copies. Same slot order as MegaPCM_DAC_Table, so every .id stays put.
+; TYPE_NONE holds an id this kit does not play.
+
+MegaPCM_DAC_Table_S3K:
+	if SMPS_S1DACSamples||SMPS_S2DACSamples
+			; Sonic 1 & 2
+			; type	pointer	Hz
+	dcSample	TYPE_PCM, Kick, 8201				; $81	- Kick
+	dcSample	TYPE_PCM, Snare, 23784				; $82	- Snare
+	dcSample	TYPE_PCM, Timpani, 7328				; $85	- Timpani
+	dcSample	TYPE_PCM, Timpani, 9635				; $88	- Hi-Timpani
+	dcSample	TYPE_PCM, Timpani, 8720				; $89	- Mid-Timpani
+	dcSample	TYPE_PCM, Timpani, 7138				; $8A	- Low-Timpani
+	dcSample	TYPE_PCM, Timpani, 6957				; $8B	- Very Low-Timpani
+	endif
+
+	if SMPS_S2DACSamples
+			; Sonic 2
+	dcSample	TYPE_PCM, Clap, 17127				; $83	- Clap
+	dcSample	TYPE_PCM, Scratch, 15232			; $84	- Scratch
+	dcSample	TYPE_PCM, Tom, 13714				; $86	- Hi-Tom
+	dcSample	TYPE_PCM, Tom, 22799				; $8C	- Mid-Tom
+	dcSample	TYPE_PCM, Tom, 18262				; $8D	- Low-Tom
+	dcSample	TYPE_PCM, Tom, 15232				; $8E	- Floor-Tom
+	dcSample	TYPE_PCM, Bongo, 15232				; $8F	- Hi-Bongo
+	dcSample	TYPE_PCM, Bongo, 13064				; $90	- Mid-Bongo
+	dcSample	TYPE_PCM, Bongo, 9806				; $91	- Low-Bongo
+			; Snare and "Go!" are both at gain 1.0, matching the
+			; standalone samples. 12 samples in the S2 file and 11 in
+			; the S1P file exceed ±127 and are limited there.
+			; S2: snare native at 23784 Hz. Go resampled 13482 -> 23784.
+	dcSample	TYPE_NONE					; dacGoSnare kit-only, not this kit
+			; S1P: same gains. Snare plays at 16433 Hz. Go is resampled
+			; 13482 -> 16433 so the voice stays at dGo's pitch.
+	dcSample	TYPE_NONE					; dacGoSnareS1P kit-only, not this kit
+	endif
+
+	if SMPS_S3DACSamples||SMPS_SKDACSamples||SMPS_S3DDACSamples
+			; Sonic 3 & K & 3D
+	dcSample	TYPE_PCM, SnareS3, 19090			; $92	- Snare (S3)
+	dcSample	TYPE_PCM, TomS3, 11274				; $93	- Hi-Tom (S3)
+	dcSample	TYPE_PCM, TomS3, 9050				; $94	- Mid-Tom (S3)
+	dcSample	TYPE_PCM, TomS3, 7599				; $95	- Low Tom (S3)
+	dcSample	TYPE_PCM, TomS3, 6490				; $96	- Floor-Tom (S3)
+	dcSample	TYPE_PCM, KickS3, 19090				; $97	- Kick (S3)
+	dcSample	TYPE_PCM, MuffledSnare, 19090			; $98	- Muffled Snare
+	dcSample	TYPE_PCM, CrashCymbal, 16766			; $99	- Crash Cymbal
+	dcSample	TYPE_PCM, MetalHit, 9050			; $9B	- Low-Metal Hit
+	dcSample	TYPE_PCM, MetalHit, 7357			; $9C	- Metal Hit
+	dcSample	TYPE_PCM, MetalHit2, 14945			; $9D	- High-Metal Hit
+	dcSample	TYPE_PCM, MetalHit3, 12852			; $9E	- Higher-Metal Hit
+	dcSample	TYPE_PCM, MetalHit3, 10040			; $9F	- Mid-Metal Hit
+	dcSample	TYPE_PCM, ClapS3, 14945				; $A0	- Clap (S3)
+	dcSample	TYPE_PCM, ElectricTom, 20513			; $A1	- Electric High-Tom
+	dcSample	TYPE_PCM, ElectricTom, 15803			; $A2	- Electric Mid-Tom
+	dcSample	TYPE_PCM, ElectricTom, 13482			; $A3	- Electric Low-Tom
+	dcSample	TYPE_PCM, ElectricTom, 11274			; $A4	- Electric Floor-Tom
+	dcSample	TYPE_PCM, SnareS32, 16766			; $A5	- Tight Snare
+	dcSample	TYPE_PCM, SnareS32, 13482			; $A6	- Mid-Pitch Snare
+	dcSample	TYPE_PCM, SnareS32, 11755			; $A7	- Loose Snare
+	dcSample	TYPE_PCM, SnareS32, 9687			; $A8	- Looser Snare
+	dcSample	TYPE_PCM, TimpaniS3, 12852			; $A9	- Hi-Timpani (S3)
+	dcSample	TYPE_PCM, TimpaniS3, 9358			; $AA	- Low-Timpani (S3)
+	dcSample	TYPE_PCM, TimpaniS3, 8492			; $AB	- Mid-Timpani (S3)
+	dcSample	TYPE_PCM, SnareS33, 12279			; $AC	- Quick Loose Snare
+	dcSample	TYPE_PCM, Click, 13482				; $AD	- Click
+	dcSample	TYPE_PCM, PowerKick, 7998			; $AE	- Power Kick
+	dcSample	TYPE_PCM, QuickGlassCrash, 7998			; $AF	- Quick Glass Crash
+	endif
+
+	if SMPS_S3DACSamples||SMPS_SKDACSamples
+			; Sonic 3 & K
+	dcSample	TYPE_PCM, GlassCrashSnare, 12279		; $B0	- Glass Crash Snare
+	dcSample	TYPE_PCM, GlassCrash, 12279			; $B1	- Glass Crash
+	dcSample	TYPE_PCM, GlassCrashKick, 13482			; $B2	- Glass Crash Kick
+	dcSample	TYPE_PCM, QuietGlassCrash, 13482		; $B3	- Quiet Glass Crash
+	dcSample	TYPE_PCM, SnareKick, 7998			; $B4	- Snare + Kick
+	dcSample	TYPE_PCM, KickBass, 7998			; $B5	- Bassy Kick
+	dcSample	TYPE_PCM, ComeOn, 12279				; $B6	- "Come On!"
+	dcSample	TYPE_PCM, LooseKick2, 7998			; $B9	- Mod Loose Kick
+	dcSample	TYPE_PCM, Woo, 12279				; $BA	- "Woo!"
+	dcSample	TYPE_PCM, Go, 13482				; $BB	- "Go!"
+	dcSample	TYPE_PCM, SnareGo, 11755			; $BC	- Snare (S3) + "Go!"
+	dcSample	TYPE_PCM, PowerTom, 16766			; $BD	- Power Tom
+	dcSample	TYPE_PCM, WoodBlock, 10420			; $BE	- Hi-Wood Block
+	dcSample	TYPE_PCM, WoodBlock, 7998			; $BF	- Low-Wood Block
+	dcSample	TYPE_PCM, HitDrum, 14176			; $C0	- Hi-Hit Drum
+	dcSample	TYPE_PCM, HitDrum, 9687				; $C1	- Low-Hit Drum
+	dcSample	TYPE_PCM, MetalCrashHit, 7998			; $C2	- Metal Crash Hit
+	dcSample	TYPE_PCM, EchoedClapHit, 8492			; $C3	- Echoed Clap Hit
+	dcSample	TYPE_PCM, HipHopHitKick, 12279			; $C5	- HipHop Hit Kick
+	dcSample	TYPE_PCM, HipHopPowerKick, 12279		; $C6	- HipHop Hit Power Kick
+	dcSample	TYPE_PCM, BassHey, 12279			; $C7	- Bass + "Hey!"
+	dcSample	TYPE_PCM, DanceStyleKick, 7998			; $C8	- Dance-Style Kick
+	dcSample	TYPE_PCM, HipHopHitKick2, 12279			; $C9	- HipHop Hit Kick 2
+	dcSample	TYPE_PCM, RevFadingWind, 7998			; $CA	- Reverse Fading Wind
+	dcSample	TYPE_PCM, ScratchS3, 7998			; $CB	- Scratch (S3)
+	dcSample	TYPE_PCM, LooseSnareNoise, 7998			; $CC	- Loose-Snare Noise
+	dcSample	TYPE_PCM, CrashNoiseWoo, 12279			; $CE	- Crash Noise + "Woo!"
+	dcSample	TYPE_PCM, QuickHit, 7166			; $CF	- Quick Hit
+	dcSample	TYPE_PCM, KickHey, 12852			; $D0	- Kick (S3) + "Hey!"
+	dcSample	TYPE_PCM, HipHopHitKick, 10830			; $D1	- Power Kick Hit
+	dcSample	TYPE_PCM, HipHopHitKick, 10040			; $D2	- Low Power Kick Hit
+	dcSample	TYPE_PCM, HipHopHitKick, 9687			; $D3	- Lower Power Kick Hit
+	dcSample	TYPE_PCM, HipHopHitKick, 12852			; $D4	- Lowest Power Kick Hit
+	endif
+
+	if SMPS_S3DDACSamples
+			; Sonic 3D
+	dcSample	TYPE_PCM, MetalCrashS3D, 24104			; $D5	- Final Fight Metal Crash
+	dcSample	TYPE_PCM, IntroKickS3D, 9687			; $D6	- Intro Kick
+	endif
+
+	if SMPS_S3DACSamples
+			; Sonic 3
+	dcSample	TYPE_PCM, EchoedClapHitS3, 8492			; $D7	- Echoed Clap Hit (S3)
+	dcSample	TYPE_PCM, EchoedClapHitS3, 6490			; $D8	- Lower Echoed Clap Hit(S3)
+	endif
+
+	if SMPS_SCDACSamples
+			; Sonic Crackers
+	dcSample	TYPE_PCM, Beat, 4728				; $D9	- Beat
+	dcSample	TYPE_PCM, SnareSC, 13610			; $DA	- Snare (SC)
+	dcSample	TYPE_PCM, TimTom, 13610				; $DB	- Hi Timpani/Tom (SC)
+	dcSample	TYPE_PCM, TimTom, 11363				; $DC	- Mid Timpani/Tom (SC)
+	dcSample	TYPE_PCM, TimTom, 10497				; $DD	- Low Timpani/Tom (SC)
+	dcSample	TYPE_PCM, LetsGo, 13610				; $DE	- "Let's Go!"
+	dcSample	TYPE_PCM, Hey, 13610				; $DF	- "Hey!"
+	endif
+
+	if SMPS_S1DACSamples||SMPS_S2DACSamples
+			; Sonic 1 prototype. Same PCM as retail Sonic 1.
+			; Retail pitch bytes are kick $17, snare $01, timpani $1B,
+			; and the four timpani steps 18, 21, 28, 29. The prototype
+			; keeps that driver and uses $19, $06, $20, and 23, 26, 33, 34.
+			; Hz below are the retail Mega PCM rates scaled by those bytes.
+	dcSample	TYPE_NONE					; dacS1PKick kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS1PSnare kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS1PTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS1PHiTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS1PMidTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS1PLowTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS1PVLowTimpani kit-only, not this kit
+	endif
+
+	dcSample	TYPE_PCM, SegaPCM, 16000, FLAGS_SFX		; $E0	- Sega!
+
+	; Bass Hey + snare, both at full level. Only samples that fall
+	; outside 8-bit are limited, the same way as the Go snare.
+	; Appended so every earlier sample ID stays put.
+	if SMPS_S3DACSamples||SMPS_SKDACSamples||SMPS_S3DDACSamples
+			; Bass Hey resampled 12279 -> 19090, plus SnareS3. 276 of 4245 limited.
+	dcSample TYPE_PCM, BassHeySnareS3, 19090
+	endif
+	if SMPS_S2DACSamples
+			; Bass Hey resampled 12279 -> 23784, plus the S2 snare. 222 of 5288 limited.
+	dcSample	TYPE_NONE					; dacBassHeySnareS2 kit-only, not this kit
+			; Same snare at the prototype rate. 152 of 3808 limited.
+	dcSample	TYPE_NONE					; dacBassHeySnareS1P kit-only, not this kit
+			; Simon Wai clap, scratch, and tom. Hz is the NTSC Z80
+			; divided by that pitch byte's loop. Kick, snare, and
+			; timpani stay on the retail S2 rows above. $86 and $8C
+			; are Sample 6 at pitch $0A, so both toms are 13508.
+			; There is no prototype bongo.
+	dcSample	TYPE_NONE					; dacS2PClap kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS2PScratch kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS2PHiTom kit-only, not this kit
+			; Mid electric tom matches hi-tom (same take and pitch byte).
+	dcSample	TYPE_NONE					; dacS2PLowTom kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS2PFloorTom kit-only, not this kit
+	endif
+
+	if HQ_S2_Kit
+; HQ Sonic 2. Kick, snare, clap, and scratch are one pitch, so they
+; are 32 kHz turbo. The file is denser or sparser than 32 kHz so that
+; clocking it at 32 kHz lands on the retail pitch. Timpani, tom, and
+; bongo keep TYPE_PCM so the rows can still pitch. Those Hz values are
+; the pitch step closest to the retail row.
+; Stored Hz: kick 32498, snare 21609, clap 31840, scratch 34661,
+; timpani 23901, tom 12082, bongo 18126.
+; Snare is TYPE_PCM so pitch rows can share SnareHQ. SnareHQ was
+; re-encoded for the base row (declared 25012, pitch $FE, ~25011 Hz
+; effective) so that clocking matches retail S2 snare pitch. Mid-pitch
+; is 17233 Hz (~17232 Hz), the 16433/23784 ratio vs base, about -5
+; cents from the retail S1P snare step. Go and Bass Hey mixes were
+; rebuilt from this snare at 25012 Hz playback.
+	dcSample	TYPE_NONE					; dacHQKick kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQSnare kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQMidpitchSnare kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQHiTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQMidTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQLowTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQVLowTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQHiTom kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQMidTom kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQLowTom kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQFloorTom kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQClap kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQScratch kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQHighBongo kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQMidBongo kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQLowBongo kit-only, not this kit
+			; Voice from S3 Go / Bass Hey at dGo and dBassHey rates,
+			; HQ snare at S2 pitch. Both at gain 1.0, overflow limited.
+			; Go resampled 13482 -> 25012; Bass Hey 12279 -> 25012.
+	dcSample	TYPE_NONE					; dacHQGoSnare kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQBassHeySnare kit-only, not this kit
+	endif
+			; HQ very-low bongo was removed for Go Gadget. Mid HQ bongo stays for the kit.
+	dcSample	TYPE_PCM, GoGadget, 12279			; "Go! Gadget!"
+	dcSample	TYPE_PCM, GoGadgetTail, 12279		; "-Gadget!"
+	; Appended so every earlier sample ID stays put. Same WoodBlock PCM
+	; as the LBZ hi/low rows. S3K maps the S2 mid bongo here.
+	if SMPS_S3DACSamples||SMPS_SKDACSamples
+	dcSample	TYPE_PCM, WoodBlock, 9500		; Mid-Wood Block
+	endif
+			dc.w -1
+
+MegaPCM_DAC_Table_S12:
+	if SMPS_S1DACSamples||SMPS_S2DACSamples
+			; Sonic 1 & 2
+			; type	pointer	Hz
+	dcSample	TYPE_PCM, Kick, 8201				; $81	- Kick
+	dcSample	TYPE_PCM, Snare, 23784				; $82	- Snare
+	dcSample	TYPE_PCM, Timpani, 7328				; $85	- Timpani
+	dcSample	TYPE_PCM, Timpani, 9635				; $88	- Hi-Timpani
+	dcSample	TYPE_PCM, Timpani, 8720				; $89	- Mid-Timpani
+	dcSample	TYPE_PCM, Timpani, 7138				; $8A	- Low-Timpani
+	dcSample	TYPE_PCM, Timpani, 6957				; $8B	- Very Low-Timpani
+	endif
+
+	if SMPS_S2DACSamples
+			; Sonic 2
+	dcSample	TYPE_PCM, Clap, 17127				; $83	- Clap
+	dcSample	TYPE_PCM, Scratch, 15232			; $84	- Scratch
+	dcSample	TYPE_PCM, Tom, 13714				; $86	- Hi-Tom
+	dcSample	TYPE_PCM, Tom, 22799				; $8C	- Mid-Tom
+	dcSample	TYPE_PCM, Tom, 18262				; $8D	- Low-Tom
+	dcSample	TYPE_PCM, Tom, 15232				; $8E	- Floor-Tom
+	dcSample	TYPE_PCM, Bongo, 15232				; $8F	- Hi-Bongo
+	dcSample	TYPE_PCM, Bongo, 13064				; $90	- Mid-Bongo
+	dcSample	TYPE_PCM, Bongo, 9806				; $91	- Low-Bongo
+			; Snare and "Go!" are both at gain 1.0, matching the
+			; standalone samples. 12 samples in the S2 file and 11 in
+			; the S1P file exceed ±127 and are limited there.
+			; S2: snare native at 23784 Hz. Go resampled 13482 -> 23784.
+	dcSample	TYPE_PCM, GoSnare, 23784		; Go snare (S2 rate)
+			; S1P: same gains. Snare plays at 16433 Hz. Go is resampled
+			; 13482 -> 16433 so the voice stays at dGo's pitch.
+	dcSample	TYPE_NONE					; dacGoSnareS1P kit-only, not this kit
+	endif
+
+	if SMPS_S3DACSamples||SMPS_SKDACSamples||SMPS_S3DDACSamples
+			; Sonic 3 & K & 3D
+	dcSample	TYPE_PCM, SnareS3, 19090			; $92	- Snare (S3)
+	dcSample	TYPE_PCM, TomS3, 11274				; $93	- Hi-Tom (S3)
+	dcSample	TYPE_PCM, TomS3, 9050				; $94	- Mid-Tom (S3)
+	dcSample	TYPE_PCM, TomS3, 7599				; $95	- Low Tom (S3)
+	dcSample	TYPE_PCM, TomS3, 6490				; $96	- Floor-Tom (S3)
+	dcSample	TYPE_PCM, KickS3, 19090				; $97	- Kick (S3)
+	dcSample	TYPE_PCM, MuffledSnare, 19090			; $98	- Muffled Snare
+	dcSample	TYPE_PCM, CrashCymbal, 16766			; $99	- Crash Cymbal
+	dcSample	TYPE_PCM, MetalHit, 9050			; $9B	- Low-Metal Hit
+	dcSample	TYPE_PCM, MetalHit, 7357			; $9C	- Metal Hit
+	dcSample	TYPE_PCM, MetalHit2, 14945			; $9D	- High-Metal Hit
+	dcSample	TYPE_PCM, MetalHit3, 12852			; $9E	- Higher-Metal Hit
+	dcSample	TYPE_PCM, MetalHit3, 10040			; $9F	- Mid-Metal Hit
+	dcSample	TYPE_PCM, ClapS3, 14945				; $A0	- Clap (S3)
+	dcSample	TYPE_PCM, ElectricTom, 20513			; $A1	- Electric High-Tom
+	dcSample	TYPE_PCM, ElectricTom, 15803			; $A2	- Electric Mid-Tom
+	dcSample	TYPE_PCM, ElectricTom, 13482			; $A3	- Electric Low-Tom
+	dcSample	TYPE_PCM, ElectricTom, 11274			; $A4	- Electric Floor-Tom
+	dcSample	TYPE_PCM, SnareS32, 16766			; $A5	- Tight Snare
+	dcSample	TYPE_PCM, SnareS32, 13482			; $A6	- Mid-Pitch Snare
+	dcSample	TYPE_PCM, SnareS32, 11755			; $A7	- Loose Snare
+	dcSample	TYPE_PCM, SnareS32, 9687			; $A8	- Looser Snare
+	dcSample	TYPE_PCM, TimpaniS3, 12852			; $A9	- Hi-Timpani (S3)
+	dcSample	TYPE_PCM, TimpaniS3, 9358			; $AA	- Low-Timpani (S3)
+	dcSample	TYPE_PCM, TimpaniS3, 8492			; $AB	- Mid-Timpani (S3)
+	dcSample	TYPE_PCM, SnareS33, 12279			; $AC	- Quick Loose Snare
+	dcSample	TYPE_PCM, Click, 13482				; $AD	- Click
+	dcSample	TYPE_PCM, PowerKick, 7998			; $AE	- Power Kick
+	dcSample	TYPE_PCM, QuickGlassCrash, 7998			; $AF	- Quick Glass Crash
+	endif
+
+	if SMPS_S3DACSamples||SMPS_SKDACSamples
+			; Sonic 3 & K
+	dcSample	TYPE_PCM, GlassCrashSnare, 12279		; $B0	- Glass Crash Snare
+	dcSample	TYPE_PCM, GlassCrash, 12279			; $B1	- Glass Crash
+	dcSample	TYPE_PCM, GlassCrashKick, 13482			; $B2	- Glass Crash Kick
+	dcSample	TYPE_PCM, QuietGlassCrash, 13482		; $B3	- Quiet Glass Crash
+	dcSample	TYPE_PCM, SnareKick, 7998			; $B4	- Snare + Kick
+	dcSample	TYPE_PCM, KickBass, 7998			; $B5	- Bassy Kick
+	dcSample	TYPE_PCM, ComeOn, 12279				; $B6	- "Come On!"
+	dcSample	TYPE_PCM, LooseKick2, 7998			; $B9	- Mod Loose Kick
+	dcSample	TYPE_PCM, Woo, 12279				; $BA	- "Woo!"
+	dcSample	TYPE_PCM, Go, 13482				; $BB	- "Go!"
+	dcSample	TYPE_PCM, SnareGo, 11755			; $BC	- Snare (S3) + "Go!"
+	dcSample	TYPE_PCM, PowerTom, 16766			; $BD	- Power Tom
+	dcSample	TYPE_PCM, WoodBlock, 10420			; $BE	- Hi-Wood Block
+	dcSample	TYPE_PCM, WoodBlock, 7998			; $BF	- Low-Wood Block
+	dcSample	TYPE_PCM, HitDrum, 14176			; $C0	- Hi-Hit Drum
+	dcSample	TYPE_PCM, HitDrum, 9687				; $C1	- Low-Hit Drum
+	dcSample	TYPE_PCM, MetalCrashHit, 7998			; $C2	- Metal Crash Hit
+	dcSample	TYPE_PCM, EchoedClapHit, 8492			; $C3	- Echoed Clap Hit
+	dcSample	TYPE_PCM, HipHopHitKick, 12279			; $C5	- HipHop Hit Kick
+	dcSample	TYPE_PCM, HipHopPowerKick, 12279		; $C6	- HipHop Hit Power Kick
+	dcSample	TYPE_PCM, BassHey, 12279			; $C7	- Bass + "Hey!"
+	dcSample	TYPE_PCM, DanceStyleKick, 7998			; $C8	- Dance-Style Kick
+	dcSample	TYPE_PCM, HipHopHitKick2, 12279			; $C9	- HipHop Hit Kick 2
+	dcSample	TYPE_PCM, RevFadingWind, 7998			; $CA	- Reverse Fading Wind
+	dcSample	TYPE_PCM, ScratchS3, 7998			; $CB	- Scratch (S3)
+	dcSample	TYPE_PCM, LooseSnareNoise, 7998			; $CC	- Loose-Snare Noise
+	dcSample	TYPE_PCM, CrashNoiseWoo, 12279			; $CE	- Crash Noise + "Woo!"
+	dcSample	TYPE_PCM, QuickHit, 7166			; $CF	- Quick Hit
+	dcSample	TYPE_PCM, KickHey, 12852			; $D0	- Kick (S3) + "Hey!"
+	dcSample	TYPE_PCM, HipHopHitKick, 10830			; $D1	- Power Kick Hit
+	dcSample	TYPE_PCM, HipHopHitKick, 10040			; $D2	- Low Power Kick Hit
+	dcSample	TYPE_PCM, HipHopHitKick, 9687			; $D3	- Lower Power Kick Hit
+	dcSample	TYPE_PCM, HipHopHitKick, 12852			; $D4	- Lowest Power Kick Hit
+	endif
+
+	if SMPS_S3DDACSamples
+			; Sonic 3D
+	dcSample	TYPE_PCM, MetalCrashS3D, 24104			; $D5	- Final Fight Metal Crash
+	dcSample	TYPE_PCM, IntroKickS3D, 9687			; $D6	- Intro Kick
+	endif
+
+	if SMPS_S3DACSamples
+			; Sonic 3
+	dcSample	TYPE_PCM, EchoedClapHitS3, 8492			; $D7	- Echoed Clap Hit (S3)
+	dcSample	TYPE_PCM, EchoedClapHitS3, 6490			; $D8	- Lower Echoed Clap Hit(S3)
+	endif
+
+	if SMPS_SCDACSamples
+			; Sonic Crackers
+	dcSample	TYPE_PCM, Beat, 4728				; $D9	- Beat
+	dcSample	TYPE_PCM, SnareSC, 13610			; $DA	- Snare (SC)
+	dcSample	TYPE_PCM, TimTom, 13610				; $DB	- Hi Timpani/Tom (SC)
+	dcSample	TYPE_PCM, TimTom, 11363				; $DC	- Mid Timpani/Tom (SC)
+	dcSample	TYPE_PCM, TimTom, 10497				; $DD	- Low Timpani/Tom (SC)
+	dcSample	TYPE_PCM, LetsGo, 13610				; $DE	- "Let's Go!"
+	dcSample	TYPE_PCM, Hey, 13610				; $DF	- "Hey!"
+	endif
+
+	if SMPS_S1DACSamples||SMPS_S2DACSamples
+			; Sonic 1 prototype. Same PCM as retail Sonic 1.
+			; Retail pitch bytes are kick $17, snare $01, timpani $1B,
+			; and the four timpani steps 18, 21, 28, 29. The prototype
+			; keeps that driver and uses $19, $06, $20, and 23, 26, 33, 34.
+			; Hz below are the retail Mega PCM rates scaled by those bytes.
+	dcSample	TYPE_NONE					; dacS1PKick kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS1PSnare kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS1PTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS1PHiTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS1PMidTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS1PLowTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS1PVLowTimpani kit-only, not this kit
+	endif
+
+	dcSample	TYPE_PCM, SegaPCM, 16000, FLAGS_SFX		; $E0	- Sega!
+
+	; Bass Hey + snare, both at full level. Only samples that fall
+	; outside 8-bit are limited, the same way as the Go snare.
+	; Appended so every earlier sample ID stays put.
+	if SMPS_S3DACSamples||SMPS_SKDACSamples||SMPS_S3DDACSamples
+			; Bass Hey resampled 12279 -> 19090, plus SnareS3. 276 of 4245 limited.
+	dcSample TYPE_PCM, BassHeySnareS3, 19090
+	endif
+	if SMPS_S2DACSamples
+			; Bass Hey resampled 12279 -> 23784, plus the S2 snare. 222 of 5288 limited.
+	dcSample TYPE_PCM, BassHeySnareS2, 23784
+			; Same snare at the prototype rate. 152 of 3808 limited.
+	dcSample	TYPE_NONE					; dacBassHeySnareS1P kit-only, not this kit
+			; Simon Wai clap, scratch, and tom. Hz is the NTSC Z80
+			; divided by that pitch byte's loop. Kick, snare, and
+			; timpani stay on the retail S2 rows above. $86 and $8C
+			; are Sample 6 at pitch $0A, so both toms are 13508.
+			; There is no prototype bongo.
+	dcSample	TYPE_NONE					; dacS2PClap kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS2PScratch kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS2PHiTom kit-only, not this kit
+			; Mid electric tom matches hi-tom (same take and pitch byte).
+	dcSample	TYPE_NONE					; dacS2PLowTom kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS2PFloorTom kit-only, not this kit
+	endif
+
+	if HQ_S2_Kit
+; HQ Sonic 2. Kick, snare, clap, and scratch are one pitch, so they
+; are 32 kHz turbo. The file is denser or sparser than 32 kHz so that
+; clocking it at 32 kHz lands on the retail pitch. Timpani, tom, and
+; bongo keep TYPE_PCM so the rows can still pitch. Those Hz values are
+; the pitch step closest to the retail row.
+; Stored Hz: kick 32498, snare 21609, clap 31840, scratch 34661,
+; timpani 23901, tom 12082, bongo 18126.
+; Snare is TYPE_PCM so pitch rows can share SnareHQ. SnareHQ was
+; re-encoded for the base row (declared 25012, pitch $FE, ~25011 Hz
+; effective) so that clocking matches retail S2 snare pitch. Mid-pitch
+; is 17233 Hz (~17232 Hz), the 16433/23784 ratio vs base, about -5
+; cents from the retail S1P snare step. Go and Bass Hey mixes were
+; rebuilt from this snare at 25012 Hz playback.
+	dcSample	TYPE_NONE					; dacHQKick kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQSnare kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQMidpitchSnare kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQHiTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQMidTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQLowTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQVLowTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQHiTom kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQMidTom kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQLowTom kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQFloorTom kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQClap kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQScratch kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQHighBongo kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQMidBongo kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQLowBongo kit-only, not this kit
+			; Voice from S3 Go / Bass Hey at dGo and dBassHey rates,
+			; HQ snare at S2 pitch. Both at gain 1.0, overflow limited.
+			; Go resampled 13482 -> 25012; Bass Hey 12279 -> 25012.
+	dcSample	TYPE_NONE					; dacHQGoSnare kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQBassHeySnare kit-only, not this kit
+	endif
+			; HQ very-low bongo was removed for Go Gadget. Mid HQ bongo stays for the kit.
+	dcSample	TYPE_PCM, GoGadget, 12279			; "Go! Gadget!"
+	dcSample	TYPE_PCM, GoGadgetTail, 12279		; "-Gadget!"
+	; Appended so every earlier sample ID stays put. Same WoodBlock PCM
+	; as the LBZ hi/low rows. S3K maps the S2 mid bongo here.
+	if SMPS_S3DACSamples||SMPS_SKDACSamples
+	dcSample	TYPE_PCM, WoodBlock, 9500		; Mid-Wood Block
+	endif
+			dc.w -1
+
+MegaPCM_DAC_Table_S1P:
+	if SMPS_S1DACSamples||SMPS_S2DACSamples
+			; Sonic 1 & 2
+			; type	pointer	Hz
+	dcSample	TYPE_PCM, Kick, 8201				; $81	- Kick
+	dcSample	TYPE_PCM, Snare, 23784				; $82	- Snare
+	dcSample	TYPE_PCM, Timpani, 7328				; $85	- Timpani
+	dcSample	TYPE_PCM, Timpani, 9635				; $88	- Hi-Timpani
+	dcSample	TYPE_PCM, Timpani, 8720				; $89	- Mid-Timpani
+	dcSample	TYPE_PCM, Timpani, 7138				; $8A	- Low-Timpani
+	dcSample	TYPE_PCM, Timpani, 6957				; $8B	- Very Low-Timpani
+	endif
+
+	if SMPS_S2DACSamples
+			; Sonic 2
+	dcSample	TYPE_PCM, Clap, 17127				; $83	- Clap
+	dcSample	TYPE_PCM, Scratch, 15232			; $84	- Scratch
+	dcSample	TYPE_PCM, Tom, 13714				; $86	- Hi-Tom
+	dcSample	TYPE_PCM, Tom, 22799				; $8C	- Mid-Tom
+	dcSample	TYPE_PCM, Tom, 18262				; $8D	- Low-Tom
+	dcSample	TYPE_PCM, Tom, 15232				; $8E	- Floor-Tom
+	dcSample	TYPE_PCM, Bongo, 15232				; $8F	- Hi-Bongo
+	dcSample	TYPE_PCM, Bongo, 13064				; $90	- Mid-Bongo
+	dcSample	TYPE_PCM, Bongo, 9806				; $91	- Low-Bongo
+			; Snare and "Go!" are both at gain 1.0, matching the
+			; standalone samples. 12 samples in the S2 file and 11 in
+			; the S1P file exceed ±127 and are limited there.
+			; S2: snare native at 23784 Hz. Go resampled 13482 -> 23784.
+	dcSample	TYPE_NONE					; dacGoSnare kit-only, not this kit
+			; S1P: same gains. Snare plays at 16433 Hz. Go is resampled
+			; 13482 -> 16433 so the voice stays at dGo's pitch.
+	dcSample	TYPE_PCM, GoSnareS1P, 16433		; Go snare (prototype snare pitch)
+	endif
+
+	if SMPS_S3DACSamples||SMPS_SKDACSamples||SMPS_S3DDACSamples
+			; Sonic 3 & K & 3D
+	dcSample	TYPE_PCM, SnareS3, 19090			; $92	- Snare (S3)
+	dcSample	TYPE_PCM, TomS3, 11274				; $93	- Hi-Tom (S3)
+	dcSample	TYPE_PCM, TomS3, 9050				; $94	- Mid-Tom (S3)
+	dcSample	TYPE_PCM, TomS3, 7599				; $95	- Low Tom (S3)
+	dcSample	TYPE_PCM, TomS3, 6490				; $96	- Floor-Tom (S3)
+	dcSample	TYPE_PCM, KickS3, 19090				; $97	- Kick (S3)
+	dcSample	TYPE_PCM, MuffledSnare, 19090			; $98	- Muffled Snare
+	dcSample	TYPE_PCM, CrashCymbal, 16766			; $99	- Crash Cymbal
+	dcSample	TYPE_PCM, MetalHit, 9050			; $9B	- Low-Metal Hit
+	dcSample	TYPE_PCM, MetalHit, 7357			; $9C	- Metal Hit
+	dcSample	TYPE_PCM, MetalHit2, 14945			; $9D	- High-Metal Hit
+	dcSample	TYPE_PCM, MetalHit3, 12852			; $9E	- Higher-Metal Hit
+	dcSample	TYPE_PCM, MetalHit3, 10040			; $9F	- Mid-Metal Hit
+	dcSample	TYPE_PCM, ClapS3, 14945				; $A0	- Clap (S3)
+	dcSample	TYPE_PCM, ElectricTom, 20513			; $A1	- Electric High-Tom
+	dcSample	TYPE_PCM, ElectricTom, 15803			; $A2	- Electric Mid-Tom
+	dcSample	TYPE_PCM, ElectricTom, 13482			; $A3	- Electric Low-Tom
+	dcSample	TYPE_PCM, ElectricTom, 11274			; $A4	- Electric Floor-Tom
+	dcSample	TYPE_PCM, SnareS32, 16766			; $A5	- Tight Snare
+	dcSample	TYPE_PCM, SnareS32, 13482			; $A6	- Mid-Pitch Snare
+	dcSample	TYPE_PCM, SnareS32, 11755			; $A7	- Loose Snare
+	dcSample	TYPE_PCM, SnareS32, 9687			; $A8	- Looser Snare
+	dcSample	TYPE_PCM, TimpaniS3, 12852			; $A9	- Hi-Timpani (S3)
+	dcSample	TYPE_PCM, TimpaniS3, 9358			; $AA	- Low-Timpani (S3)
+	dcSample	TYPE_PCM, TimpaniS3, 8492			; $AB	- Mid-Timpani (S3)
+	dcSample	TYPE_PCM, SnareS33, 12279			; $AC	- Quick Loose Snare
+	dcSample	TYPE_PCM, Click, 13482				; $AD	- Click
+	dcSample	TYPE_PCM, PowerKick, 7998			; $AE	- Power Kick
+	dcSample	TYPE_PCM, QuickGlassCrash, 7998			; $AF	- Quick Glass Crash
+	endif
+
+	if SMPS_S3DACSamples||SMPS_SKDACSamples
+			; Sonic 3 & K
+	dcSample	TYPE_PCM, GlassCrashSnare, 12279		; $B0	- Glass Crash Snare
+	dcSample	TYPE_PCM, GlassCrash, 12279			; $B1	- Glass Crash
+	dcSample	TYPE_PCM, GlassCrashKick, 13482			; $B2	- Glass Crash Kick
+	dcSample	TYPE_PCM, QuietGlassCrash, 13482		; $B3	- Quiet Glass Crash
+	dcSample	TYPE_PCM, SnareKick, 7998			; $B4	- Snare + Kick
+	dcSample	TYPE_PCM, KickBass, 7998			; $B5	- Bassy Kick
+	dcSample	TYPE_PCM, ComeOn, 12279				; $B6	- "Come On!"
+	dcSample	TYPE_PCM, LooseKick2, 7998			; $B9	- Mod Loose Kick
+	dcSample	TYPE_PCM, Woo, 12279				; $BA	- "Woo!"
+	dcSample	TYPE_PCM, Go, 13482				; $BB	- "Go!"
+	dcSample	TYPE_PCM, SnareGo, 11755			; $BC	- Snare (S3) + "Go!"
+	dcSample	TYPE_PCM, PowerTom, 16766			; $BD	- Power Tom
+	dcSample	TYPE_PCM, WoodBlock, 10420			; $BE	- Hi-Wood Block
+	dcSample	TYPE_PCM, WoodBlock, 7998			; $BF	- Low-Wood Block
+	dcSample	TYPE_PCM, HitDrum, 14176			; $C0	- Hi-Hit Drum
+	dcSample	TYPE_PCM, HitDrum, 9687				; $C1	- Low-Hit Drum
+	dcSample	TYPE_PCM, MetalCrashHit, 7998			; $C2	- Metal Crash Hit
+	dcSample	TYPE_PCM, EchoedClapHit, 8492			; $C3	- Echoed Clap Hit
+	dcSample	TYPE_PCM, HipHopHitKick, 12279			; $C5	- HipHop Hit Kick
+	dcSample	TYPE_PCM, HipHopPowerKick, 12279		; $C6	- HipHop Hit Power Kick
+	dcSample	TYPE_PCM, BassHey, 12279			; $C7	- Bass + "Hey!"
+	dcSample	TYPE_PCM, DanceStyleKick, 7998			; $C8	- Dance-Style Kick
+	dcSample	TYPE_PCM, HipHopHitKick2, 12279			; $C9	- HipHop Hit Kick 2
+	dcSample	TYPE_PCM, RevFadingWind, 7998			; $CA	- Reverse Fading Wind
+	dcSample	TYPE_PCM, ScratchS3, 7998			; $CB	- Scratch (S3)
+	dcSample	TYPE_PCM, LooseSnareNoise, 7998			; $CC	- Loose-Snare Noise
+	dcSample	TYPE_PCM, CrashNoiseWoo, 12279			; $CE	- Crash Noise + "Woo!"
+	dcSample	TYPE_PCM, QuickHit, 7166			; $CF	- Quick Hit
+	dcSample	TYPE_PCM, KickHey, 12852			; $D0	- Kick (S3) + "Hey!"
+	dcSample	TYPE_PCM, HipHopHitKick, 10830			; $D1	- Power Kick Hit
+	dcSample	TYPE_PCM, HipHopHitKick, 10040			; $D2	- Low Power Kick Hit
+	dcSample	TYPE_PCM, HipHopHitKick, 9687			; $D3	- Lower Power Kick Hit
+	dcSample	TYPE_PCM, HipHopHitKick, 12852			; $D4	- Lowest Power Kick Hit
+	endif
+
+	if SMPS_S3DDACSamples
+			; Sonic 3D
+	dcSample	TYPE_PCM, MetalCrashS3D, 24104			; $D5	- Final Fight Metal Crash
+	dcSample	TYPE_PCM, IntroKickS3D, 9687			; $D6	- Intro Kick
+	endif
+
+	if SMPS_S3DACSamples
+			; Sonic 3
+	dcSample	TYPE_PCM, EchoedClapHitS3, 8492			; $D7	- Echoed Clap Hit (S3)
+	dcSample	TYPE_PCM, EchoedClapHitS3, 6490			; $D8	- Lower Echoed Clap Hit(S3)
+	endif
+
+	if SMPS_SCDACSamples
+			; Sonic Crackers
+	dcSample	TYPE_PCM, Beat, 4728				; $D9	- Beat
+	dcSample	TYPE_PCM, SnareSC, 13610			; $DA	- Snare (SC)
+	dcSample	TYPE_PCM, TimTom, 13610				; $DB	- Hi Timpani/Tom (SC)
+	dcSample	TYPE_PCM, TimTom, 11363				; $DC	- Mid Timpani/Tom (SC)
+	dcSample	TYPE_PCM, TimTom, 10497				; $DD	- Low Timpani/Tom (SC)
+	dcSample	TYPE_PCM, LetsGo, 13610				; $DE	- "Let's Go!"
+	dcSample	TYPE_PCM, Hey, 13610				; $DF	- "Hey!"
+	endif
+
+	if SMPS_S1DACSamples||SMPS_S2DACSamples
+			; Sonic 1 prototype. Same PCM as retail Sonic 1.
+			; Retail pitch bytes are kick $17, snare $01, timpani $1B,
+			; and the four timpani steps 18, 21, 28, 29. The prototype
+			; keeps that driver and uses $19, $06, $20, and 23, 26, 33, 34.
+			; Hz below are the retail Mega PCM rates scaled by those bytes.
+	dcSample	TYPE_PCM, Kick, 7741			; Kick (was 8201 at $17, proto $19)
+	dcSample	TYPE_PCM, Snare, 16433			; Snare (was 23784 at $01, proto $06)
+	dcSample	TYPE_PCM, Timpani, 6470			; Timpani (was 7328 at $1B, proto $20)
+	dcSample	TYPE_PCM, Timpani, 8205		; Hi-Timpani (was 9635 at 18, proto 23)
+	dcSample	TYPE_PCM, Timpani, 7531		; Mid-Timpani (was 8720 at 21, proto 26)
+	dcSample	TYPE_PCM, Timpani, 6321		; Low-Timpani (was 7138 at 28, proto 33)
+	dcSample	TYPE_PCM, Timpani, 6178		; Very Low-Timpani (was 6957 at 29, proto 34)
+	endif
+
+	dcSample	TYPE_PCM, SegaPCM, 16000, FLAGS_SFX		; $E0	- Sega!
+
+	; Bass Hey + snare, both at full level. Only samples that fall
+	; outside 8-bit are limited, the same way as the Go snare.
+	; Appended so every earlier sample ID stays put.
+	if SMPS_S3DACSamples||SMPS_SKDACSamples||SMPS_S3DDACSamples
+			; Bass Hey resampled 12279 -> 19090, plus SnareS3. 276 of 4245 limited.
+	dcSample TYPE_PCM, BassHeySnareS3, 19090
+	endif
+	if SMPS_S2DACSamples
+			; Bass Hey resampled 12279 -> 23784, plus the S2 snare. 222 of 5288 limited.
+	dcSample	TYPE_NONE					; dacBassHeySnareS2 kit-only, not this kit
+			; Same snare at the prototype rate. 152 of 3808 limited.
+	dcSample TYPE_PCM, BassHeySnareS1P, 16433
+			; Simon Wai clap, scratch, and tom. Hz is the NTSC Z80
+			; divided by that pitch byte's loop. Kick, snare, and
+			; timpani stay on the retail S2 rows above. $86 and $8C
+			; are Sample 6 at pitch $0A, so both toms are 13508.
+			; There is no prototype bongo.
+	dcSample TYPE_PCM, ClapS2P, 8248		; $83 pitch $17
+	dcSample TYPE_PCM, ScratchS2P, 19142	; $84 pitch $04 — Simon Wai Z80 rate (byte_F8D)
+	dcSample TYPE_PCM, TomS2P, 13508		; $86 pitch $0A
+			; Mid electric tom matches hi-tom (same take and pitch byte).
+	dcSample TYPE_PCM, TomS2P, 11292		; $8D pitch $0E
+	dcSample TYPE_PCM, TomS2P, 9371		; $8E pitch $13
+	endif
+
+	if HQ_S2_Kit
+; HQ Sonic 2. Kick, snare, clap, and scratch are one pitch, so they
+; are 32 kHz turbo. The file is denser or sparser than 32 kHz so that
+; clocking it at 32 kHz lands on the retail pitch. Timpani, tom, and
+; bongo keep TYPE_PCM so the rows can still pitch. Those Hz values are
+; the pitch step closest to the retail row.
+; Stored Hz: kick 32498, snare 21609, clap 31840, scratch 34661,
+; timpani 23901, tom 12082, bongo 18126.
+; Snare is TYPE_PCM so pitch rows can share SnareHQ. SnareHQ was
+; re-encoded for the base row (declared 25012, pitch $FE, ~25011 Hz
+; effective) so that clocking matches retail S2 snare pitch. Mid-pitch
+; is 17233 Hz (~17232 Hz), the 16433/23784 ratio vs base, about -5
+; cents from the retail S1P snare step. Go and Bass Hey mixes were
+; rebuilt from this snare at 25012 Hz playback.
+	dcSample	TYPE_NONE					; dacHQKick kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQSnare kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQMidpitchSnare kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQHiTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQMidTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQLowTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQVLowTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQHiTom kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQMidTom kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQLowTom kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQFloorTom kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQClap kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQScratch kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQHighBongo kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQMidBongo kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQLowBongo kit-only, not this kit
+			; Voice from S3 Go / Bass Hey at dGo and dBassHey rates,
+			; HQ snare at S2 pitch. Both at gain 1.0, overflow limited.
+			; Go resampled 13482 -> 25012; Bass Hey 12279 -> 25012.
+	dcSample	TYPE_NONE					; dacHQGoSnare kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQBassHeySnare kit-only, not this kit
+	endif
+			; HQ very-low bongo was removed for Go Gadget. Mid HQ bongo stays for the kit.
+	dcSample	TYPE_PCM, GoGadget, 12279			; "Go! Gadget!"
+	dcSample	TYPE_PCM, GoGadgetTail, 12279		; "-Gadget!"
+	; Appended so every earlier sample ID stays put. Same WoodBlock PCM
+	; as the LBZ hi/low rows. S3K maps the S2 mid bongo here.
+	if SMPS_S3DACSamples||SMPS_SKDACSamples
+	dcSample	TYPE_PCM, WoodBlock, 9500		; Mid-Wood Block
+	endif
+			dc.w -1
+
+MegaPCM_DAC_Table_S2P:
+	if SMPS_S1DACSamples||SMPS_S2DACSamples
+			; Sonic 1 & 2
+			; type	pointer	Hz
+	dcSample	TYPE_PCM, Kick, 8201				; $81	- Kick
+	dcSample	TYPE_PCM, Snare, 23784				; $82	- Snare
+	dcSample	TYPE_PCM, Timpani, 7328				; $85	- Timpani
+	dcSample	TYPE_PCM, Timpani, 9635				; $88	- Hi-Timpani
+	dcSample	TYPE_PCM, Timpani, 8720				; $89	- Mid-Timpani
+	dcSample	TYPE_PCM, Timpani, 7138				; $8A	- Low-Timpani
+	dcSample	TYPE_PCM, Timpani, 6957				; $8B	- Very Low-Timpani
+	endif
+
+	if SMPS_S2DACSamples
+			; Sonic 2
+	dcSample	TYPE_PCM, Clap, 17127				; $83	- Clap
+	dcSample	TYPE_PCM, Scratch, 15232			; $84	- Scratch
+	dcSample	TYPE_PCM, Tom, 13714				; $86	- Hi-Tom
+	dcSample	TYPE_PCM, Tom, 22799				; $8C	- Mid-Tom
+	dcSample	TYPE_PCM, Tom, 18262				; $8D	- Low-Tom
+	dcSample	TYPE_PCM, Tom, 15232				; $8E	- Floor-Tom
+	dcSample	TYPE_PCM, Bongo, 15232				; $8F	- Hi-Bongo
+	dcSample	TYPE_PCM, Bongo, 13064				; $90	- Mid-Bongo
+	dcSample	TYPE_PCM, Bongo, 9806				; $91	- Low-Bongo
+			; Snare and "Go!" are both at gain 1.0, matching the
+			; standalone samples. 12 samples in the S2 file and 11 in
+			; the S1P file exceed ±127 and are limited there.
+			; S2: snare native at 23784 Hz. Go resampled 13482 -> 23784.
+	dcSample	TYPE_PCM, GoSnare, 23784		; Go snare (S2 rate)
+			; S1P: same gains. Snare plays at 16433 Hz. Go is resampled
+			; 13482 -> 16433 so the voice stays at dGo's pitch.
+	dcSample	TYPE_NONE					; dacGoSnareS1P kit-only, not this kit
+	endif
+
+	if SMPS_S3DACSamples||SMPS_SKDACSamples||SMPS_S3DDACSamples
+			; Sonic 3 & K & 3D
+	dcSample	TYPE_PCM, SnareS3, 19090			; $92	- Snare (S3)
+	dcSample	TYPE_PCM, TomS3, 11274				; $93	- Hi-Tom (S3)
+	dcSample	TYPE_PCM, TomS3, 9050				; $94	- Mid-Tom (S3)
+	dcSample	TYPE_PCM, TomS3, 7599				; $95	- Low Tom (S3)
+	dcSample	TYPE_PCM, TomS3, 6490				; $96	- Floor-Tom (S3)
+	dcSample	TYPE_PCM, KickS3, 19090				; $97	- Kick (S3)
+	dcSample	TYPE_PCM, MuffledSnare, 19090			; $98	- Muffled Snare
+	dcSample	TYPE_PCM, CrashCymbal, 16766			; $99	- Crash Cymbal
+	dcSample	TYPE_PCM, MetalHit, 9050			; $9B	- Low-Metal Hit
+	dcSample	TYPE_PCM, MetalHit, 7357			; $9C	- Metal Hit
+	dcSample	TYPE_PCM, MetalHit2, 14945			; $9D	- High-Metal Hit
+	dcSample	TYPE_PCM, MetalHit3, 12852			; $9E	- Higher-Metal Hit
+	dcSample	TYPE_PCM, MetalHit3, 10040			; $9F	- Mid-Metal Hit
+	dcSample	TYPE_PCM, ClapS3, 14945				; $A0	- Clap (S3)
+	dcSample	TYPE_PCM, ElectricTom, 20513			; $A1	- Electric High-Tom
+	dcSample	TYPE_PCM, ElectricTom, 15803			; $A2	- Electric Mid-Tom
+	dcSample	TYPE_PCM, ElectricTom, 13482			; $A3	- Electric Low-Tom
+	dcSample	TYPE_PCM, ElectricTom, 11274			; $A4	- Electric Floor-Tom
+	dcSample	TYPE_PCM, SnareS32, 16766			; $A5	- Tight Snare
+	dcSample	TYPE_PCM, SnareS32, 13482			; $A6	- Mid-Pitch Snare
+	dcSample	TYPE_PCM, SnareS32, 11755			; $A7	- Loose Snare
+	dcSample	TYPE_PCM, SnareS32, 9687			; $A8	- Looser Snare
+	dcSample	TYPE_PCM, TimpaniS3, 12852			; $A9	- Hi-Timpani (S3)
+	dcSample	TYPE_PCM, TimpaniS3, 9358			; $AA	- Low-Timpani (S3)
+	dcSample	TYPE_PCM, TimpaniS3, 8492			; $AB	- Mid-Timpani (S3)
+	dcSample	TYPE_PCM, SnareS33, 12279			; $AC	- Quick Loose Snare
+	dcSample	TYPE_PCM, Click, 13482				; $AD	- Click
+	dcSample	TYPE_PCM, PowerKick, 7998			; $AE	- Power Kick
+	dcSample	TYPE_PCM, QuickGlassCrash, 7998			; $AF	- Quick Glass Crash
+	endif
+
+	if SMPS_S3DACSamples||SMPS_SKDACSamples
+			; Sonic 3 & K
+	dcSample	TYPE_PCM, GlassCrashSnare, 12279		; $B0	- Glass Crash Snare
+	dcSample	TYPE_PCM, GlassCrash, 12279			; $B1	- Glass Crash
+	dcSample	TYPE_PCM, GlassCrashKick, 13482			; $B2	- Glass Crash Kick
+	dcSample	TYPE_PCM, QuietGlassCrash, 13482		; $B3	- Quiet Glass Crash
+	dcSample	TYPE_PCM, SnareKick, 7998			; $B4	- Snare + Kick
+	dcSample	TYPE_PCM, KickBass, 7998			; $B5	- Bassy Kick
+	dcSample	TYPE_PCM, ComeOn, 12279				; $B6	- "Come On!"
+	dcSample	TYPE_PCM, LooseKick2, 7998			; $B9	- Mod Loose Kick
+	dcSample	TYPE_PCM, Woo, 12279				; $BA	- "Woo!"
+	dcSample	TYPE_PCM, Go, 13482				; $BB	- "Go!"
+	dcSample	TYPE_PCM, SnareGo, 11755			; $BC	- Snare (S3) + "Go!"
+	dcSample	TYPE_PCM, PowerTom, 16766			; $BD	- Power Tom
+	dcSample	TYPE_PCM, WoodBlock, 10420			; $BE	- Hi-Wood Block
+	dcSample	TYPE_PCM, WoodBlock, 7998			; $BF	- Low-Wood Block
+	dcSample	TYPE_PCM, HitDrum, 14176			; $C0	- Hi-Hit Drum
+	dcSample	TYPE_PCM, HitDrum, 9687				; $C1	- Low-Hit Drum
+	dcSample	TYPE_PCM, MetalCrashHit, 7998			; $C2	- Metal Crash Hit
+	dcSample	TYPE_PCM, EchoedClapHit, 8492			; $C3	- Echoed Clap Hit
+	dcSample	TYPE_PCM, HipHopHitKick, 12279			; $C5	- HipHop Hit Kick
+	dcSample	TYPE_PCM, HipHopPowerKick, 12279		; $C6	- HipHop Hit Power Kick
+	dcSample	TYPE_PCM, BassHey, 12279			; $C7	- Bass + "Hey!"
+	dcSample	TYPE_PCM, DanceStyleKick, 7998			; $C8	- Dance-Style Kick
+	dcSample	TYPE_PCM, HipHopHitKick2, 12279			; $C9	- HipHop Hit Kick 2
+	dcSample	TYPE_PCM, RevFadingWind, 7998			; $CA	- Reverse Fading Wind
+	dcSample	TYPE_PCM, ScratchS3, 7998			; $CB	- Scratch (S3)
+	dcSample	TYPE_PCM, LooseSnareNoise, 7998			; $CC	- Loose-Snare Noise
+	dcSample	TYPE_PCM, CrashNoiseWoo, 12279			; $CE	- Crash Noise + "Woo!"
+	dcSample	TYPE_PCM, QuickHit, 7166			; $CF	- Quick Hit
+	dcSample	TYPE_PCM, KickHey, 12852			; $D0	- Kick (S3) + "Hey!"
+	dcSample	TYPE_PCM, HipHopHitKick, 10830			; $D1	- Power Kick Hit
+	dcSample	TYPE_PCM, HipHopHitKick, 10040			; $D2	- Low Power Kick Hit
+	dcSample	TYPE_PCM, HipHopHitKick, 9687			; $D3	- Lower Power Kick Hit
+	dcSample	TYPE_PCM, HipHopHitKick, 12852			; $D4	- Lowest Power Kick Hit
+	endif
+
+	if SMPS_S3DDACSamples
+			; Sonic 3D
+	dcSample	TYPE_PCM, MetalCrashS3D, 24104			; $D5	- Final Fight Metal Crash
+	dcSample	TYPE_PCM, IntroKickS3D, 9687			; $D6	- Intro Kick
+	endif
+
+	if SMPS_S3DACSamples
+			; Sonic 3
+	dcSample	TYPE_PCM, EchoedClapHitS3, 8492			; $D7	- Echoed Clap Hit (S3)
+	dcSample	TYPE_PCM, EchoedClapHitS3, 6490			; $D8	- Lower Echoed Clap Hit(S3)
+	endif
+
+	if SMPS_SCDACSamples
+			; Sonic Crackers
+	dcSample	TYPE_PCM, Beat, 4728				; $D9	- Beat
+	dcSample	TYPE_PCM, SnareSC, 13610			; $DA	- Snare (SC)
+	dcSample	TYPE_PCM, TimTom, 13610				; $DB	- Hi Timpani/Tom (SC)
+	dcSample	TYPE_PCM, TimTom, 11363				; $DC	- Mid Timpani/Tom (SC)
+	dcSample	TYPE_PCM, TimTom, 10497				; $DD	- Low Timpani/Tom (SC)
+	dcSample	TYPE_PCM, LetsGo, 13610				; $DE	- "Let's Go!"
+	dcSample	TYPE_PCM, Hey, 13610				; $DF	- "Hey!"
+	endif
+
+	if SMPS_S1DACSamples||SMPS_S2DACSamples
+			; Sonic 1 prototype. Same PCM as retail Sonic 1.
+			; Retail pitch bytes are kick $17, snare $01, timpani $1B,
+			; and the four timpani steps 18, 21, 28, 29. The prototype
+			; keeps that driver and uses $19, $06, $20, and 23, 26, 33, 34.
+			; Hz below are the retail Mega PCM rates scaled by those bytes.
+	dcSample	TYPE_NONE					; dacS1PKick kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS1PSnare kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS1PTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS1PHiTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS1PMidTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS1PLowTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS1PVLowTimpani kit-only, not this kit
+	endif
+
+	dcSample	TYPE_PCM, SegaPCM, 16000, FLAGS_SFX		; $E0	- Sega!
+
+	; Bass Hey + snare, both at full level. Only samples that fall
+	; outside 8-bit are limited, the same way as the Go snare.
+	; Appended so every earlier sample ID stays put.
+	if SMPS_S3DACSamples||SMPS_SKDACSamples||SMPS_S3DDACSamples
+			; Bass Hey resampled 12279 -> 19090, plus SnareS3. 276 of 4245 limited.
+	dcSample TYPE_PCM, BassHeySnareS3, 19090
+	endif
+	if SMPS_S2DACSamples
+			; Bass Hey resampled 12279 -> 23784, plus the S2 snare. 222 of 5288 limited.
+	dcSample TYPE_PCM, BassHeySnareS2, 23784
+			; Same snare at the prototype rate. 152 of 3808 limited.
+	dcSample	TYPE_NONE					; dacBassHeySnareS1P kit-only, not this kit
+			; Simon Wai clap, scratch, and tom. Hz is the NTSC Z80
+			; divided by that pitch byte's loop. Kick, snare, and
+			; timpani stay on the retail S2 rows above. $86 and $8C
+			; are Sample 6 at pitch $0A, so both toms are 13508.
+			; There is no prototype bongo.
+	dcSample TYPE_PCM, ClapS2P, 8248		; $83 pitch $17
+	dcSample TYPE_PCM, ScratchS2P, 19142	; $84 pitch $04 — Simon Wai Z80 rate (byte_F8D)
+	dcSample TYPE_PCM, TomS2P, 13508		; $86 pitch $0A
+			; Mid electric tom matches hi-tom (same take and pitch byte).
+	dcSample TYPE_PCM, TomS2P, 11292		; $8D pitch $0E
+	dcSample TYPE_PCM, TomS2P, 9371		; $8E pitch $13
+	endif
+
+	if HQ_S2_Kit
+; HQ Sonic 2. Kick, snare, clap, and scratch are one pitch, so they
+; are 32 kHz turbo. The file is denser or sparser than 32 kHz so that
+; clocking it at 32 kHz lands on the retail pitch. Timpani, tom, and
+; bongo keep TYPE_PCM so the rows can still pitch. Those Hz values are
+; the pitch step closest to the retail row.
+; Stored Hz: kick 32498, snare 21609, clap 31840, scratch 34661,
+; timpani 23901, tom 12082, bongo 18126.
+; Snare is TYPE_PCM so pitch rows can share SnareHQ. SnareHQ was
+; re-encoded for the base row (declared 25012, pitch $FE, ~25011 Hz
+; effective) so that clocking matches retail S2 snare pitch. Mid-pitch
+; is 17233 Hz (~17232 Hz), the 16433/23784 ratio vs base, about -5
+; cents from the retail S1P snare step. Go and Bass Hey mixes were
+; rebuilt from this snare at 25012 Hz playback.
+	dcSample	TYPE_NONE					; dacHQKick kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQSnare kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQMidpitchSnare kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQHiTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQMidTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQLowTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQVLowTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQHiTom kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQMidTom kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQLowTom kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQFloorTom kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQClap kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQScratch kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQHighBongo kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQMidBongo kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQLowBongo kit-only, not this kit
+			; Voice from S3 Go / Bass Hey at dGo and dBassHey rates,
+			; HQ snare at S2 pitch. Both at gain 1.0, overflow limited.
+			; Go resampled 13482 -> 25012; Bass Hey 12279 -> 25012.
+	dcSample	TYPE_NONE					; dacHQGoSnare kit-only, not this kit
+	dcSample	TYPE_NONE					; dacHQBassHeySnare kit-only, not this kit
+	endif
+			; HQ very-low bongo was removed for Go Gadget. Mid HQ bongo stays for the kit.
+	dcSample	TYPE_PCM, GoGadget, 12279			; "Go! Gadget!"
+	dcSample	TYPE_PCM, GoGadgetTail, 12279		; "-Gadget!"
+	; Appended so every earlier sample ID stays put. Same WoodBlock PCM
+	; as the LBZ hi/low rows. S3K maps the S2 mid bongo here.
+	if SMPS_S3DACSamples||SMPS_SKDACSamples
+	dcSample	TYPE_PCM, WoodBlock, 9500		; Mid-Wood Block
+	endif
+			dc.w -1
+
+MegaPCM_DAC_Table_HQ2:
+	if SMPS_S1DACSamples||SMPS_S2DACSamples
+			; Sonic 1 & 2
+			; type	pointer	Hz
+	dcSample	TYPE_PCM, Kick, 8201				; $81	- Kick
+	dcSample	TYPE_PCM, Snare, 23784				; $82	- Snare
+	dcSample	TYPE_PCM, Timpani, 7328				; $85	- Timpani
+	dcSample	TYPE_PCM, Timpani, 9635				; $88	- Hi-Timpani
+	dcSample	TYPE_PCM, Timpani, 8720				; $89	- Mid-Timpani
+	dcSample	TYPE_PCM, Timpani, 7138				; $8A	- Low-Timpani
+	dcSample	TYPE_PCM, Timpani, 6957				; $8B	- Very Low-Timpani
+	endif
+
+	if SMPS_S2DACSamples
+			; Sonic 2
+	dcSample	TYPE_PCM, Clap, 17127				; $83	- Clap
+	dcSample	TYPE_PCM, Scratch, 15232			; $84	- Scratch
+	dcSample	TYPE_PCM, Tom, 13714				; $86	- Hi-Tom
+	dcSample	TYPE_PCM, Tom, 22799				; $8C	- Mid-Tom
+	dcSample	TYPE_PCM, Tom, 18262				; $8D	- Low-Tom
+	dcSample	TYPE_PCM, Tom, 15232				; $8E	- Floor-Tom
+	dcSample	TYPE_PCM, Bongo, 15232				; $8F	- Hi-Bongo
+	dcSample	TYPE_PCM, Bongo, 13064				; $90	- Mid-Bongo
+	dcSample	TYPE_PCM, Bongo, 9806				; $91	- Low-Bongo
+			; Snare and "Go!" are both at gain 1.0, matching the
+			; standalone samples. 12 samples in the S2 file and 11 in
+			; the S1P file exceed ±127 and are limited there.
+			; S2: snare native at 23784 Hz. Go resampled 13482 -> 23784.
+	dcSample	TYPE_NONE					; dacGoSnare kit-only, not this kit
+			; S1P: same gains. Snare plays at 16433 Hz. Go is resampled
+			; 13482 -> 16433 so the voice stays at dGo's pitch.
+	dcSample	TYPE_NONE					; dacGoSnareS1P kit-only, not this kit
+	endif
+
+	if SMPS_S3DACSamples||SMPS_SKDACSamples||SMPS_S3DDACSamples
+			; Sonic 3 & K & 3D
+	dcSample	TYPE_PCM, SnareS3, 19090			; $92	- Snare (S3)
+	dcSample	TYPE_PCM, TomS3, 11274				; $93	- Hi-Tom (S3)
+	dcSample	TYPE_PCM, TomS3, 9050				; $94	- Mid-Tom (S3)
+	dcSample	TYPE_PCM, TomS3, 7599				; $95	- Low Tom (S3)
+	dcSample	TYPE_PCM, TomS3, 6490				; $96	- Floor-Tom (S3)
+	dcSample	TYPE_PCM, KickS3, 19090				; $97	- Kick (S3)
+	dcSample	TYPE_PCM, MuffledSnare, 19090			; $98	- Muffled Snare
+	dcSample	TYPE_PCM, CrashCymbal, 16766			; $99	- Crash Cymbal
+	dcSample	TYPE_PCM, MetalHit, 9050			; $9B	- Low-Metal Hit
+	dcSample	TYPE_PCM, MetalHit, 7357			; $9C	- Metal Hit
+	dcSample	TYPE_PCM, MetalHit2, 14945			; $9D	- High-Metal Hit
+	dcSample	TYPE_PCM, MetalHit3, 12852			; $9E	- Higher-Metal Hit
+	dcSample	TYPE_PCM, MetalHit3, 10040			; $9F	- Mid-Metal Hit
+	dcSample	TYPE_PCM, ClapS3, 14945				; $A0	- Clap (S3)
+	dcSample	TYPE_PCM, ElectricTom, 20513			; $A1	- Electric High-Tom
+	dcSample	TYPE_PCM, ElectricTom, 15803			; $A2	- Electric Mid-Tom
+	dcSample	TYPE_PCM, ElectricTom, 13482			; $A3	- Electric Low-Tom
+	dcSample	TYPE_PCM, ElectricTom, 11274			; $A4	- Electric Floor-Tom
+	dcSample	TYPE_PCM, SnareS32, 16766			; $A5	- Tight Snare
+	dcSample	TYPE_PCM, SnareS32, 13482			; $A6	- Mid-Pitch Snare
+	dcSample	TYPE_PCM, SnareS32, 11755			; $A7	- Loose Snare
+	dcSample	TYPE_PCM, SnareS32, 9687			; $A8	- Looser Snare
+	dcSample	TYPE_PCM, TimpaniS3, 12852			; $A9	- Hi-Timpani (S3)
+	dcSample	TYPE_PCM, TimpaniS3, 9358			; $AA	- Low-Timpani (S3)
+	dcSample	TYPE_PCM, TimpaniS3, 8492			; $AB	- Mid-Timpani (S3)
+	dcSample	TYPE_PCM, SnareS33, 12279			; $AC	- Quick Loose Snare
+	dcSample	TYPE_PCM, Click, 13482				; $AD	- Click
+	dcSample	TYPE_PCM, PowerKick, 7998			; $AE	- Power Kick
+	dcSample	TYPE_PCM, QuickGlassCrash, 7998			; $AF	- Quick Glass Crash
+	endif
+
+	if SMPS_S3DACSamples||SMPS_SKDACSamples
+			; Sonic 3 & K
+	dcSample	TYPE_PCM, GlassCrashSnare, 12279		; $B0	- Glass Crash Snare
+	dcSample	TYPE_PCM, GlassCrash, 12279			; $B1	- Glass Crash
+	dcSample	TYPE_PCM, GlassCrashKick, 13482			; $B2	- Glass Crash Kick
+	dcSample	TYPE_PCM, QuietGlassCrash, 13482		; $B3	- Quiet Glass Crash
+	dcSample	TYPE_PCM, SnareKick, 7998			; $B4	- Snare + Kick
+	dcSample	TYPE_PCM, KickBass, 7998			; $B5	- Bassy Kick
+	dcSample	TYPE_PCM, ComeOn, 12279				; $B6	- "Come On!"
+	dcSample	TYPE_PCM, LooseKick2, 7998			; $B9	- Mod Loose Kick
+	dcSample	TYPE_PCM, Woo, 12279				; $BA	- "Woo!"
+	dcSample	TYPE_PCM, Go, 13482				; $BB	- "Go!"
+	dcSample	TYPE_PCM, SnareGo, 11755			; $BC	- Snare (S3) + "Go!"
+	dcSample	TYPE_PCM, PowerTom, 16766			; $BD	- Power Tom
+	dcSample	TYPE_PCM, WoodBlock, 10420			; $BE	- Hi-Wood Block
+	dcSample	TYPE_PCM, WoodBlock, 7998			; $BF	- Low-Wood Block
+	dcSample	TYPE_PCM, HitDrum, 14176			; $C0	- Hi-Hit Drum
+	dcSample	TYPE_PCM, HitDrum, 9687				; $C1	- Low-Hit Drum
+	dcSample	TYPE_PCM, MetalCrashHit, 7998			; $C2	- Metal Crash Hit
+	dcSample	TYPE_PCM, EchoedClapHit, 8492			; $C3	- Echoed Clap Hit
+	dcSample	TYPE_PCM, HipHopHitKick, 12279			; $C5	- HipHop Hit Kick
+	dcSample	TYPE_PCM, HipHopPowerKick, 12279		; $C6	- HipHop Hit Power Kick
+	dcSample	TYPE_PCM, BassHey, 12279			; $C7	- Bass + "Hey!"
+	dcSample	TYPE_PCM, DanceStyleKick, 7998			; $C8	- Dance-Style Kick
+	dcSample	TYPE_PCM, HipHopHitKick2, 12279			; $C9	- HipHop Hit Kick 2
+	dcSample	TYPE_PCM, RevFadingWind, 7998			; $CA	- Reverse Fading Wind
+	dcSample	TYPE_PCM, ScratchS3, 7998			; $CB	- Scratch (S3)
+	dcSample	TYPE_PCM, LooseSnareNoise, 7998			; $CC	- Loose-Snare Noise
+	dcSample	TYPE_PCM, CrashNoiseWoo, 12279			; $CE	- Crash Noise + "Woo!"
+	dcSample	TYPE_PCM, QuickHit, 7166			; $CF	- Quick Hit
+	dcSample	TYPE_PCM, KickHey, 12852			; $D0	- Kick (S3) + "Hey!"
+	dcSample	TYPE_PCM, HipHopHitKick, 10830			; $D1	- Power Kick Hit
+	dcSample	TYPE_PCM, HipHopHitKick, 10040			; $D2	- Low Power Kick Hit
+	dcSample	TYPE_PCM, HipHopHitKick, 9687			; $D3	- Lower Power Kick Hit
+	dcSample	TYPE_PCM, HipHopHitKick, 12852			; $D4	- Lowest Power Kick Hit
+	endif
+
+	if SMPS_S3DDACSamples
+			; Sonic 3D
+	dcSample	TYPE_PCM, MetalCrashS3D, 24104			; $D5	- Final Fight Metal Crash
+	dcSample	TYPE_PCM, IntroKickS3D, 9687			; $D6	- Intro Kick
+	endif
+
+	if SMPS_S3DACSamples
+			; Sonic 3
+	dcSample	TYPE_PCM, EchoedClapHitS3, 8492			; $D7	- Echoed Clap Hit (S3)
+	dcSample	TYPE_PCM, EchoedClapHitS3, 6490			; $D8	- Lower Echoed Clap Hit(S3)
+	endif
+
+	if SMPS_SCDACSamples
+			; Sonic Crackers
+	dcSample	TYPE_PCM, Beat, 4728				; $D9	- Beat
+	dcSample	TYPE_PCM, SnareSC, 13610			; $DA	- Snare (SC)
+	dcSample	TYPE_PCM, TimTom, 13610				; $DB	- Hi Timpani/Tom (SC)
+	dcSample	TYPE_PCM, TimTom, 11363				; $DC	- Mid Timpani/Tom (SC)
+	dcSample	TYPE_PCM, TimTom, 10497				; $DD	- Low Timpani/Tom (SC)
+	dcSample	TYPE_PCM, LetsGo, 13610				; $DE	- "Let's Go!"
+	dcSample	TYPE_PCM, Hey, 13610				; $DF	- "Hey!"
+	endif
+
+	if SMPS_S1DACSamples||SMPS_S2DACSamples
+			; Sonic 1 prototype. Same PCM as retail Sonic 1.
+			; Retail pitch bytes are kick $17, snare $01, timpani $1B,
+			; and the four timpani steps 18, 21, 28, 29. The prototype
+			; keeps that driver and uses $19, $06, $20, and 23, 26, 33, 34.
+			; Hz below are the retail Mega PCM rates scaled by those bytes.
+	dcSample	TYPE_NONE					; dacS1PKick kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS1PSnare kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS1PTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS1PHiTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS1PMidTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS1PLowTimpani kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS1PVLowTimpani kit-only, not this kit
+	endif
+
+	dcSample	TYPE_PCM, SegaPCM, 16000, FLAGS_SFX		; $E0	- Sega!
+
+	; Bass Hey + snare, both at full level. Only samples that fall
+	; outside 8-bit are limited, the same way as the Go snare.
+	; Appended so every earlier sample ID stays put.
+	if SMPS_S3DACSamples||SMPS_SKDACSamples||SMPS_S3DDACSamples
+			; Bass Hey resampled 12279 -> 19090, plus SnareS3. 276 of 4245 limited.
+	dcSample TYPE_PCM, BassHeySnareS3, 19090
+	endif
+	if SMPS_S2DACSamples
+			; Bass Hey resampled 12279 -> 23784, plus the S2 snare. 222 of 5288 limited.
+	dcSample	TYPE_NONE					; dacBassHeySnareS2 kit-only, not this kit
+			; Same snare at the prototype rate. 152 of 3808 limited.
+	dcSample	TYPE_NONE					; dacBassHeySnareS1P kit-only, not this kit
+			; Simon Wai clap, scratch, and tom. Hz is the NTSC Z80
+			; divided by that pitch byte's loop. Kick, snare, and
+			; timpani stay on the retail S2 rows above. $86 and $8C
+			; are Sample 6 at pitch $0A, so both toms are 13508.
+			; There is no prototype bongo.
+	dcSample	TYPE_NONE					; dacS2PClap kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS2PScratch kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS2PHiTom kit-only, not this kit
+			; Mid electric tom matches hi-tom (same take and pitch byte).
+	dcSample	TYPE_NONE					; dacS2PLowTom kit-only, not this kit
+	dcSample	TYPE_NONE					; dacS2PFloorTom kit-only, not this kit
+	endif
+
+	if HQ_S2_Kit
+; HQ Sonic 2. Kick, snare, clap, and scratch are one pitch, so they
+; are 32 kHz turbo. The file is denser or sparser than 32 kHz so that
+; clocking it at 32 kHz lands on the retail pitch. Timpani, tom, and
+; bongo keep TYPE_PCM so the rows can still pitch. Those Hz values are
+; the pitch step closest to the retail row.
+; Stored Hz: kick 32498, snare 21609, clap 31840, scratch 34661,
+; timpani 23901, tom 12082, bongo 18126.
+; Snare is TYPE_PCM so pitch rows can share SnareHQ. SnareHQ was
+; re-encoded for the base row (declared 25012, pitch $FE, ~25011 Hz
+; effective) so that clocking matches retail S2 snare pitch. Mid-pitch
+; is 17233 Hz (~17232 Hz), the 16433/23784 ratio vs base, about -5
+; cents from the retail S1P snare step. Go and Bass Hey mixes were
+; rebuilt from this snare at 25012 Hz playback.
+	dcSample TYPE_PCM_TURBO, KickHQ, 32000
+	dcSample TYPE_PCM, SnareHQ, 25012
+	dcSample TYPE_PCM, SnareHQ, 17233
+	dcSample TYPE_PCM, TimpaniHQ, 19005	; retail 7328
+	dcSample TYPE_PCM, TimpaniHQ, 24913	; retail 9635
+	dcSample TYPE_PCM, TimpaniHQ, 22550	; retail 8720
+	dcSample TYPE_PCM, TimpaniHQ, 18513	; retail 7138
+	dcSample TYPE_PCM, TimpaniHQ, 17922	; retail 6957
+	dcSample TYPE_PCM, TomHQ, 15066		; retail 13714
+	dcSample TYPE_PCM, TomHQ, 25012		; retail 22799
+	dcSample TYPE_PCM, TomHQ, 20088		; retail 18262
+	dcSample TYPE_PCM, TomHQ, 16740		; retail 15232
+	dcSample TYPE_PCM_TURBO, ClapHQ, 32000
+	dcSample TYPE_PCM_TURBO, ScratchHQ, 32000
+	dcSample TYPE_PCM, BongoHQ, 25012	; retail 15232
+	dcSample TYPE_PCM, BongoHQ, 21467	; retail 13064
+	dcSample TYPE_PCM, BongoHQ, 16051	; retail 9806
+			; Voice from S3 Go / Bass Hey at dGo and dBassHey rates,
+			; HQ snare at S2 pitch. Both at gain 1.0, overflow limited.
+			; Go resampled 13482 -> 25012; Bass Hey 12279 -> 25012.
+	dcSample TYPE_PCM, GoSnareHQ, 25012
+	dcSample TYPE_PCM, BassHeySnareHQ, 25012
+	endif
+			; HQ very-low bongo was removed for Go Gadget. Mid HQ bongo stays for the kit.
+	dcSample	TYPE_PCM, GoGadget, 12279			; "Go! Gadget!"
+	dcSample	TYPE_PCM, GoGadgetTail, 12279		; "-Gadget!"
+	; Appended so every earlier sample ID stays put. Same WoodBlock PCM
+	; as the LBZ hi/low rows. S3K maps the S2 mid bongo here.
+	if SMPS_S3DACSamples||SMPS_SKDACSamples
+	dcSample	TYPE_PCM, WoodBlock, 9500		; Mid-Wood Block
+	endif
+			dc.w -1
+	even
+
+DAC_KitSampleTables:
+	dc.l	MegaPCM_DAC_Table_S3K
+	dc.l	MegaPCM_DAC_Table_S12
+	dc.l	MegaPCM_DAC_Table_S1P
+	dc.l	MegaPCM_DAC_Table_S2P
+	dc.l	MegaPCM_DAC_Table_HQ2
+	if (*-DAC_KitSampleTables)/4<>(DACKit_HQ2+1)
+		fatal "DAC_KitSampleTables size"
+	endif
+
 	; The menu is the only writer of the live kit. Without it, DAC_Remap
 	; is the drum map and these lists are left out.
-	if SoundOptionsMenu_Enable
 		include "Sound/DAC_KitCycle.asm"
 	endif
+
+; a0 = 68k sample table for the live kit. DACKit_NA and a build without
+; the menu use MegaPCM_DAC_Table, which is the remap default.
+DAC_KitSampleTablePtr:
+	lea	(MegaPCM_DAC_Table).l,a0
+	if SoundOptionsMenu_Enable
+	move.l	d0,-(sp)
+	moveq	#0,d0
+	move.b	(DAC_DrumKit).w,d0
+	cmpi.b	#DACKit_HQ2,d0
+	bhi.s	.keep
+	add.w	d0,d0
+	add.w	d0,d0
+	lea	(DAC_KitSampleTables).l,a0
+	movea.l	(a0,d0.w),a0
+.keep:
+	move.l	(sp)+,d0
+	endif
+	rts
+
+; Load the live kit's table. Song start and 1-up restore call this.
+; DAC hits do not.
+DAC_LoadKitSampleTable:
+	move.l	a0,-(sp)
+	bsr.s	DAC_KitSampleTablePtr
+	jsr	(MegaPCM_LoadSampleTable).l
+	movea.l	(sp)+,a0
+	tst.w	d0
+	beq.s	.ok
+	ifdef __DEBUG__
+		RaiseError "MegaPCM_LoadSampleTable returned %<.b d0>", MPCM_Debugger_LoadSampleTableException
+	else
+		illegal
+	endif
+.ok:
+	rts

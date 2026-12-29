@@ -5,19 +5,7 @@
 ; SoundDriverLoad: JmpTo_SoundDriverLoad  SMPS_LoadDACDriver:
 SMPS_LoadDACDriver:
 	jsr	(MegaPCM_LoadDriver).l
-	lea	(MegaPCM_DAC_Table).l,a0
-	jsr	(MegaPCM_LoadSampleTable).l
-	tst.w	d0									; was sample table loaded successfully?
-	beq.s	.SampleTableOk								; if yes, branch
-
-	ifdef __DEBUG__
-		; for MD Debugger v.2.5 or above
-		RaiseError "MegaPCM_LoadSampleTable returned %<.b d0>", MPCM_Debugger_LoadSampleTableException
-	else
-		illegal
-	endif
-
-.SampleTableOk
+	jsr	(DAC_LoadKitSampleTable).l						; live kit table, or the remap table
 
 	; detect PAL region consoles
 	btst	#6,(Graphics_flags).w
