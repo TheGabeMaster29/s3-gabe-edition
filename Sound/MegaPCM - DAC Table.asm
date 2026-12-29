@@ -1163,15 +1163,15 @@ MegaPCM_DAC_Table_HQ2:
 
 	if SMPS_S3DACSamples||SMPS_SKDACSamples
 			; Sonic 3 & K
-	dcSample	TYPE_PCM, GlassCrashSnareHQ, 12279		; $B0	- Glass Crash Snare (HQ)
-	dcSample	TYPE_PCM, GlassCrashHQ, 12279		; $B1	- Glass Crash (HQ)
+	dcSample	TYPE_PCM_TURBO, GlassCrashSnareHQ, 32000	; $B0	- Glass Crash Snare HQ
+	dcSample	TYPE_PCM_TURBO, GlassCrashHQ, 32000		; $B1	- Glass Crash HQ
 	dcSample	TYPE_PCM, GlassCrashKick, 13482			; $B2	- Glass Crash Kick
 	dcSample	TYPE_PCM, QuietGlassCrash, 13482		; $B3	- Quiet Glass Crash
 	dcSample	TYPE_PCM, SnareKick, 7998			; $B4	- Snare + Kick
 	dcSample	TYPE_PCM, KickBass, 7998			; $B5	- Bassy Kick
-	dcSample	TYPE_PCM, ComeOnHQ, 12279			; $B6	- "Come On!" HQ
+	dcSample	TYPE_PCM_TURBO, ComeOnHQ, 32000			; $B6	- "Come On!" HQ
 	dcSample	TYPE_PCM, LooseKick2, 7998			; $B9	- Mod Loose Kick
-	dcSample	TYPE_PCM, WooHQ, 12279			; $BA	- "Woo!" HQ
+	dcSample	TYPE_PCM_TURBO, WooHQ, 32000			; $BA	- "Woo!" HQ
 	dcSample	TYPE_PCM_TURBO, GoHQ, 32000			; $BB	- "Go!" HQ kit only
 	dcSample	TYPE_PCM, SnareGo, 11755			; $BC	- Snare (S3) + "Go!"
 	dcSample	TYPE_PCM, PowerTom, 16766			; $BD	- Power Tom
@@ -1181,9 +1181,9 @@ MegaPCM_DAC_Table_HQ2:
 	dcSample	TYPE_PCM, HitDrum, 9687				; $C1	- Low-Hit Drum
 	dcSample	TYPE_PCM, MetalCrashHit, 7998			; $C2	- Metal Crash Hit
 	dcSample	TYPE_PCM, EchoedClapHit, 8492			; $C3	- Echoed Clap Hit
-	dcSample	TYPE_PCM, HipHopHitKickHQ, 12279		; $C5	- "Jam!" HQ (Hit Kick)
-	dcSample	TYPE_PCM, HipHopPowerKickHQ, 12279		; $C6	- Jam variant HQ
-	dcSample	TYPE_PCM, BassHeyHQ, 12279			; $C7	- Bass + "Hey!" HQ (Uhn master)
+	dcSample	TYPE_PCM_TURBO, HipHopHitKickHQ, 32000		; $C5	- HipHop Hit Kick (Jam 1 HQ)
+	dcSample	TYPE_PCM_TURBO, HipHopPowerKickHQ, 32000	; $C6	- HipHop Hit Power Kick (Jam 2 HQ)
+	dcSample	TYPE_PCM_TURBO, BassHeyHQ, 32000			; $C7	- Bass + "Hey!" HQ (Uhn)
 	dcSample	TYPE_PCM, DanceStyleKick, 7998			; $C8	- Dance-Style Kick
 	dcSample	TYPE_PCM, HipHopHitKick2, 12279			; $C9	- HipHop Hit Kick 2
 	dcSample	TYPE_PCM, RevFadingWind, 7998			; $CA	- Reverse Fading Wind
