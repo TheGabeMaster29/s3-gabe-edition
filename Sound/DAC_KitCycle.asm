@@ -62,6 +62,8 @@ DACKit_Lists:
 ; Every other song drum stays on the retail sample from DAC_Remap.asm.
 ; S3/S&K tracks do not use these two ids. An imported S3D track plays
 ; them as the S3D recordings and plays every shared id as retail S3/S&K.
+; MCZ 2P writes dHiClap / dLowClap, which remap to the S2 hi/low bongo
+; ids. Those two hits play the LBZ wood blocks. The mid bongo stays.
 DACKit_ListS3K:
 	kit	dFinalFightMetalCrash,	dFinalFightMetalCrash_S3D	; Final Fight metal crash
 	kit	dIntroKick,		dIntroKick_S3D			; Intro kick
@@ -78,6 +80,8 @@ DACKit_ListS3K:
 	kit	dMidTom,		dMidTom_S3			; Mid-tom (S1/S2 id)
 	kit	dLowTom,		dLowTom_S3			; Low-tom (S1/S2 id)
 	kit	dFloorTom,		dFloorTom_S3			; Floor tom (S1/S2 id)
+	kit	dHighBongo,		dHiWoodBlock_S3			; Hi S2 bongo (MCZ 2P dHiClap)
+	kit	dLowBongo,		dLowWoodBlock_S3		; Low S2 bongo (MCZ 2P dLowClap)
 	dc.b	0
 	even
 
@@ -284,8 +288,10 @@ DACKit_ListHQ2:
 
 	kit	dHiWoodBlock,		dHighBongo_HQ2
 	kit	dLowWoodBlock,		dLowBongo_HQ2
+	kit	dHiClap,		dHighBongo_HQ2			; MCZ 2P hi bongo (live dHighBongo_S2)
 	kit	dMidClap,		dMidBongo_HQ2
 	kit	dMidBongo,		dMidBongo_HQ2
+	kit	dLowClap,		dLowBongo_HQ2			; MCZ 2P low bongo (live dLowBongo_S2)
 	dc.b	0
 	even
 
