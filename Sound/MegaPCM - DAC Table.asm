@@ -1183,7 +1183,7 @@ MegaPCM_DAC_Table_HQ2:
 	dcSample	TYPE_PCM, EchoedClapHit, 8492			; $C3	- Echoed Clap Hit
 	dcSample	TYPE_PCM, HipHopHitKickHQ, 12279		; $C5	- "Jam!" HQ (Hit Kick)
 	dcSample	TYPE_PCM, HipHopPowerKickHQ, 12279		; $C6	- Jam variant HQ
-	dcSample	TYPE_PCM, BassHey, 12279			; $C7	- Bass + "Hey!"
+	dcSample	TYPE_PCM, BassHeyHQ, 12279			; $C7	- Bass + "Hey!" HQ (Uhn master)
 	dcSample	TYPE_PCM, DanceStyleKick, 7998			; $C8	- Dance-Style Kick
 	dcSample	TYPE_PCM, HipHopHitKick2, 12279			; $C9	- HipHop Hit Kick 2
 	dcSample	TYPE_PCM, RevFadingWind, 7998			; $CA	- Reverse Fading Wind
@@ -1191,7 +1191,7 @@ MegaPCM_DAC_Table_HQ2:
 	dcSample	TYPE_PCM, LooseSnareNoise, 7998			; $CC	- Loose-Snare Noise
 	dcSample	TYPE_PCM, CrashNoiseWoo, 12279			; $CE	- Crash Noise + "Woo!" (retail)
 	dcSample	TYPE_PCM, QuickHit, 7166			; $CF	- Quick Hit
-	dcSample	TYPE_PCM, KickHeyHQ, 12852			; $D0	- "Uhn!" HQ (Kick+Hey row)
+	dcSample	TYPE_PCM, KickHey, 12852			; $D0	- Kick (S3) + "Hey!"
 	dcSample	TYPE_PCM, HipHopHitKick, 10830			; $D1	- Power Kick Hit
 	dcSample	TYPE_PCM, HipHopHitKick, 10040			; $D2	- Low Power Kick Hit
 	dcSample	TYPE_PCM, HipHopHitKick, 9687			; $D3	- Lower Power Kick Hit
