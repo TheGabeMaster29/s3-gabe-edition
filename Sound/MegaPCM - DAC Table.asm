@@ -1093,6 +1093,8 @@ MegaPCM_DAC_Table_S2P:
 			dc.w -1
 
 MegaPCM_DAC_Table_HQ2:
+; HQ2 voice rows use the Emenheiser HQ masters below. Drums use the
+; Sonic 2 HQ kit block at the end of this table.
 	if SMPS_S1DACSamples||SMPS_S2DACSamples
 			; Sonic 1 & 2
 			; type	pointer	Hz
@@ -1161,15 +1163,15 @@ MegaPCM_DAC_Table_HQ2:
 
 	if SMPS_S3DACSamples||SMPS_SKDACSamples
 			; Sonic 3 & K
-	dcSample	TYPE_PCM, GlassCrashSnare, 12279		; $B0	- Glass Crash Snare
-	dcSample	TYPE_PCM, GlassCrash, 12279			; $B1	- Glass Crash
+	dcSample	TYPE_PCM, GlassCrashSnareHQ, 12279		; $B0	- Glass Crash Snare (HQ)
+	dcSample	TYPE_PCM, GlassCrashHQ, 12279		; $B1	- Glass Crash (HQ)
 	dcSample	TYPE_PCM, GlassCrashKick, 13482			; $B2	- Glass Crash Kick
 	dcSample	TYPE_PCM, QuietGlassCrash, 13482		; $B3	- Quiet Glass Crash
 	dcSample	TYPE_PCM, SnareKick, 7998			; $B4	- Snare + Kick
 	dcSample	TYPE_PCM, KickBass, 7998			; $B5	- Bassy Kick
-	dcSample	TYPE_PCM, ComeOn, 12279				; $B6	- "Come On!"
+	dcSample	TYPE_PCM, ComeOnHQ, 12279			; $B6	- "Come On!" HQ
 	dcSample	TYPE_PCM, LooseKick2, 7998			; $B9	- Mod Loose Kick
-	dcSample	TYPE_PCM, Woo, 12279				; $BA	- "Woo!"
+	dcSample	TYPE_PCM, WooHQ, 12279			; $BA	- "Woo!" HQ
 	dcSample	TYPE_PCM_TURBO, GoHQ, 32000			; $BB	- "Go!" HQ kit only
 	dcSample	TYPE_PCM, SnareGo, 11755			; $BC	- Snare (S3) + "Go!"
 	dcSample	TYPE_PCM, PowerTom, 16766			; $BD	- Power Tom
@@ -1179,17 +1181,17 @@ MegaPCM_DAC_Table_HQ2:
 	dcSample	TYPE_PCM, HitDrum, 9687				; $C1	- Low-Hit Drum
 	dcSample	TYPE_PCM, MetalCrashHit, 7998			; $C2	- Metal Crash Hit
 	dcSample	TYPE_PCM, EchoedClapHit, 8492			; $C3	- Echoed Clap Hit
-	dcSample	TYPE_PCM, HipHopHitKick, 12279			; $C5	- HipHop Hit Kick
-	dcSample	TYPE_PCM, HipHopPowerKick, 12279		; $C6	- HipHop Hit Power Kick
+	dcSample	TYPE_PCM, HipHopHitKickHQ, 12279		; $C5	- "Jam!" HQ (Hit Kick)
+	dcSample	TYPE_PCM, HipHopPowerKickHQ, 12279		; $C6	- Jam variant HQ
 	dcSample	TYPE_PCM, BassHey, 12279			; $C7	- Bass + "Hey!"
 	dcSample	TYPE_PCM, DanceStyleKick, 7998			; $C8	- Dance-Style Kick
 	dcSample	TYPE_PCM, HipHopHitKick2, 12279			; $C9	- HipHop Hit Kick 2
 	dcSample	TYPE_PCM, RevFadingWind, 7998			; $CA	- Reverse Fading Wind
 	dcSample	TYPE_PCM, ScratchS3, 7998			; $CB	- Scratch (S3)
 	dcSample	TYPE_PCM, LooseSnareNoise, 7998			; $CC	- Loose-Snare Noise
-	dcSample	TYPE_PCM, CrashNoiseWoo, 12279			; $CE	- Crash Noise + "Woo!"
+	dcSample	TYPE_PCM, CrashNoiseWoo, 12279			; $CE	- Crash Noise + "Woo!" (retail)
 	dcSample	TYPE_PCM, QuickHit, 7166			; $CF	- Quick Hit
-	dcSample	TYPE_PCM, KickHey, 12852			; $D0	- Kick (S3) + "Hey!"
+	dcSample	TYPE_PCM, KickHeyHQ, 12852			; $D0	- "Uhn!" HQ (Kick+Hey row)
 	dcSample	TYPE_PCM, HipHopHitKick, 10830			; $D1	- Power Kick Hit
 	dcSample	TYPE_PCM, HipHopHitKick, 10040			; $D2	- Low Power Kick Hit
 	dcSample	TYPE_PCM, HipHopHitKick, 9687			; $D3	- Lower Power Kick Hit
