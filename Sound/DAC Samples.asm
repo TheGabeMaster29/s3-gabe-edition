@@ -93,13 +93,6 @@
 		incdac	Hey, "Sound/DAC/Sonic Crackers/Hey.pcm"
     endif
 
-	if SMPS_S3DACSamples||SMPS_SKDACSamples||SMPS_S3DDACSamples
-		incdac	BassHeySnareS3, "Sound/DAC/BassHeySnare/S3K.pcm"
-	endif
-	if SMPS_S2DACSamples
-		incdac	BassHeySnareS2, "Sound/DAC/BassHeySnare/S2.pcm"
-		incdac	BassHeySnareS1P, "Sound/DAC/BassHeySnare/S1P.pcm"
-	endif
 ; "Go! Gadget!" for the INSPECTOR GADGET Mini Boss, 12279 Hz unsigned PCM.
 ; Byte 3472 is the "-Gadget!" attack; the front is "Go-".
 		align 2

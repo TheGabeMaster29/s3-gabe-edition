@@ -109,7 +109,6 @@ DACKit_ListS12:
 	kit	dMidpitchSnare,		dSnare_S1P			; Mid-pitch snare (S1 prototype snare, 16433 Hz)
 	kit	dQuickLooseSnare,	dSnare_S1			; Quick loose snare
 	kit	dSnareGo,		dGoSnare_S2			; Snare + "Go!" (Launch Base)
-	kit	dBassHeySnare,		dBassHeySnare_S2		; Bass Hey + S2 snare
 	kit	dQuickHit,		dClap_S2			; Quick hit
 
 	kit	dTimpani,		dTimpani_S1			; Timpani
@@ -161,7 +160,6 @@ DACKit_ListS1P:
 	kit	dMuffledSnare,		dSnare_S1P			; Muffled snare
 	kit	dQuickLooseSnare,	dSnare_S1P			; Quick loose snare
 	kit	dSnareGo,		dGoSnare_S1P			; Snare + "Go!" (Launch Base, proto snare)
-	kit	dBassHeySnare,		dBassHeySnare_S1P		; Bass Hey + prototype snare
 
 	kit	dTimpani,		dTimpani_S1P			; Timpani
 	kit	dHiTimpaniS3,		dHiTimpani_S1P			; Hi-timpani
@@ -197,8 +195,8 @@ DACKit_ListS1P:
 ; the rest). Those bytes are what Sonic 2 plays; the prototype takes
 ; match them, so this list does not add another copy. Clap, scratch,
 ; and toms are Sample 3, 4, and 6. $86 and $8C are that tom at pitch
-; $0A. There is no prototype bongo. The "Go!" and Bass Hey mixes and
-; the mid-pitch snare stay what the S2 kit already uses.
+; $0A. There is no prototype bongo. The "Go!" mix and the mid-pitch snare
+; stay what the S2 kit already uses.
 DACKit_ListS2P:
 	kit	dKickS3,		dKick_S2
 	kit	dKick,			dKick_S2
@@ -212,7 +210,6 @@ DACKit_ListS2P:
 	kit	dMidpitchSnare,		dSnare_S1P
 	kit	dQuickLooseSnare,	dSnare_S2
 	kit	dSnareGo,		dGoSnare_S2
-	kit	dBassHeySnare,		dBassHeySnare_S2
 	kit	dQuickHit,		dClap_S2P
 
 	kit	dHighTom,		dHiTom_S2P
@@ -242,8 +239,8 @@ DACKit_ListS2P:
 ; ---------------------------------------------------------------
 ; HQ2 — matched HQ masters, retail S2 pitches
 ; ---------------------------------------------------------------
-; Same song drums as the S2 list. Go and Bass Hey use the HQ mixes
-; in the pad. Mid-pitch snare uses SnareHQ at the S1P pitch ratio.
+; Same song drums as the S2 list. Go+snare uses the HQ mix in the pad.
+; Mid-pitch snare uses SnareHQ at the S1P pitch ratio.
 DACKit_ListHQ2:
 	kit	dKickS3,		dKick_HQ2
 	kit	dKick,			dKick_HQ2
@@ -257,7 +254,6 @@ DACKit_ListHQ2:
 	kit	dMidpitchSnare,		dMidpitchSnare_HQ2
 	kit	dQuickLooseSnare,	dSnare_HQ2
 	kit	dSnareGo,		dGoSnare_HQ2
-	kit	dBassHeySnare,		dBassHeySnare_HQ2
 	kit	dQuickHit,		dClap_HQ2
 
 	kit	dTimpani,		dTimpani_HQ2

@@ -156,18 +156,13 @@ dacS1PVLowTimpani:	dcSample	TYPE_PCM, Timpani, 6178		; Very Low-Timpani (was 695
 
 dacE0:	dcSample	TYPE_PCM, SegaPCM, 16000, FLAGS_SFX		; $E0	- Sega!
 
-	; Bass Hey + snare, both at full level. Only samples that fall
-	; outside 8-bit are limited, the same way as the Go snare.
-	; Appended so every earlier sample ID stays put.
+	; Former Bass Hey + snare combo slots. TYPE_NONE keeps ids stable.
 	if SMPS_S3DACSamples||SMPS_SKDACSamples||SMPS_S3DDACSamples
-			; Bass Hey resampled 12279 -> 19090, plus SnareS3. 276 of 4245 limited.
-dacBassHeySnareS3:	dcSample TYPE_PCM, BassHeySnareS3, 19090
+dacBassHeySnareS3:	dcSample	TYPE_NONE					; removed
 	endif
 	if SMPS_S2DACSamples
-			; Bass Hey resampled 12279 -> 23784, plus the S2 snare. 222 of 5288 limited.
-dacBassHeySnareS2:	dcSample TYPE_PCM, BassHeySnareS2, 23784
-			; Same snare at the prototype rate. 152 of 3808 limited.
-dacBassHeySnareS1P:	dcSample TYPE_PCM, BassHeySnareS1P, 16433
+dacBassHeySnareS2:	dcSample	TYPE_NONE					; removed
+dacBassHeySnareS1P:	dcSample	TYPE_NONE					; removed
 			; Simon Wai clap, scratch, and tom. Hz is the NTSC Z80
 			; divided by that pitch byte's loop. Kick, snare, and
 			; timpani stay on the retail S2 rows above. $86 and $8C
@@ -209,9 +204,9 @@ dacHQScratch:		dcSample TYPE_PCM_TURBO, ScratchHQ, 32000
 dacHQHighBongo:		dcSample TYPE_PCM, BongoHQ, 25012	; retail 15232
 dacHQMidBongo:		dcSample TYPE_PCM, BongoHQ, 21467	; retail 13064
 dacHQLowBongo:		dcSample TYPE_PCM, BongoHQ, 16051	; retail 9806
-			; Approved 32 kHz Go+snare and Hey+snare, pitch-matched.
+			; Approved 32 kHz Go+snare, pitch-matched.
 dacHQGoSnare:		dcSample TYPE_PCM_TURBO, GoSnareHQ, 32000
-dacHQBassHeySnare:	dcSample TYPE_PCM_TURBO, BassHeySnareHQ, 32000
+dacHQBassHeySnare:	dcSample	TYPE_NONE					; removed (was Hey+snare)
 	endif
 			; HQ very-low bongo was removed for Go Gadget. Mid HQ bongo stays for the kit.
 dacGoGadget:	dcSample	TYPE_PCM, GoGadget, 12279			; "Go! Gadget!"
@@ -377,7 +372,7 @@ MegaPCM_DAC_Table_S3K:
 	; Appended so every earlier sample ID stays put.
 	if SMPS_S3DACSamples||SMPS_SKDACSamples||SMPS_S3DDACSamples
 			; Bass Hey resampled 12279 -> 19090, plus SnareS3. 276 of 4245 limited.
-	dcSample TYPE_PCM, BassHeySnareS3, 19090
+	dcSample	TYPE_NONE					; dacBassHeySnareS3 removed
 	endif
 	if SMPS_S2DACSamples
 			; Bass Hey resampled 12279 -> 23784, plus the S2 snare. 222 of 5288 limited.
@@ -593,11 +588,11 @@ MegaPCM_DAC_Table_S12:
 	; Appended so every earlier sample ID stays put.
 	if SMPS_S3DACSamples||SMPS_SKDACSamples||SMPS_S3DDACSamples
 			; Bass Hey resampled 12279 -> 19090, plus SnareS3. 276 of 4245 limited.
-	dcSample TYPE_PCM, BassHeySnareS3, 19090
+	dcSample	TYPE_NONE					; dacBassHeySnareS3 removed
 	endif
 	if SMPS_S2DACSamples
 			; Bass Hey resampled 12279 -> 23784, plus the S2 snare. 222 of 5288 limited.
-	dcSample TYPE_PCM, BassHeySnareS2, 23784
+	dcSample	TYPE_NONE					; dacBassHeySnareS2 removed
 			; Same snare at the prototype rate. 152 of 3808 limited.
 	dcSample	TYPE_NONE					; dacBassHeySnareS1P kit-only, not this kit
 			; Simon Wai clap, scratch, and tom. Hz is the NTSC Z80
@@ -809,13 +804,13 @@ MegaPCM_DAC_Table_S1P:
 	; Appended so every earlier sample ID stays put.
 	if SMPS_S3DACSamples||SMPS_SKDACSamples||SMPS_S3DDACSamples
 			; Bass Hey resampled 12279 -> 19090, plus SnareS3. 276 of 4245 limited.
-	dcSample TYPE_PCM, BassHeySnareS3, 19090
+	dcSample	TYPE_NONE					; dacBassHeySnareS3 removed
 	endif
 	if SMPS_S2DACSamples
 			; Bass Hey resampled 12279 -> 23784, plus the S2 snare. 222 of 5288 limited.
 	dcSample	TYPE_NONE					; dacBassHeySnareS2 kit-only, not this kit
 			; Same snare at the prototype rate. 152 of 3808 limited.
-	dcSample TYPE_PCM, BassHeySnareS1P, 16433
+	dcSample	TYPE_NONE					; dacBassHeySnareS1P removed
 			; Simon Wai clap, scratch, and tom. Hz is the NTSC Z80
 			; divided by that pitch byte's loop. Kick, snare, and
 			; timpani stay on the retail S2 rows above. $86 and $8C
@@ -1025,11 +1020,11 @@ MegaPCM_DAC_Table_S2P:
 	; Appended so every earlier sample ID stays put.
 	if SMPS_S3DACSamples||SMPS_SKDACSamples||SMPS_S3DDACSamples
 			; Bass Hey resampled 12279 -> 19090, plus SnareS3. 276 of 4245 limited.
-	dcSample TYPE_PCM, BassHeySnareS3, 19090
+	dcSample	TYPE_NONE					; dacBassHeySnareS3 removed
 	endif
 	if SMPS_S2DACSamples
 			; Bass Hey resampled 12279 -> 23784, plus the S2 snare. 222 of 5288 limited.
-	dcSample TYPE_PCM, BassHeySnareS2, 23784
+	dcSample	TYPE_NONE					; dacBassHeySnareS2 removed
 			; Same snare at the prototype rate. 152 of 3808 limited.
 	dcSample	TYPE_NONE					; dacBassHeySnareS1P kit-only, not this kit
 			; Simon Wai clap, scratch, and tom. Hz is the NTSC Z80
@@ -1241,7 +1236,7 @@ MegaPCM_DAC_Table_HQ2:
 	; Appended so every earlier sample ID stays put.
 	if SMPS_S3DACSamples||SMPS_SKDACSamples||SMPS_S3DDACSamples
 			; Bass Hey resampled 12279 -> 19090, plus SnareS3. 276 of 4245 limited.
-	dcSample TYPE_PCM, BassHeySnareS3, 19090
+	dcSample	TYPE_NONE					; dacBassHeySnareS3 removed
 	endif
 	if SMPS_S2DACSamples
 			; Bass Hey resampled 12279 -> 23784, plus the S2 snare. 222 of 5288 limited.
@@ -1296,7 +1291,7 @@ MegaPCM_DAC_Table_HQ2:
 			; HQ snare at S2 pitch. Both at gain 1.0, overflow limited.
 			; Go resampled 13482 -> 25012; Bass Hey 12279 -> 25012.
 	dcSample TYPE_PCM_TURBO, GoSnareHQ, 32000
-	dcSample TYPE_PCM_TURBO, BassHeySnareHQ, 32000
+	dcSample	TYPE_NONE					; dacHQBassHeySnare removed
 	endif
 			; HQ very-low bongo was removed for Go Gadget. Mid HQ bongo stays for the kit.
 	dcSample	TYPE_PCM, GoGadget, 12279			; "Go! Gadget!"
