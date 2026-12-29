@@ -1181,9 +1181,9 @@ MegaPCM_DAC_Table_HQ2:
 	dcSample	TYPE_PCM, HitDrum, 9687				; $C1	- Low-Hit Drum
 	dcSample	TYPE_PCM, MetalCrashHit, 7998			; $C2	- Metal Crash Hit
 	dcSample	TYPE_PCM, EchoedClapHit, 8492			; $C3	- Echoed Clap Hit
-	dcSample	TYPE_PCM_TURBO, HipHopHitKickHQ, 32000		; $C5	- HipHop Hit Kick (Jam 1 HQ)
-	dcSample	TYPE_PCM_TURBO, HipHopPowerKickHQ, 32000	; $C6	- HipHop Hit Power Kick (Jam 2 HQ)
-	dcSample	TYPE_PCM_TURBO, BassHeyHQ, 32000			; $C7	- Bass + "Hey!" HQ (Uhn)
+	dcSample	TYPE_PCM, HipHopHitKick, 12279			; $C5	- HipHop Hit Kick
+	dcSample	TYPE_PCM, HipHopPowerKick, 12279		; $C6	- HipHop Hit Power Kick
+	dcSample	TYPE_PCM_TURBO, BassHeyHQ, 32000			; $C7	- Bass + "Hey!" HQ
 	dcSample	TYPE_PCM, DanceStyleKick, 7998			; $C8	- Dance-Style Kick
 	dcSample	TYPE_PCM, HipHopHitKick2, 12279			; $C9	- HipHop Hit Kick 2
 	dcSample	TYPE_PCM, RevFadingWind, 7998			; $CA	- Reverse Fading Wind
@@ -1401,9 +1401,9 @@ MegaPCM_DAC_Table_S3KHQ:
 	dcSample	TYPE_PCM, HitDrum, 9687				; $C1	- Low-Hit Drum
 	dcSample	TYPE_PCM, MetalCrashHit, 7998			; $C2	- Metal Crash Hit
 	dcSample	TYPE_PCM, EchoedClapHit, 8492			; $C3	- Echoed Clap Hit
-	dcSample	TYPE_PCM_TURBO, HipHopHitKickHQ, 32000		; $C5	- HipHop Hit Kick (Jam 1 HQ)
-	dcSample	TYPE_PCM_TURBO, HipHopPowerKickHQ, 32000	; $C6	- HipHop Hit Power Kick (Jam 2 HQ)
-	dcSample	TYPE_PCM_TURBO, BassHeyHQ, 32000			; $C7	- Bass + "Hey!" HQ (Uhn)
+	dcSample	TYPE_PCM, HipHopHitKick, 12279			; $C5	- HipHop Hit Kick
+	dcSample	TYPE_PCM, HipHopPowerKick, 12279		; $C6	- HipHop Hit Power Kick
+	dcSample	TYPE_PCM_TURBO, BassHeyHQ, 32000			; $C7	- Bass + "Hey!" HQ
 	dcSample	TYPE_PCM, DanceStyleKick, 7998			; $C8	- Dance-Style Kick
 	dcSample	TYPE_PCM, HipHopHitKick2, 12279			; $C9	- HipHop Hit Kick 2
 	dcSample	TYPE_PCM, RevFadingWind, 7998			; $CA	- Reverse Fading Wind

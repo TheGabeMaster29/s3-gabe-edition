@@ -12,8 +12,6 @@
 		incdac	ComeOnHQ, "Sound/DAC/Sonic 2 HQ/ComeOnHQ.pcm"
 		incdac	WooHQ, "Sound/DAC/Sonic 2 HQ/WooHQ.pcm"
 		incdac	BassHeyHQ, "Sound/DAC/Sonic 2 HQ/BassHeyHQ.pcm"
-		incdac	HipHopHitKickHQ, "Sound/DAC/Sonic 2 HQ/HipHopHitKickHQ.pcm"
-		incdac	HipHopPowerKickHQ, "Sound/DAC/Sonic 2 HQ/HipHopPowerKickHQ.pcm"
 		incdac	GlassCrashHQ, "Sound/DAC/Sonic 2 HQ/GlassCrashHQ.pcm"
 		incdac	GlassCrashSnareHQ, "Sound/DAC/Sonic 2 HQ/GlassCrashSnareHQ.pcm"
 
