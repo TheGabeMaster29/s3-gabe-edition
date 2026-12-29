@@ -243,7 +243,7 @@ SW_FinalBoss_Mus_FinalBoss_PSG3:
 	smpsNoteFill        $06
 
 SW_FinalBoss_Mus_FinalBoss_Jump02:
-	dc.b	nBb5, $18, $18, $18, $0C, $0C
+	dc.b	nC6, $18, $18, $18, $0C, $0C
 	smpsJump            SW_FinalBoss_Mus_FinalBoss_Jump02
 
 ; DAC Data
