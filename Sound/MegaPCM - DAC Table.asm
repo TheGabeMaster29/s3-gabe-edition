@@ -1165,8 +1165,8 @@ MegaPCM_DAC_Table_HQ2:
 			; Sonic 3 & K
 	dcSample	TYPE_PCM_TURBO, GlassCrashSnareHQ, 32000	; $B0	- Glass Crash Snare HQ
 	dcSample	TYPE_PCM_TURBO, GlassCrashHQ, 32000		; $B1	- Glass Crash HQ
-	dcSample	TYPE_PCM, GlassCrashKick, 13482			; $B2	- Glass Crash Kick
-	dcSample	TYPE_PCM, QuietGlassCrash, 13482		; $B3	- Quiet Glass Crash
+	dcSample	TYPE_PCM_TURBO, GlassCrashKickHQ, 32000		; $B2	- Glass Crash Kick HQ
+	dcSample	TYPE_PCM_TURBO, QuietGlassCrashHQ, 32000		; $B3	- Quiet Glass Crash HQ
 	dcSample	TYPE_PCM, SnareKick, 7998			; $B4	- Snare + Kick
 	dcSample	TYPE_PCM, KickBass, 7998			; $B5	- Bassy Kick
 	dcSample	TYPE_PCM_TURBO, ComeOnHQ, 32000			; $B6	- "Come On!" HQ
