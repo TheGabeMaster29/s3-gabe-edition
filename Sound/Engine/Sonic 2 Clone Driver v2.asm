@@ -131,7 +131,7 @@ SMPS_UpdateDriver:
 
 UpdateMusic:
     if AudioMapper
-	jsr	(AudioMapper_SyncMapperLatch).l
+	jsr	(Ensure_AudioMapperSongPage).l
     endif
 	tst.b	SMPS_RAM.v_smps_delay_run(a6)
 	beq.s	.no_early_tempo
@@ -143,9 +143,6 @@ UpdateMusic:
 	bsr.s	DACUpdateTrack
 ; loc_71BD4:
 .dacdone:
-    if AudioMapper
-	jsr	(Ensure_AudioMapperSongPage).l
-    endif
 	moveq	#SMPS_MUSIC_FM_TRACK_COUNT-1,d7	; 6 FM tracks
 ; loc_71BDA:
 .bgmfmloop:

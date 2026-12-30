@@ -278,9 +278,6 @@ SoundOptions_Exit:
 		clr.l	(V_scroll_value).w
 		jsr	(DriverOptions_Save).l
 		jsr	(Hardcore_LoadSaves).l
-	    if AudioMapper
-		jsr	(Ensure_AudioMapperSongPage).l
-	    endif
 		cmpi.b	#1,(Sound_options_source).w
 		bne.s	.sega
 		moveq	#2,d0

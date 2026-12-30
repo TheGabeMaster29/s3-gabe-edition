@@ -1,37 +1,17 @@
 	if AudioMapper
 
 ; Songs and SFX are read on the 68k at $380000 while Mega PCM banks the Z80
-; ROM window per sample. Page 7 must be latched before SMPS FM/PSG reads.
-; Bank-8 DAC ($400000+) needs mapper page 8 while the Z80 is in a PCM loop
-; with startBank >= $40. Re-pin page 7 when playback is idle or ended.
+; ROM window per sample. Do not map page 8 on $A130FF for bank-8 hits; that
+; window must stay on the boot-pinned page 7. Re-pin after Z80 playback ends
+; in case SetBank disturbed the 68k mapper latch.
 
-AudioMapper_ExtendedStartBank = $40
-Z_MPCM_ActiveStartBank = Z_MPCM_DriverReady	; $1FC2 — startBank in ActiveSample
-
-; Put the 68k cartridge latch on the pinned song/SFX page (7).
+; Call before any SMPS read of song/SFX bytes in the pinned page.
 Ensure_AudioMapperSongPage:
 	move.b	#AudioMapper_Page,($A130FF).l
 	rts
 
 Restore_AudioMapperPinnedPage:
 	bra.s	Ensure_AudioMapperSongPage
-
-; If Mega PCM is playing an extended-bank sample, map page 8 for the Z80
-; window; otherwise keep the song page. Does not override an active page-8
-; mapping when startBank is still below $40.
-AudioMapper_SyncMapperLatch:
-	move.b	(Z80_RAM+Z_MPCM_LoopId).l,d0
-	cmpi.b	#Z_MPCM_LOOP_PCM,d0
-	blo.s	.songPage
-	move.b	(Z80_RAM+Z_MPCM_ActiveStartBank).l,d0
-	cmpi.b	#AudioMapper_ExtendedStartBank,d0
-	bhs.s	.extPage
-.songPage:
-	move.b	#AudioMapper_Page,($A130FF).l
-	rts
-.extPage:
-	move.b	#AudioMapper_Page+1,($A130FF).l
-	rts
 
 ; After Z80 DAC hold ends or Mega PCM is stopped.
 AudioMapper_OnDACPlaybackEnd:
@@ -44,6 +24,6 @@ AudioMapper_PollDACPlayback:
 	bhs.s	.still
 	jmp	(Ensure_AudioMapperSongPage).l
 .still:
-	jmp	(AudioMapper_SyncMapperLatch).l
+	rts
 
 	endif
