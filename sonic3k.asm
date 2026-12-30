@@ -14915,18 +14915,6 @@ DriverOptions_Load:
 		bls.s	.s3dok
 		moveq	#0,d0
 .s3dok:
-	; Ending: 0 default, 1 S1, 2 S3, 3 S3D. Shift 1/2 from the short
-	; three-option era (1=S3, 2=S3D) up one slot; 0 and 3 stay put.
-		cmpi.b	#7,d1
-		bne.s	.s3dstore
-		cmpi.b	#3,d0
-		bhi.s	.s3dstore
-		cmpi.b	#3,d0
-		beq.s	.s3dstore
-		tst.b	d0
-		beq.s	.s3dstore
-		addq.b	#1,d0
-.s3dstore:
 		move.b	d0,(a1)+
 		dbf	d1,.s3dopt
 		; SRAM_s3d_kits is a hole. S3D zone kits stay in S3D_Kit_Table
