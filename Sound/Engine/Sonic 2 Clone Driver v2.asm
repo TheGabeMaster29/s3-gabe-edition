@@ -117,11 +117,11 @@ SMPS_UpdateDriver:
 .locret:
     endif
 	bsr.w	TempoSpeedup
-    if SMPS_Z80DACInterrupts
-	bsr.w	Z80DAC_Service
-    endif
     if AudioMapper
 	jsr	(AudioMapper_PollDACPlayback).l
+    endif
+    if SMPS_Z80DACInterrupts
+	bsr.w	Z80DAC_Service
     endif
 	rts
 ; End of function SMPS_UpdateDriver
@@ -130,6 +130,9 @@ SMPS_UpdateDriver:
 ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
 
 UpdateMusic:
+    if AudioMapper
+	jsr	(Ensure_AudioMapperSongPage).l
+    endif
 	tst.b	SMPS_RAM.v_smps_delay_run(a6)
 	beq.s	.no_early_tempo
 	bsr.w	TempoWait

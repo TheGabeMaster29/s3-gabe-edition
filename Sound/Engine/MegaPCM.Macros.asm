@@ -139,10 +139,6 @@ incdac:	macro NAME, PATH
 
 MPCM_play:	macro SAMPLEIDOP
 	MPCM_stopZ80
-	if AudioMapper
-		move.b	SAMPLEIDOP, d2
-		jsr	(AudioMapper_OnDACSamplePlay).l
-	endif
 	move.b	SAMPLEIDOP, (MPCM_Z80_RAM+Z_MPCM_CommandInput).l
 	MPCM_startZ80
 	endm
