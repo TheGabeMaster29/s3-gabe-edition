@@ -1281,7 +1281,7 @@ SoundOptions_SyncLBZ1Row:
 		rts
 
 SoundOptions_DefaultSlot:
-		dc.b	0, 0, 3, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 4, 2, 1, 0, 2, 4, 3, 2
+		dc.b	0, 0, 3, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 4, 2, 1, 0, 2, 4, 2, 2
 		dc.b	3				; mode 22 (1UP): DEFAULT after 1/2/3
 		dc.b	0				; mode 23 (ICZ): custom .iczcycle order
 		dc.b	0				; mode 24 (LBZ1): custom .lbzcycle order
@@ -1909,8 +1909,6 @@ SoundOptions_StampVersion:
 		cmpi.b	#1,d0
 		beq.w	.s12name
 		cmpi.b	#2,d0
-		beq.w	.swname
-		cmpi.b	#3,d0
 		beq.w	.s3protodisp
 		bra.w	.default
 .mode25:
@@ -3050,7 +3048,7 @@ SoundOptions_ExtraMode:
 		dc.b	26, 2, 17, 28, 21, 18, 14, 7
 		dc.b	$FF, $FF, $FF
 SoundOptions_ExtraMax:
-		dc.b	3, 3, 0, 2, 1, 1, 5, 2, 1
+		dc.b	3, 2, 0, 2, 1, 1, 5, 2, 1
 		dc.b	5, 8, 1, 3, 3, 3, 4, 10
 		dc.b	0, 0, 0
 	if (SoundOptions_ExtraMax-SoundOptions_ExtraMode)<>PickerExtra

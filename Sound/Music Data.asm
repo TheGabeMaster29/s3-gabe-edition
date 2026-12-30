@@ -310,8 +310,6 @@ S12_S1GotThrough:	include "Sound/Music/S1/GotThrough.asm"
 	even
 S12_S2ActClear:	include "Sound/Music/S2/ActClear.asm"
 	even
-S12W_ActClear:	include "Sound/Music/S2/Proto/ActClear.asm"
-	even
 S12_S2Options:	include "Sound/Music/S2/Options.asm"
 	even
 S12W_LevelSelect:	include "Sound/Music/S2/Proto/LevelSelect.asm"
