@@ -203475,8 +203475,12 @@ SSLayoutData2_Kos:
 		; HQ PCM must sit before EndOfROM so MegaPCM sample offsets stay
 		; inside the ROM image the driver accepts (pad is still below $380000).
 		include "Sound/DAC HQ S2.asm"
+		; These four S3 HQ drums fit in the gap under the song bank.
+S3KHQ_LowBank set 1
+		include "Sound/DAC HQ S3.asm"
+S3KHQ_LowBank set 0
 		if *>AudioMapper_Window
-			fatal "HQ S2 samples crossed the song bank"
+			fatal "HQ samples crossed the song bank"
 		endif
 	endif
 
@@ -203547,6 +203551,14 @@ EndOfROM:
 		org	AudioMapper_PageFile
 		include "Sound/Music Data.asm"
 		include "Sound/SFX Data.asm"
+	if HQ_S2_Kit
+		; Remaining S3K HQ drums sit after the songs. Bank 7 stays
+		; mapped, so MegaPCM can read these samples.
+		include "Sound/DAC HQ S3.asm"
+		if *>$400000
+			fatal "S3K HQ drums crossed the 4MB ROM"
+		endif
+	endif
 	endif
 
 		END

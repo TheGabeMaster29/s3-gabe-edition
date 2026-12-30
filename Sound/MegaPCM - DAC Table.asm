@@ -1313,8 +1313,10 @@ MegaPCM_DAC_Table_HQ2:
 
 MegaPCM_DAC_Table_S3KHQ:
 ; S3K HQ kit. Same ids as MegaPCM_DAC_Table_S3K. Sonic Retro–sourced
-; voices are 32 kHz turbo (Emenheiser pack). S3 drums stay retail until
-; originals are obtained (Korg 01/W kit, Zero-G Datafile, etc.).
+; voices are 32 kHz turbo (Emenheiser pack). Matched Korg 01/W drums
+; replace the retail S3 hits below. Unpitched drums are 32 kHz turbo.
+; TomS3, ElectricTom, MetalHit3, and SnareS32 stay TYPE_PCM at 25100 Hz
+; so the lower rows can pitch-step. Unsourced drums stay retail.
 	if SMPS_S1DACSamples||SMPS_S2DACSamples
 			; Sonic 1 & 2
 			; type	pointer	Hz
@@ -1350,6 +1352,16 @@ MegaPCM_DAC_Table_S3KHQ:
 
 	if SMPS_S3DACSamples||SMPS_SKDACSamples||SMPS_S3DDACSamples
 			; Sonic 3 & K & 3D
+	if HQ_S2_Kit
+	dcSample	TYPE_PCM_TURBO, SnareS3HQ, 32000		; $92	- Snare (S3) HQ
+	dcSample	TYPE_PCM, TomS3HQ, 25100			; $93	- Hi-Tom (S3) HQ
+	dcSample	TYPE_PCM, TomS3HQ, 20149			; $94	- Mid-Tom (S3) HQ
+	dcSample	TYPE_PCM, TomS3HQ, 16918			; $95	- Low Tom (S3) HQ
+	dcSample	TYPE_PCM, TomS3HQ, 14449			; $96	- Floor-Tom (S3) HQ
+	dcSample	TYPE_PCM_TURBO, KickS3HQ, 32000			; $97	- Kick (S3) HQ
+	dcSample	TYPE_PCM_TURBO, MuffledSnareHQ, 32000		; $98	- Muffled Snare HQ
+	dcSample	TYPE_PCM_TURBO, CrashCymbalHQ, 32000		; $99	- Crash Cymbal HQ
+	else
 	dcSample	TYPE_PCM, SnareS3, 19090			; $92	- Snare (S3)
 	dcSample	TYPE_PCM, TomS3, 11274				; $93	- Hi-Tom (S3)
 	dcSample	TYPE_PCM, TomS3, 9050				; $94	- Mid-Tom (S3)
@@ -1358,8 +1370,23 @@ MegaPCM_DAC_Table_S3KHQ:
 	dcSample	TYPE_PCM, KickS3, 19090				; $97	- Kick (S3)
 	dcSample	TYPE_PCM, MuffledSnare, 19090			; $98	- Muffled Snare
 	dcSample	TYPE_PCM, CrashCymbal, 16766			; $99	- Crash Cymbal
+	endif
 	dcSample	TYPE_PCM, MetalHit, 9050			; $9B	- Low-Metal Hit
 	dcSample	TYPE_PCM, MetalHit, 7357			; $9C	- Metal Hit
+	if HQ_S2_Kit
+	dcSample	TYPE_PCM_TURBO, MetalHit2HQ, 32000		; $9D	- High-Metal Hit HQ
+	dcSample	TYPE_PCM, MetalHit3HQ, 25100			; $9E	- Higher-Metal Hit HQ
+	dcSample	TYPE_PCM, MetalHit3HQ, 19608			; $9F	- Mid-Metal Hit HQ
+	dcSample	TYPE_PCM_TURBO, ClapS3HQ, 32000			; $A0	- Clap (S3) HQ
+	dcSample	TYPE_PCM, ElectricTomHQ, 25100			; $A1	- Electric High-Tom HQ
+	dcSample	TYPE_PCM, ElectricTomHQ, 19337			; $A2	- Electric Mid-Tom HQ
+	dcSample	TYPE_PCM, ElectricTomHQ, 16497			; $A3	- Electric Low-Tom HQ
+	dcSample	TYPE_PCM, ElectricTomHQ, 13795			; $A4	- Electric Floor-Tom HQ
+	dcSample	TYPE_PCM, SnareS32HQ, 25100			; $A5	- Tight Snare HQ
+	dcSample	TYPE_PCM, SnareS32HQ, 20184			; $A6	- Mid-Pitch Snare HQ
+	dcSample	TYPE_PCM, SnareS32HQ, 17598			; $A7	- Loose Snare HQ
+	dcSample	TYPE_PCM, SnareS32HQ, 14502			; $A8	- Looser Snare HQ
+	else
 	dcSample	TYPE_PCM, MetalHit2, 14945			; $9D	- High-Metal Hit
 	dcSample	TYPE_PCM, MetalHit3, 12852			; $9E	- Higher-Metal Hit
 	dcSample	TYPE_PCM, MetalHit3, 10040			; $9F	- Mid-Metal Hit
@@ -1372,12 +1399,21 @@ MegaPCM_DAC_Table_S3KHQ:
 	dcSample	TYPE_PCM, SnareS32, 13482			; $A6	- Mid-Pitch Snare
 	dcSample	TYPE_PCM, SnareS32, 11755			; $A7	- Loose Snare
 	dcSample	TYPE_PCM, SnareS32, 9687			; $A8	- Looser Snare
+	endif
 	dcSample	TYPE_PCM, TimpaniS3, 12852			; $A9	- Hi-Timpani (S3)
 	dcSample	TYPE_PCM, TimpaniS3, 9358			; $AA	- Low-Timpani (S3)
 	dcSample	TYPE_PCM, TimpaniS3, 8492			; $AB	- Mid-Timpani (S3)
+	if HQ_S2_Kit
+	dcSample	TYPE_PCM_TURBO, SnareS33HQ, 32000		; $AC	- Quick Loose Snare HQ
+	else
 	dcSample	TYPE_PCM, SnareS33, 12279			; $AC	- Quick Loose Snare
+	endif
 	dcSample	TYPE_PCM, Click, 13482				; $AD	- Click
+	if HQ_S2_Kit
+	dcSample	TYPE_PCM_TURBO, PowerKickHQ, 32000		; $AE	- Power Kick HQ
+	else
 	dcSample	TYPE_PCM, PowerKick, 7998			; $AE	- Power Kick
+	endif
 	dcSample	TYPE_PCM, QuickGlassCrash, 7998			; $AF	- Quick Glass Crash
 	endif
 
@@ -1388,13 +1424,21 @@ MegaPCM_DAC_Table_S3KHQ:
 	dcSample	TYPE_PCM, GlassCrashKick, 13482			; $B2	- Glass Crash Kick
 	dcSample	TYPE_PCM, QuietGlassCrash, 13482		; $B3	- Quiet Glass Crash
 	dcSample	TYPE_PCM, SnareKick, 7998			; $B4	- Snare + Kick
+	if HQ_S2_Kit
+	dcSample	TYPE_PCM_TURBO, KickBassHQ, 32000		; $B5	- Bassy Kick HQ
+	else
 	dcSample	TYPE_PCM, KickBass, 7998			; $B5	- Bassy Kick
+	endif
 	dcSample	TYPE_PCM_TURBO, ComeOnHQ, 32000			; $B6	- "Come On!" HQ
 	dcSample	TYPE_PCM, LooseKick2, 7998			; $B9	- Mod Loose Kick
 	dcSample	TYPE_PCM_TURBO, WooHQ, 32000			; $BA	- "Woo!" HQ
 	dcSample	TYPE_PCM_TURBO, GoHQ, 32000			; $BB	- "Go!" HQ
 	dcSample	TYPE_PCM, SnareGo, 11755			; $BC	- Snare (S3) + "Go!"
+	if HQ_S2_Kit
+	dcSample	TYPE_PCM_TURBO, PowerTomHQ, 32000		; $BD	- Power Tom HQ
+	else
 	dcSample	TYPE_PCM, PowerTom, 16766			; $BD	- Power Tom
+	endif
 	dcSample	TYPE_PCM, WoodBlock, 10420			; $BE	- Hi-Wood Block
 	dcSample	TYPE_PCM, WoodBlock, 7998			; $BF	- Low-Wood Block
 	dcSample	TYPE_PCM, HitDrum, 14176			; $C0	- Hi-Hit Drum
