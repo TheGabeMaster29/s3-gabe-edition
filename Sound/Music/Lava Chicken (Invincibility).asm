@@ -16,16 +16,16 @@ Snd_LavaChicken_Invic_Header:
 	smpsHeaderPSG       Snd_LavaChicken_Invic_PSG2,	$F4, $06, $00, $00
 	smpsHeaderPSG       Snd_LavaChicken_Invic_PSG3,	$3B, $02, $00, $00
 
-; FM1 — disc hook lead (C natural minor), eighth-note ($04) grid
+; FM1 — disc hook lead (C natural minor); $08 = eighth at tempo $2C ($04 is a 16th)
 Snd_LavaChicken_Invic_FM1:
 	smpsSetvoice        $00
 
 Snd_LavaChicken_Invic_LoopFM1:
-	dc.b	nC4, $04, nC4, $04, nC4, $04, nEb4, $04, nC4, $04, nRst, $2C
-	dc.b	nC4, $04, nC4, $04, nC4, $04, nEb4, $04, nC4, $04, nRst, $2C
-	dc.b	nF4, $04, nF4, $04, nEb4, $04, nF4, $04, nEb4, $04, nC4, $04
-	dc.b	nBb3, $20, nRst, $08
-	dc.b	nC4, $04, nC4, $04, nC4, $04, nEb4, $04, nBb3, $10, nC4, $20
+	dc.b	nC4, $08, nC4, $08, nC4, $08, nEb4, $08, nC4, $08, nRst, $18
+	dc.b	nC4, $08, nC4, $08, nC4, $08, nEb4, $08, nC4, $08, nRst, $18
+	dc.b	nF4, $08, nF4, $08, nEb4, $08, nF4, $08, nEb4, $08, nC4, $08
+	dc.b	nBb3, $10
+	dc.b	nC4, $08, nC4, $08, nC4, $08, nEb4, $08, nBb3, $10, nC4, $10
 	smpsJump            Snd_LavaChicken_Invic_LoopFM1
 
 ; FM2 — bass (256 ticks)
@@ -45,11 +45,11 @@ Snd_LavaChicken_Invic_FM3:
 	smpsPan             panRight, $00
 
 Snd_LavaChicken_Invic_LoopFM3:
-	dc.b	nG3, $04, nG3, $04, nG3, $04, nBb3, $04, nG3, $04, nRst, $2C
-	dc.b	nG3, $04, nG3, $04, nG3, $04, nBb3, $04, nG3, $04, nRst, $2C
-	dc.b	nBb3, $04, nBb3, $04, nG3, $04, nBb3, $04, nG3, $04, nEb3, $04
-	dc.b	nF3, $20, nRst, $08
-	dc.b	nG3, $04, nG3, $04, nG3, $04, nBb3, $04, nF3, $10, nG3, $20
+	dc.b	nG3, $08, nG3, $08, nG3, $08, nBb3, $08, nG3, $08, nRst, $18
+	dc.b	nG3, $08, nG3, $08, nG3, $08, nBb3, $08, nG3, $08, nRst, $18
+	dc.b	nBb3, $08, nBb3, $08, nG3, $08, nBb3, $08, nG3, $08, nEb3, $08
+	dc.b	nF3, $10
+	dc.b	nG3, $08, nG3, $08, nG3, $08, nBb3, $08, nF3, $10, nG3, $10
 	smpsJump            Snd_LavaChicken_Invic_LoopFM3
 
 Snd_LavaChicken_Invic_FM4:
@@ -66,11 +66,11 @@ Snd_LavaChicken_Invic_PSG1:
 	smpsPSGvoice        sTone_0A
 
 Snd_LavaChicken_Invic_LoopPSG1:
-	dc.b	nC3, $04, nC3, $04, nC3, $04, nEb3, $04, nC3, $04, nRst, $2C
-	dc.b	nC3, $04, nC3, $04, nC3, $04, nEb3, $04, nC3, $04, nRst, $2C
-	dc.b	nF3, $04, nF3, $04, nEb3, $04, nF3, $04, nEb3, $04, nC3, $04
-	dc.b	nBb2, $20, nRst, $08
-	dc.b	nC3, $04, nC3, $04, nC3, $04, nEb3, $04, nBb2, $10, nC3, $20
+	dc.b	nC3, $08, nC3, $08, nC3, $08, nEb3, $08, nC3, $08, nRst, $18
+	dc.b	nC3, $08, nC3, $08, nC3, $08, nEb3, $08, nC3, $08, nRst, $18
+	dc.b	nF3, $08, nF3, $08, nEb3, $08, nF3, $08, nEb3, $08, nC3, $08
+	dc.b	nBb2, $10
+	dc.b	nC3, $08, nC3, $08, nC3, $08, nEb3, $08, nBb2, $10, nC3, $10
 	smpsJump            Snd_LavaChicken_Invic_LoopPSG1
 
 Snd_LavaChicken_Invic_PSG2:
