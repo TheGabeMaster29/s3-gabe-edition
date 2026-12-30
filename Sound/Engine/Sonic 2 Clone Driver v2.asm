@@ -4252,7 +4252,7 @@ S3K_ApplySTProto:
 	move.b	(S3D_Ending).w,d1
 	beq.s	.stendno
 	subq.b	#1,d1
-	cmpi.b	#2,d1
+	cmpi.b	#3,d1
 	bhs.s	.stendno
 	lea	S12_EndingTable(pc),a1
 	lsl.w	#2,d1
@@ -4473,7 +4473,7 @@ S3D_Apply:
 	; Credits Version lives in S3K_Ver_Table+14. S3D_Apply leaves the retail header.
 	bra.w	.no
 .ending:
-	driverPick	S3D_Ending,S12_EndingTable,2
+	driverPick	S3D_Ending,S12_EndingTable,3
 .oneup:
     if SoundOptionsMenu_Enable
 	move.b	(Game_mode).w,d2
@@ -4673,6 +4673,7 @@ S12_FinalTable:
 	dc.l	AudioPtr(S2_FinalBoss_End_Boss_Header)
 	dc.l	AudioPtr(S3D_Snd_FinalFight_Header)
 S12_EndingTable:
+	dc.l	AudioPtr(S1_End_Mus8B_Ending_Header)
 	dc.l	AudioPtr(Snd_S3_PresSega_Header)
 	dc.l	AudioPtr(S3D_Snd_Ending_Header)
 S12_OneUpTable:

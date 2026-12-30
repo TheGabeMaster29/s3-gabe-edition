@@ -1625,7 +1625,7 @@ SoundOptions_VersionInfo:
 .bending:
 		lea	(S3D_Ending).w,a1
 		moveq	#18,d2
-		moveq	#2,d3
+		moveq	#3,d3
 		rts
 .bmenu:
 		lea	(S3D_Menu).w,a1
@@ -1960,8 +1960,10 @@ SoundOptions_StampVersion:
 		tst.b	d0
 		beq.w	.default
 		cmpi.b	#1,d0
-		beq.w	.s3name
+		beq.w	.s1name
 		cmpi.b	#2,d0
+		beq.w	.s3name
+		cmpi.b	#3,d0
 		beq.w	.s3donly
 		bra.w	.default
 .mode19:
@@ -3188,7 +3190,7 @@ SoundOptions_ExtraMode:
 		dc.b	$FF, $FF, $FF
 SoundOptions_ExtraMax:
 		dc.b	3, 2, 0, 2, 1, 1, 6, 7, 2, 1
-		dc.b	5, 8, 1, 3, 3, 2, 4, 10
+		dc.b	5, 8, 1, 3, 3, 3, 4, 10
 		dc.b	0, 0, 0
 	if (SoundOptions_ExtraMax-SoundOptions_ExtraMode)<>PickerExtra
 		fatal "SoundOptions_ExtraMode size"
