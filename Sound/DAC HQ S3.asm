@@ -10,6 +10,8 @@
 		incdac	PowerKickHQ, "Sound/DAC/Sonic 3 HQ/PowerKickHQ.pcm"
 		incdac	KickBassHQ, "Sound/DAC/Sonic 3 HQ/KickBassHQ.pcm"
 		incdac	PowerTomHQ, "Sound/DAC/Sonic 3 HQ/PowerTomHQ.pcm"
+		; TR-626 loose SnareGo pitch + GoHQ. Gain 1.0, 8 limited. Fits under songs.
+		incdac	GoSnareS3HQ, "Sound/DAC/Sonic 3 HQ/GoSnareS3HQ.pcm"
 	else
 		incdac	CrashCymbalHQ, "Sound/DAC/Sonic 3 HQ/CrashCymbalHQ.pcm"
 		incdac	SnareS3HQ, "Sound/DAC/Sonic 3 HQ/SnareS3HQ.pcm"

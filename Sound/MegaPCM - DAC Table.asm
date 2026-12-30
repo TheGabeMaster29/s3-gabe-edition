@@ -1452,7 +1452,8 @@ MegaPCM_DAC_Table_S3KHQ:
 	dcSample	TYPE_PCM, LooseKick2, 7998			; $B9	- Mod Loose Kick
 	dcSample	TYPE_PCM_TURBO, WooHQ, 32000			; $BA	- "Woo!" HQ
 	dcSample	TYPE_PCM_TURBO, GoHQ, 32000			; $BB	- "Go!" HQ
-	dcSample	TYPE_PCM, SnareGo, 11755			; $BC	- Snare (S3) + "Go!"
+			; TR-626 loose pitch + GoHQ. Go at 193 samples @ 11755 timing.
+	dcSample	TYPE_PCM, GoSnareS3HQ, 11755			; $BC	- Snare + "Go!" HQ
 	if HQ_S2_Kit
 	dcSample	TYPE_PCM_TURBO, PowerTomHQ, 32000		; $BD	- Power Tom HQ
 	else
