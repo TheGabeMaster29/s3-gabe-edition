@@ -39,19 +39,16 @@ Snd_LavaChicken_Invic_LoopFM2:
 	dc.b	nBb1, $10, nEb2, $10, nF1, $10, nG1, $10
 	smpsJump            Snd_LavaChicken_Invic_LoopFM2
 
-; FM3 — countermelody (fills lead rests; C minor, not parallel to FM1)
+; FM3 — countermelody (C minor; plays all 64 ticks each bar, including lead rests)
 Snd_LavaChicken_Invic_FM3:
 	smpsSetvoice        $02
 	smpsPan             panRight, $00
 
 Snd_LavaChicken_Invic_LoopFM3:
-	; Bars 1–2: answer in the gap after "la / chicken" hits
-	dc.b	nRst, $18, nEb3, $08, nG3, $08, nBb3, $08, nG3, $08, nEb3, $08
-	dc.b	nRst, $18, nC3, $08, nEb3, $08, nG3, $08, nEb3, $08, nC3, $08
-	; Bar 3: slow line under Steve phrase
+	dc.b	nG3, $08, nEb3, $08, nG3, $08, nBb3, $08, nC4, $08, nBb3, $08, nG3, $08, nEb3, $08
+	dc.b	nBb3, $08, nG3, $08, nEb3, $08, nG3, $08, nBb3, $08, nC4, $08, nBb3, $08, nG3, $08
 	dc.b	nEb3, $10, nBb2, $10, nG2, $10, nEb3, $10
-	; Bar 4: climb into loop
-	dc.b	nBb2, $08, nC3, $08, nEb3, $08, nG3, $08, nF3, $10, nEb3, $10, nC3, $10
+	dc.b	nBb2, $08, nC3, $08, nEb3, $08, nG3, $08, nF3, $08, nEb3, $08, nC3, $08, nBb2, $08
 	smpsJump            Snd_LavaChicken_Invic_LoopFM3
 
 Snd_LavaChicken_Invic_FM4:
