@@ -4507,7 +4507,7 @@ S3D_Apply:
 	andi	#$FE,ccr
 	rts
 S3K_SuperInvincPick:
-	dc.b	1,2,3,0,4,5,0,0
+	dc.b	1,6,3,0,4,5,0,0
 	even
 S3D_TrackTable:
 	; Genesis level order: GG, RR, SS, DD, VV, Gene, PP. Acts 1 then 2.
@@ -4665,6 +4665,7 @@ S12_InvincTable:
 	dc.l	AudioPtr(Snd_S3_Invic_Header)
 	dc.l	AudioPtr(S3D_Snd_Invic_Header)
 	dc.l	AudioPtr(Snd_LavaChicken_Invic_Header)
+	dc.l	AudioPtr(S2_Super_Sonic_Header)
 S3D_BossTable:
 	dc.l	AudioPtr(S3D_Snd_Boss1_Header)
 	dc.l	AudioPtr(S3D_Snd_Boss2_Header)
