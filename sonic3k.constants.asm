@@ -295,7 +295,7 @@ SRAM_driver_titlecard	ds.w 2			; $2003F9: 0 unset, 1 off, 2 on
 SRAM_driver_hardcore	ds.w 2			; $2003FD: low byte hardcore mode (0 off, 1 on)
 ; Per-level kits: one odd byte each, after the retail FeRAM end ($2003FF).
 ; Retail competition / S3 / S&K blocks untouched.
-SongKit_Count = 30			; 29 picker rows + Yellow Desert ($40), not a row
+SongKit_Count = 30			; 29 picker rows + Yellow Desert ($3F), not a row
 SRAM_driver_kits	ds.w SongKit_Count
 ; One odd byte per act. 0 = the song's own header, 1 = the alternate.
 ; Ice Cap's alternate is Flintstones. Sandopolis's alternate is Yellow Desert.

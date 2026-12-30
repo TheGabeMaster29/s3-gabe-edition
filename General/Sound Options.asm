@@ -385,9 +385,9 @@ SoundOptions_ResolveKit:
 		beq.s	.superst
 		cmpi.b	#$36,d1
 		blo.s	.resolvelevel
-		cmpi.b	#$40,d1
-		bhs.s	.resolvelevel
-		cmpi.b	#$3A,d1
+		cmpi.b	#mus_YellowDesert,d1
+		bhi.s	.resolvelevel
+		cmpi.b	#$39,d1
 		bhs.s	.stzone
 		subi.b	#$36,d1
 		lea	(SoundOptions_STProtoExtraRow).l,a0
@@ -398,9 +398,9 @@ SoundOptions_ResolveKit:
 		moveq	#7,d0
 		bra.s	.extrahit
 .stzone:
-		; $3A-$3F play the matching campaign proto. Use that act's
+		; $39-$3E play the matching campaign proto. Use that act's
 		; Song_Kit_Table row and REV FREQ bit, same as the retail id.
-		subi.b	#$3A,d1
+		subi.b	#$39,d1
 		lea	(SoundOptions_STProtoZoneMusic).l,a0
 		move.b	(a0,d1.w),d1
 .resolvelevel:
@@ -3129,10 +3129,13 @@ SoundOptions_ExtraNames:
 	if (*-SoundOptions_ExtraNames)/4<>PickerExtra
 		fatal "SoundOptions_ExtraNames size"
 	endif
-; Sound test $35 → Super picker row. $36–$39 → extra picker kit rows (proto MJ).
+; Sound test $35 → Super picker row. $36–$38 → extra picker kit rows (proto MJ).
 SoundOptions_STProtoExtraRow:
-		dc.b	13, 15, 12, 8
-; Sound test $3A–$3F → retail campaign ids (CNZ1/2, ICZ1/2, LBZ1/2).
+		dc.b	13, 12, 8
+	if (*-SoundOptions_STProtoExtraRow)<>3
+		fatal "SoundOptions_STProtoExtraRow size"
+	endif
+; Sound test $39–$3E → retail campaign ids (CNZ1/2, ICZ1/2, LBZ1/2).
 SoundOptions_STProtoZoneMusic:
 		dc.b	mus_CNZ1, mus_CNZ2, mus_ICZ1, mus_ICZ2, mus_LBZ1, mus_LBZ2
 	if (*-SoundOptions_STProtoZoneMusic)<>6

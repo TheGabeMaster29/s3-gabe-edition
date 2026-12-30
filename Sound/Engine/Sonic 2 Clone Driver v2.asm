@@ -1438,7 +1438,7 @@ PlaySoundID:	; For the love of god, don't rearrange the order of the groups, it 
 	cmpi.w	#MusID__End,d7				; Is this music ($01 up to the last slot)?
 	bhs.s	.notmusic
     if Sonic3_Complete
-	; $34 is the S3D level picker. $35 = Super theme; $36-$3F = proto sound-test; $40 = Yellow Desert.
+	; $34 is the S3D level picker. $35 = Super; $36-$3E proto sound-test; $3F = Yellow Desert.
 	cmpi.w	#$34,d7
 	beq.s	.playmusic
 	cmpi.w	#$35,d7
@@ -4029,8 +4029,8 @@ SongVersion_Retarget:
 	tst.b	(Sound_test_raw).w
 	beq.s	.opt
 	clr.b	(Sound_test_raw).w
-	; Raw sound-test ids keep their own header. $35 Super; $36-$3F proto;
-	; including $3C ICZ1 proto and $3E LBZ1 proto. Origins/Cursed retarget those.
+	; Raw sound-test ids keep their own header. $35 Super; $36-$3E proto;
+	; $32 ending follows S3D_Ending; $3B ICZ1 / $3D LBZ1 Origins/Cursed retarget.
 	bsr.w	S3K_ApplySTProto
 	rts
 .opt:
@@ -4211,28 +4211,28 @@ S3K_ApplyMJVer:
 	andi	#$FE,ccr
 	rts
 
-; Sound test $35 = Super theme. $36-$39: MJ/proto table; $3A-$3F = campaign zone proto.
+; Sound test $35 = Super theme. $36-$38: MJ/proto; $39-$3E = campaign zone proto; $3F = YD.
 ; mus_SSZ ($15): S3K_Ver_Table+18: 1 proto alt row, 2 S3 Alone retail.
 S3K_ApplySTProto:
 	move.w	d0,-(sp)
 	cmpi.w	#mus_SSZ,d0
 	beq.w	.stssz
+	cmpi.w	#mus_Ending,d0
+	beq.w	.stending
 	cmpi.w	#mus_SuperTheme,d0
 	beq.w	.stsuper
 	cmpi.w	#$36,d0
 	blo	.stno
-	cmpi.w	#$40,d0
-	bhs	.stno
-	cmpi.w	#$3A,d0
+	cmpi.w	#mus_YellowDesert,d0
+	beq.w	.stno
+	cmpi.w	#$39,d0
 	bhs.w	.stzone
-	; $36/$38/$39 → AltTable 14/16/17 (shared MJ protos). $37 → retail ending.
+	; $36/$37/$38 → AltTable 14/16/17 (shared MJ protos).
 	subi.w	#$36,d0
 	move.w	d0,d2
-	cmpi.w	#1,d2
-	beq.s	.stmjretail
 	cmpi.w	#0,d2
 	beq.s	.stmj14
-	cmpi.w	#2,d2
+	cmpi.w	#1,d2
 	beq.s	.stmj16
 	moveq	#17,d2
 	bra.s	.stmjpick
@@ -4248,12 +4248,21 @@ S3K_ApplySTProto:
 	move.w	(sp)+,d0
 	ori	#1,ccr
 	rts
-.stmjretail:
-	lea	(S3K_ST_RetailTable).l,a1
-	lsl.w	#2,d2
-	movea.l	(a1,d2.w),a4
+.stending:
+	move.b	(S3D_Ending).w,d1
+	beq.s	.stendno
+	subq.b	#1,d1
+	cmpi.b	#3,d1
+	bhs.s	.stendno
+	lea	S12_EndingTable(pc),a1
+	lsl.w	#2,d1
+	movea.l	(a1,d1.w),a4
 	move.w	(sp)+,d0
 	ori	#1,ccr
+	rts
+.stendno:
+	move.w	(sp)+,d0
+	andi	#$FE,ccr
 	rts
 .stsuper:
 	moveq	#0,d2
@@ -4289,11 +4298,11 @@ S3K_ApplySTProto:
 	ori	#1,ccr
 	rts
 .stzone:
-	; $3A CNZ1 .. $3F LBZ2 → S3K_AltTable+8 .. +13.
-	; $3C follows ICZ1 Origins only. $3E follows LBZ1 Origins or Cursed Proto.
+	; $39 CNZ1 .. $3E LBZ2 → S3K_AltTable+8 .. +13.
+	; $3B follows ICZ1 Origins only. $3D follows LBZ1 Origins or Cursed Proto.
 	; Other ICZ1/LBZ1 settings leave those proto ids on proto.
 
-	subi.w	#$3A,d0
+	subi.w	#$39,d0
 	addi.w	#8,d0
 	move.w	d0,d2
 	cmpi.w	#10,d2

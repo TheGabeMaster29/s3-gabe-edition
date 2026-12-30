@@ -145,22 +145,21 @@ Music32:	include "Sound/Music/Game Complete (Sonic & Knuckles).asm"
 Music33:	include "Sound/Music/Credits (Sonic & Knuckles).asm"
 	even
 	if Sonic3_Complete
-; $35 = Super theme (S3K_ApplySTProto swaps via S3_Super). $36-$39: MJ/proto aliases.
-; $36 → S3K_AltTable 14; $37 → retail ending; $38/$39 → AltTable 16/17.
+; $35 = Super theme (S3K_ApplySTProto swaps via S3_Super). $36-$38: MJ/proto aliases.
+; $36 → S3K_AltTable 14; $37/$38 → AltTable 16/17.
 Music35:		equ	Music2C
 Music36:		equ	Music26
-Music37:		equ	Music32
-Music38:		equ	Music2D
-Music39:		equ	Music1F
+Music37:		equ	Music2D
+Music38:		equ	Music1F
 	even
-; $3A-$3F: metadata aliases; S3K_ApplySTProto plays campaign proto headers.
-Music3A:		equ	Music07
-Music3B:		equ	Music08
-Music3C:		equ	Music0B
-Music3D:		equ	Music0C
-Music3E:		equ	Music0D
-Music3F:		equ	Music0E
-Music40:	include "Sound/Music/Yellow Desert.asm"
+; $39-$3E: metadata aliases; S3K_ApplySTProto plays campaign proto headers.
+Music39:		equ	Music07
+Music3A:		equ	Music08
+Music3B:		equ	Music0B
+Music3C:		equ	Music0C
+Music3D:		equ	Music0D
+Music3E:		equ	Music0E
+Music3F:	include "Sound/Music/Yellow Desert.asm"
 	even
 ; Sonic 3D Blast (Clownacy improved). Game Over, Act Clear, 1-up,
 ; invincibility, and the chaos emerald are not here: they match S3&K
