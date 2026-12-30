@@ -15102,10 +15102,15 @@ JingleVer_LoadFromSRAM:
 		move.b	(a0),d0
 		cmpi.w	#1,d1
 		bne.s	.clearok
-		; Old Act Clear saves used 4 for proto. 1 and 2 were the same S1/S2 jingle.
-		cmpi.b	#4,d0
-		bne.s	.clearok
-		moveq	#3,d0
+		; Act Clear: drop Simon Wai (2→S1*S2). Proto was 3 or 4, now stored as 2.
+		cmpi.b	#2,d0
+		bne.s	.clearproto
+		moveq	#1,d0
+		bra.s	.clearok
+.clearproto:
+		cmpi.b	#3,d0
+		blo.s	.clearok
+		moveq	#2,d0
 .clearok:
 		cmp.b	JingleVer_LoadMax(pc,d1.w),d0
 		bls.s	.ok
@@ -15121,7 +15126,7 @@ JingleVer_LoadFromSRAM:
 		movem.l	(sp)+,d0-d1/a0-a1
 		rts
 JingleVer_LoadMax:
-		dc.b	3, 3, 0, 1, 1, 0
+		dc.b	3, 2, 0, 1, 1, 0
 		even
 
 

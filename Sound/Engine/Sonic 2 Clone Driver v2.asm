@@ -4441,7 +4441,7 @@ S3D_Apply:
     endif
 	driverPick	Jingle_Ver_Table,S12_OneUpTable,3
 .actclear:
-	driverPick	Jingle_Ver_Table+1,S12_ClearTable,3
+	driverPick	Jingle_Ver_Table+1,S12_ClearTable,2
 .gameover:
 	driverPick	Jingle_Ver_Table+4,S12_GameOverTable,1
 .drown:
@@ -4617,7 +4617,6 @@ S12_OneUpTable:
 	dc.l	AudioPtr(Snd_S3_1UP_Header)
 S12_ClearTable:
 	dc.l	AudioPtr(S1_GotThrough_Header)
-	dc.l	AudioPtr(SW_Clr_Mus_ActClear_Header)
 	dc.l	AudioPtr(Snd_Results_Proto_Header)
 S12_GameOverTable:
 	dc.l	AudioPtr(S2_GO_GOver_Header)
