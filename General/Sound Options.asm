@@ -1557,12 +1557,27 @@ SoundOptions_VersionInfo:
 		cmpi.b	#$36,d0
 		beq.w	.stproto14
 		cmpi.b	#$37,d0
-		beq.w	.bending
-		cmpi.b	#$38,d0
 		beq.w	.stproto16
-		cmpi.b	#$39,d0
+		cmpi.b	#$38,d0
 		beq.w	.stproto17
-		bra.w	.blevel
+		cmpi.b	#$39,d0
+		blo.w	.blevel
+		cmpi.b	#$3F,d0
+		bhs.w	.blevel
+		bra.w	.stprotozone
+.stprotozone:
+		subi.b	#$39,d0
+		addi.b	#6,d0
+		cmpi.b	#8,d0
+		beq.w	.icz1tri
+		cmpi.b	#9,d0
+		beq.w	.icz2tri
+		cmpi.b	#10,d0
+		beq.w	.lbz1tri
+		bsr.w	SoundOptions_S3KVerInfo
+		tst.w	d0
+		bmi.w	.none
+		rts
 .bsuper:
 		lea	(S3_Super).w,a1
 		moveq	#29,d2
@@ -1609,7 +1624,7 @@ SoundOptions_VersionInfo:
 		rts
 .bending:
 		lea	(S3D_Ending).w,a1
-		moveq	#10,d2
+		moveq	#18,d2
 		moveq	#2,d3
 		rts
 .bmenu:
@@ -1945,10 +1960,10 @@ SoundOptions_StampVersion:
 		tst.b	d0
 		beq.w	.default
 		cmpi.b	#1,d0
-		beq.w	.s1name
-		cmpi.b	#2,d0
 		beq.w	.s3name
-		bra.w	.s3donly
+		cmpi.b	#2,d0
+		beq.w	.s3donly
+		bra.w	.default
 .mode19:
 		tst.b	d0
 		beq.w	.default
