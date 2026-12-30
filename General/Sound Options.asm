@@ -62,7 +62,7 @@ SoundOpt_PlaneWidth = 40
 	if strlen("MUSIC TRACK: ")+strlen("SPECIAL STAGE")>SoundOpt_PlaneWidth
 		fatal "Special Stage name does not fit the plane"
 	endif
-	if strlen("MUSIC VERSION:")+1+strlen("Flintstones")>SoundOpt_PlaneWidth
+	if strlen("MUSIC VERSION:")+1+strlen("THE FLINTSTONES")>SoundOpt_PlaneWidth
 		fatal "Version row does not fit the plane"
 	endif
 	if strlen("MUSIC VERSION:")+1+strlen("Cursed Proto")>SoundOpt_PlaneWidth
@@ -113,6 +113,7 @@ SoundOpt_NinekoGGBossNameLen = 17
 SoundOpt_S3UnusedNameLen = 9
 SoundOpt_S1ProtoNameLen = 8
 SoundOpt_S3C0517NameLen = 8
+SoundOpt_FlintNameLen = 15
 
 GOCampaign_Count = 24
 GOTwop_Count = 5
@@ -1660,7 +1661,7 @@ SoundOptions_StampVersion:
 		tst.b	d2
 		bne.s	.ydz
 		lea	(SoundOptions_FlintName).l,a0
-		moveq	#11-1,d1
+		moveq	#SoundOpt_FlintNameLen-1,d1
 		bra.w	.copy
 .ydz:
 		lea	(SoundOptions_YdzName).l,a0
@@ -1966,7 +1967,7 @@ SoundOptions_StampVersion:
 		cmpi.b	#1,d0
 		bne.w	.s3protodisp
 		lea	(SoundOptions_FlintName).l,a0
-		moveq	#11-1,d1
+		moveq	#SoundOpt_FlintNameLen-1,d1
 		bra.w	.copy
 .mode24:
 		tst.b	d0
@@ -2932,7 +2933,7 @@ SoundOptions_OriginsName:
 		dc.b	"Origins"
 		even
 SoundOptions_FlintName:
-		dc.b	"Flintstones"
+		dc.b	"THE FLINTSTONES"
 SoundOptions_YdzName:
 		dc.b	"Meta YDZ"
 SoundOptions_S3ProtoName:
