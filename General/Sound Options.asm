@@ -375,13 +375,21 @@ SoundOptions_ResolveKit:
 		beq.w	.ydzmeta
 		cmpi.b	#$35,d1
 		blo.s	.resolvelevel
-		cmpi.b	#$39,d1
+		cmpi.b	#$3F,d1
 		bhs.s	.resolvelevel
+		cmpi.b	#$39,d1
+		bhs.s	.stzone
 		subi.b	#$35,d1
 		lea	(SoundOptions_STProtoExtraRow).l,a0
 		moveq	#0,d0
 		move.b	(a0,d1.w),d0
 		bra.s	.extrahit
+.stzone:
+		; $39-$3E play the matching campaign proto. Use that act's
+		; Song_Kit_Table row and REV FREQ bit, same as the retail id.
+		subi.b	#$39,d1
+		lea	(SoundOptions_STProtoZoneMusic).l,a0
+		move.b	(a0,d1.w),d1
 .resolvelevel:
 		lea	(SoundOptions_LevelMusic).l,a0
 		moveq	#0,d0
@@ -3031,6 +3039,12 @@ SoundOptions_ExtraNames:
 ; Sound test $35–$38 → extra picker kit row (Credits / Ending / Comp / Knux).
 SoundOptions_STProtoExtraRow:
 		dc.b	12, 14, 11, 7
+; Sound test $39–$3E → retail campaign ids (CNZ1/2, ICZ1/2, LBZ1/2).
+SoundOptions_STProtoZoneMusic:
+		dc.b	mus_CNZ1, mus_CNZ2, mus_ICZ1, mus_ICZ2, mus_LBZ1, mus_LBZ2
+	if (*-SoundOptions_STProtoZoneMusic)<>6
+		fatal "SoundOptions_STProtoZoneMusic size"
+	endif
 
 SoundOptions_ExtraMusic:
 		dc.b	mus_ExtraLife, mus_GotThroughAct, mus_Emerald
