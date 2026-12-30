@@ -2339,10 +2339,23 @@ SoundOptions_PlayLevelMusic:
 		move.b	(a0,d0.w),d0
 		andi.w	#$FF,d0
 .play:
+		cmpi.b	#mus_SuperTheme,d0
+		bne.s	.playmusic
+		moveq	#0,d1
+		move.b	(S3_Super).w,d1
+		andi.b	#7,d1
+		cmpi.b	#6,d1
+		beq.s	.supercnoop
+		cmpi.b	#7,d1
+		beq.s	.supercnoop
+		st	(Sound_test_raw).w
+.playmusic:
 		; Play_Music only queues the id. Level select return reads
 		; Current_music to decide whether Data Select can keep playing.
 		move.w	d0,(Current_music).w
 		jmp	(Play_Music).l
+.supercnoop:
+		rts
 
 ; ---------------------------------------------------------------------------
 SoundOptions_SoundTest:
