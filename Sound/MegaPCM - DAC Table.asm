@@ -1317,29 +1317,48 @@ MegaPCM_DAC_Table_S3KHQ:
 ; replace the retail S3 hits below. Unpitched drums are 32 kHz turbo.
 ; TomS3, ElectricTom, MetalHit3, and SnareS32 stay TYPE_PCM at 25100 Hz
 ; so the lower rows can pitch-step. Unsourced drums stay retail.
+; S1/S2 slots follow DACKit_ListS3K: those ids play the S3 drums, using
+; the HQ samples and rates already on this kit. $85 Timpani stays the
+; S1/S2 recording, because the S3K list does not remap that id.
 	if SMPS_S1DACSamples||SMPS_S2DACSamples
-			; Sonic 1 & 2
+			; Sonic 1 & 2 ids, played as the S3 kit drums
 			; type	pointer	Hz
-	dcSample	TYPE_PCM, Kick, 8201				; $81	- Kick
-	dcSample	TYPE_PCM, Snare, 23784				; $82	- Snare
+	if HQ_S2_Kit
+	dcSample	TYPE_PCM_TURBO, KickS3HQ, 32000			; $81	- Kick (S3 HQ)
+	dcSample	TYPE_PCM_TURBO, SnareS3HQ, 32000		; $82	- Snare (S3 HQ)
+	else
+	dcSample	TYPE_PCM, KickS3, 19090				; $81	- Kick (S3)
+	dcSample	TYPE_PCM, SnareS3, 19090			; $82	- Snare (S3)
+	endif
 	dcSample	TYPE_PCM, Timpani, 7328				; $85	- Timpani
-	dcSample	TYPE_PCM, Timpani, 9635				; $88	- Hi-Timpani
-	dcSample	TYPE_PCM, Timpani, 8720				; $89	- Mid-Timpani
-	dcSample	TYPE_PCM, Timpani, 7138				; $8A	- Low-Timpani
-	dcSample	TYPE_PCM, Timpani, 6957				; $8B	- Very Low-Timpani
+	dcSample	TYPE_PCM, TimpaniS3, 12852			; $88	- Hi-Timpani (S3)
+	dcSample	TYPE_PCM, TimpaniS3, 8492			; $89	- Mid-Timpani (S3)
+	dcSample	TYPE_PCM, TimpaniS3, 9358			; $8A	- Low-Timpani (S3)
+	dcSample	TYPE_PCM, TimpaniS3, 9358			; $8B	- Very Low-Timpani (S3 low)
 	endif
 
 	if SMPS_S2DACSamples
-			; Sonic 2
-	dcSample	TYPE_PCM, Clap, 17127				; $83	- Clap
-	dcSample	TYPE_PCM, Scratch, 15232			; $84	- Scratch
-	dcSample	TYPE_PCM, Tom, 13714				; $86	- Hi-Tom
-	dcSample	TYPE_PCM, Tom, 22799				; $8C	- Mid-Tom
-	dcSample	TYPE_PCM, Tom, 18262				; $8D	- Low-Tom
-	dcSample	TYPE_PCM, Tom, 15232				; $8E	- Floor-Tom
-	dcSample	TYPE_PCM, Bongo, 15232				; $8F	- Hi-Bongo
-	dcSample	TYPE_PCM, Bongo, 13064				; $90	- Mid-Bongo
-	dcSample	TYPE_PCM, Bongo, 9806				; $91	- Low-Bongo
+			; Sonic 2 ids, played as the S3 kit drums
+	if HQ_S2_Kit
+	dcSample	TYPE_PCM_TURBO, ClapS3HQ, 32000			; $83	- Clap (S3 HQ)
+	else
+	dcSample	TYPE_PCM, ClapS3, 14945				; $83	- Clap (S3)
+	endif
+	dcSample	TYPE_PCM, ScratchS3, 7998			; $84	- Scratch (S3)
+	if HQ_S2_Kit
+	dcSample	TYPE_PCM, TomS3HQ, 25100			; $86	- Hi-Tom (S3 HQ)
+	dcSample	TYPE_PCM, TomS3HQ, 20149			; $8C	- Mid-Tom (S3 HQ)
+	dcSample	TYPE_PCM, TomS3HQ, 16918			; $8D	- Low-Tom (S3 HQ)
+	dcSample	TYPE_PCM, TomS3HQ, 14449			; $8E	- Floor-Tom (S3 HQ)
+	else
+	dcSample	TYPE_PCM, TomS3, 11274				; $86	- Hi-Tom (S3)
+	dcSample	TYPE_PCM, TomS3, 9050				; $8C	- Mid-Tom (S3)
+	dcSample	TYPE_PCM, TomS3, 7599				; $8D	- Low Tom (S3)
+	dcSample	TYPE_PCM, TomS3, 6490				; $8E	- Floor-Tom (S3)
+	endif
+	dcSample	TYPE_PCM, WoodBlock, 10420			; $8F	- Hi-Bongo (S3 hi wood)
+	dcSample	TYPE_PCM, WoodBlock, 9500			; $90	- Mid-Bongo (S3 mid wood)
+	dcSample	TYPE_PCM, WoodBlock, 7998			; $91	- Low-Bongo (S3 low wood)
 			; Snare and "Go!" are both at gain 1.0, matching the
 			; standalone samples. 12 samples in the S2 file and 11 in
 			; the S1P file exceed ±127 and are limited there.
