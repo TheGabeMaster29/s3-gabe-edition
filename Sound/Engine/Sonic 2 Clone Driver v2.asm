@@ -4507,7 +4507,7 @@ S3D_Apply:
 	andi	#$FE,ccr
 	rts
 S3K_SuperInvincPick:
-	dc.b	1,6,3,0,4,5,0,0
+	dc.b	7,6,3,0,4,5,0,0
 	even
 S3D_TrackTable:
 	; Genesis level order: GG, RR, SS, DD, VV, Gene, PP. Acts 1 then 2.
@@ -4635,7 +4635,7 @@ S12_EndingTable:
 	dc.l	AudioPtr(Snd_S3_PresSega_Header)
 	dc.l	AudioPtr(S3D_Snd_Ending_Header)
 S12_OneUpTable:
-	dc.l	AudioPtr(S1_1UP_Mus88_Extra_Life_Header)
+	dc.l	AudioPtr(S2_1UP_ExtraLife_Header)
 	dc.l	AudioPtr(Snd_S3_1UP_Proto_Header)
 	dc.l	AudioPtr(Snd_S3_1UP_Header)
 S12_ClearTable:
@@ -4656,7 +4656,7 @@ S12_MenuTable:
 	dc.l	AudioPtr(S2_Opt_Options_Header)
 	dc.l	AudioPtr(S3D_Snd_Menu_Header)
 S12_ContTable:
-	dc.l	AudioPtr(S1_Cont_Mus90_Continue_Screen_Header)
+	dc.l	AudioPtr(S2_Cont_Continue_Header)
 	dc.l	AudioPtr(Snd_S3_Continue_Header)
 S12_InvincTable:
 	dc.l	AudioPtr(S1_Inv_Mus87_Invincibility_Header)
@@ -4666,6 +4666,7 @@ S12_InvincTable:
 	dc.l	AudioPtr(S3D_Snd_Invic_Header)
 	dc.l	AudioPtr(Snd_LavaChicken_Invic_Header)
 	dc.l	AudioPtr(S2_Super_Sonic_Header)
+	dc.l	AudioPtr(S2_Super_Sonic_SW_Header)
 S3D_BossTable:
 	dc.l	AudioPtr(S3D_Snd_Boss1_Header)
 	dc.l	AudioPtr(S3D_Snd_Boss2_Header)
