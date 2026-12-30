@@ -347,7 +347,7 @@ SRAM_s3d_boss_mini	ds.w 1	; 0 Default, 1 S1, 2 SW, 3 S2, 4 S3, 5–7 S3D bosses,
 SRAM_s3d_boss_main	ds.w 1	; 0 Default, 1 S1, 2 SW, 3 S2, 4–6 S3D bosses, 7–8 Nineko
 SRAM_s3d_final		ds.w 1
 SRAM_s3d_credits	ds.w 1	; 0 S&K, 1 S3 Alone, 2 S3D
-SRAM_s3d_ending		ds.w 1	; 0 S&K, 1 S3 Alone, 2 S3D
+SRAM_s3d_ending		ds.w 1	; 0 default, 1 S3, 2 S3D (3 from old builds loads as 2)
 SRAM_s3d_menu		ds.w 1	; Data Select: 0 retail, 1–2 S12_MenuTable, 3 S3D menu
 SRAM_s3d_comp_menu	= SRAM_s3d_kits	; Comp. menu ver. lives in kit-hole byte 0
 SRAM_s3_title		ds.w 1

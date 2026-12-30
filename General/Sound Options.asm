@@ -3188,7 +3188,7 @@ SoundOptions_ExtraMode:
 		dc.b	$FF, $FF, $FF
 SoundOptions_ExtraMax:
 		dc.b	3, 2, 0, 2, 1, 1, 6, 7, 2, 1
-		dc.b	5, 8, 1, 3, 3, 3, 4, 10
+		dc.b	5, 8, 1, 3, 3, 2, 4, 10
 		dc.b	0, 0, 0
 	if (SoundOptions_ExtraMax-SoundOptions_ExtraMode)<>PickerExtra
 		fatal "SoundOptions_ExtraMode size"

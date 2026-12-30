@@ -14913,7 +14913,15 @@ DriverOptions_Load:
 		move.b	.s3dmax(pc,d1.w),d2
 		cmp.b	d2,d0
 		bls.s	.s3dok
+		cmpi.b	#7,d1
+		bne.s	.s3dclip0
+		cmpi.b	#3,d0
+		beq.s	.s3dend3
+.s3dclip0:
 		moveq	#0,d0
+		bra.s	.s3dok
+.s3dend3:
+		moveq	#2,d0
 .s3dok:
 		move.b	d0,(a1)+
 		dbf	d1,.s3dopt
@@ -14941,7 +14949,7 @@ DriverOptions_Load:
 ; d1=12 includes S1/S2 zone themes after the S3D acts. d1=11 Mini-Boss max 10,
 ; d1=10 Boss max 8. d1=2 is Knuckles: 0 default, 1 S3, 2 proto.
 .s3dmax:
-		dc.b	3, 5, 2, 5, 2, 2, 3, 3, 2, 4, 8, 10, S3D_TrackCount+S12_TrackCount-1
+		dc.b	3, 5, 2, 5, 2, 2, 3, 2, 2, 4, 8, 10, S3D_TrackCount+S12_TrackCount-1
 		even
 .slotkits:
 		lea	(SRAM_slot_kits).l,a0
@@ -15294,7 +15302,7 @@ DriverOptions_Save:
 		blo.s	.jver
 		bra.s	.slotkits
 .s3dmax:
-		dc.b	3, 5, 2, 5, 2, 2, 3, 3, 2, 4, 8, 10, S3D_TrackCount+S12_TrackCount-1
+		dc.b	3, 5, 2, 5, 2, 2, 3, 2, 2, 4, 8, 10, S3D_TrackCount+S12_TrackCount-1
 .jvermax:
 		dc.b	3, 3, 0, 1, 1, 0
 		even
