@@ -63,7 +63,7 @@ Snd_LavaChicken_Invic_DAC:
 
 Snd_LavaChicken_Invic_PSG1:
 	smpsPSGvoice        sTone_0C
-	smpsPSGAlterVol     $01
+	smpsPSGAlterVol     $FF
 
 Snd_LavaChicken_Invic_LoopPSG1:
 	dc.b	nC3, $08, nC3, $08, nC3, $08, nEb3, $08, nC3, $08, nRst, $18
