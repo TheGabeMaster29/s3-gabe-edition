@@ -4269,11 +4269,11 @@ S3K_ApplySTProto:
 	move.b	(S3_Super).w,d2
 	andi.b	#7,d2
 	cmpi.b	#3,d2
-	beq.w	.stsuperinv
+	beq.s	.stsuperskinv
 	cmpi.b	#6,d2
-	beq.w	.stsuperinv
+	beq.w	.stsupernoop
 	cmpi.b	#7,d2
-	beq.w	.stsuperinv
+	beq.w	.stsupernoop
 	moveq	#0,d1
 	lea	S3K_SuperInvincPick(pc),a2
 	move.b	(a2,d2.w),d1
@@ -4281,18 +4281,13 @@ S3K_ApplySTProto:
 	lsl.w	#2,d1
 	movea.l	(a1,d1.w),a4
 	bra.s	.stsuperout
-.stsuperinv:
-	move.b	(S3_Invinc).w,d1
-	beq.s	.stsuperretail
-	subq.b	#1,d1
-	cmpi.b	#6,d1
-	bhs.s	.stsuperretail
-	lea	S12_InvincTable(pc),a1
-	lsl.w	#2,d1
-	movea.l	(a1,d1.w),a4
+.stsuperskinv:
+	movea.l	#AudioPtr(Snd_Invic_Header),a4
 	bra.s	.stsuperout
-.stsuperretail:
-	movea.l	#AudioPtr(Snd_S3_Invic_Header),a4
+.stsupernoop:
+	move.w	(sp)+,d0
+	andi	#$FE,ccr
+	rts
 .stsuperout:
 	move.w	(sp)+,d0
 	ori	#1,ccr

@@ -1138,19 +1138,20 @@ SoundOptions_CycleVersion:
 		move.b	d0,(a1)
 		bra.w	SoundOptions_PlayIfC
 
-; SUPER SONIC theme: see SoundOptions_SuperMusicNames (0–7).
+; SUPER FORM theme: see SoundOptions_SuperMusicNames (0–7).
 .supercycle:
 		move.b	(a1),d0
 		btst	#button_left,d1
 		beq.s	.superup
-		tst.b	d0
-		beq.w	SoundOptions_PlayIfC
 		subq.b	#1,d0
+		bpl.s	.superstore
+		moveq	#SuperMusic_OptCount-1,d0
 		bra.s	.superstore
 .superup:
-		cmpi.b	#SuperMusic_OptCount-1,d0
-		bhs.w	SoundOptions_PlayIfC
 		addq.b	#1,d0
+		cmpi.b	#SuperMusic_OptCount,d0
+		blo.s	.superstore
+		moveq	#0,d0
 .superstore:
 		move.b	d0,(a1)
 		bra.w	SoundOptions_PlayIfC
@@ -3117,7 +3118,7 @@ Jingle_Name_Cont:	levselstr "CONTINUE"
 Jingle_Name_Drown:	levselstr "DROWNING"
 Jingle_Name_GameOver:	levselstr "GAME OVER"
 Jingle_Name_Invinc:	levselstr "INVINCIBILITY"
-Jingle_Name_Super:	levselstr "SUPER SONIC"
+Jingle_Name_Super:	levselstr "SUPER FORM"
 Jingle_Name_Knux:	levselstr "KNUCKLES"
 Jingle_Name_Title:	levselstr "TITLE SCREEN"
 Slot_Name_Sphere:	levselstr "BLUE SPHERE"
