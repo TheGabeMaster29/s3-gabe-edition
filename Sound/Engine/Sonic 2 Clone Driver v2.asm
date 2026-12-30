@@ -4465,7 +4465,7 @@ S3D_Apply:
 .continue:
 	driverPick	S3_Continue,S12_ContTable,2
 .invinc:
-	driverPick	S3_Invinc,S12_InvincTable,5
+	driverPick	S3_Invinc,S12_InvincTable,6
 .knuckles:
 	move.b	(S3_Knuckles).w,d1
 	beq.w	.no
@@ -4641,6 +4641,7 @@ S12_InvincTable:
 	dc.l	AudioPtr(S2_Inv_Invincible_Header)
 	dc.l	AudioPtr(Snd_S3_Invic_Header)
 	dc.l	AudioPtr(S3D_Snd_Invic_Header)
+	dc.l	AudioPtr(Snd_LavaChicken_Invic_Header)
 S3D_BossTable:
 	dc.l	AudioPtr(S3D_Snd_Boss1_Header)
 	dc.l	AudioPtr(S3D_Snd_Boss2_Header)

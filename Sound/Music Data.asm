@@ -324,6 +324,8 @@ S3_ContinueSong:	include "Sound/Music/Continue (Sonic 3).asm"
 	even
 S3_InvincSong:	include "Sound/Music/Invincible (Sonic 3).asm"
 	even
+S3_LavaChickenInvic:	include "Sound/Music/Lava Chicken (Invincibility).asm"
+	even
 S3_KnucklesSong:	include "Sound/Music/Knuckles (Sonic 3).asm"
 	even
 S3_Ending:	include "Sound/Music/Game Complete (Sonic 3).asm"

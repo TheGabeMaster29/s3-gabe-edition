@@ -74,6 +74,9 @@ SoundOpt_PlaneWidth = 40
 	if strlen("MUSIC VERSION:")+1+strlen("INSPECTOR GADGET")>SoundOpt_PlaneWidth
 		fatal "Inspector Gadget version name does not fit the plane"
 	endif
+	if strlen("MUSIC VERSION:")+1+strlen("LAVA CHICKEN")>SoundOpt_PlaneWidth
+		fatal "Lava Chicken version name does not fit the plane"
+	endif
 	if strlen("MUSIC VERSION:")+1+strlen("S3D Boss 1")>SoundOpt_PlaneWidth
 		fatal "S3D Boss version name does not fit the plane"
 	endif
@@ -1802,6 +1805,10 @@ SoundOptions_StampVersion:
 		lea	(SoundOptions_GadgetName).l,a0
 		moveq	#16-1,d1
 		bra.w	.copy
+.lavachicken:
+		lea	(SoundOptions_LavaChickenName).l,a0
+		moveq	#SoundOpt_LavaChickenNameLen-1,d1
+		bra.w	.copy
 .final:
 		lea	(SoundOptions_S3DName).l,a0
 		moveq	#3-1,d1
@@ -1914,7 +1921,11 @@ SoundOptions_StampVersion:
 		beq.w	.s2name
 		cmpi.b	#4,d0
 		beq.w	.s3name
-		bra.w	.s3donly
+		cmpi.b	#5,d0
+		beq.w	.s3donly
+		cmpi.b	#6,d0
+		beq.w	.lavachicken
+		bra.w	.default
 .mode20:
 		tst.b	d0
 		beq.w	.default
@@ -2946,6 +2957,9 @@ SoundOptions_Boss2Name:
 		dc.b	"S3D Boss 2"
 SoundOptions_GadgetName:
 		dc.b	"INSPECTOR GADGET"
+SoundOptions_LavaChickenName:
+		dc.b	"LAVA CHICKEN"
+SoundOpt_LavaChickenNameLen := (*-SoundOptions_LavaChickenName)
 SoundOptions_UnusedName:
 		dc.b	"S4 EP1"
 SoundOptions_NinekoSMSBossName:
@@ -3075,7 +3089,7 @@ SoundOptions_ExtraMode:
 		dc.b	26, 2, 17, 28, 21, 18, 14, 7
 		dc.b	$FF, $FF, $FF
 SoundOptions_ExtraMax:
-		dc.b	3, 2, 0, 2, 1, 1, 5, 2, 1
+		dc.b	3, 2, 0, 2, 1, 1, 6, 2, 1
 		dc.b	5, 8, 1, 3, 3, 3, 4, 10
 		dc.b	0, 0, 0
 	if (SoundOptions_ExtraMax-SoundOptions_ExtraMode)<>PickerExtra
