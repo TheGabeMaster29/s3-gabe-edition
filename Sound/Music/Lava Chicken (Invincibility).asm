@@ -9,7 +9,7 @@ Snd_LavaChicken_Invic_Header:
 	smpsHeaderDAC       Snd_LavaChicken_Invic_DAC
 	smpsHeaderFM        Snd_LavaChicken_Invic_FM1,	$18, $12
 	smpsHeaderFM        Snd_LavaChicken_Invic_FM2,	$00, $09
-	smpsHeaderFM        Snd_LavaChicken_Invic_FM3,	$18, $1C
+	smpsHeaderFM        Snd_LavaChicken_Invic_FM3,	$18, $16
 	smpsHeaderFM        Snd_LavaChicken_Invic_FM4,	$00, $1C
 	smpsHeaderFM        Snd_LavaChicken_Invic_FM5,	$00, $1C
 	smpsHeaderPSG       Snd_LavaChicken_Invic_PSG1,	$F4, $06, $00, $00
@@ -111,7 +111,7 @@ Snd_LavaChicken_Invic_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $00, $18, $22, $1C
 
-;	Voice $02 — backing (softer than lead)
+;	Voice $02 — FM3 backing
 	smpsVcAlgorithm     $04
 	smpsVcFeedback      $01
 	smpsVcUnusedBits    $00
@@ -124,4 +124,4 @@ Snd_LavaChicken_Invic_Voices:
 	smpsVcDecayRate2    $04, $04, $04, $04
 	smpsVcDecayLevel    $01, $01, $01, $01
 	smpsVcReleaseRate   $08, $08, $08, $08
-	smpsVcTotalLevel    $08, $08, $08, $08
+	smpsVcTotalLevel    $04, $04, $04, $04
