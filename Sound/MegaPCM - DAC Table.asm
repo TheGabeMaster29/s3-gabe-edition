@@ -430,7 +430,7 @@ MegaPCM_DAC_Table_S3K:
 	dcSample	TYPE_NONE					; dacHQLowBongo kit-only, not this kit
 			; Voice from S3 Go / Bass Hey at dGo and dBassHey rates,
 			; HQ snare at S2 pitch. Both at gain 1.0, overflow limited.
-			; Go resampled 13482 -> 25012; Bass Hey 12279 -> 25012.
+			; Hey+snare mix is 32 kHz turbo from SnareHQ32 and BassHeyHQ.
 	dcSample	TYPE_NONE					; dacHQGoSnare kit-only, not this kit
 	dcSample	TYPE_NONE					; dacHQBassHeySnare kit-only, not this kit
 	endif
@@ -646,7 +646,7 @@ MegaPCM_DAC_Table_S12:
 	dcSample	TYPE_NONE					; dacHQLowBongo kit-only, not this kit
 			; Voice from S3 Go / Bass Hey at dGo and dBassHey rates,
 			; HQ snare at S2 pitch. Both at gain 1.0, overflow limited.
-			; Go resampled 13482 -> 25012; Bass Hey 12279 -> 25012.
+			; Hey+snare mix is 32 kHz turbo from SnareHQ32 and BassHeyHQ.
 	dcSample	TYPE_NONE					; dacHQGoSnare kit-only, not this kit
 	dcSample	TYPE_NONE					; dacHQBassHeySnare kit-only, not this kit
 	endif
@@ -862,7 +862,7 @@ MegaPCM_DAC_Table_S1P:
 	dcSample	TYPE_NONE					; dacHQLowBongo kit-only, not this kit
 			; Voice from S3 Go / Bass Hey at dGo and dBassHey rates,
 			; HQ snare at S2 pitch. Both at gain 1.0, overflow limited.
-			; Go resampled 13482 -> 25012; Bass Hey 12279 -> 25012.
+			; Hey+snare mix is 32 kHz turbo from SnareHQ32 and BassHeyHQ.
 	dcSample	TYPE_NONE					; dacHQGoSnare kit-only, not this kit
 	dcSample	TYPE_NONE					; dacHQBassHeySnare kit-only, not this kit
 	endif
@@ -1078,7 +1078,7 @@ MegaPCM_DAC_Table_S2P:
 	dcSample	TYPE_NONE					; dacHQLowBongo kit-only, not this kit
 			; Voice from S3 Go / Bass Hey at dGo and dBassHey rates,
 			; HQ snare at S2 pitch. Both at gain 1.0, overflow limited.
-			; Go resampled 13482 -> 25012; Bass Hey 12279 -> 25012.
+			; Hey+snare mix is 32 kHz turbo from SnareHQ32 and BassHeyHQ.
 	dcSample	TYPE_NONE					; dacHQGoSnare kit-only, not this kit
 	dcSample	TYPE_NONE					; dacHQBassHeySnare kit-only, not this kit
 	endif
@@ -1296,7 +1296,7 @@ MegaPCM_DAC_Table_HQ2:
 	dcSample TYPE_PCM, BongoHQ, 16051	; retail 9806
 			; Voice from S3 Go / Bass Hey at dGo and dBassHey rates,
 			; HQ snare at S2 pitch. Both at gain 1.0, overflow limited.
-			; Go resampled 13482 -> 25012; Bass Hey 12279 -> 25012.
+			; Hey+snare mix is 32 kHz turbo from SnareHQ32 and BassHeyHQ.
 	dcSample TYPE_PCM_TURBO, GoSnareHQ, 32000
 	dcSample TYPE_PCM_TURBO, BassHeySnareHQ, 32000
 	endif
@@ -1585,7 +1585,7 @@ MegaPCM_DAC_Table_S3KHQ:
 	dcSample	TYPE_NONE					; dacHQLowBongo kit-only, not this kit
 			; Voice from S3 Go / Bass Hey at dGo and dBassHey rates,
 			; HQ snare at S2 pitch. Both at gain 1.0, overflow limited.
-			; Go resampled 13482 -> 25012; Bass Hey 12279 -> 25012.
+			; Hey+snare mix is 32 kHz turbo from SnareHQ32 and BassHeyHQ.
 	dcSample	TYPE_NONE					; dacHQGoSnare kit-only, not this kit
 	dcSample	TYPE_NONE					; dacHQBassHeySnare kit-only, not this kit
 	endif
