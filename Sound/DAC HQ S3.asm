@@ -23,4 +23,7 @@
 		incdac	SnareS33HQ, "Sound/DAC/Sonic 3 HQ/SnareS33HQ.pcm"
 		; Bass Hey + S3 snare at 32 kHz turbo, gain 1.0, overflow limited.
 		incdac	BassHeySnareS3HQ, "Sound/DAC/Sonic 3 HQ/BassHeySnareS3HQ.pcm"
+		; GAT In the Closet glass (S3K HQ $B2/$B3 only). 13482 Hz TYPE_PCM.
+		incdac	GlassCrashKickHQ, "Sound/DAC/Sonic 3 HQ/GlassCrashKickHQ.pcm"
+		incdac	QuietGlassCrashHQ, "Sound/DAC/Sonic 3 HQ/QuietGlassCrashHQ.pcm"
 	endif

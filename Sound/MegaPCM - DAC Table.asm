@@ -1440,8 +1440,8 @@ MegaPCM_DAC_Table_S3KHQ:
 			; Sonic 3 & K
 	dcSample	TYPE_PCM_TURBO, GlassCrashSnareHQ, 32000	; $B0	- Glass Crash Snare HQ
 	dcSample	TYPE_PCM_TURBO, GlassCrashHQ, 32000		; $B1	- Glass Crash HQ
-	dcSample	TYPE_PCM, GlassCrashKick, 13482			; $B2	- Glass Crash Kick
-	dcSample	TYPE_PCM, QuietGlassCrash, 13482		; $B3	- Quiet Glass Crash
+	dcSample	TYPE_PCM, GlassCrashKickHQ, 13482		; $B2	- Glass Crash Kick HQ
+	dcSample	TYPE_PCM, QuietGlassCrashHQ, 13482		; $B3	- Quiet Glass Crash HQ
 	dcSample	TYPE_PCM, SnareKick, 7998			; $B4	- Snare + Kick
 	if HQ_S2_Kit
 	dcSample	TYPE_PCM_TURBO, KickBassHQ, 32000		; $B5	- Bassy Kick HQ
