@@ -4475,9 +4475,9 @@ S3D_Apply:
 	andi.b	#7,d2
 	cmpi.b	#3,d2
 	beq.w	.invincStar
-	cmpi.b	#4,d2
+	cmpi.b	#6,d2
 	beq.w	.no
-	cmpi.b	#5,d2
+	cmpi.b	#7,d2
 	beq.w	.no
 .invincSuperPick:
 	moveq	#0,d1
@@ -4507,7 +4507,7 @@ S3D_Apply:
 	andi	#$FE,ccr
 	rts
 S3K_SuperInvincPick:
-	dc.b	1,2,3,0,0,0,5
+	dc.b	1,2,3,0,4,5,0,0
 	even
 S3D_TrackTable:
 	; Genesis level order: GG, RR, SS, DD, VV, Gene, PP. Acts 1 then 2.

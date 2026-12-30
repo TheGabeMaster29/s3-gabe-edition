@@ -36,7 +36,7 @@ SoundOpt2_Hardcore = 1
 SoundOpt2_SuperMusic = 2
 SoundOpt2_Back = 3
 SoundOpt2_Rows = 4
-SuperMusic_OptCount = 7
+SuperMusic_OptCount = 8
 
 ; Each row is centered on the 40-column plane: start = (40 - width) / 2.
 ; An odd width leaves the extra blank column on the right. Width is the
@@ -794,7 +794,7 @@ SoundOptions_StepZone:
 
 ; Left/right on Version. ICECAP 1/2 toggle Flintstones. SANDOPOLIS 1/2
 ; toggle Meta YDZ. Every other level ignores left/right. C still plays.
-; Left/right cycles 0..6 (see SoundOptions_SuperMusicNames).
+; Left/right cycles 0..7 (see SoundOptions_SuperMusicNames).
 SoundOptions_CycleSuperMusic:
 		move.b	(Ctrl_1_pressed).w,d1
 		andi.b	#button_left_mask|button_right_mask,d1
@@ -3009,6 +3009,9 @@ SoundOpt_SuperSimonInvincNameLen := (*-SoundOptions_SuperSimonInvincName)
 SoundOptions_SuperFastLevelName:
 		dc.b	"FAST LEVEL"
 SoundOpt_SuperFastLevelNameLen := (*-SoundOptions_SuperFastLevelName)
+SoundOptions_SuperS3DInvincName:
+		dc.b	"S3D INVINC."
+SoundOpt_SuperS3DInvincNameLen := (*-SoundOptions_SuperS3DInvincName)
 SoundOptions_SuperLevelName:
 		dc.b	"LEVEL"
 SoundOptions_SuperMusicNames:
@@ -3016,14 +3019,15 @@ SoundOptions_SuperMusicNames:
 		dc.l	SoundOptions_S2Name
 		dc.l	SoundOptions_S3Name
 		dc.l	SoundOptions_DefaultName
+		dc.l	SoundOptions_SuperS3DInvincName
+		dc.l	SoundOptions_LavaChickenName
 		dc.l	SoundOptions_SuperLevelName
 		dc.l	SoundOptions_SuperFastLevelName
-		dc.l	SoundOptions_LavaChickenName
 	if (*-SoundOptions_SuperMusicNames)/4<>SuperMusic_OptCount
 		fatal "SoundOptions_SuperMusicNames size"
 	endif
 SoundOptions_SuperMusicNameLens:
-		dc.b	SoundOpt_SuperSimonInvincNameLen, 2, 2, 7, 5, SoundOpt_SuperFastLevelNameLen, 12
+		dc.b	SoundOpt_SuperSimonInvincNameLen, 2, 2, 7, SoundOpt_SuperS3DInvincNameLen, 12, 5, SoundOpt_SuperFastLevelNameLen
 	if (*-SoundOptions_SuperMusicNameLens)<>SuperMusic_OptCount
 		fatal "SoundOptions_SuperMusicNameLens size"
 	endif

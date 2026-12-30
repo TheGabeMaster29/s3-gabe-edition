@@ -14838,7 +14838,7 @@ DriverOptions_Load:
 .supermusic:
 		lea	(SRAM_s3_super).l,a0
 		movep.w	0(a0),d0
-		cmpi.b	#6,d0
+		cmpi.b	#7,d0
 		bls.s	.superok
 		moveq	#3,d0				; DEFAULT
 .superok:
@@ -23337,7 +23337,7 @@ locret_11A14:
 		rts
 ; ---------------------------------------------------------------------------
 
-; Sound_options_page bits 1–3 hold the Super music picker (0–6).
+; Sound_options_page bits 1–3 hold the Super music picker (0–7).
 S3K_GetSuperMusic:
 		move.b	(Sound_options_page).w,d0
 		lsr.w	#1,d0
@@ -23357,9 +23357,9 @@ S3K_SetSuperMusic:
 ; Returns Z if Super music keeps the level theme (LEVEL / FAST LEVEL).
 S3K_SuperKeepsLevelMusic:
 		jsr	(S3K_GetSuperMusic).l
-		cmpi.b	#4,d0
+		cmpi.b	#6,d0
 		beq.s	.yes
-		cmpi.b	#5,d0
+		cmpi.b	#7,d0
 		beq.s	.yes
 		moveq	#1,d0
 		rts
@@ -23370,9 +23370,9 @@ S3K_SuperKeepsLevelMusic:
 ; Play music when entering Super/Hyper from emerald transform or monitor.
 S3K_ApplySuperMusic:
 		jsr	(S3K_GetSuperMusic).l
-		cmpi.b	#4,d0
+		cmpi.b	#6,d0
 		beq.s	locret_S3KApplySuper
-		cmpi.b	#5,d0
+		cmpi.b	#7,d0
 		bne.s	.invinc
 		moveq	#signextendB(mus_Speedup),d0
 		jmp	(Play_Music).l
@@ -23530,7 +23530,7 @@ SonicKnux_SuperHyper:
 .superLevelMusicEnd:
 		bclr	#Status_Invincible,status_secondary(a0)
 		bsr.w	S3K_GetSuperMusic
-		cmpi.b	#5,d0
+		cmpi.b	#7,d0
 		bne.s	.superSpeeds
 		moveq	#signextendB(mus_Slowdown),d0
 		jsr	(Play_Music).l
