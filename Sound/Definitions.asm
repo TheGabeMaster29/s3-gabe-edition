@@ -22,6 +22,8 @@ AudioMapper_Window = $380000
 AudioMapper_Page = 7
 AudioMapper_PageFile = AudioMapper_Window
 AudioMapper_Delta = AudioMapper_PageFile-AudioMapper_Window
+AudioMapper_Page8File = $400000
+AudioMapper_Page8End = AudioMapper_Page8File+$80000
 
 	include "Sound/Engine/Macros.asm"
 	include "Sound/Engine/MegaPCM.Macros.asm"

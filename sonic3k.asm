@@ -203494,6 +203494,9 @@ S3KHQ_LowBank set 0
 		include "General/Hardcore Save.asm"
 		include "General/Sound Options.asm"
 	endif
+	if AudioMapper
+		include "Sound/Engine/AudioMapper.MegaPCM.asm"
+	endif
 		include "Sound/Engine/Sonic 2 Clone Driver v2.asm"
 
 	if MSUMode
@@ -203556,8 +203559,17 @@ EndOfROM:
 		; mapped, so MegaPCM can read these samples.
 		include "Sound/DAC HQ S3.asm"
 		if *>$400000
-			fatal "S3K HQ drums crossed the 4MB ROM"
+			fatal "S3K HQ drums crossed bank 7 page"
 		endif
+	if HQ_S2_Kit
+		org	AudioMapper_Page8File
+S3KHQ_Bank8 set 1
+		include "Sound/DAC HQ S3 Bank8.asm"
+S3KHQ_Bank8 set 0
+		if *>AudioMapper_Page8End
+			fatal "S3K HQ bank-8 drums overflowed the page"
+		endif
+	endif
 	endif
 	endif
 

@@ -1440,8 +1440,8 @@ MegaPCM_DAC_Table_S3KHQ:
 			; Sonic 3 & K
 	dcSample	TYPE_PCM_TURBO, GlassCrashSnareHQ, 32000	; $B0	- Glass Crash Snare HQ
 	dcSample	TYPE_PCM_TURBO, GlassCrashHQ, 32000		; $B1	- Glass Crash HQ
-	dcSample	TYPE_PCM, GlassCrashKickHQ, 13482		; $B2	- Glass Crash Kick HQ
-	dcSample	TYPE_PCM, QuietGlassCrashHQ, 13482		; $B3	- Quiet Glass Crash HQ
+	dcSample	TYPE_PCM_TURBO, GlassCrashKickHQ, 32000		; $B2	- Glass Crash Kick HQ
+	dcSample	TYPE_PCM_TURBO, QuietGlassCrashHQ, 32000		; $B3	- Quiet Glass Crash HQ
 	dcSample	TYPE_PCM, SnareKick, 7998			; $B4	- Snare + Kick
 	if HQ_S2_Kit
 	dcSample	TYPE_PCM_TURBO, KickBassHQ, 32000		; $B5	- Bassy Kick HQ
@@ -1452,8 +1452,8 @@ MegaPCM_DAC_Table_S3KHQ:
 	dcSample	TYPE_PCM, LooseKick2, 7998			; $B9	- Mod Loose Kick
 	dcSample	TYPE_PCM_TURBO, WooHQ, 32000			; $BA	- "Woo!" HQ
 	dcSample	TYPE_PCM_TURBO, GoHQ, 32000			; $BB	- "Go!" HQ
-			; TR-626 loose pitch + GoHQ. Go at 193 samples @ 11755 timing.
-	dcSample	TYPE_PCM, GoSnareS3HQ, 11755			; $BC	- Snare + "Go!" HQ
+			; TR-626 loose pitch + GoHQ at 32 kHz turbo (bank 8).
+	dcSample	TYPE_PCM_TURBO, GoSnareS3HQ, 32000		; $BC	- Snare + "Go!" HQ
 	if HQ_S2_Kit
 	dcSample	TYPE_PCM_TURBO, PowerTomHQ, 32000		; $BD	- Power Tom HQ
 	else

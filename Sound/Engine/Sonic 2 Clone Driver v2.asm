@@ -120,6 +120,9 @@ SMPS_UpdateDriver:
     if SMPS_Z80DACInterrupts
 	bsr.w	Z80DAC_Service
     endif
+    if AudioMapper
+	jsr	(AudioMapper_PollDACPlayback).l
+    endif
 	rts
 ; End of function SMPS_UpdateDriver
 
@@ -314,7 +317,7 @@ Z80DAC_PostDbf = 2645
 Z80DAC_Play:
 	tst.b	SMPS_RAM.v_smps_z80_dac_run(a6)
 	beq.s	.direct
-	bsr.s	Z80DAC_SampleIsSFX
+	bsr.w	Z80DAC_SampleIsSFX
 	bne.s	.sfx
 	move.b	d2,SMPS_RAM.v_smps_dac_pending(a6)
 	clr.b	SMPS_RAM.v_smps_dac_sfx(a6)
@@ -396,6 +399,9 @@ Z80DAC_Service:
 .ended:
 	clr.b	SMPS_RAM.v_smps_dac_on(a6)
 	clr.b	SMPS_RAM.v_smps_dac_gate(a6)
+	if AudioMapper
+	jsr	(AudioMapper_OnDACPlaybackEnd).l
+	endif
 	MPCM_startZ80
 	rts
 .sfxnow:
