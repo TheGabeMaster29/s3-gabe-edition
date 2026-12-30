@@ -1278,7 +1278,7 @@ MegaPCM_DAC_Table_HQ2:
 ; cents from the retail S1P snare step. Go and Bass Hey mixes were
 ; rebuilt from this snare at 25012 Hz playback.
 	dcSample TYPE_PCM_TURBO, KickHQ, 32000
-	dcSample TYPE_PCM_TURBO, SnareHQ32, 32000
+	dcSample TYPE_PCM, SnareHQ, 25012
 	dcSample TYPE_PCM, SnareHQ, 17233
 	dcSample TYPE_PCM, TimpaniHQ, 19005	; retail 7328
 	dcSample TYPE_PCM, TimpaniHQ, 24913	; retail 9635
