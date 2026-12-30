@@ -1673,7 +1673,7 @@ Sound_PlayBGM:
     if Sonic3_Complete
 	bsr.w	SongVersion_Retarget
 	cmpi.b	#2,(Sound_test_raw).w
-	beq.w	.bgm_psgdone
+	beq.w	.bgm_st_suppress
 	clr.b	(Sound_test_raw).w
     endif
 	move.b	5(a4),SMPS_RAM.variables.v_s3_fm_rest(a6)
@@ -1881,6 +1881,12 @@ Sound_PlayBGM:
     else
 	rts
     endif
+
+; Sound test $35 Super LEVEL/FAST: InitMusicPlayback already ran; do not
+; load PWM/PSG/FM track data from the default $35 metadata header.
+.bgm_st_suppress:
+	clr.b	(Sound_test_raw).w
+	rts
 
 ; ===========================================================================
 ChannelInitBytes:
@@ -4031,10 +4037,13 @@ driverPick macro var,tbl,cnt
 SongVersion_Retarget:
 	tst.b	(Sound_test_raw).w
 	beq.s	.opt
-	clr.b	(Sound_test_raw).w
-	; Raw sound-test ids keep their own header. $2C Invinc; $35 Super;
-	; $32 ending; $36-$3E proto. $35 LEVEL/FAST sets Sound_test_raw = 2.
+	; Raw sound-test ($2C/$35/$32/$36-$3F). Leave Sound_test_raw set until
+	; proto returns (.stinv requires it; LEVEL/FAST sets raw = 2).
 	bsr.w	S3K_ApplySTProto
+	cmpi.b	#2,(Sound_test_raw).w
+	beq.s	.raw_rts
+	clr.b	(Sound_test_raw).w
+.raw_rts:
 	rts
 .opt:
 	bsr.w	S3D_Apply
@@ -4270,6 +4279,8 @@ S3K_ApplySTProto:
 	andi	#$FE,ccr
 	rts
 .stinv:
+	tst.b	(Sound_test_raw).w
+	beq.w	.stno
 	move.b	(S3_Invinc).w,d1
 	beq.s	.stinvsk
 	subq.b	#1,d1
