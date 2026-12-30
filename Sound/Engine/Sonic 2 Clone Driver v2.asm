@@ -1672,6 +1672,9 @@ Sound_PlayBGM:
 	move.w	(sp)+,d0
     if Sonic3_Complete
 	bsr.w	SongVersion_Retarget
+	cmpi.b	#2,(Sound_test_raw).w
+	beq.w	.bgm_psgdone
+	clr.b	(Sound_test_raw).w
     endif
 	move.b	5(a4),SMPS_RAM.variables.v_s3_fm_rest(a6)
 	andi.b	#1,SMPS_RAM.variables.v_s3_fm_rest(a6)
@@ -4029,8 +4032,8 @@ SongVersion_Retarget:
 	tst.b	(Sound_test_raw).w
 	beq.s	.opt
 	clr.b	(Sound_test_raw).w
-	; Raw sound-test ids keep their own header. $35 Super; $36-$3E proto;
-	; $32 ending follows S3D_Ending; $3B ICZ1 / $3D LBZ1 Origins/Cursed retarget.
+	; Raw sound-test ids keep their own header. $2C Invinc; $35 Super;
+	; $32 ending; $36-$3E proto. $35 LEVEL/FAST sets Sound_test_raw = 2.
 	bsr.w	S3K_ApplySTProto
 	rts
 .opt:
@@ -4219,6 +4222,8 @@ S3K_ApplySTProto:
 	beq.w	.stssz
 	cmpi.w	#mus_Ending,d0
 	beq.w	.stending
+	cmpi.w	#mus_Invincibility,d0
+	beq.w	.stinv
 	cmpi.w	#mus_SuperTheme,d0
 	beq.w	.stsuper
 	cmpi.w	#$36,d0
@@ -4264,6 +4269,22 @@ S3K_ApplySTProto:
 	move.w	(sp)+,d0
 	andi	#$FE,ccr
 	rts
+.stinv:
+	move.b	(S3_Invinc).w,d1
+	beq.s	.stinvsk
+	subq.b	#1,d1
+	cmpi.b	#6,d1
+	bhs.s	.stinvsk
+	lea	S12_InvincTable(pc),a1
+	lsl.w	#2,d1
+	movea.l	(a1,d1.w),a4
+	bra.s	.stinvout
+.stinvsk:
+	movea.l	#AudioPtr(Snd_Invic_Header),a4
+.stinvout:
+	move.w	(sp)+,d0
+	ori	#1,ccr
+	rts
 .stsuper:
 	moveq	#0,d2
 	move.b	(S3_Super).w,d2
@@ -4285,6 +4306,7 @@ S3K_ApplySTProto:
 	movea.l	#AudioPtr(Snd_Invic_Header),a4
 	bra.s	.stsuperout
 .stsupernoop:
+	move.b	#2,(Sound_test_raw).w
 	move.w	(sp)+,d0
 	andi	#$FE,ccr
 	rts

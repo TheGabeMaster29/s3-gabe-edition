@@ -2339,6 +2339,8 @@ SoundOptions_PlayLevelMusic:
 		move.b	(a0,d0.w),d0
 		andi.w	#$FF,d0
 .play:
+		cmpi.b	#mus_Invincibility,d0
+		beq.s	.stinvpreview
 		cmpi.b	#mus_SuperTheme,d0
 		bne.s	.playmusic
 		moveq	#0,d1
@@ -2348,6 +2350,9 @@ SoundOptions_PlayLevelMusic:
 		beq.s	.supercnoop
 		cmpi.b	#7,d1
 		beq.s	.supercnoop
+		st	(Sound_test_raw).w
+		bra.s	.playmusic
+.stinvpreview:
 		st	(Sound_test_raw).w
 .playmusic:
 		; Play_Music only queues the id. Level select return reads
