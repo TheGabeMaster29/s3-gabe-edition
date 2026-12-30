@@ -578,7 +578,7 @@ MegaPCM_DAC_Table_S12:
 			; keeps that driver and uses $19, $06, $20, and 23, 26, 33, 34.
 			; Hz below are the retail Mega PCM rates scaled by those bytes.
 	dcSample	TYPE_NONE					; dacS1PKick kit-only, not this kit
-	dcSample	TYPE_NONE					; dacS1PSnare kit-only, not this kit
+	dcSample	TYPE_PCM, Snare, 16433			; dacS1PSnare — midpitch remap (S1 prototype snare)
 	dcSample	TYPE_NONE					; dacS1PTimpani kit-only, not this kit
 	dcSample	TYPE_NONE					; dacS1PHiTimpani kit-only, not this kit
 	dcSample	TYPE_NONE					; dacS1PMidTimpani kit-only, not this kit
@@ -1010,7 +1010,7 @@ MegaPCM_DAC_Table_S2P:
 			; keeps that driver and uses $19, $06, $20, and 23, 26, 33, 34.
 			; Hz below are the retail Mega PCM rates scaled by those bytes.
 	dcSample	TYPE_NONE					; dacS1PKick kit-only, not this kit
-	dcSample	TYPE_NONE					; dacS1PSnare kit-only, not this kit
+	dcSample	TYPE_PCM, Snare, 16433			; dacS1PSnare — midpitch remap (S1 prototype snare)
 	dcSample	TYPE_NONE					; dacS1PTimpani kit-only, not this kit
 	dcSample	TYPE_NONE					; dacS1PHiTimpani kit-only, not this kit
 	dcSample	TYPE_NONE					; dacS1PMidTimpani kit-only, not this kit
