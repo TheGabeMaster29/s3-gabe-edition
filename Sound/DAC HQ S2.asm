@@ -24,7 +24,8 @@
 		incdac	ScratchHQ, "Sound/DAC/Sonic 2 HQ/Scratch.pcm"
 		incdac	TomHQ, "Sound/DAC/Sonic 2 HQ/Tom.pcm"
 		incdac	BongoHQ, "Sound/DAC/Sonic 2 HQ/Bongo.pcm"
-		; 32 kHz turbo Go+snare and Hey+snare mixes. Hey+snare is
-		; SnareHQ32 plus BassHeyHQ at gain 1.0. Other kits keep retail mixes.
+		; 32 kHz turbo Go+snare and Hey+snare mixes. Both use SnareHQ
+		; resampled from 25012 Hz to 32 kHz at S2 pitch, plus GoHQ or
+		; BassHeyHQ at gain 1.0. Other kits keep retail mixes.
 		incdac	GoSnareHQ, "Sound/DAC/Sonic 2 HQ/GoSnare.pcm"
 		incdac	BassHeySnareHQ, "Sound/DAC/Sonic 2 HQ/BassHeySnare.pcm"
