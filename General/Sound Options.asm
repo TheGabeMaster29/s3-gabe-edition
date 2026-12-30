@@ -6,7 +6,7 @@
 ;         REV FREQ (that same index), Enable FM6, Z80 No Attack,
 ;         Delay First Frame, Z80 DAC Interrupts, SFX REV FREQ,
 ;         Sound Test, Next, Back.
-; Page 2: Comp Title Card, Hardcore Mode, Super Music, Back.
+; Page 2: Comp Title Card, Hardcore Mode, Back.
 ; Campaign + 2P share one picker. Kits: Song_Kit_Table ↔ FeRAM.
 ; ---------------------------------------------------------------------------
 
@@ -33,9 +33,8 @@ SoundOpt_Rows = 11
     endif
 SoundOpt2_TitleCard = 0
 SoundOpt2_Hardcore = 1
-SoundOpt2_SuperMusic = 2
-SoundOpt2_Back = 3
-SoundOpt2_Rows = 4
+SoundOpt2_Back = 2
+SoundOpt2_Rows = 3
 SuperMusic_OptCount = 8
 
 ; Each row is centered on the 40-column plane: start = (40 - width) / 2.
@@ -58,8 +57,8 @@ SoundOpt_PlaneWidth = 40
 	if strlen("HARDCORE MODE:")+1+3>SoundOpt_PlaneWidth
 		fatal "Hardcore Mode does not fit the plane"
 	endif
-	if strlen("SUPER MUSIC:")+1+strlen("S2 SIMON WAI INVINC.")>SoundOpt_PlaneWidth
-		fatal "Super Music row does not fit the plane"
+	if strlen("MUSIC VERSION:")+1+strlen("S2 SIMON WAI INVINC.")>SoundOpt_PlaneWidth
+		fatal "Super theme version name does not fit the plane"
 	endif
 	if strlen("MUSIC TRACK: ")+strlen("LAVA REEF 2 * HPZ")>SoundOpt_PlaneWidth
 		fatal "Music Track row does not fit the plane"
@@ -382,21 +381,26 @@ SoundOptions_ResolveKit:
 		move.b	d0,d1
 		cmpi.b	#mus_YellowDesert,d1
 		beq.w	.ydzmeta
-		cmpi.b	#$35,d1
+		cmpi.b	#mus_SuperTheme,d1
+		beq.s	.superst
+		cmpi.b	#$36,d1
 		blo.s	.resolvelevel
-		cmpi.b	#$3F,d1
+		cmpi.b	#$40,d1
 		bhs.s	.resolvelevel
-		cmpi.b	#$39,d1
+		cmpi.b	#$3A,d1
 		bhs.s	.stzone
-		subi.b	#$35,d1
+		subi.b	#$36,d1
 		lea	(SoundOptions_STProtoExtraRow).l,a0
 		moveq	#0,d0
 		move.b	(a0,d1.w),d0
 		bra.s	.extrahit
+.superst:
+		moveq	#7,d0
+		bra.s	.extrahit
 .stzone:
-		; $39-$3E play the matching campaign proto. Use that act's
+		; $3A-$3F play the matching campaign proto. Use that act's
 		; Song_Kit_Table row and REV FREQ bit, same as the retail id.
-		subi.b	#$39,d1
+		subi.b	#$3A,d1
 		lea	(SoundOptions_STProtoZoneMusic).l,a0
 		move.b	(a0,d1.w),d1
 .resolvelevel:
@@ -654,8 +658,6 @@ SoundOptions_Adjust:
 		lea	(Hardcore_Mode).w,a1
 		cmpi.b	#SoundOpt2_Hardcore,d0
 		beq.s	SoundOptions_Flip
-		cmpi.b	#SoundOpt2_SuperMusic,d0
-		beq.w	SoundOptions_CycleSuperMusic
 
 SoundOptions_AdjustDone:
 		rts
@@ -794,27 +796,6 @@ SoundOptions_StepZone:
 
 ; Left/right on Version. ICECAP 1/2 toggle Flintstones. SANDOPOLIS 1/2
 ; toggle Meta YDZ. Every other level ignores left/right. C still plays.
-; Left/right cycles 0..7 (see SoundOptions_SuperMusicNames).
-SoundOptions_CycleSuperMusic:
-		move.b	(Ctrl_1_pressed).w,d1
-		andi.b	#button_left_mask|button_right_mask,d1
-		beq.s	.done
-		jsr	(S3K_GetSuperMusic).l
-		btst	#button_left,d1
-		beq.s	.right
-		tst.b	d0
-		beq.s	.done
-		subq.b	#1,d0
-		bra.s	.store
-.right:
-		cmpi.b	#SuperMusic_OptCount-1,d0
-		bhs.s	.done
-		addq.b	#1,d0
-.store:
-		jsr	(S3K_SetSuperMusic).l
-.done:
-		rts
-
 SoundOptions_CycleVersion:
 		bsr.w	SoundOptions_VersionInfo
 		tst.b	d2
@@ -837,6 +818,8 @@ SoundOptions_CycleVersion:
 		beq.w	.sszcycle
 		cmpi.b	#28,d2
 		beq.w	.creditscycle
+		cmpi.b	#29,d2
+		beq.w	.supercycle
 		cmpi.b	#14,d2
 		beq.w	.finalcycle
 		cmpi.b	#7,d2
@@ -1155,6 +1138,23 @@ SoundOptions_CycleVersion:
 		move.b	d0,(a1)
 		bra.w	SoundOptions_PlayIfC
 
+; SUPER SONIC theme: see SoundOptions_SuperMusicNames (0–7).
+.supercycle:
+		move.b	(a1),d0
+		btst	#button_left,d1
+		beq.s	.superup
+		tst.b	d0
+		beq.w	SoundOptions_PlayIfC
+		subq.b	#1,d0
+		bra.s	.superstore
+.superup:
+		cmpi.b	#SuperMusic_OptCount-1,d0
+		bhs.w	SoundOptions_PlayIfC
+		addq.b	#1,d0
+.superstore:
+		move.b	d0,(a1)
+		bra.w	SoundOptions_PlayIfC
+
 ; SKY SANCTUARY: S3 proto, S3 UNUSED, Default (S&K) (left → right).
 ; Stored 1 = S3 PROTO (slot 0), 2 = S3 UNUSED (slot 1), 0 = DEFAULT (slot 2).
 .sszcycle:
@@ -1330,6 +1330,7 @@ SoundOptions_DefaultSlot:
 		dc.b	0				; mode 24 (LBZ1): custom .lbzcycle order
 		dc.b	0				; mode 25 (Knuckles): .knuxcycle order
 		dc.b	4				; mode 26 (Blue Sphere): DEFAULT after S1/SW/S2/S3 proto
+		dc.b	3				; mode 29 (Super Sonic): DEFAULT
 SoundOptions_DefaultSlot_End:
 		even
 
@@ -1551,15 +1552,23 @@ SoundOptions_VersionInfo:
 		beq.w	.binv
 		cmpi.b	#$1F,d0
 		beq.w	.bknux
-		cmpi.b	#$36,d0
-		beq.w	.bending
 		cmpi.b	#$35,d0
+		beq.w	.bsuper
+		cmpi.b	#$36,d0
 		beq.w	.stproto14
 		cmpi.b	#$37,d0
-		beq.w	.stproto16
+		beq.w	.bending
 		cmpi.b	#$38,d0
+		beq.w	.stproto16
+		cmpi.b	#$39,d0
 		beq.w	.stproto17
 		bra.w	.blevel
+.bsuper:
+		lea	(S3_Super).w,a1
+		moveq	#29,d2
+		moveq	#7,d3
+		moveq	#0,d0
+		rts
 .stproto14:
 		lea	(S3K_Ver_Table+14).w,a1
 		moveq	#17,d2
@@ -1749,6 +1758,8 @@ SoundOptions_StampVersion:
 		beq.w	.mode27
 		cmpi.b	#28,d2
 		beq.w	.mode28
+		cmpi.b	#29,d2
+		beq.w	.mode29
 		cmpi.b	#10,d2
 		beq.s	.s3dinv
 		cmpi.b	#9,d2
@@ -1987,6 +1998,18 @@ SoundOptions_StampVersion:
 		bne.w	.default
 		lea	(SoundOptions_S3C0517Name).l,a0
 		moveq	#SoundOpt_S3C0517NameLen-1,d1
+		bra.w	.copy
+.mode29:
+		cmpi.b	#SuperMusic_OptCount,d0
+		bhs.w	.default
+		move.w	d0,d2
+		lsl.w	#2,d2
+		lea	(SoundOptions_SuperMusicNames).l,a0
+		movea.l	(a0,d2.w),a0
+		lea	(SoundOptions_SuperMusicNameLens).l,a1
+		moveq	#0,d1
+		move.b	(a1,d0.w),d1
+		subq.w	#1,d1
 		bra.w	.copy
 .mode22:
 		tst.b	d0
@@ -2488,44 +2511,6 @@ SoundOptions_StampValues:
 		bra.w	SoundOptions_PlaceRow
 ; End of function SoundOptions_StampValues
 
-SoundOptions_StampSuperMusic:
-		moveq	#0,d0
-		jsr	(S3K_GetSuperMusic).l
-		cmpi.b	#SuperMusic_OptCount,d0
-		blo.s	.smnorm
-		moveq	#3,d0				; DEFAULT
-.smnorm:
-		move.w	d0,d2
-		lsl.w	#2,d0
-		lea	(SoundOptions_SuperMusicNames).l,a0
-		movea.l	(a0,d0.w),a0
-		move.l	a0,-(sp)
-		lea	(SoundOptions_SuperMusicNameLens).l,a1
-		moveq	#0,d1
-		move.b	(a1,d2.w),d1
-		moveq	#SoundOpt2_SuperMusic,d0
-		bsr.w	SoundOptions_PlaceRow
-		movea.l	(sp)+,a0
-		moveq	#0,d2
-		jsr	(S3K_GetSuperMusic).l
-		move.b	d0,d2
-		cmpi.b	#SuperMusic_OptCount,d2
-		blo.s	.smlen
-		moveq	#3,d2
-.smlen:
-		lea	(SoundOptions_SuperMusicNameLens).l,a1
-		moveq	#0,d1
-		move.b	(a1,d2.w),d1
-		subq.w	#1,d1
-		bmi.s	.locret_StampSuper
-.copy:
-		moveq	#0,d0
-		move.b	(a0)+,d0
-		move.w	d0,(a1)+
-		dbf	d1,.copy
-.locret_StampSuper:
-		rts
-
 SoundOptions_StampPage2:
 		; Comp Title Card
 		moveq	#0,d0
@@ -2549,7 +2534,6 @@ SoundOptions_StampPage2:
 		moveq	#3,d1
 		bsr.w	SoundOptions_PlaceRow
 		bsr.w	SoundOptions_Copy3
-		bsr.w	SoundOptions_StampSuperMusic
 		moveq	#SoundOpt2_Back,d0
 		moveq	#0,d1
 		bra.w	SoundOptions_PlaceRow
@@ -2960,7 +2944,7 @@ SoundOptions_Lines:
 	endif
 		even
 SoundOptions_Lines2:
-		dc.b	1,3,5,25
+		dc.b	1,3,25
 	if (*-SoundOptions_Lines2)<>SoundOpt2_Rows
 		fatal "SoundOptions_Lines2 count"
 	endif
@@ -2987,7 +2971,6 @@ SoundOptions_Text:
 SoundOptions_Text2:
 		levselstr "COMP TITLE CARD:"
 		levselstr "HARDCORE MODE:"
-		levselstr "SUPER MUSIC:"
 		levselstr "BACK"
 
 SoundOptions_MusicPrefix:	levselstr "MUSIC TRACK: "
@@ -3117,6 +3100,7 @@ Jingle_Name_Cont:	levselstr "CONTINUE"
 Jingle_Name_Drown:	levselstr "DROWNING"
 Jingle_Name_GameOver:	levselstr "GAME OVER"
 Jingle_Name_Invinc:	levselstr "INVINCIBILITY"
+Jingle_Name_Super:	levselstr "SUPER SONIC"
 Jingle_Name_Knux:	levselstr "KNUCKLES"
 Jingle_Name_Title:	levselstr "TITLE SCREEN"
 Slot_Name_Sphere:	levselstr "BLUE SPHERE"
@@ -3137,7 +3121,7 @@ Bonus_Name_Glowing:	levselstr "GLOWING SPHERES"
 SoundOptions_ExtraNames:
 		dc.l	Jingle_Name_1UP, Jingle_Name_Clear, Jingle_Name_Emerald
 		dc.l	Jingle_Name_Cont, Jingle_Name_Drown, Jingle_Name_GameOver
-		dc.l	Jingle_Name_Invinc, Jingle_Name_Knux, Jingle_Name_Title
+		dc.l	Jingle_Name_Invinc, Jingle_Name_Super, Jingle_Name_Knux, Jingle_Name_Title
 		dc.l	Slot_Name_Sphere, Slot_Name_Boss, Slot_Name_Comp
 		dc.l	Slot_Name_Credits, Slot_Name_Data, Slot_Name_Ending
 		dc.l	Slot_Name_Final, Slot_Name_Mini
@@ -3145,10 +3129,10 @@ SoundOptions_ExtraNames:
 	if (*-SoundOptions_ExtraNames)/4<>PickerExtra
 		fatal "SoundOptions_ExtraNames size"
 	endif
-; Sound test $35–$38 → extra picker kit row (Credits / Ending / Comp / Knux).
+; Sound test $35 → Super picker row. $36–$39 → extra picker kit rows (proto MJ).
 SoundOptions_STProtoExtraRow:
-		dc.b	12, 14, 11, 7
-; Sound test $39–$3E → retail campaign ids (CNZ1/2, ICZ1/2, LBZ1/2).
+		dc.b	13, 15, 12, 8
+; Sound test $3A–$3F → retail campaign ids (CNZ1/2, ICZ1/2, LBZ1/2).
 SoundOptions_STProtoZoneMusic:
 		dc.b	mus_CNZ1, mus_CNZ2, mus_ICZ1, mus_ICZ2, mus_LBZ1, mus_LBZ2
 	if (*-SoundOptions_STProtoZoneMusic)<>6
@@ -3158,7 +3142,7 @@ SoundOptions_STProtoZoneMusic:
 SoundOptions_ExtraMusic:
 		dc.b	mus_ExtraLife, mus_GotThroughAct, mus_Emerald
 		dc.b	mus_Continue, mus_Drowning, mus_GameOver
-		dc.b	mus_Invincibility, mus_Knuckles, mus_TitleScreen
+		dc.b	mus_Invincibility, mus_SuperTheme, mus_Knuckles, mus_TitleScreen
 		dc.b	mus_SpecialStage, mus_EndBoss, mus_CompetitionMenu
 		dc.b	mus_CreditsK, mus_DataSelect, mus_Ending
 		dc.b	mus_FinalBoss, mus_MinibossK
@@ -3171,7 +3155,7 @@ SoundOptions_ExtraMusic:
 SoundOptions_ExtraPtr:
 		dc.l	Jingle_Ver_Table, Jingle_Ver_Table+1, SoundOptions_NoVersion
 		dc.l	S3_Continue, Jingle_Ver_Table+3, Jingle_Ver_Table+4
-		dc.l	S3_Invinc, S3_Knuckles, S3_Title
+		dc.l	S3_Invinc, S3_Super, S3_Knuckles, S3_Title
 		dc.l	S3D_Special, S3D_BossMain, S3K_Ver_Table+16
 		dc.l	S3K_Ver_Table+14, S3D_Menu, S3D_Ending
 		dc.l	S3D_Final, S3D_BossMini
@@ -3181,11 +3165,11 @@ SoundOptions_ExtraPtr:
 	endif
 ; $FF = Default only. Otherwise the StampVersion mode.
 SoundOptions_ExtraMode:
-		dc.b	22, 20, $FF, 15, 16, 16, 19, 25, 8
+		dc.b	22, 20, $FF, 15, 16, 16, 19, 29, 25, 8
 		dc.b	26, 2, 17, 28, 21, 18, 14, 7
 		dc.b	$FF, $FF, $FF
 SoundOptions_ExtraMax:
-		dc.b	3, 2, 0, 2, 1, 1, 6, 2, 1
+		dc.b	3, 2, 0, 2, 1, 1, 6, 7, 2, 1
 		dc.b	5, 8, 1, 3, 3, 3, 4, 10
 		dc.b	0, 0, 0
 	if (SoundOptions_ExtraMax-SoundOptions_ExtraMode)<>PickerExtra
@@ -3198,7 +3182,7 @@ SoundOptions_ExtraMax:
 SoundOptions_ExtraKit:
 		dc.l	Jingle_Kit_Table+0, Jingle_Kit_Table+1, Jingle_Kit_Table+2
 		dc.l	Slot_Kit_Table+0, Jingle_Kit_Table+3, Jingle_Kit_Table+4
-		dc.l	Jingle_Kit_Table+5, Slot_Kit_Table+1, Slot_Kit_Table+2
+		dc.l	Jingle_Kit_Table+5, Jingle_Kit_Table+5, Slot_Kit_Table+1, Slot_Kit_Table+2
 		dc.l	Slot_Kit_Table+3, Slot_Kit_Table+4, Slot_Kit_Table+5
 		dc.l	Slot_Kit_Table+6, Slot_Kit_Table+7, Slot_Kit_Table+8
 		dc.l	Slot_Kit_Table+9, Slot_Kit_Table+11
@@ -3331,7 +3315,7 @@ SoundOptions_LevSelAct:
 SoundOptions_LevelZones:
 		dc.b	0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,11,11,12
 		dc.b	13,14,15,16,17
-		dc.b	18,19,20,21,22,23,24,25,26
+		dc.b	18,19,20,21,22,23,24,25,26,27
 		dc.b	27,28,29,30,31,32,33,34
 		dc.b	35,36,37
 		dc.b	38,39,40,41,42,43,44,45,46,47,48
@@ -3345,7 +3329,7 @@ SoundOptions_LevelZones:
 SoundOptions_LevelActs:
 		dc.b	1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,0,1,2,0
 		dc.b	0,0,0,0,0
-		dc.b	0,0,0,0,0,0,0,0,0
+		dc.b	0,0,0,0,0,0,0,0,0,0
 		dc.b	0,0,0,0,0,0,0,0
 		dc.b	0,0,0
 		dc.b	0,0,0,0,0,0,0,0,0,0,0
@@ -3363,7 +3347,7 @@ SoundOptions_LevelMusic:
 		dc.b	mus_SSZ, mus_DEZ1, mus_DEZ2, mus_DDZ
 		dc.b	mus_ALZ, mus_BPZ, mus_CGZ, mus_DPZ, mus_EMZ
 	; Index 29 is not a picker row. Apply_LevelSongKit uses it when
-	; music $3F plays. Cleared RAM is 0, which is the S3K kit.
+	; music $40 plays. Cleared RAM is 0, which is the S3K kit.
 	if Sonic3_Complete
 		dc.b	mus_YellowDesert
 	else

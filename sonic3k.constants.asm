@@ -295,7 +295,7 @@ SRAM_driver_titlecard	ds.w 2			; $2003F9: 0 unset, 1 off, 2 on
 SRAM_driver_hardcore	ds.w 2			; $2003FD: low byte hardcore mode (0 off, 1 on)
 ; Per-level kits: one odd byte each, after the retail FeRAM end ($2003FF).
 ; Retail competition / S3 / S&K blocks untouched.
-SongKit_Count = 30			; 29 picker rows + Yellow Desert ($3F), not a row
+SongKit_Count = 30			; 29 picker rows + Yellow Desert ($40), not a row
 SRAM_driver_kits	ds.w SongKit_Count
 ; One odd byte per act. 0 = the song's own header, 1 = the alternate.
 ; Ice Cap's alternate is Flintstones. Sandopolis's alternate is Yellow Desert.
@@ -328,7 +328,7 @@ Jingle_Count = 6		; kit/version tables: 1UP, Act Clear, Emerald, Drowning, Game 
 ; same song as Data Select. That row is gone. Its kit byte stays at
 ; SlotKit_MainMenu so Continue through Final Boss, and Mini Boss, do not move.
 ; Kits for these rows live outside the $44 pad so Saved_data stays put.
-JingleBlock = 9
+JingleBlock = 10
 SlotBlock = 8
 BonusBlock = 3			; Slots, Gumball, Glowing Spheres
 PickerExtra = JingleBlock+SlotBlock+BonusBlock
@@ -530,15 +530,16 @@ S3D_Kit_Table			ds.b S3D_TrackCount
 Jingle_Kit_Table		ds.b Jingle_Count
 	if Sonic3_Complete
 S3K_Ver_Table			ds.b S3K_VerCount	; SRAM shadow in $44 tail (replaces slack)
-Sound_options_page		ds.b 1	; bit 0 = UI page; bits 1–3 = Super music option (0–7)
-	if GameOptions_PadTailBytes+S3K_VerShadowBytes+1>GameOptions_PadBudget
+Sound_options_page		ds.b 1	; bit 0 = UI page (0 = music/driver, 1 = gameplay options)
+S3_Super			ds.b 1	; Super theme picker (0–7); SRAM_s3_super
+	if GameOptions_PadTailBytes+S3K_VerShadowBytes+2>GameOptions_PadBudget
 		fatal "Game Options pad: $\{GameOptions_PadTailBytes+S3K_VerShadowBytes+1} exceeds $\{GameOptions_PadBudget}"
 	endif
 	if GameOptions_PadTailBytes>GameOptions_PadBudget
 		fatal "Game Options tail: $\{GameOptions_PadTailBytes} exceeds $\{GameOptions_PadBudget}"
 	endif
 	endif
-			ds.b (GameOptions_PadBudget-GameOptions_PadTailBytes-S3K_VerShadowBytes-1)
+			ds.b (GameOptions_PadBudget-GameOptions_PadTailBytes-S3K_VerShadowBytes-2)
 	else
 Sound_options_page		ds.b 1	; 0 music/driver page, 1 gameplay page
 			ds.b ($44-(4+SongKit_Count+4)-1)

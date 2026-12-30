@@ -474,7 +474,8 @@ SonicAndKnucklesStartup:
 		bsr.w	Init_Controllers
 		clr.b	(Comp_TitleCard).w		; default off. SRAM 0/unset keeps this; 1 is off, 2 is on
 		clr.b	(Hardcore_Mode).w
-		move.b	#6,(Sound_options_page).w	; page 0, Super music DEFAULT (3<<1)
+		clr.b	(Sound_options_page).w
+		move.b	#3,(S3_Super).w			; DEFAULT
 		move.b	#1,(Dataselect_entry_retail).w
 		move.b	#1,(Dataselect_entry_hardcore).w
 		jsr	(SRAM_Load).l
@@ -14842,12 +14843,7 @@ DriverOptions_Load:
 		bls.s	.superok
 		moveq	#3,d0				; DEFAULT
 .superok:
-		move.b	(Sound_options_page).w,d1
-		andi.b	#1,d1
-		lsl.b	#1,d0
-		andi.b	#$E,d0
-		or.b	d1,d0
-		move.b	d0,(Sound_options_page).w
+		move.b	d0,(S3_Super).w
 
 .kits:
 		lea	(SRAM_driver_kits).l,a0
@@ -15190,8 +15186,7 @@ DriverOptions_Save:
 		lea	(SRAM_driver_hardcore).l,a0
 		movep.w	d0,0(a0)
 		moveq	#0,d0
-		move.b	(Sound_options_page).w,d0
-		lsr.b	#1,d0
+		move.b	(S3_Super).w,d0
 		andi.b	#7,d0
 		lea	(SRAM_s3_super).l,a0
 		movep.w	d0,0(a0)
@@ -23337,21 +23332,16 @@ locret_11A14:
 		rts
 ; ---------------------------------------------------------------------------
 
-; Sound_options_page bits 1–3 hold the Super music picker (0–7).
+; S3_Super holds the Super theme picker (0–7); saved in SRAM_s3_super.
 S3K_GetSuperMusic:
-		move.b	(Sound_options_page).w,d0
-		lsr.w	#1,d0
+		move.b	(S3_Super).w,d0
 		andi.b	#7,d0
 		rts
 
 S3K_SetSuperMusic:
 		andi.w	#$FF,d0
 		andi.b	#7,d0
-		move.b	(Sound_options_page).w,d1
-		andi.b	#1,d1
-		lsl.b	#1,d0
-		or.b	d0,d1
-		move.b	d1,(Sound_options_page).w
+		move.b	d0,(S3_Super).w
 		rts
 
 ; Returns Z if Super music keeps the level theme (LEVEL / FAST LEVEL).

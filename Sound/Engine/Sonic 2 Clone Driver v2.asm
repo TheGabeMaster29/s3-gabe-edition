@@ -1438,7 +1438,7 @@ PlaySoundID:	; For the love of god, don't rearrange the order of the groups, it 
 	cmpi.w	#MusID__End,d7				; Is this music ($01 up to the last slot)?
 	bhs.s	.notmusic
     if Sonic3_Complete
-	; $34 is the S3D level picker. $35-$3E = proto sound-test songs. $3F = Yellow Desert.
+	; $34 is the S3D level picker. $35 = Super theme; $36-$3F = proto sound-test; $40 = Yellow Desert.
 	cmpi.w	#$34,d7
 	beq.s	.playmusic
 	cmpi.w	#$35,d7
@@ -4029,9 +4029,8 @@ SongVersion_Retarget:
 	tst.b	(Sound_test_raw).w
 	beq.s	.opt
 	clr.b	(Sound_test_raw).w
-	; Raw sound-test ids keep their own header. $35-$3E still map to
-	; the dedicated proto songs, including $3B ICZ1 proto and $3D LBZ1 proto.
-	; ICZ1 Origins retargets $3B. LBZ1 Origins or Cursed Proto retargets $3D.
+	; Raw sound-test ids keep their own header. $35 Super; $36-$3F proto;
+	; including $3C ICZ1 proto and $3E LBZ1 proto. Origins/Cursed retarget those.
 	bsr.w	S3K_ApplySTProto
 	rts
 .opt:
@@ -4212,20 +4211,22 @@ S3K_ApplyMJVer:
 	andi	#$FE,ccr
 	rts
 
-; Sound test $35-$38: MJ/proto table; $39-$3E = campaign zone proto (AltTable rows 8-13).
+; Sound test $35 = Super theme. $36-$39: MJ/proto table; $3A-$3F = campaign zone proto.
 ; mus_SSZ ($15): S3K_Ver_Table+18: 1 proto alt row, 2 S3 Alone retail.
 S3K_ApplySTProto:
 	move.w	d0,-(sp)
 	cmpi.w	#mus_SSZ,d0
 	beq.w	.stssz
-	cmpi.w	#$35,d0
+	cmpi.w	#mus_SuperTheme,d0
+	beq.w	.stsuper
+	cmpi.w	#$36,d0
 	blo	.stno
-	cmpi.w	#$3F,d0
+	cmpi.w	#$40,d0
 	bhs	.stno
-	cmpi.w	#$39,d0
+	cmpi.w	#$3A,d0
 	bhs.w	.stzone
-	; $35/$37/$38 → AltTable 14/16/17 (shared MJ protos). $36 → retail ending.
-	subi.w	#$35,d0
+	; $36/$38/$39 → AltTable 14/16/17 (shared MJ protos). $37 → retail ending.
+	subi.w	#$36,d0
 	move.w	d0,d2
 	cmpi.w	#1,d2
 	beq.s	.stmjretail
@@ -4254,12 +4255,42 @@ S3K_ApplySTProto:
 	move.w	(sp)+,d0
 	ori	#1,ccr
 	rts
+.stsuper:
+	moveq	#0,d2
+	move.b	(S3_Super).w,d2
+	andi.b	#7,d2
+	cmpi.b	#3,d2
+	beq.w	.stinvdef
+	cmpi.b	#6,d2
+	beq.w	.stno
+	cmpi.b	#7,d2
+	beq.w	.stspeed
+	moveq	#0,d1
+	lea	S3K_SuperInvincPick(pc),a2
+	move.b	(a2,d2.w),d1
+	lea	S12_InvincTable(pc),a1
+	lsl.w	#2,d1
+	movea.l	(a1,d1.w),a4
+	move.w	(sp)+,d0
+	ori	#1,ccr
+	rts
+.stinvdef:
+	moveq	#0,d1
+	lea	S12_InvincTable(pc),a1
+	movea.l	(a1,d1.w),a4
+	move.w	(sp)+,d0
+	ori	#1,ccr
+	rts
+.stspeed:
+	move.w	(sp)+,d0
+	andi	#$FE,ccr
+	rts
 .stzone:
-	; $39 CNZ1 .. $3E LBZ2 → S3K_AltTable+8 .. +13.
-	; $3B follows ICZ1 Origins only. $3D follows LBZ1 Origins or Cursed Proto.
+	; $3A CNZ1 .. $3F LBZ2 → S3K_AltTable+8 .. +13.
+	; $3C follows ICZ1 Origins only. $3E follows LBZ1 Origins or Cursed Proto.
 	; Other ICZ1/LBZ1 settings leave those proto ids on proto.
 
-	subi.w	#$39,d0
+	subi.w	#$3A,d0
 	addi.w	#8,d0
 	move.w	d0,d2
 	cmpi.w	#10,d2
@@ -4470,8 +4501,7 @@ S3D_Apply:
 	tst.b	(Super_Tails_flag).w
 	beq.w	.invincStar
 .invincSuper:
-	move.b	(Sound_options_page).w,d2
-	lsr.b	#1,d2
+	move.b	(S3_Super).w,d2
 	andi.b	#7,d2
 	cmpi.b	#3,d2
 	beq.w	.invincStar

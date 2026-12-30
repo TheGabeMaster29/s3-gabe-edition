@@ -72,9 +72,10 @@ mus_FinalBoss =			SMPS_id(ptr_mus30)
 mus_Drowning =			SMPS_id(ptr_mus31)
 mus_Ending =			SMPS_id(ptr_mus32)
 mus_CreditsK =			SMPS_id(ptr_mus33)
-	; Complete ROM only. $35-$3E proto sound-test; $3F = Yellow Desert.
+	; Complete ROM only. $35 Super theme; $36-$3F proto sound-test; $40 = Yellow Desert.
 	if Sonic3_Complete
-mus_YellowDesert =		SMPS_id(ptr_mus3F)
+mus_SuperTheme =		SMPS_id(ptr_mus35)
+mus_YellowDesert =		SMPS_id(ptr_mus40)
 	endif
 
 mus__Last =			SMPS_id(ptr_musend)-1
