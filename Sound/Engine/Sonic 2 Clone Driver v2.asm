@@ -4465,6 +4465,26 @@ S3D_Apply:
 .continue:
 	driverPick	S3_Continue,S12_ContTable,2
 .invinc:
+	tst.b	(Super_Sonic_Knux_flag).w
+	bne.s	.invincSuper
+	tst.b	(Super_Tails_flag).w
+	beq.w	.invincStar
+.invincSuper:
+	move.b	(Sound_options_page).w,d2
+	lsr.b	#1,d2
+	andi.b	#7,d2
+	cmpi.b	#3,d2
+	beq.w	.invincStar
+	cmpi.b	#4,d2
+	beq.w	.no
+	cmpi.b	#5,d2
+	beq.w	.no
+.invincSuperPick:
+	moveq	#0,d1
+	move.b	S3K_SuperInvincPick(pc,d2.w),d1
+	lea	S12_InvincTable(pc),a1
+	bra.w	.load
+.invincStar:
 	driverPick	S3_Invinc,S12_InvincTable,6
 .knuckles:
 	move.b	(S3_Knuckles).w,d1
@@ -4486,6 +4506,9 @@ S3D_Apply:
 .no:
 	andi	#$FE,ccr
 	rts
+S3K_SuperInvincPick:
+	dc.b	1,2,3,0,0,0,5
+	even
 S3D_TrackTable:
 	; Genesis level order: GG, RR, SS, DD, VV, Gene, PP. Acts 1 then 2.
 	dc.l	AudioPtr(S3D_Snd_GreenGZ1_Header)

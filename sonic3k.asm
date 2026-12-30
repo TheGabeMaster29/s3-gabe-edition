@@ -474,6 +474,7 @@ SonicAndKnucklesStartup:
 		bsr.w	Init_Controllers
 		clr.b	(Comp_TitleCard).w		; default off. SRAM 0/unset keeps this; 1 is off, 2 is on
 		clr.b	(Hardcore_Mode).w
+		move.b	#6,(Sound_options_page).w	; page 0, Super music DEFAULT (3<<1)
 		move.b	#1,(Dataselect_entry_retail).w
 		move.b	#1,(Dataselect_entry_hardcore).w
 		jsr	(SRAM_Load).l
@@ -14831,8 +14832,22 @@ DriverOptions_Load:
 		lea	(SRAM_driver_hardcore).l,a0
 		movep.w	0(a0),d0
 		cmpi.b	#1,d0
-		bhi.s	.kits
+		bhi.s	.supermusic
 		move.b	d0,(Hardcore_Mode).w
+
+.supermusic:
+		lea	(SRAM_s3_super).l,a0
+		movep.w	0(a0),d0
+		cmpi.b	#6,d0
+		bls.s	.superok
+		moveq	#3,d0				; DEFAULT
+.superok:
+		move.b	(Sound_options_page).w,d1
+		andi.b	#1,d1
+		lsl.b	#1,d0
+		andi.b	#$E,d0
+		or.b	d1,d0
+		move.b	d0,(Sound_options_page).w
 
 .kits:
 		lea	(SRAM_driver_kits).l,a0
@@ -15173,6 +15188,12 @@ DriverOptions_Save:
 		moveq	#0,d0
 		move.b	(Hardcore_Mode).w,d0
 		lea	(SRAM_driver_hardcore).l,a0
+		movep.w	d0,0(a0)
+		moveq	#0,d0
+		move.b	(Sound_options_page).w,d0
+		lsr.b	#1,d0
+		andi.b	#7,d0
+		lea	(SRAM_s3_super).l,a0
 		movep.w	d0,0(a0)
 		lea	(SRAM_driver_kits).l,a0
 		lea	(Song_Kit_Table).w,a1
@@ -21890,6 +21911,8 @@ Sonic_ChkInvin:	; Checks if invincibility has expired and disables it if it has.
 		bne.s	Sonic_RmvInvin
 		cmpi.b	#12,air_left(a0)	; Don't change music if drowning
 		blo.s	Sonic_RmvInvin
+		jsr	(S3K_SuperKeepsLevelMusic).l
+		beq.s	Sonic_RmvInvin
 		move.w	(Current_music).w,d0
 		jsr	(Play_Music).l		; stop playing invincibility theme and resume normal level music
 
@@ -23299,7 +23322,7 @@ loc_119E8:
 		cmpi.w	#50,(Ring_count).w	; does Sonic have at least 50 rings?
 		blo.s	Sonic_InstaShield	; if not, perform Insta-Shield
 		tst.b	(Update_HUD_timer).w
-		bne.s	Sonic_Transform
+		bne.w	Sonic_Transform
 
 Sonic_InstaShield:
 		btst	#Status_Shield,status_secondary(a0)	; does Sonic have an S2 shield? (the elementals were already filtered out at this point)
@@ -23313,6 +23336,52 @@ Sonic_InstaShield:
 locret_11A14:
 		rts
 ; ---------------------------------------------------------------------------
+
+; Sound_options_page bits 1–3 hold the Super music picker (0–6).
+S3K_GetSuperMusic:
+		move.b	(Sound_options_page).w,d0
+		lsr.w	#1,d0
+		andi.b	#7,d0
+		rts
+
+S3K_SetSuperMusic:
+		andi.w	#$FF,d0
+		andi.b	#7,d0
+		move.b	(Sound_options_page).w,d1
+		andi.b	#1,d1
+		lsl.b	#1,d0
+		or.b	d0,d1
+		move.b	d1,(Sound_options_page).w
+		rts
+
+; Returns Z if Super music keeps the level theme (LEVEL / FAST LEVEL).
+S3K_SuperKeepsLevelMusic:
+		jsr	(S3K_GetSuperMusic).l
+		cmpi.b	#4,d0
+		beq.s	.yes
+		cmpi.b	#5,d0
+		beq.s	.yes
+		moveq	#1,d0
+		rts
+.yes:
+		moveq	#0,d0
+		rts
+
+; Play music when entering Super/Hyper from emerald transform or monitor.
+S3K_ApplySuperMusic:
+		jsr	(S3K_GetSuperMusic).l
+		cmpi.b	#4,d0
+		beq.s	locret_S3KApplySuper
+		cmpi.b	#5,d0
+		bne.s	.invinc
+		moveq	#signextendB(mus_Speedup),d0
+		jmp	(Play_Music).l
+.invinc:
+		moveq	#signextendB(mus_Invincibility),d0
+		jmp	(Play_Music).l
+
+locret_S3KApplySuper:
+		rts
 
 Sonic_Transform:
 		move.b	#1,(Super_palette_status).w	; set Super/Hyper palette status to 'fading'
@@ -23342,8 +23411,7 @@ Sonic_Transform:
 		bset	#Status_Invincible,status_secondary(a0)
 		moveq	#signextendB(sfx_SuperTransform),d0
 		jsr	(Play_SFX).l
-		moveq	#signextendB(mus_Invincibility),d0		; play invincibility theme
-		jmp	(Play_Music).l
+		jmp	(S3K_ApplySuperMusic).l
 ; ---------------------------------------------------------------------------
 
 Sonic_HyperDash:
@@ -23440,7 +23508,7 @@ SonicKnux_SuperHyper:
 
 	.updateHUD:
 		subq.w	#1,(Ring_count).w
-		bne.s	.return	; If rings aren't depleted, we're done here
+		bne.w	.return	; If rings aren't depleted, we're done here
 		; If rings depleted, return to normal
 
 	.revertToNormal:
@@ -23455,7 +23523,18 @@ SonicKnux_SuperHyper:
 
 	.notSonic:
 		move.b	#1,prev_anim(a0)
+		jsr	(S3K_SuperKeepsLevelMusic).l
+		beq.s	.superLevelMusicEnd
 		move.b	#1,invincibility_timer(a0)
+		bra.s	.superSpeeds
+.superLevelMusicEnd:
+		bclr	#Status_Invincible,status_secondary(a0)
+		bsr.w	S3K_GetSuperMusic
+		cmpi.b	#5,d0
+		bne.s	.superSpeeds
+		moveq	#signextendB(mus_Slowdown),d0
+		jsr	(Play_Music).l
+.superSpeeds:
 		move.w	#$600,Max_speed-Max_speed(a4)
 		move.w	#$C,Acceleration-Max_speed(a4)
 		move.w	#$80,Deceleration-Max_speed(a4)
@@ -26137,6 +26216,8 @@ loc_13912:
 		bne.s	loc_13948
 		cmpi.b	#12,air_left(a0)
 		blo.s	loc_13948
+		jsr	(S3K_SuperKeepsLevelMusic).l
+		beq.s	loc_13948
 		move.w	(Current_music).w,d0
 		jsr	(Play_Music).l
 
@@ -28522,8 +28603,7 @@ Tails_Transform:
 		bset	#Status_Invincible,status_secondary(a0)
 		moveq	#signextendB(sfx_SuperTransform),d0
 		jsr	(Play_SFX).l
-		moveq	#signextendB(mus_Invincibility),d0		; play invincibility theme
-		jmp	(Play_Music).l
+		jmp	(S3K_ApplySuperMusic).l
 ; End of function Tails_JumpHeight
 
 
@@ -32454,8 +32534,7 @@ Knux_Transform:
 		bset	#Status_Invincible,status_secondary(a0)
 		moveq	#signextendB(sfx_SuperTransform),d0
 		jsr	(Play_SFX).l
-		moveq	#signextendB(mus_Invincibility),d0		; play invincibility theme
-		jmp	(Play_Music).l
+		jmp	(S3K_ApplySuperMusic).l
 ; End of function Knux_JumpHeight
 
 
@@ -32544,7 +32623,7 @@ locret_17A1A:
 ; ---------------------------------------------------------------------------
 
 loc_17A1C:
-		bsr.w	CheckRightWallDist
+		jsr	(CheckRightWallDist).l
 		tst.w	d1
 		bpl.s	locret_17A34
 		add.w	d1,x_pos(a0)
@@ -33507,13 +33586,16 @@ Player_ResetAirTimer:
 		bne.s	loc_186BC		; branch if it isn't player 1
 		move.w	(Current_music).w,d0	; prepare to play current level's music
 		btst	#Status_Invincible,status_secondary(a1)
-		beq.s	loc_186A0		; branch if Sonic is not invincible
-		move.w	#mus_Invincibility,d0	; prepare to play invincibility music
-
-loc_186A0:
+		beq.s	loc_186AC
 		tst.b	(Super_Sonic_Knux_flag).w
-		beq.w	loc_186AC		; branch if it isn't Super/Hyper
-		move.w	#mus_Invincibility,d0	; prepare to play Super Sonic music (same as invincibility in this game)
+		bne.s	loc_186A0
+		tst.b	(Super_Tails_flag).w
+		beq.s	loc_186A8
+loc_186A0:
+		jsr	(S3K_SuperKeepsLevelMusic).l
+		beq.s	loc_186AC
+loc_186A8:
+		move.w	#mus_Invincibility,d0
 
 loc_186AC:
 		tst.b	(Boss_flag).w
@@ -40842,8 +40924,7 @@ Monitor_Give_SuperSonic:
 		bset	#Status_Invincible,status_secondary(a1)
 		moveq	#signextendB(sfx_SuperTransform),d0
 		jsr	(Play_SFX).l
-		moveq	#signextendB(mus_Invincibility),d0		; play invincibility theme
-		jmp	(Play_Music).l
+		jmp	(S3K_ApplySuperMusic).l
 ; ---------------------------------------------------------------------------
 		; unused
 		rts
@@ -180408,6 +180489,14 @@ Restore_LevelMusic:
 		move.w	d0,(Current_music).w
 		btst	#Status_Invincible,(Player_1+status_secondary).w
 		beq.s	loc_85B84
+		tst.b	(Super_Sonic_Knux_flag).w
+		bne.s	.Restore_LevelSuper
+		tst.b	(Super_Tails_flag).w
+		beq.s	.Restore_LevelInvincMusic
+.Restore_LevelSuper:
+		jsr	(S3K_SuperKeepsLevelMusic).l
+		beq.s	loc_85B84
+.Restore_LevelInvincMusic:
 		moveq	#signextendB(mus_Invincibility),d0		; If invincible, play invincibility
 
 loc_85B84:

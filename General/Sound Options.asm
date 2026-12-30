@@ -6,7 +6,7 @@
 ;         REV FREQ (that same index), Enable FM6, Z80 No Attack,
 ;         Delay First Frame, Z80 DAC Interrupts, SFX REV FREQ,
 ;         Sound Test, Next, Back.
-; Page 2: Comp Title Card, Hardcore Mode, Back.
+; Page 2: Comp Title Card, Hardcore Mode, Super Music, Back.
 ; Campaign + 2P share one picker. Kits: Song_Kit_Table ↔ FeRAM.
 ; ---------------------------------------------------------------------------
 
@@ -33,8 +33,10 @@ SoundOpt_Rows = 11
     endif
 SoundOpt2_TitleCard = 0
 SoundOpt2_Hardcore = 1
-SoundOpt2_Back = 2
-SoundOpt2_Rows = 3
+SoundOpt2_SuperMusic = 2
+SoundOpt2_Back = 3
+SoundOpt2_Rows = 4
+SuperMusic_OptCount = 7
 
 ; Each row is centered on the 40-column plane: start = (40 - width) / 2.
 ; An odd width leaves the extra blank column on the right. Width is the
@@ -55,6 +57,9 @@ SoundOpt_PlaneWidth = 40
 	endif
 	if strlen("HARDCORE MODE:")+1+3>SoundOpt_PlaneWidth
 		fatal "Hardcore Mode does not fit the plane"
+	endif
+	if strlen("SUPER MUSIC:")+1+strlen("S2 SIMON WAI INVINC.")>SoundOpt_PlaneWidth
+		fatal "Super Music row does not fit the plane"
 	endif
 	if strlen("MUSIC TRACK: ")+strlen("LAVA REEF 2 * HPZ")>SoundOpt_PlaneWidth
 		fatal "Music Track row does not fit the plane"
@@ -237,7 +242,7 @@ SoundOptions_Main:
 		move.b	(Ctrl_1_pressed).w,d0
 		btst	#button_start,d0
 		beq.s	.checkb
-		tst.b	(Sound_options_page).w
+		btst	#0,(Sound_options_page).w
 		bne.s	.startpage2
 		cmpi.b	#SoundOpt_Next,(Sound_options_cursor).w
 		beq.w	SoundOptions_GotoPage2
@@ -254,7 +259,7 @@ SoundOptions_Main:
 		beq.s	SoundOptions_Draw
 		; Music Track row: B = zone-step back (handled in LevelNav).
 		; Sound Test: B = −$10 (stock). Otherwise B leaves.
-		tst.b	(Sound_options_page).w
+		btst	#0,(Sound_options_page).w
 		bne.w	SoundOptions_Exit
 		cmpi.b	#SoundOpt_Level,(Sound_options_cursor).w
 		beq.s	SoundOptions_Draw
@@ -309,7 +314,7 @@ SoundOptions_Exit:
 ; here (DAC sync is C-play / kit audition only).
 SoundOptions_InitState:
 		clr.b	(Sound_options_cursor).w
-		clr.b	(Sound_options_page).w
+		bclr	#0,(Sound_options_page).w
 		; Angel Island 1. The picker index is not saved, so a value that
 		; used to land on Main Menu opens here.
 		clr.b	(Game_options_level_index).w
@@ -596,7 +601,7 @@ SoundOptions_Controls:
 ; d1.w = selectable rows on the open page.
 SoundOptions_RowCount:
 		moveq	#SoundOpt_Rows,d1
-		tst.b	(Sound_options_page).w
+		btst	#0,(Sound_options_page).w
 		beq.s	.done
 		moveq	#SoundOpt2_Rows,d1
 .done:
@@ -607,7 +612,7 @@ SoundOptions_RowCount:
 SoundOptions_Adjust:
 		moveq	#0,d0
 		move.b	(Sound_options_cursor).w,d0
-		tst.b	(Sound_options_page).w
+		btst	#0,(Sound_options_page).w
 		bne.s	.page2
 		cmpi.b	#SoundOpt_SoundTest,d0
 		beq.w	SoundOptions_SoundTest
@@ -649,6 +654,8 @@ SoundOptions_Adjust:
 		lea	(Hardcore_Mode).w,a1
 		cmpi.b	#SoundOpt2_Hardcore,d0
 		beq.s	SoundOptions_Flip
+		cmpi.b	#SoundOpt2_SuperMusic,d0
+		beq.w	SoundOptions_CycleSuperMusic
 
 SoundOptions_AdjustDone:
 		rts
@@ -668,13 +675,13 @@ SoundOptions_Flip:
 ; then fade in. BuildPlane returns here, so this stays inside SoundOptions.
 SoundOptions_GotoPage2:
 		jsr	(Pal_FadeToBlack).l
-		move.b	#1,(Sound_options_page).w
+		bset	#0,(Sound_options_page).w
 		clr.b	(Sound_options_cursor).w
 		bra.s	SoundOptions_ShowPage
 
 SoundOptions_GotoPage1:
 		jsr	(Pal_FadeToBlack).l
-		clr.b	(Sound_options_page).w
+		bclr	#0,(Sound_options_page).w
 		move.b	#SoundOpt_Next,(Sound_options_cursor).w
 
 SoundOptions_ShowPage:
@@ -787,6 +794,27 @@ SoundOptions_StepZone:
 
 ; Left/right on Version. ICECAP 1/2 toggle Flintstones. SANDOPOLIS 1/2
 ; toggle Meta YDZ. Every other level ignores left/right. C still plays.
+; Left/right cycles 0..6 (see SoundOptions_SuperMusicNames).
+SoundOptions_CycleSuperMusic:
+		move.b	(Ctrl_1_pressed).w,d1
+		andi.b	#button_left_mask|button_right_mask,d1
+		beq.s	.done
+		jsr	(S3K_GetSuperMusic).l
+		btst	#button_left,d1
+		beq.s	.right
+		tst.b	d0
+		beq.s	.done
+		subq.b	#1,d0
+		bra.s	.store
+.right:
+		cmpi.b	#SuperMusic_OptCount-1,d0
+		bhs.s	.done
+		addq.b	#1,d0
+.store:
+		jsr	(S3K_SetSuperMusic).l
+.done:
+		rts
+
 SoundOptions_CycleVersion:
 		bsr.w	SoundOptions_VersionInfo
 		tst.b	d2
@@ -2333,7 +2361,7 @@ SoundOptions_SoundTest:
 ; =============== S U B R O U T I N E =======================================
 
 SoundOptions_StampValues:
-		tst.b	(Sound_options_page).w
+		btst	#0,(Sound_options_page).w
 		bne.w	SoundOptions_StampPage2
 		bsr.w	SoundOptions_StampVersion
 		bsr.w	SoundOptions_StampLevelName
@@ -2460,6 +2488,44 @@ SoundOptions_StampValues:
 		bra.w	SoundOptions_PlaceRow
 ; End of function SoundOptions_StampValues
 
+SoundOptions_StampSuperMusic:
+		moveq	#0,d0
+		jsr	(S3K_GetSuperMusic).l
+		cmpi.b	#SuperMusic_OptCount,d0
+		blo.s	.smnorm
+		moveq	#3,d0				; DEFAULT
+.smnorm:
+		move.w	d0,d2
+		lsl.w	#2,d0
+		lea	(SoundOptions_SuperMusicNames).l,a0
+		movea.l	(a0,d0.w),a0
+		move.l	a0,-(sp)
+		lea	(SoundOptions_SuperMusicNameLens).l,a1
+		moveq	#0,d1
+		move.b	(a1,d2.w),d1
+		moveq	#SoundOpt2_SuperMusic,d0
+		bsr.w	SoundOptions_PlaceRow
+		movea.l	(sp)+,a0
+		moveq	#0,d2
+		jsr	(S3K_GetSuperMusic).l
+		move.b	d0,d2
+		cmpi.b	#SuperMusic_OptCount,d2
+		blo.s	.smlen
+		moveq	#3,d2
+.smlen:
+		lea	(SoundOptions_SuperMusicNameLens).l,a1
+		moveq	#0,d1
+		move.b	(a1,d2.w),d1
+		subq.w	#1,d1
+		bmi.s	.locret_StampSuper
+.copy:
+		moveq	#0,d0
+		move.b	(a0)+,d0
+		move.w	d0,(a1)+
+		dbf	d1,.copy
+.locret_StampSuper:
+		rts
+
 SoundOptions_StampPage2:
 		; Comp Title Card
 		moveq	#0,d0
@@ -2483,6 +2549,7 @@ SoundOptions_StampPage2:
 		moveq	#3,d1
 		bsr.w	SoundOptions_PlaceRow
 		bsr.w	SoundOptions_Copy3
+		bsr.w	SoundOptions_StampSuperMusic
 		moveq	#SoundOpt2_Back,d0
 		moveq	#0,d1
 		bra.w	SoundOptions_PlaceRow
@@ -2656,7 +2723,7 @@ SoundOptions_CenterCol:
 ; Preserves d0. Clobbers d1/d2.
 SoundOptions_LabelPtr:
 		lea	(SoundOptions_Text).l,a0
-		tst.b	(Sound_options_page).w
+		btst	#0,(Sound_options_page).w
 		beq.s	.table
 		lea	(SoundOptions_Text2).l,a0
 .table:
@@ -2869,7 +2936,7 @@ SoundOptions_BiasScroll:
 ; a2 = line table for the open page. Clobbers nothing else.
 SoundOptions_LineTable:
 		lea	(SoundOptions_Lines).l,a2
-		tst.b	(Sound_options_page).w
+		btst	#0,(Sound_options_page).w
 		beq.s	.done
 		lea	(SoundOptions_Lines2).l,a2
 .done:
@@ -2893,7 +2960,7 @@ SoundOptions_Lines:
 	endif
 		even
 SoundOptions_Lines2:
-		dc.b	1,3,25
+		dc.b	1,3,5,25
 	if (*-SoundOptions_Lines2)<>SoundOpt2_Rows
 		fatal "SoundOptions_Lines2 count"
 	endif
@@ -2920,6 +2987,7 @@ SoundOptions_Text:
 SoundOptions_Text2:
 		levselstr "COMP TITLE CARD:"
 		levselstr "HARDCORE MODE:"
+		levselstr "SUPER MUSIC:"
 		levselstr "BACK"
 
 SoundOptions_MusicPrefix:	levselstr "MUSIC TRACK: "
@@ -2935,6 +3003,30 @@ Name_LRZ2HP:	levselstr "LAVA REEF 2 * HPZ"
 	save
 	codepage LEVELSELECT
 ; Uppercase only — LEVELSELECT has no lowercase (old "Default" flickered).
+SoundOptions_SuperSimonInvincName:
+		dc.b	"S2 SIMON WAI INVINC."
+SoundOpt_SuperSimonInvincNameLen := (*-SoundOptions_SuperSimonInvincName)
+SoundOptions_SuperFastLevelName:
+		dc.b	"FAST LEVEL"
+SoundOpt_SuperFastLevelNameLen := (*-SoundOptions_SuperFastLevelName)
+SoundOptions_SuperLevelName:
+		dc.b	"LEVEL"
+SoundOptions_SuperMusicNames:
+		dc.l	SoundOptions_SuperSimonInvincName
+		dc.l	SoundOptions_S2Name
+		dc.l	SoundOptions_S3Name
+		dc.l	SoundOptions_DefaultName
+		dc.l	SoundOptions_SuperLevelName
+		dc.l	SoundOptions_SuperFastLevelName
+		dc.l	SoundOptions_LavaChickenName
+	if (*-SoundOptions_SuperMusicNames)/4<>SuperMusic_OptCount
+		fatal "SoundOptions_SuperMusicNames size"
+	endif
+SoundOptions_SuperMusicNameLens:
+		dc.b	SoundOpt_SuperSimonInvincNameLen, 2, 2, 7, 5, SoundOpt_SuperFastLevelNameLen, 12
+	if (*-SoundOptions_SuperMusicNameLens)<>SuperMusic_OptCount
+		fatal "SoundOptions_SuperMusicNameLens size"
+	endif
 SoundOptions_DefaultName:
 		dc.b	"DEFAULT"
 SoundOptions_CursedProtoName:

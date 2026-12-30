@@ -375,6 +375,7 @@ SRAM_bonus_kits		ds.w BonusBlock	; appended; Slots, Gumball, Glowing Spheres kit
 RevFreq_PickerCount = 29+PickerExtra+S12_TrackCount+S3D_TrackCount
 SRAM_revfreq_sfx	ds.w 1
 SRAM_revfreq_music	ds.w RevFreq_PickerCount
+SRAM_s3_super		ds.w 1	; Game Options Super music (0–6), appended after revfreq
 	if SRAM_revfreq_sfx<>SRAM_bonus_kits+BonusBlock*2
 		fatal "SFX rev freq must follow S1/S2 + S3K proto SRAM words"
 	endif
@@ -529,7 +530,7 @@ S3D_Kit_Table			ds.b S3D_TrackCount
 Jingle_Kit_Table		ds.b Jingle_Count
 	if Sonic3_Complete
 S3K_Ver_Table			ds.b S3K_VerCount	; SRAM shadow in $44 tail (replaces slack)
-Sound_options_page		ds.b 1	; 0 music/driver page, 1 gameplay page
+Sound_options_page		ds.b 1	; bit 0 = UI page; bits 1–3 = Super music option (0–6)
 	if GameOptions_PadTailBytes+S3K_VerShadowBytes+1>GameOptions_PadBudget
 		fatal "Game Options pad: $\{GameOptions_PadTailBytes+S3K_VerShadowBytes+1} exceeds $\{GameOptions_PadBudget}"
 	endif
