@@ -1525,8 +1525,13 @@ MegaPCM_DAC_Table_S3KHQ:
 	; outside 8-bit are limited, the same way as the Go snare.
 	; Appended so every earlier sample ID stays put.
 	if SMPS_S3DACSamples||SMPS_SKDACSamples||SMPS_S3DDACSamples
+	if HQ_S2_Kit
+			; BassHeyHQ + SnareS3HQ at 32 kHz turbo, gain 1.0. 169 limited.
+	dcSample TYPE_PCM_TURBO, BassHeySnareS3HQ, 32000
+	else
 			; Bass Hey resampled 12279 -> 19090, plus SnareS3. 276 of 4245 limited.
 	dcSample TYPE_PCM, BassHeySnareS3, 19090
+	endif
 	endif
 	if SMPS_S2DACSamples
 			; Bass Hey resampled 12279 -> 23784, plus the S2 snare. 222 of 5288 limited.

@@ -21,4 +21,6 @@
 		incdac	ClapS3HQ, "Sound/DAC/Sonic 3 HQ/ClapS3HQ.pcm"
 		incdac	ElectricTomHQ, "Sound/DAC/Sonic 3 HQ/ElectricTomHQ.pcm"
 		incdac	SnareS33HQ, "Sound/DAC/Sonic 3 HQ/SnareS33HQ.pcm"
+		; Bass Hey + S3 snare at 32 kHz turbo, gain 1.0, overflow limited.
+		incdac	BassHeySnareS3HQ, "Sound/DAC/Sonic 3 HQ/BassHeySnareS3HQ.pcm"
 	endif
