@@ -1207,7 +1207,10 @@ HandlePause:
 	bsr.w	PWMSilenceAll
     endif
 
-	MPCM_pause			; Pause DAC channel
+	; Leave the current DAC sample playing, as Sonic 1/2/3 do.
+	; MegaPCM pause sets LoopId to LOOP_PAUSE. Bank-8 mapping treats
+	; any LoopId below PCM as playback end, remaps the song page, and
+	; unpause then feeds song bytes to the DAC.
 
 .locret:
 	rts
@@ -1251,7 +1254,6 @@ HandleUnpause:
 	bsr.s	RestoreFMTrackVoices
     endif
 
-	MPCM_unpause
 	rts
 
 
