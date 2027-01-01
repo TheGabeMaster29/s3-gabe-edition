@@ -13,9 +13,6 @@ Ensure_AudioMapperSongPage:
 	move.b	#AudioMapper_Page,($A130FF).l
 	rts
 
-Restore_AudioMapperPinnedPage:
-	bra.s	Ensure_AudioMapperSongPage
-
 ; After Z80 DAC hold ends or Mega PCM is stopped.
 AudioMapper_OnDACPlaybackEnd:
 	clr.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_bank8).w
@@ -23,11 +20,6 @@ AudioMapper_OnDACPlaybackEnd:
 	bne.s	.song
 	jmp	(Ensure_AudioMapperSongPage).l
 .song:
-	rts
-
-; A sample posted this frame has not reached the Z80 yet, so LoopId
-; can still look idle. The next BeginSongRead drops a finished hit.
-AudioMapper_PollDACPlayback:
 	rts
 
 ; d0.b = Mega PCM sample id. Records whether that sample lives in bank 8.
