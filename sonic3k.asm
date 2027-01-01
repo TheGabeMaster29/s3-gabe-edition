@@ -9365,6 +9365,17 @@ loc_7EF0:
 		st	(Sound_test_raw).w
 .stplay:
 	endif
+	if Sonic3_Complete
+		cmpi.b	#mus_SuperTheme,d0
+		bne.s	.stplaysuper
+		move.b	(S3_Super).w,d1
+		andi.b	#7,d1
+		cmpi.b	#6,d1
+		beq.s	loc_7EF8
+		cmpi.b	#7,d1
+		beq.s	loc_7EF8
+.stplaysuper:
+	endif
 		jsr	(Play_Music).l
 
 loc_7EF8:

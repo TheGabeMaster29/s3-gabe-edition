@@ -1529,6 +1529,23 @@ PlaySegaSound:
 Sound_PlayBGM:
 	; Clownacy | The commented-out bsr is from S2's driver, which was used to hide a certain bug.
 	; Lucky for us, though, we just fix the bug directly, so we don't need this.
+    if Sonic3_Complete
+	; $35 LEVEL / FAST LEVEL keeps the current song. Leave before
+	; InitMusicPlayback so a song already playing is not torn down.
+	cmpi.w	#mus_SuperTheme,d7
+	bne.s	.bgm_notsuperlevel
+	moveq	#0,d0
+	move.b	(S3_Super).w,d0
+	andi.b	#7,d0
+	cmpi.b	#6,d0
+	beq.s	.bgm_superlevel
+	cmpi.b	#7,d0
+	bne.s	.bgm_notsuperlevel
+.bgm_superlevel:
+	clr.b	(Sound_test_raw).w
+	rts
+.bgm_notsuperlevel:
+    endif
 ;	bsr.w	StopSFX			; Clownacy | (From S2) Helps stop audio artefacts after SFX interruption
 ;    if SMPS_EnableSpecSFX
 ;	bsr.w	StopSpecSFX

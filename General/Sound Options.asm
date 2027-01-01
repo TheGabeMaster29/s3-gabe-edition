@@ -2401,6 +2401,15 @@ SoundOptions_SoundTest:
 		move.b	d1,d0
 		; Sound effects leave the song alone. A BGM start has to land
 		; in Current_music or Game Options exit restarts Data Select.
+		cmpi.b	#mus_SuperTheme,d0
+		bne.s	.stsuperok
+		move.b	(S3_Super).w,d1
+		andi.b	#7,d1
+		cmpi.b	#6,d1
+		beq.s	.done
+		cmpi.b	#7,d1
+		beq.s	.done
+.stsuperok:
 		cmpi.b	#mus__First,d0
 		blo.s	.played
 		cmpi.b	#mus__Last,d0
