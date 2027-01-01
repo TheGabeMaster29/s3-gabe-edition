@@ -14,7 +14,6 @@
 		incdac	CrashCymbalHQ, "Sound/DAC/Sonic 3 HQ/CrashCymbalHQ.pcm"
 		incdac	SnareS3HQ, "Sound/DAC/Sonic 3 HQ/SnareS3HQ.pcm"
 		incdac	TomS3HQ, "Sound/DAC/Sonic 3 HQ/TomS3HQ.pcm"
-		incdac	KickS3HQ, "Sound/DAC/Sonic 3 HQ/KickS3HQ.pcm"
 		incdac	MuffledSnareHQ, "Sound/DAC/Sonic 3 HQ/MuffledSnareHQ.pcm"
 		incdac	MetalHit2HQ, "Sound/DAC/Sonic 3 HQ/MetalHit2HQ.pcm"
 		incdac	MetalHit3HQ, "Sound/DAC/Sonic 3 HQ/MetalHit3HQ.pcm"

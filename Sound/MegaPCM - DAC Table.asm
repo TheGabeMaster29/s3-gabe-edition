@@ -1655,7 +1655,4 @@ DAC_LoadKitSampleTable:
 		illegal
 	endif
 .ok:
-	if AudioMapper
-		jsr	(AudioMapper_RetargetBank8).l
-	endif
 	rts
