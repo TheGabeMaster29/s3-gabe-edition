@@ -286,7 +286,23 @@ MPCM_stopZ80:	macro OPBUSREQ
 			bne.s	.wait
 	endif
 	if AudioMapper
+		bra.s	.stopped
 .mapperheld:
+		; MegaPCM_LoadSampleTable releases the bus itself. HoldStop left
+		; the hold flag set, so a later stop must take the bus back or
+		; the Z80 keeps running on the song page.
+	if ARGCOUNT==1
+		move.w	#$100, OPBUSREQ
+		.rehold:
+			btst	#0, OPBUSREQ
+			bne.s	.rehold
+	else
+		move.w	#$100, (MPCM_Z80_BUSREQ).l
+		.rehold:
+			btst	#0, (MPCM_Z80_BUSREQ).l
+			bne.s	.rehold
+	endif
+.stopped:
 	endif
 	endm
 

@@ -329,7 +329,7 @@ Z80DAC_PostDbf = 2645
 ; FLAGS_SFX plays immediately and is marked so the stall never touches it.
 Z80DAC_Play:
 	tst.b	SMPS_RAM.v_smps_z80_dac_run(a6)
-	beq.s	.direct
+	beq.w	.direct
 	bsr.w	Z80DAC_SampleIsSFX
 	bne.s	.sfx
 	move.b	d2,SMPS_RAM.v_smps_dac_pending(a6)

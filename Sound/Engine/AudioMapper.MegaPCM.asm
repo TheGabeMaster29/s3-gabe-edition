@@ -62,6 +62,19 @@ AudioMapper_HoldStop:
 	st	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
 	rts
 
+; MegaPCM_LoadSampleTable requests the Z80 bus and then releases it.
+; If a bank-8 hit is being held across this song update, take the bus
+; back before the 68k reads any more song bytes.
+AudioMapper_ReholdZ80:
+	tst.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
+	beq.s	.done
+	move.w	#$100,(MPCM_Z80_BUSREQ).l
+.wait:
+	btst	#0,(MPCM_Z80_BUSREQ).l
+	bne.s	.wait
+.done:
+	rts
+
 ; Release the Z80 and restore the interrupt mask saved by HoldStop.
 AudioMapper_HoldStart:
 	move.w	#0,(MPCM_Z80_BUSREQ).l
@@ -82,6 +95,23 @@ AudioMapper_HoldIfBank8:
 .done:
 	rts
 
+; Stop a live bank-8 sample and put the song page back before a table
+; reload. Song changes call this while the previous hit may still be
+; streaming. Mapping page 7, or rewriting the Z80 table, while that
+; sample is running makes the Z80 read song bytes as DAC. Leaving page
+; 8 mapped makes the 68k read drum bytes as the next song's FM voices.
+; INPUT: a0 = kit sample table, preserved.
+AudioMapper_QuiesceForTableLoad:
+	MPCM_stop
+	move.b	#AudioMapper_Page,($A130FF).l
+	clr.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_bank8).w
+    if SMPS_Z80DACInterrupts
+	clr.b	(Clone_Driver_RAM+SMPS_RAM.v_smps_dac_pending).w
+	clr.b	(Clone_Driver_RAM+SMPS_RAM.v_smps_dac_on).w
+	clr.b	(Clone_Driver_RAM+SMPS_RAM.v_smps_dac_gate).w
+    endif
+	rts
+
 ; Load a kit table without a 68k read of $400000. MegaPCM peeks
 ; sample_start for RIFF. Bank-8 PCM sits past the $380000 window, so
 ; that peek aliases and can garble DAC, FM, and the mapper page the
@@ -93,7 +123,8 @@ AudioMapper_HoldIfBank8:
 ; into the $380000 window. Kits with no bank-8 rows keep MegaPCM.
 ; INPUT: a0 = kit sample table. OUTPUT: d0 = error code.
 AudioMapper_LoadKitSampleTable:
-	movem.l	d1-d5/a1-a3,-(sp)
+	movem.l	d1-d5/a0-a3,-(sp)
+	bsr.w	AudioMapper_QuiesceForTableLoad
 	bsr.w	AudioMapper_TableHasBank8
 	beq.w	.plain
 	move.b	#AudioMapper_Page,($A130FF).l
@@ -157,12 +188,14 @@ AudioMapper_LoadKitSampleTable:
 	moveq	#0,d0
 	bra.s	.out
 .plain:
+	move.b	#AudioMapper_Page,($A130FF).l
 	jsr	(MegaPCM_LoadSampleTable).l
+	bsr.w	AudioMapper_ReholdZ80
 	tst.w	d0
 	bne.s	.out
 	bsr.w	AudioMapper_RetargetBank8
 .out:
-	movem.l	(sp)+,d1-d5/a1-a3
+	movem.l	(sp)+,d1-d5/a0-a3
 	rts
 
 ; Z flag set when the table has no bank-8 sample. a0 preserved.
@@ -232,16 +265,14 @@ AudioMapper_RetargetBank8:
 
 ; Show the song page before the 68k reads it. If a bank-8 sample is
 ; still playing, stop the Z80 first so it cannot read song bytes.
+; Keep the Z80 held until EndSongRead. A song change reads the kit
+; table and the new header in this same window, and releasing the Z80
+; onto page 7 lets a live bank-8 hit play song bytes as DAC static.
 AudioMapper_BeginSongRead:
 	st	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_song).w
 	tst.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_bank8).w
 	beq.s	.song
 	bsr.w	AudioMapper_HoldStop
-	move.b	(Z80_RAM+Z_MPCM_LoopId).l,d0
-	cmpi.b	#Z_MPCM_LOOP_PCM,d0
-	bhs.s	.song
-	clr.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_bank8).w
-	bsr.w	AudioMapper_HoldStart
 .song:
 	move.b	#AudioMapper_Page,($A130FF).l
 	rts
