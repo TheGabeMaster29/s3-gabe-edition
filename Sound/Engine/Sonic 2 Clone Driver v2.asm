@@ -4244,6 +4244,8 @@ S3K_ApplyMJVer:
 ; mus_SSZ ($15): S3K_Ver_Table+18: 1 proto alt row, 2 S3 Alone retail.
 S3K_ApplySTProto:
 	move.w	d0,-(sp)
+	cmpi.w	#$34,d0
+	beq.w	.st34
 	cmpi.w	#mus_SSZ,d0
 	beq.w	.stssz
 	cmpi.w	#mus_Ending,d0
@@ -4383,6 +4385,13 @@ S3K_ApplySTProto:
 	movea.l	(a1,d2.w),a4
 	move.w	(sp)+,d0
 	ori	#1,ccr
+	rts
+.st34:
+	; Raw sound test $34 skipped S3D_Apply, so the dummy Green Grove
+	; header played while kit and reversed frequencies still followed
+	; the name picker. Use the same S3D_Track song as that picker.
+	bsr.w	S3D_Apply
+	move.w	(sp)+,d0
 	rts
 .stssz:
 	; mus_SSZ is the retail sound-test id. Version swaps happen in S3K_ApplyProto

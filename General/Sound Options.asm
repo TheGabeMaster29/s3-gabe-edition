@@ -105,8 +105,8 @@ SoundOpt_PlaneWidth = 40
 	if strlen("DRUM KIT:")+1+strlen("NOT AVAILABLE")>SoundOpt_PlaneWidth
 		fatal "NOT AVAILABLE drum kit label does not fit the plane"
 	endif
-	if strlen("REV FREQ:")+1+3>SoundOpt_PlaneWidth
-		fatal "REV FREQ row does not fit the plane"
+	if strlen("REVERSED FREQUENCIES:")+1+3>SoundOpt_PlaneWidth
+		fatal "REVERSED FREQUENCIES row does not fit the plane"
 	endif
 	if strlen("SFX REV FREQ:")+1+3>SoundOpt_PlaneWidth
 		fatal "SFX REV FREQ row does not fit the plane"
@@ -3005,7 +3005,7 @@ SoundOptions_Text:
 		levselstr " "
 		levselstr "MUSIC VERSION:"
 		levselstr "DRUM KIT:"
-		levselstr "REV FREQ:"
+		levselstr "REVERSED FREQUENCIES:"
 		levselstr "ENABLE FM6:"
 		levselstr "Z80 NO ATTACK:"
 		levselstr "DELAY FIRST FRAME:"
