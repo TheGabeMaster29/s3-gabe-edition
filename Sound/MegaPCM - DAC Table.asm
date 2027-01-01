@@ -1670,3 +1670,34 @@ DAC_LoadKitSampleTable:
 		jsr	(AudioMapper_RetargetBank8).l
 	endif
 	rts
+
+; Kit change only. Reload the live kit table without stopping the DAC.
+; A bank-8 hit keeps playing, the same way a hit outside bank 8 already
+; finishes. Song start and 1-up restore still call DAC_LoadKitSampleTable.
+DAC_LoadKitSampleTableKeepHit:
+	move.l	a0,-(sp)
+	bsr.w	DAC_KitSampleTablePtr
+	if AudioMapper
+		jsr	(AudioMapper_PrepareKitChangeLoad).l
+	endif
+	jsr	(MegaPCM_LoadSampleTable).l
+	if AudioMapper
+		jsr	(AudioMapper_ReholdZ80).l
+	endif
+	movea.l	(sp)+,a0
+	tst.w	d0
+	beq.s	.ok
+	if AudioMapper
+		jsr	(AudioMapper_FinishKitChangeLoad).l
+	endif
+	ifdef __DEBUG__
+		RaiseError "MegaPCM_LoadSampleTable returned %<.b d0>", MPCM_Debugger_LoadSampleTableException
+	else
+		illegal
+	endif
+.ok:
+	if AudioMapper
+		jsr	(AudioMapper_RetargetBank8).l
+		jsr	(AudioMapper_FinishKitChangeLoad).l
+	endif
+	rts

@@ -117,6 +117,39 @@ AudioMapper_QuiesceForTableLoad:
 	clr.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_bank8).w
 	rts
 
+; Kit change reloads the sample table while the song keeps playing.
+; MegaPCM_LoadSampleTable rewrites the Z80 table and does not stop the
+; sample already playing. A bank-8 hit still needs page 8 until it ends.
+; Hold the Z80 and show the song page for the 68k walk, but do not stop
+; the hit and do not clear the bank-8 flag. Song start still uses
+; AudioMapper_QuiesceForTableLoad, which stops a live bank-8 hit.
+; Preserves a0.
+AudioMapper_PrepareKitChangeLoad:
+	tst.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_bank8).w
+	beq.s	.page
+	tst.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
+	bne.s	.page
+	bsr.w	AudioMapper_HoldStop
+.page:
+	move.b	#AudioMapper_Page,($A130FF).l
+	rts
+
+; After a kit-change table load, put page 8 back if the bank-8 hit is
+; still playing, then release a hold taken for that load.
+AudioMapper_FinishKitChangeLoad:
+	tst.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_bank8).w
+	beq.s	.song
+	move.b	#AudioMapper_Page+1,($A130FF).l
+	bra.s	.release
+.song:
+	move.b	#AudioMapper_Page,($A130FF).l
+.release:
+	tst.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
+	beq.s	.done
+	bsr.w	AudioMapper_HoldStart
+.done:
+	rts
+
 ; After a kit table load, point bank-8 records at the $380000 window.
 ; The 68k table keeps the real $400000 addresses.
 AudioMapper_RetargetBank8:

@@ -2155,7 +2155,7 @@ SoundOptions_CycleKit:
 		cmp.b	(Sound_playing_event).w,d1
 		bne.s	SoundOptions_PlayIfC
 		move.b	d0,(DAC_DrumKit).w
-		jsr	(DAC_LoadKitSampleTable).l						; audition kit change, not a DAC hit
+		jsr	(DAC_LoadKitSampleTableKeepHit).l					; audition kit change: let the current hit finish
 SoundOptions_PlayIfC:
 		move.b	(Ctrl_1_pressed).w,d1
 		btst	#button_C,d1
