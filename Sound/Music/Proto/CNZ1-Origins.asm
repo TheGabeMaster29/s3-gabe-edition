@@ -1,9 +1,9 @@
 ; Origins / pre-1103 Carnival Night Act 1 recreation.
 ; Base: 1103 CNZ1 channel roles (Clownacy 7.asm). Key, notes, and 127 BPM
 ; follow the S&K Collection FM MIDI and the Origins deconstruction lead
-; (PC FM lead minus one octave). Organ and bass are the Old Bank patches
-; $1C and $22. No Old Bank patch matches the deconstruction lead, so the
-; lead is a local recreation of that waveform. DAC is the 1103 CNZ1 DAC,
+; (PC FM lead minus one octave). Bass is Old Bank $22. No Old Bank patch
+; matches the deconstruction lead or the organ stems, so both are local
+; recreations of those waveforms. DAC is the 1103 CNZ1 DAC,
 ; played at the Origins tempo. Song starts on the first note; the PC MIDI
 ; pickup rest is not kept. FM3 is not detuned flat, so the lead sits
 ; with the deconstruction pitch. PSG noise hits use sTone_02, the longer
@@ -480,10 +480,15 @@ Snd_CNZ1_Origins_JumpPSG3:
 	dc.b	nMaxPSG1, $60, nMaxPSG1, $0C
 	smpsJump            Snd_CNZ1_Origins_JumpPSG3
 
-; Local bank. $01 and $02 are Old Bank $1C and $22.
+; Local bank. $02 is Old Bank $22.
 ; $00 recreates the deconstruction lead. No Old Bank patch holds that
 ; hollow pulse: $17 is a sine flute, and the two algorithm 7 patches
 ; are decaying organs. This voice adds odd harmonics 1, 3, 5, and 7.
+; $01 recreates the deconstruction organ stems. Those stems keep the
+; same odd partials and add a quiet octave. Old Bank $18 and $21 are
+; pipe and rock organs with a full-strength octave and fourth harmonic.
+; $1C is a metallic bass. The last operator slot is YM operator 1, so
+; the fundamental sits there and feedback 4 adds the quiet octave.
 Snd_CNZ1_Origins_Voices:
 ;	Voice $00 - recreated lead
 	smpsVcAlgorithm     $07
@@ -500,20 +505,20 @@ Snd_CNZ1_Origins_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $00, $18, $18, $1C
 
-;	Voice $01 - Old Bank $1C
-	smpsVcAlgorithm     $04
-	smpsVcFeedback      $05
+;	Voice $01 - recreated organ
+	smpsVcAlgorithm     $07
+	smpsVcFeedback      $04
 	smpsVcUnusedBits    $00
-	smpsVcDetune        $03, $03, $07, $07
-	smpsVcCoarseFreq    $02, $02, $04, $01
+	smpsVcDetune        $00, $00, $00, $00
+	smpsVcCoarseFreq    $07, $03, $05, $01
 	smpsVcRateScale     $00, $00, $00, $00
-	smpsVcAttackRate    $12, $1F, $12, $1F
+	smpsVcAttackRate    $1F, $1F, $1F, $1F
 	smpsVcAmpMod        $00, $00, $00, $00
-	smpsVcDecayRate1    $0A, $00, $0A, $00
+	smpsVcDecayRate1    $00, $00, $00, $00
 	smpsVcDecayRate2    $00, $00, $00, $00
-	smpsVcDecayLevel    $01, $00, $01, $00
+	smpsVcDecayLevel    $00, $00, $00, $00
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
-	smpsVcTotalLevel    $00, $17, $00, $16
+	smpsVcTotalLevel    $18, $1A, $16, $00
 
 ;	Voice $02 - Old Bank $22
 	smpsVcAlgorithm     $00
