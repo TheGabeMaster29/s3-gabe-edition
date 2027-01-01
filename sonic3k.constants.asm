@@ -500,7 +500,8 @@ Competition_saved_data_end =	*
 			ds.b $A				; unused ($2 reclaimed for Options $44 tail even sizing)
 Save_pointer :=			*		; S3 uses a different address
 				ds.l 1			; pointer to the active save slot in 1 player mode
-			ds.w 1				; unused
+AudioMapper_SavedSR :=		*		; interrupt mask saved while a bank-8 hit holds the Z80
+			ds.w 1
 Emerald_flicker_flag		ds.w 1			; controls the emerald flicker in save screen and special stage results.
 ; Soft-reset Game Options working RAM inside the old $44 pad.
 ; Song_Kit_Table mirrors SRAM_driver_kits (loaded on open, saved on Back).

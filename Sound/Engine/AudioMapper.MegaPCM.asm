@@ -57,9 +57,28 @@ AudioMapper_SelectForPlay:
 	movem.l	(sp)+,d0-d1/a0
 	rts
 
+; Stop the Z80 and keep it stopped across subroutine returns.
+; The interrupt mask is saved in RAM. Leaving it on the stack makes
+; the next rts jump to a garbage address.
+AudioMapper_HoldStop:
+	move.w	sr,(AudioMapper_SavedSR).w
+	move.w	#$2700,sr
+	move.w	#$100,(MPCM_Z80_BUSREQ).l
+.wait:
+	btst	#0,(MPCM_Z80_BUSREQ).l
+	bne.s	.wait
+	st	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
+	rts
+
+; Release the Z80 and restore the interrupt mask saved by HoldStop.
+AudioMapper_HoldStart:
+	move.w	#0,(MPCM_Z80_BUSREQ).l
+	clr.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
+	move.w	(AudioMapper_SavedSR).w,sr
+	rts
+
 ; Stop the Z80 for the rest of this song update when the hit just
-; selected lives in bank 8. The saved interrupt mask stays on the
-; stack until EndSongRead starts the Z80 again.
+; selected lives in bank 8.
 AudioMapper_HoldIfBank8:
 	tst.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_song).w
 	beq.s	.done
@@ -67,8 +86,7 @@ AudioMapper_HoldIfBank8:
 	beq.s	.done
 	tst.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
 	bne.s	.done
-	MPCM_stopZ80
-	st	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
+	bsr.s	AudioMapper_HoldStop
 .done:
 	rts
 
@@ -105,16 +123,12 @@ AudioMapper_BeginSongRead:
 	st	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_song).w
 	tst.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_bank8).w
 	beq.s	.song
-	; Stop before setting hold. Hold makes MPCM_stopZ80 a no-op, and
-	; the matching start would then pop a status word that was never saved.
-	MPCM_stopZ80
-	st	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
+	bsr.w	AudioMapper_HoldStop
 	move.b	(Z80_RAM+Z_MPCM_LoopId).l,d0
 	cmpi.b	#Z_MPCM_LOOP_PCM,d0
 	bhs.s	.song
 	clr.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_bank8).w
-	clr.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
-	MPCM_startZ80
+	bsr.w	AudioMapper_HoldStart
 .song:
 	move.b	#AudioMapper_Page,($A130FF).l
 	rts
@@ -131,10 +145,7 @@ AudioMapper_EndSongRead:
 .release:
 	tst.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
 	beq.s	.done
-	; Clear hold first so this start actually releases the bus and
-	; restores the interrupt mask saved by the matching stop.
-	clr.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
-	MPCM_startZ80
+	bsr.w	AudioMapper_HoldStart
 .done:
 	rts
 
