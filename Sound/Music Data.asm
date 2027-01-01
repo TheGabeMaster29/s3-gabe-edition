@@ -159,7 +159,7 @@ Music3B:		equ	Music0B
 Music3C:		equ	Music0C
 Music3D:		equ	Music0D
 Music3E:		equ	Music0E
-Music3F:	include "Sound/Music/Custom/Yellow Desert.asm"
+Music3F:	include "Sound/Music/Custom/MetaMusic/Yellow Desert.asm"
 	even
 ; Sonic 3D Blast (Clownacy improved). Game Over, Act Clear, 1-up,
 ; invincibility, and the chaos emerald are not here: they match S3&K
@@ -328,7 +328,7 @@ S3_ContinueSong:	include "Sound/Music/Continue (Sonic 3).asm"
 	even
 S3_InvincSong:	include "Sound/Music/Invincible (Sonic 3).asm"
 	even
-S3_LavaChickenInvic:	include "Sound/Music/Custom/Lava Chicken (Invincibility).asm"
+S3_LavaChickenInvic:	include "Sound/Music/Custom/Lava Chicken.asm"
 	even
 S3_KnucklesSong:	include "Sound/Music/Knuckles (Sonic 3).asm"
 	even
