@@ -9328,7 +9328,7 @@ LevSelControls_SoundTest:
 		beq.s	loc_7EC6
 		subq.b	#1,d0
 		bcc.s	loc_7EC6
-		moveq	#0,d0
+		st	d0			; $00 left wraps to $FF
 
 loc_7EC6:
 		btst	#button_right,d1

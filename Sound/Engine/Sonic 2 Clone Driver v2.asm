@@ -4557,7 +4557,9 @@ S3D_Apply:
 .datamenu:
 	driverPick	S3D_Menu,S12_MenuTable,3
 .compmenu:
-	driverPick	S3D_CompMenu,S12_MenuTable,3
+	; The Competition option lives in S3K_Ver_Table+16. S3D_CompMenu is
+	; the old S1/S2/S3D byte and can skip the proto song.
+	bra.w	.no
 .title:
 	tst.b	(S3_Title).w
 	beq.w	.no
