@@ -102271,36 +102271,38 @@ Map_BSResultsEmerald:
 ; The 68k sound driver normally runs from VInt. Level setup draws both
 ; planes with interrupts masked, so VInt cannot run and the song stops
 ; until the title card fades in. Blad's Z80 driver keeps going through
-; that draw. Poll VBlank here and run one update per VBlank, without
-; unmasking interrupts. VInt then skips its own update for that VBlank.
-; Gameplay VInt enters with interrupt mask 6, so this returns immediately.
+; that draw. Wait out each VBlank here and run one update per frame,
+; without unmasking interrupts. VInt then skips its own update for that
+; VBlank. Full YM busy waits apply; Fusion may have set f_ym_no_busy,
+; but at high overclock short gaps crackle. Gameplay VInt enters with
+; interrupt mask 6, so this returns immediately.
 
 SMPS_ServiceMaskedVBlank:
-		move.w	d0,-(sp)
 		move.w	sr,d0
 		andi.w	#$0700,d0
 		cmpi.w	#$0700,d0
 		bne.s	.fast
-		move.w	(sp)+,d0
 		movem.l	d0-a6,-(sp)
-		move.w	(VDP_control_port).l,d0
+		lea	(VDP_control_port).l,a1
+.waitVblank:
+		move.w	(a1),d0
 		btst	#3,d0
-		beq.s	.notvblank
-		bset	#1,(SMPS_masked_vblank).w
-		bne.s	.done
-		bset	#0,(SMPS_masked_vblank).w
+		beq.s	.waitVblank			; hold until vertical blank
+		tst.b	(Clone_Driver_RAM+SMPS_RAM.SMPS_running_flag).w
+		bne.s	.waitVblankEnd
+		bset	#0,(SMPS_masked_vblank).w		; VInt must not update again this frame
+		bclr	#f_ym_no_busy,(Clone_Driver_RAM+SMPS_RAM.variables.bitfield2).w
+		bset	#f_ym_has_busy,(Clone_Driver_RAM+SMPS_RAM.variables.bitfield2).w
 		bset	#0,(Clone_Driver_RAM+SMPS_RAM.SMPS_running_flag).w
-		bne.s	.done
 		jsr	(SMPS_UpdateDriver).l
 		clr.b	(Clone_Driver_RAM+SMPS_RAM.SMPS_running_flag).w
-		bra.s	.done
-.notvblank:
-		bclr	#1,(SMPS_masked_vblank).w
-.done:
+.waitVblankEnd:
+		move.w	(a1),d0
+		btst	#3,d0
+		bne.s	.waitVblankEnd			; pace to one frame per call
 		movem.l	(sp)+,d0-a6
 		rts
 .fast:
-		move.w	(sp)+,d0
 		rts
 
 ; ---------------------------------------------------------------------------
