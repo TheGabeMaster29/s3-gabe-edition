@@ -119,6 +119,7 @@ SoundOpt_NinekoSMSBossNameLen = 18
 SoundOpt_NinekoGGBossNameLen = 17
 SoundOpt_S3UnusedNameLen = 9
 SoundOpt_S1ProtoNameLen = 8
+SoundOpt_DV2GENCFZNameLen = 11
 SoundOpt_S3C0517NameLen = 8
 SoundOpt_FlintNameLen = 15
 
@@ -820,6 +821,8 @@ SoundOptions_CycleVersion:
 		beq.w	.creditscycle
 		cmpi.b	#29,d2
 		beq.w	.supercycle
+		cmpi.b	#30,d2
+		beq.w	.cnzcycle
 		cmpi.b	#14,d2
 		beq.w	.finalcycle
 		cmpi.b	#7,d2
@@ -1138,6 +1141,45 @@ SoundOptions_CycleVersion:
 		move.b	d0,(a1)
 		bra.w	SoundOptions_PlayIfC
 
+; CARNIVAL NIGHT: Origins, S3 PROTO, DEFAULT, DV2 GEN CFZ (left → right).
+; Stored 3 = Origins, 1 = S3 PROTO, 0 = DEFAULT, 2 = DV2 GEN CFZ.
+; Origins plays the CNZ1 recreation; CNZ2 keeps S3 PROTO when Origins is stored.
+.cnzcycle:
+		move.b	(a1),d0
+		cmpi.b	#3,d0
+		beq.s	.cnzat0
+		cmpi.b	#1,d0
+		beq.s	.cnzat1
+		cmpi.b	#2,d0
+		beq.s	.cnzat3
+		moveq	#2,d0
+		bra.s	.cnzstep
+.cnzat0:
+		moveq	#0,d0
+		bra.s	.cnzstep
+.cnzat1:
+		moveq	#1,d0
+		bra.s	.cnzstep
+.cnzat3:
+		moveq	#3,d0
+.cnzstep:
+		btst	#button_left,d1
+		beq.s	.cnzup
+		subq.b	#1,d0
+		bpl.s	.cnzpick
+		moveq	#3,d0
+		bra.s	.cnzpick
+.cnzup:
+		addq.b	#1,d0
+		cmpi.b	#4,d0
+		blo.s	.cnzpick
+		moveq	#0,d0
+.cnzpick:
+		lea	(SoundOptions_CNZVerOrder).l,a2
+		move.b	(a2,d0.w),d0
+		move.b	d0,(a1)
+		bra.w	SoundOptions_PlayIfC
+
 ; SUPER FORM theme: see SoundOptions_SuperMusicNames (0–7).
 .supercycle:
 		move.b	(a1),d0
@@ -1263,6 +1305,9 @@ SoundOptions_KnuxVerOrder:
 SoundOptions_SSZVerOrder:
 		dc.b	1, 2, 0
 		even
+SoundOptions_CNZVerOrder:
+		dc.b	3, 1, 0, 2
+		even
 SoundOptions_CreditsVerOrder:
 		dc.b	1, 2, 3, 0
 		even
@@ -1349,7 +1394,7 @@ SoundOptions_S3KVerInfo:
 		cmpi.b	#7,d1
 		beq.s	.s3kv9
 		cmpi.b	#11,d1
-		beq.s	.s3kv13
+		beq.w	.s3kv13
 		cmpi.b	#12,d1
 		beq.s	.s3kv1
 		cmpi.b	#13,d1
@@ -1402,10 +1447,16 @@ SoundOptions_S3KVerInfo:
 		bra.s	.s3kptr
 .s3kv8:
 		moveq	#8,d2
-		bra.s	.s3kptr
+		bra.s	.cnzptr
 .s3kv9:
 		moveq	#9,d2
-		bra.s	.s3kptr
+.cnzptr:
+		lea	(S3K_Ver_Table).w,a1
+		adda.w	d2,a1
+		moveq	#30,d2
+		moveq	#3,d3
+		moveq	#0,d0
+		rts
 .s3kv12:
 		moveq	#12,d2
 		bra.s	.s3kptr
@@ -1779,6 +1830,8 @@ SoundOptions_StampVersion:
 		beq.w	.mode28
 		cmpi.b	#29,d2
 		beq.w	.mode29
+		cmpi.b	#30,d2
+		beq.w	.mode30
 		cmpi.b	#10,d2
 		beq.s	.s3dinv
 		cmpi.b	#9,d2
@@ -2031,6 +2084,18 @@ SoundOptions_StampVersion:
 		moveq	#0,d1
 		move.b	(a1,d0.w),d1
 		subq.w	#1,d1
+		bra.w	.copy
+.mode30:
+		tst.b	d0
+		beq.w	.default
+		cmpi.b	#1,d0
+		beq.w	.s3protodisp
+		cmpi.b	#3,d0
+		beq.w	.lbzorigins
+		cmpi.b	#2,d0
+		bne.w	.default
+		lea	(SoundOptions_DV2GENCFZName).l,a0
+		moveq	#SoundOpt_DV2GENCFZNameLen-1,d1
 		bra.w	.copy
 .mode22:
 		tst.b	d0
@@ -3069,6 +3134,9 @@ SoundOptions_CursedProtoName:
 		even
 SoundOptions_OriginsName:
 		dc.b	"Origins"
+		even
+SoundOptions_DV2GENCFZName:
+		dc.b	"DV2 GEN CFZ"
 		even
 SoundOptions_FlintName:
 		dc.b	"THE FLINTSTONES"

@@ -15019,8 +15019,16 @@ DriverOptions_Load:
 		bra.s	.s3kver_clip
 .s3kver_notcred:
 		cmpi.w	#18,d1
-		bne.s	.s3kver_clip
+		bne.s	.s3kver_cnz
 		moveq	#2,d2
+		bra.s	.s3kver_clip
+.s3kver_cnz:
+		cmpi.w	#8,d1
+		beq.s	.s3kver_cnzmax
+		cmpi.w	#9,d1
+		bne.s	.s3kver_clip
+.s3kver_cnzmax:
+		moveq	#3,d2
 .s3kver_clip:
 		cmp.b	d2,d0
 		bls.s	.s3kverok
@@ -15385,8 +15393,16 @@ DriverOptions_Save:
 		bra.s	.s3kvs_clip
 .s3kvs_notcred:
 		cmpi.w	#18,d1
-		bne.s	.s3kvs_clip
+		bne.s	.s3kvs_cnz
 		moveq	#2,d2
+		bra.s	.s3kvs_clip
+.s3kvs_cnz:
+		cmpi.w	#8,d1
+		beq.s	.s3kvs_cnzmax
+		cmpi.w	#9,d1
+		bne.s	.s3kvs_clip
+.s3kvs_cnzmax:
+		moveq	#3,d2
 .s3kvs_clip:
 		cmp.b	d2,d0
 		bls.s	.s3kvsok

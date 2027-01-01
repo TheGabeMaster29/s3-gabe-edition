@@ -11,7 +11,7 @@
 		incdac	KickBassHQ, "Sound/DAC/Sonic 3 HQ/KickBassHQ.pcm"
 		incdac	PowerTomHQ, "Sound/DAC/Sonic 3 HQ/PowerTomHQ.pcm"
 	else
-		incdac	CrashCymbalHQ, "Sound/DAC/Sonic 3 HQ/CrashCymbalHQ.pcm"
+		; CrashCymbalHQ lives in bank 8 so the DV2 GEN CFZ song still fits in bank 7.
 		incdac	SnareS3HQ, "Sound/DAC/Sonic 3 HQ/SnareS3HQ.pcm"
 		incdac	TomS3HQ, "Sound/DAC/Sonic 3 HQ/TomS3HQ.pcm"
 		incdac	KickS3HQ, "Sound/DAC/Sonic 3 HQ/KickS3HQ.pcm"
