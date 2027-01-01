@@ -302,8 +302,6 @@ S12_S2Invinc:	include "Sound/Music/S2/Invincible.asm"
 	even
 S12_S2Super:	include "Sound/Music/S2/SuperSonic.asm"
 	even
-S12_S2SuperSW:	include "Sound/Music/S2/SuperSonicSimonWai.asm"
-	even
 S12_S1SpecialStage:	include "Sound/Music/S1/SpecialStage.asm"
 	even
 S12_S2GameOver:	include "Sound/Music/S2/GameOver.asm"
