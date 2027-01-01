@@ -628,6 +628,11 @@ VInt_Music:
 		clr.b	(VInt_sound_early).w
 		bra.s	VInt_Done
 .dosound:
+		btst	#0,(SMPS_masked_vblank).w
+		beq.s	.updatesound
+		clr.b	(SMPS_masked_vblank).w		; this VBlank already ran the driver while interrupts were masked
+		bra.s	VInt_Done
+.updatesound:
 		SMPS_UpdateSoundDriver										; update SMPS	; warning: a5-a6 will be overwritten
 
 VInt_Done:
@@ -6427,6 +6432,7 @@ LevelMusic_Playlist:
 ; ---------------------------------------------------------------------------
 
 Level:
+		clr.b	(SMPS_masked_vblank).w
 		clr.b	(Competition_music_id).w	; the level track is not the Competition menu
 		bset	#7,(Game_mode).w		; Set bit 7 of F600 is indicate that we're loading the level
 		tst.w	(Demo_mode_flag).w		; Are we on an ending demo? (Sonic 1 leftover)
@@ -6681,6 +6687,7 @@ loc_62FE:
 		clr.b	(Act3_flag).w
 		move	#$2700,sr
 		jsr	(HUD_DrawInitial).l
+		jsr	(SMPS_ServiceMaskedVBlank).l
 		move	#$2300,sr
 
 loc_6310:
@@ -6692,6 +6699,7 @@ loc_6310:
 		jsr	(LoadLevelLoadBlock2).l
 		move	#$2700,sr
 		jsr	(j_LevelSetup).l
+		jsr	(SMPS_ServiceMaskedVBlank).l
 		move	#$2300,sr
 		jsr	(Animate_Init).l
 		bsr.w	LoadSolids
@@ -63250,6 +63258,7 @@ loc_2E16C:
 		move.w	(a0,d0.w),(Camera_X_pos).w
 		move	#$2700,sr
 		jsr	(j_LevelSetup).l
+		jsr	(SMPS_ServiceMaskedVBlank).l
 		move	#$2300,sr
 		tst.w	(Special_stage_spheres_left).w
 		bne.s	loc_2E226
@@ -102259,6 +102268,43 @@ Map_BSResultsEmerald:
 		include "General/Blue Sphere/Map - Results Emerald.asm"
 ; ---------------------------------------------------------------------------
 
+; The 68k sound driver normally runs from VInt. Level setup draws both
+; planes with interrupts masked, so VInt cannot run and the song stops
+; until the title card fades in. Blad's Z80 driver keeps going through
+; that draw. Poll VBlank here and run one update per VBlank, without
+; unmasking interrupts. VInt then skips its own update for that VBlank.
+; Gameplay VInt enters with interrupt mask 6, so this returns immediately.
+
+SMPS_ServiceMaskedVBlank:
+		move.w	d0,-(sp)
+		move.w	sr,d0
+		andi.w	#$0700,d0
+		cmpi.w	#$0700,d0
+		bne.s	.fast
+		move.w	(sp)+,d0
+		movem.l	d0-a6,-(sp)
+		move.w	(VDP_control_port).l,d0
+		btst	#3,d0
+		beq.s	.notvblank
+		bset	#1,(SMPS_masked_vblank).w
+		bne.s	.done
+		bset	#0,(SMPS_masked_vblank).w
+		bset	#0,(Clone_Driver_RAM+SMPS_RAM.SMPS_running_flag).w
+		bne.s	.done
+		jsr	(SMPS_UpdateDriver).l
+		clr.b	(Clone_Driver_RAM+SMPS_RAM.SMPS_running_flag).w
+		bra.s	.done
+.notvblank:
+		bclr	#1,(SMPS_masked_vblank).w
+.done:
+		movem.l	(sp)+,d0-a6
+		rts
+.fast:
+		move.w	(sp)+,d0
+		rts
+
+; ---------------------------------------------------------------------------
+
 LevelSetup:
 		clr.b	(Background_collision_flag).w
 		bclr	#7,(Disable_wall_grab).w
@@ -102302,7 +102348,7 @@ LevelSetup:
 		jsr	(a1)
 		move.w	(Camera_Y_pos_copy).w,(V_scroll_value).w
 		move.w	(Camera_Y_pos_BG_copy).w,(V_scroll_value_BG).w
-		rts
+		jmp	(SMPS_ServiceMaskedVBlank).l
 
 ; =============== S U B R O U T I N E =======================================
 
@@ -102478,7 +102524,7 @@ VInt_DrawLevel_Done:
 		move.w	#$8F02,VDP_control_port-VDP_data_port(a6)
 
 VInt_DrawLevel_Return:
-		rts
+		jmp	(SMPS_ServiceMaskedVBlank).l
 ; End of function VInt_DrawLevel_2
 
 

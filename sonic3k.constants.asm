@@ -579,7 +579,8 @@ Pos_table_index_P2		ds.w 1
 Distance_from_top		ds.w 1			; the vertical scroll manager scrolls the screen until the player's distance from the top of the screen is equal to this (or between this and this + $40 when in the air). $60 by default
 Distance_from_top_P2		ds.w 1
 Deform_lock			ds.b 1
-			ds.b 1				; unused
+SMPS_masked_vblank		ds.b 1				; bit 0: sound already updated for this VBlank while interrupts were masked
+								; bit 1: the last poll saw VBlank
 Camera_max_Y_pos_changing	ds.b 1			; set when the maximum camera Y pos is undergoing a change
 Dynamic_resize_routine		ds.b 1
 			ds.b 5				; unused
