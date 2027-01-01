@@ -579,5 +579,5 @@ Snd_SpecialS_Voices:
 	smpsVcTotalLevel    $00, $00, $00, $1B
 
 	even
-	include "Sound/Music/Proto/Clownacy/SpecialS-Proto.asm"
+	include "Sound/Music/Proto/SpecialS-Proto.asm"
 

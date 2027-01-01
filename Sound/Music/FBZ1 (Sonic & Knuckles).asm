@@ -336,5 +336,5 @@ Snd_FBZ1_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $05, $21, $38, $36
 
-	include "Sound/Music/Proto/Clownacy/9-Proto-voices.asm"
+	include "Sound/Music/Proto/FBZ1-Proto-voices.asm"
 

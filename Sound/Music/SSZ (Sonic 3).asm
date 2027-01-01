@@ -301,4 +301,4 @@ Snd_SSZ_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $10, $18, $10, $18
 
-	include "Sound/Music/Proto/Clownacy/SSZ-Proto.asm"
+	include "Sound/Music/Proto/SSZ-Proto.asm"

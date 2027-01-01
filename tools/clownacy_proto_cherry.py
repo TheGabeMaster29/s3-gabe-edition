@@ -11,7 +11,7 @@ CLOWNACY_MUSIC = Path(
     "/agent/repos/Clownacy-Sonic-2-Clone-Driver-v2/extra/SMPS2ASM files/Sonic 3 (prototype)/music"
 )
 ROOT = Path(__file__).resolve().parents[1]
-OUT_DIR = ROOT / "Sound/Music/Proto/Clownacy"
+OUT_DIR = ROOT / "Sound/Music/Proto"
 
 CHANNELS = ["DAC", "FM1", "FM2", "FM3", "FM4", "FM5", "PSG1", "PSG2", "PSG3"]
 

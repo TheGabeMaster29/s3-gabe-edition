@@ -376,5 +376,5 @@ Snd_MHZ2_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $01, $01, $01, $01
 
-	include "Sound/Music/Proto/Clownacy/16-Proto-voices.asm"
-	include "Sound/Music/Proto/Clownacy/MHZ2-Proto-cherry.asm"
+	include "Sound/Music/Proto/MHZ2-Proto-voices.asm"
+	include "Sound/Music/Proto/MHZ2-Proto-cherry.asm"

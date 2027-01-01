@@ -328,7 +328,7 @@ Jingle_Count = 6		; kit/version tables: 1UP, Act Clear, Emerald, Drowning, Game 
 ; same song as Data Select. That row is gone. Its kit byte stays at
 ; SlotKit_MainMenu so Continue through Final Boss, and Mini Boss, do not move.
 ; Kits for these rows live outside the $44 pad so Saved_data stays put.
-JingleBlock = 9
+JingleBlock = 10
 SlotBlock = 8
 BonusBlock = 3			; Slots, Gumball, Glowing Spheres
 PickerExtra = JingleBlock+SlotBlock+BonusBlock
@@ -347,7 +347,7 @@ SRAM_s3d_boss_mini	ds.w 1	; 0 Default, 1 S1, 2 SW, 3 S2, 4 S3, 5–7 S3D bosses,
 SRAM_s3d_boss_main	ds.w 1	; 0 Default, 1 S1, 2 SW, 3 S2, 4–6 S3D bosses, 7–8 Nineko
 SRAM_s3d_final		ds.w 1
 SRAM_s3d_credits	ds.w 1	; 0 S&K, 1 S3 Alone, 2 S3D
-SRAM_s3d_ending		ds.w 1	; 0 S&K, 1 S3 Alone, 2 S3D
+SRAM_s3d_ending		ds.w 1	; 0 default, 1 S1, 2 S3, 3 S3D
 SRAM_s3d_menu		ds.w 1	; Data Select: 0 retail, 1–2 S12_MenuTable, 3 S3D menu
 SRAM_s3d_comp_menu	= SRAM_s3d_kits	; Comp. menu ver. lives in kit-hole byte 0
 SRAM_s3_title		ds.w 1
@@ -363,7 +363,7 @@ SRAM_s3d_special	ds.w 1	; 0 retail special stage, 1 S3D
 ; Old saves may still have kit ids here. Load and save ignore them.
 SRAM_s3d_kits		ds.w S3D_TrackCount	; unused hole, 14 odd bytes
 SRAM_jingle_kits	ds.w Jingle_Count
-SRAM_jingle_ver		ds.w Jingle_Count	; 1UP: 0 S&K, 1 S1, 2 proto, 3 S3; Act Clear: 1 S1*S2, 2 SW, 3 proto
+SRAM_jingle_ver		ds.w Jingle_Count	; 1UP: 0 S&K, 1 S1, 2 proto, 3 S3; Act Clear: 1 S1*S2, 2 proto
 SRAM_slot_kits		ds.w SlotKit_Count	; appended; 0 = S3K. Old saves still line up.
 SRAM_s12_kits		ds.w S12_TrackCount	; appended; 0 = unset (S2 kit), else kit+1
 SRAM_s12_ver		ds.w S12_VerCount	; appended; 0 = retail song, else prototype Version
@@ -375,6 +375,7 @@ SRAM_bonus_kits		ds.w BonusBlock	; appended; Slots, Gumball, Glowing Spheres kit
 RevFreq_PickerCount = 29+PickerExtra+S12_TrackCount+S3D_TrackCount
 SRAM_revfreq_sfx	ds.w 1
 SRAM_revfreq_music	ds.w RevFreq_PickerCount
+SRAM_s3_super		ds.w 1	; Game Options Super music (0–7), appended after revfreq
 	if SRAM_revfreq_sfx<>SRAM_bonus_kits+BonusBlock*2
 		fatal "SFX rev freq must follow S1/S2 + S3K proto SRAM words"
 	endif
@@ -499,7 +500,8 @@ Competition_saved_data_end =	*
 			ds.b $A				; unused ($2 reclaimed for Options $44 tail even sizing)
 Save_pointer :=			*		; S3 uses a different address
 				ds.l 1			; pointer to the active save slot in 1 player mode
-			ds.w 1				; unused
+AudioMapper_SavedSR :=		*		; interrupt mask saved while a bank-8 hit holds the Z80
+			ds.w 1
 Emerald_flicker_flag		ds.w 1			; controls the emerald flicker in save screen and special stage results.
 ; Soft-reset Game Options working RAM inside the old $44 pad.
 ; Song_Kit_Table mirrors SRAM_driver_kits (loaded on open, saved on Back).
@@ -521,7 +523,7 @@ S3D_Ending			ds.b 1	; $32
 S3D_Menu			ds.b 1	; $2F Data Select
 S3_Title			ds.b 1	; $25
 S3_Continue			ds.b 1	; $28
-S3_Invinc			ds.b 1	; $2C: 0 retail, 1 Sonic 3, 2 S3D
+S3_Invinc			ds.b 1	; $2C: 0 retail/default, 1 S1, 2 SW, 3 S2, 4 S3, 5 S3D, 6 Lava Chicken
 S3_Knuckles			ds.b 1	; $1F
 S3D_Special			ds.b 1	; $1C: 0 retail, 1–5 S12_SpecialTable (4 = S3 PROTO, 5 = S3D)
 S3D_CompMenu			ds.b 1	; $2D Competition menu (SRAM in kit-hole byte 0)
@@ -529,15 +531,16 @@ S3D_Kit_Table			ds.b S3D_TrackCount
 Jingle_Kit_Table		ds.b Jingle_Count
 	if Sonic3_Complete
 S3K_Ver_Table			ds.b S3K_VerCount	; SRAM shadow in $44 tail (replaces slack)
-Sound_options_page		ds.b 1	; 0 music/driver page, 1 gameplay page
-	if GameOptions_PadTailBytes+S3K_VerShadowBytes+1>GameOptions_PadBudget
+Sound_options_page		ds.b 1	; bit 0 = UI page (0 = music/driver, 1 = gameplay options)
+S3_Super			ds.b 1	; Super theme picker (0–7); SRAM_s3_super
+	if GameOptions_PadTailBytes+S3K_VerShadowBytes+2>GameOptions_PadBudget
 		fatal "Game Options pad: $\{GameOptions_PadTailBytes+S3K_VerShadowBytes+1} exceeds $\{GameOptions_PadBudget}"
 	endif
 	if GameOptions_PadTailBytes>GameOptions_PadBudget
 		fatal "Game Options tail: $\{GameOptions_PadTailBytes} exceeds $\{GameOptions_PadBudget}"
 	endif
 	endif
-			ds.b (GameOptions_PadBudget-GameOptions_PadTailBytes-S3K_VerShadowBytes-1)
+			ds.b (GameOptions_PadBudget-GameOptions_PadTailBytes-S3K_VerShadowBytes-2)
 	else
 Sound_options_page		ds.b 1	; 0 music/driver page, 1 gameplay page
 			ds.b ($44-(4+SongKit_Count+4)-1)
@@ -576,7 +579,8 @@ Pos_table_index_P2		ds.w 1
 Distance_from_top		ds.w 1			; the vertical scroll manager scrolls the screen until the player's distance from the top of the screen is equal to this (or between this and this + $40 when in the air). $60 by default
 Distance_from_top_P2		ds.w 1
 Deform_lock			ds.b 1
-			ds.b 1				; unused
+SMPS_masked_vblank		ds.b 1				; bit 0: sound already updated for this VBlank while interrupts were masked
+								; bit 1: the last poll saw VBlank
 Camera_max_Y_pos_changing	ds.b 1			; set when the maximum camera Y pos is undergoing a change
 Dynamic_resize_routine		ds.b 1
 			ds.b 5				; unused
@@ -1098,7 +1102,7 @@ Timer_second_P2 =		Timer_P2+2
 Timer_frame_P2 =		Timer_P2+3		; the second gets incremented when this reaches 60
 Score_P2			ds.l 1			; left over from Sonic 2
 Competition_total_laps			ds.b 1		; total number of laps in competition mode (typically 5)
-Sound_test_raw			ds.b 1		; 1 = this BGM start is a raw sound-test id
+Sound_test_raw			ds.b 1		; 1 = raw ST retarget; 2 = ST silence (no BGM load)
 Competition_current_lap			ds.b 1		; current lap number for player 1 in competition mode
 Competition_current_lap_2P		ds.b 1		; current lap number for player 2 in competition mode
 Loser_time_left			ds.b 1			; left over from Sonic 2

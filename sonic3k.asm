@@ -148,7 +148,7 @@ EntryPoint:
 		tst.w	(HW_Expansion_Control-1).l
 
 +
-		bne.s	Init_SkipPowerOn	; in case of a soft reset
+		bne.w	Init_SkipPowerOn	; in case of a soft reset
 		lea	SetupValues(pc),a5
 		movem.w	(a5)+,d5-d7
 		movem.l	(a5)+,a0-a4
@@ -158,6 +158,16 @@ EntryPoint:
 		move.l	#'SEGA',Security_addr-Z80_bus_request(a1)	; satisfy the TMSS
 
 SkipSecurity:
+	if AudioMapper
+		; Full mapper boot must see banks 1-7 before the first far call.
+		move.b	#1,($A130F3).l
+		move.b	#2,($A130F5).l
+		move.b	#3,($A130F7).l
+		move.b	#4,($A130F9).l
+		move.b	#5,($A130FB).l
+		move.b	#6,($A130FD).l
+		move.b	#AudioMapper_Page,($A130FF).l
+	endif
 		move.w	(a4),d0	; check if VDP works
 		moveq	#0,d0
 		movea.l	d0,a6
@@ -474,6 +484,8 @@ SonicAndKnucklesStartup:
 		bsr.w	Init_Controllers
 		clr.b	(Comp_TitleCard).w		; default off. SRAM 0/unset keeps this; 1 is off, 2 is on
 		clr.b	(Hardcore_Mode).w
+		clr.b	(Sound_options_page).w
+		move.b	#3,(S3_Super).w			; DEFAULT
 		move.b	#1,(Dataselect_entry_retail).w
 		move.b	#1,(Dataselect_entry_hardcore).w
 		jsr	(SRAM_Load).l
@@ -616,6 +628,11 @@ VInt_Music:
 		clr.b	(VInt_sound_early).w
 		bra.s	VInt_Done
 .dosound:
+		btst	#0,(SMPS_masked_vblank).w
+		beq.s	.updatesound
+		clr.b	(SMPS_masked_vblank).w		; this VBlank already ran the driver while interrupts were masked
+		bra.s	VInt_Done
+.updatesound:
 		SMPS_UpdateSoundDriver										; update SMPS	; warning: a5-a6 will be overwritten
 
 VInt_Done:
@@ -6415,6 +6432,7 @@ LevelMusic_Playlist:
 ; ---------------------------------------------------------------------------
 
 Level:
+		clr.b	(SMPS_masked_vblank).w
 		clr.b	(Competition_music_id).w	; the level track is not the Competition menu
 		bset	#7,(Game_mode).w		; Set bit 7 of F600 is indicate that we're loading the level
 		tst.w	(Demo_mode_flag).w		; Are we on an ending demo? (Sonic 1 leftover)
@@ -6669,6 +6687,7 @@ loc_62FE:
 		clr.b	(Act3_flag).w
 		move	#$2700,sr
 		jsr	(HUD_DrawInitial).l
+		jsr	(SMPS_ServiceMaskedVBlank).l
 		move	#$2300,sr
 
 loc_6310:
@@ -6680,6 +6699,7 @@ loc_6310:
 		jsr	(LoadLevelLoadBlock2).l
 		move	#$2700,sr
 		jsr	(j_LevelSetup).l
+		jsr	(SMPS_ServiceMaskedVBlank).l
 		move	#$2300,sr
 		jsr	(Animate_Init).l
 		bsr.w	LoadSolids
@@ -9326,7 +9346,7 @@ LevSelControls_SoundTest:
 		beq.s	loc_7EC6
 		subq.b	#1,d0
 		bcc.s	loc_7EC6
-		moveq	#0,d0
+		st	d0			; $00 left wraps to $FF
 
 loc_7EC6:
 		btst	#button_right,d1
@@ -9362,6 +9382,17 @@ loc_7EF0:
 		bhi.s	.stplay
 		st	(Sound_test_raw).w
 .stplay:
+	endif
+	if Sonic3_Complete
+		cmpi.b	#mus_SuperTheme,d0
+		bne.s	.stplaysuper
+		move.b	(S3_Super).w,d1
+		andi.b	#7,d1
+		cmpi.b	#6,d1
+		beq.s	loc_7EF8
+		cmpi.b	#7,d1
+		beq.s	loc_7EF8
+.stplaysuper:
 	endif
 		jsr	(Play_Music).l
 
@@ -14831,8 +14862,17 @@ DriverOptions_Load:
 		lea	(SRAM_driver_hardcore).l,a0
 		movep.w	0(a0),d0
 		cmpi.b	#1,d0
-		bhi.s	.kits
+		bhi.s	.supermusic
 		move.b	d0,(Hardcore_Mode).w
+
+.supermusic:
+		lea	(SRAM_s3_super).l,a0
+		movep.w	0(a0),d0
+		cmpi.b	#7,d0
+		bls.s	.superok
+		moveq	#3,d0				; DEFAULT
+.superok:
+		move.b	d0,(S3_Super).w
 
 .kits:
 		lea	(SRAM_driver_kits).l,a0
@@ -14928,9 +14968,10 @@ DriverOptions_Load:
 		bra.s	.slotkits
 ; Indexed by d1 as it counts down. d1=12 is the $34 track, d1=0 is Comp. menu.
 ; d1=12 includes S1/S2 zone themes after the S3D acts. d1=11 Mini-Boss max 10,
-; d1=10 Boss max 8. d1=2 is Knuckles: 0 default, 1 S3, 2 proto.
+; d1=10 Boss max 8. d1=3 is Invincibility: 0 default through 6 Lava Chicken.
+; d1=2 is Knuckles: 0 default, 1 S3, 2 proto.
 .s3dmax:
-		dc.b	3, 5, 2, 5, 2, 2, 3, 3, 2, 4, 8, 10, S3D_TrackCount+S12_TrackCount-1
+		dc.b	3, 5, 2, 6, 2, 2, 3, 3, 2, 4, 8, 10, S3D_TrackCount+S12_TrackCount-1
 		even
 .slotkits:
 		lea	(SRAM_slot_kits).l,a0
@@ -15102,10 +15143,15 @@ JingleVer_LoadFromSRAM:
 		move.b	(a0),d0
 		cmpi.w	#1,d1
 		bne.s	.clearok
-		; Old Act Clear saves used 4 for proto. 1 and 2 were the same S1/S2 jingle.
-		cmpi.b	#4,d0
-		bne.s	.clearok
-		moveq	#3,d0
+		; Act Clear: drop Simon Wai (2→S1*S2). Proto was 3 or 4, now stored as 2.
+		cmpi.b	#2,d0
+		bne.s	.clearproto
+		moveq	#1,d0
+		bra.s	.clearok
+.clearproto:
+		cmpi.b	#3,d0
+		blo.s	.clearok
+		moveq	#2,d0
 .clearok:
 		cmp.b	JingleVer_LoadMax(pc,d1.w),d0
 		bls.s	.ok
@@ -15121,7 +15167,7 @@ JingleVer_LoadFromSRAM:
 		movem.l	(sp)+,d0-d1/a0-a1
 		rts
 JingleVer_LoadMax:
-		dc.b	3, 3, 0, 1, 1, 0
+		dc.b	3, 2, 0, 1, 1, 0
 		even
 
 
@@ -15168,6 +15214,11 @@ DriverOptions_Save:
 		moveq	#0,d0
 		move.b	(Hardcore_Mode).w,d0
 		lea	(SRAM_driver_hardcore).l,a0
+		movep.w	d0,0(a0)
+		moveq	#0,d0
+		move.b	(S3_Super).w,d0
+		andi.b	#7,d0
+		lea	(SRAM_s3_super).l,a0
 		movep.w	d0,0(a0)
 		lea	(SRAM_driver_kits).l,a0
 		lea	(Song_Kit_Table).w,a1
@@ -15273,7 +15324,7 @@ DriverOptions_Save:
 		blo.s	.jver
 		bra.s	.slotkits
 .s3dmax:
-		dc.b	3, 5, 2, 5, 2, 2, 3, 3, 2, 4, 8, 10, S3D_TrackCount+S12_TrackCount-1
+		dc.b	3, 5, 2, 6, 2, 2, 3, 3, 2, 4, 8, 10, S3D_TrackCount+S12_TrackCount-1
 .jvermax:
 		dc.b	3, 3, 0, 1, 1, 0
 		even
@@ -21885,6 +21936,8 @@ Sonic_ChkInvin:	; Checks if invincibility has expired and disables it if it has.
 		bne.s	Sonic_RmvInvin
 		cmpi.b	#12,air_left(a0)	; Don't change music if drowning
 		blo.s	Sonic_RmvInvin
+		jsr	(S3K_SuperKeepsLevelMusic).l
+		beq.s	Sonic_RmvInvin
 		move.w	(Current_music).w,d0
 		jsr	(Play_Music).l		; stop playing invincibility theme and resume normal level music
 
@@ -23294,7 +23347,7 @@ loc_119E8:
 		cmpi.w	#50,(Ring_count).w	; does Sonic have at least 50 rings?
 		blo.s	Sonic_InstaShield	; if not, perform Insta-Shield
 		tst.b	(Update_HUD_timer).w
-		bne.s	Sonic_Transform
+		bne.w	Sonic_Transform
 
 Sonic_InstaShield:
 		btst	#Status_Shield,status_secondary(a0)	; does Sonic have an S2 shield? (the elementals were already filtered out at this point)
@@ -23308,6 +23361,47 @@ Sonic_InstaShield:
 locret_11A14:
 		rts
 ; ---------------------------------------------------------------------------
+
+; S3_Super holds the Super theme picker (0–7); saved in SRAM_s3_super.
+S3K_GetSuperMusic:
+		move.b	(S3_Super).w,d0
+		andi.b	#7,d0
+		rts
+
+S3K_SetSuperMusic:
+		andi.w	#$FF,d0
+		andi.b	#7,d0
+		move.b	d0,(S3_Super).w
+		rts
+
+; Returns Z if Super music keeps the level theme (LEVEL / FAST LEVEL).
+S3K_SuperKeepsLevelMusic:
+		jsr	(S3K_GetSuperMusic).l
+		cmpi.b	#6,d0
+		beq.s	.yes
+		cmpi.b	#7,d0
+		beq.s	.yes
+		moveq	#1,d0
+		rts
+.yes:
+		moveq	#0,d0
+		rts
+
+; Play music when entering Super/Hyper from emerald transform or monitor.
+S3K_ApplySuperMusic:
+		jsr	(S3K_GetSuperMusic).l
+		cmpi.b	#6,d0
+		beq.s	locret_S3KApplySuper
+		cmpi.b	#7,d0
+		bne.s	.invinc
+		moveq	#signextendB(mus_Speedup),d0
+		jmp	(Play_Music).l
+.invinc:
+		moveq	#signextendB(mus_Invincibility),d0
+		jmp	(Play_Music).l
+
+locret_S3KApplySuper:
+		rts
 
 Sonic_Transform:
 		move.b	#1,(Super_palette_status).w	; set Super/Hyper palette status to 'fading'
@@ -23337,8 +23431,7 @@ Sonic_Transform:
 		bset	#Status_Invincible,status_secondary(a0)
 		moveq	#signextendB(sfx_SuperTransform),d0
 		jsr	(Play_SFX).l
-		moveq	#signextendB(mus_Invincibility),d0		; play invincibility theme
-		jmp	(Play_Music).l
+		jmp	(S3K_ApplySuperMusic).l
 ; ---------------------------------------------------------------------------
 
 Sonic_HyperDash:
@@ -23435,7 +23528,7 @@ SonicKnux_SuperHyper:
 
 	.updateHUD:
 		subq.w	#1,(Ring_count).w
-		bne.s	.return	; If rings aren't depleted, we're done here
+		bne.w	.return	; If rings aren't depleted, we're done here
 		; If rings depleted, return to normal
 
 	.revertToNormal:
@@ -23450,7 +23543,18 @@ SonicKnux_SuperHyper:
 
 	.notSonic:
 		move.b	#1,prev_anim(a0)
+		jsr	(S3K_SuperKeepsLevelMusic).l
+		beq.s	.superLevelMusicEnd
 		move.b	#1,invincibility_timer(a0)
+		bra.s	.superSpeeds
+.superLevelMusicEnd:
+		bclr	#Status_Invincible,status_secondary(a0)
+		bsr.w	S3K_GetSuperMusic
+		cmpi.b	#7,d0
+		bne.s	.superSpeeds
+		moveq	#signextendB(mus_Slowdown),d0
+		jsr	(Play_Music).l
+.superSpeeds:
 		move.w	#$600,Max_speed-Max_speed(a4)
 		move.w	#$C,Acceleration-Max_speed(a4)
 		move.w	#$80,Deceleration-Max_speed(a4)
@@ -26132,6 +26236,8 @@ loc_13912:
 		bne.s	loc_13948
 		cmpi.b	#12,air_left(a0)
 		blo.s	loc_13948
+		jsr	(S3K_SuperKeepsLevelMusic).l
+		beq.s	loc_13948
 		move.w	(Current_music).w,d0
 		jsr	(Play_Music).l
 
@@ -28517,8 +28623,7 @@ Tails_Transform:
 		bset	#Status_Invincible,status_secondary(a0)
 		moveq	#signextendB(sfx_SuperTransform),d0
 		jsr	(Play_SFX).l
-		moveq	#signextendB(mus_Invincibility),d0		; play invincibility theme
-		jmp	(Play_Music).l
+		jmp	(S3K_ApplySuperMusic).l
 ; End of function Tails_JumpHeight
 
 
@@ -32449,8 +32554,7 @@ Knux_Transform:
 		bset	#Status_Invincible,status_secondary(a0)
 		moveq	#signextendB(sfx_SuperTransform),d0
 		jsr	(Play_SFX).l
-		moveq	#signextendB(mus_Invincibility),d0		; play invincibility theme
-		jmp	(Play_Music).l
+		jmp	(S3K_ApplySuperMusic).l
 ; End of function Knux_JumpHeight
 
 
@@ -32539,7 +32643,7 @@ locret_17A1A:
 ; ---------------------------------------------------------------------------
 
 loc_17A1C:
-		bsr.w	CheckRightWallDist
+		jsr	(CheckRightWallDist).l
 		tst.w	d1
 		bpl.s	locret_17A34
 		add.w	d1,x_pos(a0)
@@ -33502,13 +33606,16 @@ Player_ResetAirTimer:
 		bne.s	loc_186BC		; branch if it isn't player 1
 		move.w	(Current_music).w,d0	; prepare to play current level's music
 		btst	#Status_Invincible,status_secondary(a1)
-		beq.s	loc_186A0		; branch if Sonic is not invincible
-		move.w	#mus_Invincibility,d0	; prepare to play invincibility music
-
-loc_186A0:
+		beq.s	loc_186AC
 		tst.b	(Super_Sonic_Knux_flag).w
-		beq.w	loc_186AC		; branch if it isn't Super/Hyper
-		move.w	#mus_Invincibility,d0	; prepare to play Super Sonic music (same as invincibility in this game)
+		bne.s	loc_186A0
+		tst.b	(Super_Tails_flag).w
+		beq.s	loc_186A8
+loc_186A0:
+		jsr	(S3K_SuperKeepsLevelMusic).l
+		beq.s	loc_186AC
+loc_186A8:
+		move.w	#mus_Invincibility,d0
 
 loc_186AC:
 		tst.b	(Boss_flag).w
@@ -40837,8 +40944,7 @@ Monitor_Give_SuperSonic:
 		bset	#Status_Invincible,status_secondary(a1)
 		moveq	#signextendB(sfx_SuperTransform),d0
 		jsr	(Play_SFX).l
-		moveq	#signextendB(mus_Invincibility),d0		; play invincibility theme
-		jmp	(Play_Music).l
+		jmp	(S3K_ApplySuperMusic).l
 ; ---------------------------------------------------------------------------
 		; unused
 		rts
@@ -63152,6 +63258,7 @@ loc_2E16C:
 		move.w	(a0,d0.w),(Camera_X_pos).w
 		move	#$2700,sr
 		jsr	(j_LevelSetup).l
+		jsr	(SMPS_ServiceMaskedVBlank).l
 		move	#$2300,sr
 		tst.w	(Special_stage_spheres_left).w
 		bne.s	loc_2E226
@@ -102161,6 +102268,43 @@ Map_BSResultsEmerald:
 		include "General/Blue Sphere/Map - Results Emerald.asm"
 ; ---------------------------------------------------------------------------
 
+; The 68k sound driver normally runs from VInt. Level setup draws both
+; planes with interrupts masked, so VInt cannot run and the song stops
+; until the title card fades in. Blad's Z80 driver keeps going through
+; that draw. Poll VBlank here and run one update per VBlank, without
+; unmasking interrupts. VInt then skips its own update for that VBlank.
+; Gameplay VInt enters with interrupt mask 6, so this returns immediately.
+
+SMPS_ServiceMaskedVBlank:
+		move.w	d0,-(sp)
+		move.w	sr,d0
+		andi.w	#$0700,d0
+		cmpi.w	#$0700,d0
+		bne.s	.fast
+		move.w	(sp)+,d0
+		movem.l	d0-a6,-(sp)
+		move.w	(VDP_control_port).l,d0
+		btst	#3,d0
+		beq.s	.notvblank
+		bset	#1,(SMPS_masked_vblank).w
+		bne.s	.done
+		bset	#0,(SMPS_masked_vblank).w
+		bset	#0,(Clone_Driver_RAM+SMPS_RAM.SMPS_running_flag).w
+		bne.s	.done
+		jsr	(SMPS_UpdateDriver).l
+		clr.b	(Clone_Driver_RAM+SMPS_RAM.SMPS_running_flag).w
+		bra.s	.done
+.notvblank:
+		bclr	#1,(SMPS_masked_vblank).w
+.done:
+		movem.l	(sp)+,d0-a6
+		rts
+.fast:
+		move.w	(sp)+,d0
+		rts
+
+; ---------------------------------------------------------------------------
+
 LevelSetup:
 		clr.b	(Background_collision_flag).w
 		bclr	#7,(Disable_wall_grab).w
@@ -102204,7 +102348,7 @@ LevelSetup:
 		jsr	(a1)
 		move.w	(Camera_Y_pos_copy).w,(V_scroll_value).w
 		move.w	(Camera_Y_pos_BG_copy).w,(V_scroll_value_BG).w
-		rts
+		jmp	(SMPS_ServiceMaskedVBlank).l
 
 ; =============== S U B R O U T I N E =======================================
 
@@ -102380,7 +102524,7 @@ VInt_DrawLevel_Done:
 		move.w	#$8F02,VDP_control_port-VDP_data_port(a6)
 
 VInt_DrawLevel_Return:
-		rts
+		jmp	(SMPS_ServiceMaskedVBlank).l
 ; End of function VInt_DrawLevel_2
 
 
@@ -180403,6 +180547,14 @@ Restore_LevelMusic:
 		move.w	d0,(Current_music).w
 		btst	#Status_Invincible,(Player_1+status_secondary).w
 		beq.s	loc_85B84
+		tst.b	(Super_Sonic_Knux_flag).w
+		bne.s	.Restore_LevelSuper
+		tst.b	(Super_Tails_flag).w
+		beq.s	.Restore_LevelInvincMusic
+.Restore_LevelSuper:
+		jsr	(S3K_SuperKeepsLevelMusic).l
+		beq.s	loc_85B84
+.Restore_LevelInvincMusic:
 		moveq	#signextendB(mus_Invincibility),d0		; If invincible, play invincibility
 
 loc_85B84:
@@ -203475,8 +203627,12 @@ SSLayoutData2_Kos:
 		; HQ PCM must sit before EndOfROM so MegaPCM sample offsets stay
 		; inside the ROM image the driver accepts (pad is still below $380000).
 		include "Sound/DAC HQ S2.asm"
+		; These four S3 HQ drums fit in the gap under the song bank.
+S3KHQ_LowBank set 1
+		include "Sound/DAC HQ S3.asm"
+S3KHQ_LowBank set 0
 		if *>AudioMapper_Window
-			fatal "HQ S2 samples crossed the song bank"
+			fatal "HQ samples crossed the song bank"
 		endif
 	endif
 
@@ -203489,6 +203645,9 @@ SSLayoutData2_Kos:
 		include "General/Hardcore Mode.asm"
 		include "General/Hardcore Save.asm"
 		include "General/Sound Options.asm"
+	endif
+	if AudioMapper
+		include "Sound/Engine/AudioMapper.MegaPCM.asm"
 	endif
 		include "Sound/Engine/Sonic 2 Clone Driver v2.asm"
 
@@ -203547,6 +203706,21 @@ EndOfROM:
 		org	AudioMapper_PageFile
 		include "Sound/Music Data.asm"
 		include "Sound/SFX Data.asm"
+	if HQ_S2_Kit
+		; Remaining S3K HQ drums sit after the songs. Bank 7 stays
+		; mapped, so MegaPCM can read these samples.
+		include "Sound/DAC HQ S3.asm"
+		if *>$400000
+			fatal "S3K HQ drums crossed bank 7 page"
+		endif
+		org	AudioMapper_Page8File
+S3KHQ_Bank8 set 1
+		include "Sound/DAC HQ S3 Bank8.asm"
+S3KHQ_Bank8 set 0
+		if *>AudioMapper_Page8End
+			fatal "S3K HQ bank-8 drums overflowed the page"
+		endif
+	endif
 	endif
 
 		END

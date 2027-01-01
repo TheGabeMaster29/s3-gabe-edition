@@ -1103,5 +1103,5 @@ Snd_AIZ2_Loop17:
 	dc.b	nMaxPSG1, nMaxPSG1, $0C, nMaxPSG1, $06, nMaxPSG1, nMaxPSG1, $60, $0C
 	smpsJump            Snd_AIZ2_Loop14
 
-	include "Sound/Music/Proto/Clownacy/AIZ2-Proto-cherry.asm"
+	include "Sound/Music/Proto/AIZ2-Proto-cherry.asm"
 

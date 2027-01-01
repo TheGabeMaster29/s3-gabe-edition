@@ -577,5 +577,5 @@ Snd_BPZ_Voices:
 	smpsVcTotalLevel    $08, $18, $08, $18
 
 	even
-	include "Sound/Music/Proto/Clownacy/BPZ-Proto-cherry.asm"
+	include "Sound/Music/Proto/BPZ-Proto-cherry.asm"
 

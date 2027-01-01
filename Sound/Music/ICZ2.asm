@@ -29,7 +29,7 @@ Snd_ICZ2_Proto_Header:
 	smpsHeaderPSG       Snd_ICZ2_Proto_PSG2,	$00, $05, $00, sTone_05
 	smpsHeaderPSG       Snd_ICZ2_Proto_PSG3,	$00, $04, $00, sTone_02
 
-	include "Sound/Music/Proto/Clownacy/ICZ2-Proto-voices.asm"
+	include "Sound/Music/Proto/ICZ2-Proto-voices.asm"
 
 ; FM1 Data
 Snd_ICZ2_FM1:
@@ -387,5 +387,5 @@ Snd_ICZ2_Loop01:
 	dc.b	nRst, nRst, nRst, nRst, nRst
 	smpsJump            Snd_ICZ2_DAC
 
-	include "Sound/Music/Proto/ICZ2-Flint-cherry.asm"
-	include "Sound/Music/Proto/Clownacy/ICZ2-Proto-cherry.asm"
+	include "Sound/Music/Custom/SiivaGunner/ICZ2-Flint-cherry.asm"
+	include "Sound/Music/Proto/ICZ2-Proto-cherry.asm"

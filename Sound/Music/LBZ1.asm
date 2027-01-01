@@ -336,6 +336,6 @@ Snd_LBZ1_Call02:
 	dc.b	dModLooseKick, $0C, dSnareGo, $12, dModLooseKick, $06, dPowerTom, $12, dSnareGo, $06, dSnareGo, $18
 	smpsReturn
 
-	include "Sound/Music/Proto/Clownacy/LBZ1-Proto-cherry.asm"
-	include "Sound/Music/Proto/Clownacy/LBZ1-Cursed-cherry.asm"
+	include "Sound/Music/Proto/LBZ1-Proto-cherry.asm"
+	include "Sound/Music/Proto/LBZ1-Cursed-cherry.asm"
 	include "Sound/Music/Proto/MDTravis/LBZ1-Origins-cherry.asm"

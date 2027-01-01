@@ -27,11 +27,14 @@ common.fix_header("sonic3k.bin")
 -- BlastEm's MK-1563 entry maps $200000+ as a lock-on cart. Once ConvSym
 -- pushes the file past 4MB, that slice is parsed as its own cartridge and
 -- the 68000 runs the symbol table (VDP data-port freeze). Step the product
--- id off MK-1563 so the entry misses. Leave the ROM end at the real file
--- end: forcing $3FFFFF selects BlastEm's full SSF map, and standalone
--- 1.0.0 on Windows then dies at MegaPCM_LoadDriver ($2E2E68), the first
--- jsr above the fixed 512KB bank. The title string is unchanged, which is
--- what Genesis Plus GX matches for this cart.
+-- id off MK-1563 so the entry misses. The title string is unchanged, which
+-- is what Genesis Plus GX matches for this cart.
+--
+-- A header end past 4MB plus the SRAM header makes BlastEm use the SRAM-only
+-- mapper, which stops at $400000 and ignores bank writes. Bank-8 DAC then
+-- misses the sample. Cap the header end at $3FFFFF so BlastEm uses the full
+-- Sega mapper. Boot writes banks 1-7 before the first far call. The file
+-- itself stays at its real length.
 local function blastem_over_4mb(filename)
 	local rom = io.open(filename, "r+b")
 
@@ -51,6 +54,25 @@ local function blastem_over_4mb(filename)
 		rom:seek("set", 0x180)
 		rom:write("GM MK-15630-00")
 	end
+
+	rom:seek("set", 0x1A4)
+	rom:write(string.pack(">I4", 0x3FFFFF))
+
+	local checksum = 0
+	rom:seek("set", 0x200)
+	while true do
+		local bytes = rom:read(2)
+		if bytes == nil then
+			break
+		end
+		if #bytes == 2 then
+			checksum = checksum + string.unpack(">I2", bytes)
+		else
+			checksum = checksum + (string.unpack("I1", bytes) << 8)
+		end
+	end
+	rom:seek("set", 0x18E)
+	rom:write(string.pack(">I2", checksum & 0xFFFF))
 
 	rom:close()
 end

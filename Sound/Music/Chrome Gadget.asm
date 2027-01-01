@@ -668,5 +668,5 @@ Snd_CGZ_Call04:
 	smpsReturn
 
 	even
-	include "Sound/Music/Proto/Clownacy/CGZ-Proto-cherry.asm"
+	include "Sound/Music/Proto/CGZ-Proto-cherry.asm"
 
