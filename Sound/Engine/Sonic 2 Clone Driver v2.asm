@@ -4280,6 +4280,9 @@ S3K_ApplySTProto:
 	ori	#1,ccr
 	rts
 .stending:
+	; Sound_PlayBGM leaves the song pointer in d1. Clear it before the
+	; table index, same as .stinv. DEFAULT skips the index, so it played.
+	moveq	#0,d1
 	move.b	(S3D_Ending).w,d1
 	beq.s	.stendno
 	subq.b	#1,d1
