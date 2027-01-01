@@ -296,7 +296,7 @@ S2_Super_Sonic_Voices:
 ; Simon Wai Super Sonic Version: dual header cherry-picked against this retail song.
 	even
 SW_Super_Mus_Super_Header:
-	smpsHeaderStartSong 2
+	smpsHeaderStartSong 1
 	smpsHeaderVoice     S2_Super_Sonic_Voices
 	smpsHeaderChan      $06, $03
 	smpsHeaderTempo     $01, $0B
