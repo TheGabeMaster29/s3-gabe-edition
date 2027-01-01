@@ -34,8 +34,18 @@ SMPS_UpdateDriver:
 	lea	(Clone_Driver_RAM).w,a6
     endif
 
+    if AudioMapper
+	jsr	(AudioMapper_BeginSongRead).l
+    endif
+
 	tst.b	SMPS_RAM.f_pause(a6)
-	bne.w	HandlePause
+	beq.s	.notpaused
+	bsr.w	HandlePause
+    if AudioMapper
+	jsr	(AudioMapper_EndSongRead).l
+    endif
+	rts
+.notpaused:
 
 	tst.b	SMPS_RAM.variables.v_fadeout_counter(a6)
 	beq.s	.skipfadeout
@@ -120,6 +130,9 @@ SMPS_UpdateDriver:
     if SMPS_Z80DACInterrupts
 	bsr.w	Z80DAC_Service
     endif
+    if AudioMapper
+	jsr	(AudioMapper_EndSongRead).l
+    endif
 	rts
 ; End of function SMPS_UpdateDriver
 
@@ -127,6 +140,9 @@ SMPS_UpdateDriver:
 ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
 
 UpdateMusic:
+    if AudioMapper
+	jsr	(Ensure_AudioMapperSongPage).l
+    endif
 	tst.b	SMPS_RAM.v_smps_delay_run(a6)
 	beq.s	.no_early_tempo
 	bsr.w	TempoWait
@@ -314,7 +330,7 @@ Z80DAC_PostDbf = 2645
 Z80DAC_Play:
 	tst.b	SMPS_RAM.v_smps_z80_dac_run(a6)
 	beq.s	.direct
-	bsr.s	Z80DAC_SampleIsSFX
+	bsr.w	Z80DAC_SampleIsSFX
 	bne.s	.sfx
 	move.b	d2,SMPS_RAM.v_smps_dac_pending(a6)
 	clr.b	SMPS_RAM.v_smps_dac_sfx(a6)
@@ -342,7 +358,7 @@ Z80DAC_SampleIsSFX:
 	subi.w	#$81,d0
 	bcs.s	.no
 	mulu.w	#10,d0
-	lea	(MegaPCM_DAC_Table).l,a0
+	jsr	(DAC_KitSampleTablePtr).l
 	btst	#6,(a0,d0.w)
 	beq.s	.no
 	movea.l	(sp)+,a0
@@ -380,7 +396,7 @@ Z80DAC_Service:
 	rts
 .no_new:
 	tst.b	SMPS_RAM.v_smps_dac_on(a6)
-	beq.s	.drop
+	beq.w	.drop
 	MPCM_stopZ80
 	move.b	(Z80_RAM+Z_MPCM_LoopId).l,d0
 	move.b	(Z80_RAM+Z_MPCM_ActiveSamplePitch-1).l,d1
@@ -396,6 +412,9 @@ Z80DAC_Service:
 .ended:
 	clr.b	SMPS_RAM.v_smps_dac_on(a6)
 	clr.b	SMPS_RAM.v_smps_dac_gate(a6)
+	if AudioMapper
+	jsr	(AudioMapper_OnDACPlaybackEnd).l
+	endif
 	MPCM_startZ80
 	rts
 .sfxnow:
@@ -1188,7 +1207,10 @@ HandlePause:
 	bsr.w	PWMSilenceAll
     endif
 
-	MPCM_pause			; Pause DAC channel
+	; Leave the current DAC sample playing, as Sonic 1/2/3 do.
+	; MegaPCM pause sets LoopId to LOOP_PAUSE. Bank-8 mapping treats
+	; any LoopId below PCM as playback end, remaps the song page, and
+	; unpause then feeds song bytes to the DAC.
 
 .locret:
 	rts
@@ -1232,7 +1254,6 @@ HandleUnpause:
 	bsr.s	RestoreFMTrackVoices
     endif
 
-	MPCM_unpause
 	rts
 
 
@@ -1429,7 +1450,7 @@ PlaySoundID:	; For the love of god, don't rearrange the order of the groups, it 
 	cmpi.w	#MusID__End,d7				; Is this music ($01 up to the last slot)?
 	bhs.s	.notmusic
     if Sonic3_Complete
-	; $34 is the S3D level picker. $35-$3E = proto sound-test songs. $3F = Yellow Desert.
+	; $34 is the S3D level picker. $35 = Super; $36-$3E proto sound-test; $3F = Yellow Desert.
 	cmpi.w	#$34,d7
 	beq.s	.playmusic
 	cmpi.w	#$35,d7
@@ -1520,6 +1541,23 @@ PlaySegaSound:
 Sound_PlayBGM:
 	; Clownacy | The commented-out bsr is from S2's driver, which was used to hide a certain bug.
 	; Lucky for us, though, we just fix the bug directly, so we don't need this.
+    if Sonic3_Complete
+	; $35 LEVEL / FAST LEVEL keeps the current song. Leave before
+	; InitMusicPlayback so a song already playing is not torn down.
+	cmpi.w	#mus_SuperTheme,d7
+	bne.s	.bgm_notsuperlevel
+	moveq	#0,d0
+	move.b	(S3_Super).w,d0
+	andi.b	#7,d0
+	cmpi.b	#6,d0
+	beq.s	.bgm_superlevel
+	cmpi.b	#7,d0
+	bne.s	.bgm_notsuperlevel
+.bgm_superlevel:
+	clr.b	(Sound_test_raw).w
+	rts
+.bgm_notsuperlevel:
+    endif
 ;	bsr.w	StopSFX			; Clownacy | (From S2) Helps stop audio artefacts after SFX interruption
 ;    if SMPS_EnableSpecSFX
 ;	bsr.w	StopSpecSFX
@@ -1663,6 +1701,9 @@ Sound_PlayBGM:
 	move.w	(sp)+,d0
     if Sonic3_Complete
 	bsr.w	SongVersion_Retarget
+	cmpi.b	#2,(Sound_test_raw).w
+	beq.w	.bgm_st_suppress
+	clr.b	(Sound_test_raw).w
     endif
 	move.b	5(a4),SMPS_RAM.variables.v_s3_fm_rest(a6)
 	andi.b	#1,SMPS_RAM.variables.v_s3_fm_rest(a6)
@@ -1706,13 +1747,7 @@ Sound_PlayBGM:
 	move.b	2+0(a3),d7		; Load number of FM+DAC tracks
 	beq.w	.bgm_fmdone		; Branch if zero
 	moveq	#0,d3
-	; Casino Forest uses FM6 as the left half of a doubled phrase.
-	; Other songs still follow the Enable FM6 switch.
-	cmpa.l	#AudioPtr(Snd_DV2_GEN_CFZ_Header),a3
-	bne.s	.fm6_song
-	move.b	#1,SMPS_RAM.v_smps_fm6_run(a6)
-.fm6_song:
-	tst.b	SMPS_RAM.v_smps_fm6_run(a6)
+	tst.b	SMPS_RAM.v_smps_enable_fm6(a6)
 	bne.s	.fmcount_ok
 	cmpi.b	#6,d7			; DAC + FM1-FM5. Anything past that is FM6
 	bls.s	.fmcount_ok
@@ -1875,6 +1910,12 @@ Sound_PlayBGM:
     else
 	rts
     endif
+
+; Sound test $35 Super LEVEL/FAST: InitMusicPlayback already ran; do not
+; load PWM/PSG/FM track data from the default $35 metadata header.
+.bgm_st_suppress:
+	clr.b	(Sound_test_raw).w
+	rts
 
 ; ===========================================================================
 ChannelInitBytes:
@@ -3786,6 +3827,7 @@ cfFadeInToPrevious:
 	move.b	(Sound_kit_backup).w,(DAC_DrumKit).w
 	move.b	(Sound_event_backup).w,(Sound_playing_event).w
 	move.b	(RevFreq_MusicLatchBak).w,(RevFreq_MusicLatch).w
+	jsr	(DAC_LoadKitSampleTable).l						; 1-up restore: song kit table again
     endif
 	adda.w	#4*3,sp				; Tamper return value so we don't return to caller
 	rts
@@ -4024,11 +4066,13 @@ driverPick macro var,tbl,cnt
 SongVersion_Retarget:
 	tst.b	(Sound_test_raw).w
 	beq.s	.opt
-	clr.b	(Sound_test_raw).w
-	; Raw sound-test ids keep their own header. $35-$3E still map to
-	; the dedicated proto songs, including $3B ICZ1 proto and $3D LBZ1 proto.
-	; ICZ1 Origins retargets $3B. LBZ1 Origins or Cursed Proto retargets $3D.
+	; Raw sound-test ($2C/$35/$32/$36-$3F). Leave Sound_test_raw set until
+	; proto returns (.stinv requires it; LEVEL/FAST sets raw = 2).
 	bsr.w	S3K_ApplySTProto
+	cmpi.b	#2,(Sound_test_raw).w
+	beq.s	.raw_rts
+	clr.b	(Sound_test_raw).w
+.raw_rts:
 	rts
 .opt:
 	bsr.w	S3D_Apply
@@ -4174,7 +4218,7 @@ S3K_ApplyProto:
 .comp:
 	lea	(S3K_Ver_Table).w,a1
 	move.b	(a1,d2.w),d1
-	beq.w	.pno
+	beq.s	.pno
 	lea	(S3K_AltTable).l,a1
 	lsl.w	#2,d2
 	movea.l	(a1,d2.w),a4
@@ -4232,26 +4276,32 @@ S3K_ApplyMJVer:
 	andi	#$FE,ccr
 	rts
 
-; Sound test $35-$38: MJ/proto table; $39-$3E = campaign zone proto (AltTable rows 8-13).
+; Sound test $35 = Super theme. $36-$38: MJ/proto; $39-$3E = campaign zone proto; $3F = YD.
 ; mus_SSZ ($15): S3K_Ver_Table+18: 1 proto alt row, 2 S3 Alone retail.
 S3K_ApplySTProto:
 	move.w	d0,-(sp)
+	cmpi.w	#$34,d0
+	beq.w	.st34
 	cmpi.w	#mus_SSZ,d0
 	beq.w	.stssz
-	cmpi.w	#$35,d0
+	cmpi.w	#mus_Ending,d0
+	beq.w	.stending
+	cmpi.w	#mus_Invincibility,d0
+	beq.w	.stinv
+	cmpi.w	#mus_SuperTheme,d0
+	beq.w	.stsuper
+	cmpi.w	#$36,d0
 	blo	.stno
-	cmpi.w	#$3F,d0
-	bhs	.stno
+	cmpi.w	#mus_YellowDesert,d0
+	beq.w	.stno
 	cmpi.w	#$39,d0
 	bhs.w	.stzone
-	; $35/$37/$38 → AltTable 14/16/17 (shared MJ protos). $36 → retail ending.
-	subi.w	#$35,d0
+	; $36/$37/$38 → AltTable 14/16/17 (shared MJ protos).
+	subi.w	#$36,d0
 	move.w	d0,d2
-	cmpi.w	#1,d2
-	beq.s	.stmjretail
 	cmpi.w	#0,d2
 	beq.s	.stmj14
-	cmpi.w	#2,d2
+	cmpi.w	#1,d2
 	beq.s	.stmj16
 	moveq	#17,d2
 	bra.s	.stmjpick
@@ -4267,10 +4317,70 @@ S3K_ApplySTProto:
 	move.w	(sp)+,d0
 	ori	#1,ccr
 	rts
-.stmjretail:
-	lea	(S3K_ST_RetailTable).l,a1
-	lsl.w	#2,d2
-	movea.l	(a1,d2.w),a4
+.stending:
+	; Sound_PlayBGM leaves the song pointer in d1. Clear it before the
+	; table index, same as .stinv. DEFAULT skips the index, so it played.
+	moveq	#0,d1
+	move.b	(S3D_Ending).w,d1
+	beq.s	.stendno
+	subq.b	#1,d1
+	cmpi.b	#3,d1
+	bhs.s	.stendno
+	lea	S12_EndingTable(pc),a1
+	lsl.w	#2,d1
+	movea.l	(a1,d1.w),a4
+	move.w	(sp)+,d0
+	ori	#1,ccr
+	rts
+.stendno:
+	move.w	(sp)+,d0
+	andi	#$FE,ccr
+	rts
+.stinv:
+	tst.b	(Sound_test_raw).w
+	beq.w	.stno
+	moveq	#0,d1
+	move.b	(S3_Invinc).w,d1
+	beq.s	.stinvsk
+	subq.b	#1,d1
+	cmpi.b	#6,d1
+	bhs.s	.stinvsk
+	lea	S12_InvincTable(pc),a1
+	lsl.w	#2,d1
+	movea.l	(a1,d1.w),a4
+	bra.s	.stinvout
+.stinvsk:
+	movea.l	#AudioPtr(Snd_Invic_Header),a4
+.stinvout:
+	move.w	(sp)+,d0
+	ori	#1,ccr
+	rts
+.stsuper:
+	moveq	#0,d2
+	move.b	(S3_Super).w,d2
+	andi.b	#7,d2
+	cmpi.b	#3,d2
+	beq.s	.stsuperskinv
+	cmpi.b	#6,d2
+	beq.w	.stsupernoop
+	cmpi.b	#7,d2
+	beq.w	.stsupernoop
+	moveq	#0,d1
+	lea	S3K_SuperInvincPick(pc),a2
+	move.b	(a2,d2.w),d1
+	lea	S12_InvincTable(pc),a1
+	lsl.w	#2,d1
+	movea.l	(a1,d1.w),a4
+	bra.s	.stsuperout
+.stsuperskinv:
+	movea.l	#AudioPtr(Snd_Invic_Header),a4
+	bra.s	.stsuperout
+.stsupernoop:
+	move.b	#2,(Sound_test_raw).w
+	move.w	(sp)+,d0
+	andi	#$FE,ccr
+	rts
+.stsuperout:
 	move.w	(sp)+,d0
 	ori	#1,ccr
 	rts
@@ -4318,6 +4428,13 @@ S3K_ApplySTProto:
 	movea.l	(a1,d2.w),a4
 	move.w	(sp)+,d0
 	ori	#1,ccr
+	rts
+.st34:
+	; Raw sound test $34 skipped S3D_Apply, so the dummy Green Grove
+	; header played while kit and reversed frequencies still followed
+	; the name picker. Use the same S3D_Track song as that picker.
+	bsr.w	S3D_Apply
+	move.w	(sp)+,d0
 	rts
 .stssz:
 	; mus_SSZ is the retail sound-test id. Version swaps happen in S3K_ApplyProto
@@ -4468,7 +4585,7 @@ S3D_Apply:
     endif
 	driverPick	Jingle_Ver_Table,S12_OneUpTable,3
 .actclear:
-	driverPick	Jingle_Ver_Table+1,S12_ClearTable,3
+	driverPick	Jingle_Ver_Table+1,S12_ClearTable,2
 .gameover:
 	driverPick	Jingle_Ver_Table+4,S12_GameOverTable,1
 .drown:
@@ -4483,7 +4600,9 @@ S3D_Apply:
 .datamenu:
 	driverPick	S3D_Menu,S12_MenuTable,3
 .compmenu:
-	driverPick	S3D_CompMenu,S12_MenuTable,3
+	; The Competition option lives in S3K_Ver_Table+16. S3D_CompMenu is
+	; the old S1/S2/S3D byte and can skip the proto song.
+	bra.w	.no
 .title:
 	tst.b	(S3_Title).w
 	beq.w	.no
@@ -4492,7 +4611,26 @@ S3D_Apply:
 .continue:
 	driverPick	S3_Continue,S12_ContTable,2
 .invinc:
-	driverPick	S3_Invinc,S12_InvincTable,5
+	tst.b	(Super_Sonic_Knux_flag).w
+	bne.s	.invincSuper
+	tst.b	(Super_Tails_flag).w
+	beq.w	.invincStar
+.invincSuper:
+	move.b	(S3_Super).w,d2
+	andi.b	#7,d2
+	cmpi.b	#3,d2
+	beq.w	.invincStar
+	cmpi.b	#6,d2
+	beq.w	.no
+	cmpi.b	#7,d2
+	beq.w	.no
+.invincSuperPick:
+	moveq	#0,d1
+	move.b	S3K_SuperInvincPick(pc,d2.w),d1
+	lea	S12_InvincTable(pc),a1
+	bra.w	.load
+.invincStar:
+	driverPick	S3_Invinc,S12_InvincTable,6
 .knuckles:
 	move.b	(S3_Knuckles).w,d1
 	beq.w	.no
@@ -4513,6 +4651,9 @@ S3D_Apply:
 .no:
 	andi	#$FE,ccr
 	rts
+S3K_SuperInvincPick:
+	dc.b	7,6,3,0,4,5,0,0
+	even
 S3D_TrackTable:
 	; Genesis level order: GG, RR, SS, DD, VV, Gene, PP. Acts 1 then 2.
 	dc.l	AudioPtr(S3D_Snd_GreenGZ1_Header)
@@ -4639,12 +4780,11 @@ S12_EndingTable:
 	dc.l	AudioPtr(Snd_S3_PresSega_Header)
 	dc.l	AudioPtr(S3D_Snd_Ending_Header)
 S12_OneUpTable:
-	dc.l	AudioPtr(S1_1UP_Mus88_Extra_Life_Header)
+	dc.l	AudioPtr(S2_1UP_ExtraLife_Header)
 	dc.l	AudioPtr(Snd_S3_1UP_Proto_Header)
 	dc.l	AudioPtr(Snd_S3_1UP_Header)
 S12_ClearTable:
 	dc.l	AudioPtr(S1_GotThrough_Header)
-	dc.l	AudioPtr(SW_Clr_Mus_ActClear_Header)
 	dc.l	AudioPtr(Snd_Results_Proto_Header)
 S12_GameOverTable:
 	dc.l	AudioPtr(S2_GO_GOver_Header)
@@ -4661,7 +4801,7 @@ S12_MenuTable:
 	dc.l	AudioPtr(S2_Opt_Options_Header)
 	dc.l	AudioPtr(S3D_Snd_Menu_Header)
 S12_ContTable:
-	dc.l	AudioPtr(S1_Cont_Mus90_Continue_Screen_Header)
+	dc.l	AudioPtr(S2_Cont_Continue_Header)
 	dc.l	AudioPtr(Snd_S3_Continue_Header)
 S12_InvincTable:
 	dc.l	AudioPtr(S1_Inv_Mus87_Invincibility_Header)
@@ -4669,6 +4809,9 @@ S12_InvincTable:
 	dc.l	AudioPtr(S2_Inv_Invincible_Header)
 	dc.l	AudioPtr(Snd_S3_Invic_Header)
 	dc.l	AudioPtr(S3D_Snd_Invic_Header)
+	dc.l	AudioPtr(Snd_LavaChicken_Invic_Header)
+	dc.l	AudioPtr(S2_Super_Sonic_Header)
+	dc.l	AudioPtr(SW_Super_Mus_Super_Header)
 S3D_BossTable:
 	dc.l	AudioPtr(S3D_Snd_Boss1_Header)
 	dc.l	AudioPtr(S3D_Snd_Boss2_Header)

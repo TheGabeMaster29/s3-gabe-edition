@@ -31,7 +31,7 @@ Snd_DDZ_Proto_Header:
 	smpsHeaderPSG       Snd_DDZ_PSG2,	$E8, $04, $00, $00
 	smpsHeaderPSG       Snd_DDZ_PSG3,	$E8, $02, $00, $00
 
-	include "Sound/Music/Proto/Clownacy/DDZ-Proto-voices.asm"
+	include "Sound/Music/Proto/DDZ-Proto-voices.asm"
 
 ; FM1 Data
 Snd_DDZ_FM1:

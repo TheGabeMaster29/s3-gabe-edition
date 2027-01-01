@@ -445,4 +445,4 @@ Snd_LBZ_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $82, $17, $28, $18
 
-	include "Sound/Music/Proto/Clownacy/LBZ2-Proto-cherry.asm"
+	include "Sound/Music/Proto/LBZ2-Proto-cherry.asm"

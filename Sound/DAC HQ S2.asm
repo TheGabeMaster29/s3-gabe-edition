@@ -3,20 +3,29 @@
 ; master, not the short clip from the retail ROM. The retail bytes
 ; are a window inside that master. Inverted takes were flipped so
 ; that window matches the retail polarity.
-; Kick, clap, and scratch are stored so 32 kHz turbo is the retail
-; pitch. SnareHQ is re-encoded for TYPE_PCM base at 25012 Hz (retail
-; S2 pitch). Mid-pitch is a second table row on the same file.
+; Kick, clap, scratch, and the approved snare / Go / mix takes are
+; stored so 32 kHz turbo is the retail pitch. Turbo ignores pitch.
+; SnareHQ stays the older pitched file for the mid-pitch row only.
 ; Timpani, tom, and bongo use pitched TYPE_PCM rows on one file each.
+; HQ S3&K voice samples (Alexander Emenheiser pack) — HQ2 + S3K HQ tables.
+
+		incdac	ComeOnHQ, "Sound/DAC/Sonic 2 HQ/ComeOnHQ.pcm"
+		incdac	WooHQ, "Sound/DAC/Sonic 2 HQ/WooHQ.pcm"
+		incdac	BassHeyHQ, "Sound/DAC/Sonic 2 HQ/BassHeyHQ.pcm"
+		incdac	GlassCrashHQ, "Sound/DAC/Sonic 2 HQ/GlassCrashHQ.pcm"
+		incdac	GlassCrashSnareHQ, "Sound/DAC/Sonic 2 HQ/GlassCrashSnareHQ.pcm"
 
 		incdac	KickHQ, "Sound/DAC/Sonic 2 HQ/Kick.pcm"
 		incdac	SnareHQ, "Sound/DAC/Sonic 2 HQ/Snare.pcm"
+		incdac	SnareHQ32, "Sound/DAC/Sonic 2 HQ/SnareHQ32.pcm"
+		incdac	GoHQ, "Sound/DAC/Sonic 2 HQ/GoHQ.pcm"
 		incdac	TimpaniHQ, "Sound/DAC/Sonic 2 HQ/Timpani.pcm"
 		incdac	ClapHQ, "Sound/DAC/Sonic 2 HQ/Clap.pcm"
 		incdac	ScratchHQ, "Sound/DAC/Sonic 2 HQ/Scratch.pcm"
 		incdac	TomHQ, "Sound/DAC/Sonic 2 HQ/Tom.pcm"
 		incdac	BongoHQ, "Sound/DAC/Sonic 2 HQ/Bongo.pcm"
-		; Go and Bass Hey are the S3 voice samples. Snare is the re-encoded
-		; SnareHQ at 25012 Hz playback (HQ snare base), mixed at full level
-		; with clipping like the retail GoSnare and BassHeySnare rows.
+		; 32 kHz turbo Go+snare and Hey+snare mixes. Both use SnareHQ
+		; resampled from 25012 Hz to 32 kHz at S2 pitch, plus GoHQ or
+		; BassHeyHQ at gain 1.0. Other kits keep retail mixes.
 		incdac	GoSnareHQ, "Sound/DAC/Sonic 2 HQ/GoSnare.pcm"
 		incdac	BassHeySnareHQ, "Sound/DAC/Sonic 2 HQ/BassHeySnare.pcm"

@@ -92,6 +92,7 @@ dSnareGo_S3 =			dacBC.id
 dPowerTom_S3 =			dacBD.id
 dHiWoodBlock_S3 =		dacBE.id
 dLowWoodBlock_S3 =		dacBF.id
+dMidWoodBlock_S3 =		dacMidWoodBlock.id
 dHiHitDrum_S3 =			dacC0.id
 dLowHitDrum_S3 =		dacC1.id
 dMetalCrashHit_S3 =		dacC2.id

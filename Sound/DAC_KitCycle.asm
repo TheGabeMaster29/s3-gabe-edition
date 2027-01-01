@@ -14,7 +14,7 @@
 ; DAC_ApplyKit runs only when a new hit is sent. It does not write to the
 ; Z80, so the sample already playing finishes on the old kit.
 ;
-; Stored ids stay 0 S3K, 1 S2, 2 S1P, 3 S2P. HQ2 is 4, added at the
+; Stored ids stay 0 S3K, 1 S2, 2 S1P, 3 S2P. HQ2 is 4; S3K HQ is 5.
 ; end so a save that stored 0-3 still names those kits. The menu opens
 ; on S3K because that id is 0. Right walks S1P, S2P, S2, S2 HQ, then
 ; S3K. Left from S3K is S2 HQ. On-screen names are "S3K", "S2", "S1P",
@@ -51,6 +51,7 @@ DACKit_Lists:
 	dc.l	DACKit_ListS1P
 	dc.l	DACKit_ListS2P
 	dc.l	DACKit_ListHQ2
+	dc.l	DACKit_ListS3KHQ
 	dc.l	DACKit_ListNA
 	if (*-DACKit_Lists)/4<>(DACKit__Last+1)
 		fatal "DACKit_Lists size"
@@ -62,6 +63,8 @@ DACKit_Lists:
 ; Every other song drum stays on the retail sample from DAC_Remap.asm.
 ; S3/S&K tracks do not use these two ids. An imported S3D track plays
 ; them as the S3D recordings and plays every shared id as retail S3/S&K.
+; MCZ 2P writes dHiClap / dMidClap / dLowClap, which remap to the S2
+; bongo ids. Those three hits play the LBZ wood blocks.
 DACKit_ListS3K:
 	kit	dFinalFightMetalCrash,	dFinalFightMetalCrash_S3D	; Final Fight metal crash
 	kit	dIntroKick,		dIntroKick_S3D			; Intro kick
@@ -78,6 +81,9 @@ DACKit_ListS3K:
 	kit	dMidTom,		dMidTom_S3			; Mid-tom (S1/S2 id)
 	kit	dLowTom,		dLowTom_S3			; Low-tom (S1/S2 id)
 	kit	dFloorTom,		dFloorTom_S3			; Floor tom (S1/S2 id)
+	kit	dHighBongo,		dHiWoodBlock_S3			; Hi S2 bongo (MCZ 2P dHiClap)
+	kit	dMidBongo,		dMidWoodBlock_S3		; Mid S2 bongo (MCZ 2P dMidClap)
+	kit	dLowBongo,		dLowWoodBlock_S3		; Low S2 bongo (MCZ 2P dLowClap)
 	dc.b	0
 	even
 
@@ -284,8 +290,34 @@ DACKit_ListHQ2:
 
 	kit	dHiWoodBlock,		dHighBongo_HQ2
 	kit	dLowWoodBlock,		dLowBongo_HQ2
+	kit	dHiClap,		dHighBongo_HQ2			; MCZ 2P hi bongo (live dHighBongo_S2)
 	kit	dMidClap,		dMidBongo_HQ2
 	kit	dMidBongo,		dMidBongo_HQ2
+	kit	dLowClap,		dLowBongo_HQ2			; MCZ 2P low bongo (live dLowBongo_S2)
+	dc.b	0
+	even
+
+; S3K HQ — same S1/S2 and S3D remaps as the S3K kit. The S3KHQ sample
+; table already plays the HQ drums on those S3 ids, and on the S1/S2
+; slots themselves, so a miss still lands on the S3 recording.
+DACKit_ListS3KHQ:
+	kit	dFinalFightMetalCrash,	dFinalFightMetalCrash_S3D	; Final Fight metal crash
+	kit	dIntroKick,		dIntroKick_S3D			; Intro kick
+	kit	dKick,			dKick_S3			; Kick (S1/S2 id)
+	kit	dSnare,			dSnare_S3			; Snare (S1/S2 id)
+	kit	dHiTimpani,		dHiTimpani_S3			; Hi-timpani (S1/S2 id)
+	kit	dMidTimpani,		dMidTimpani_S3			; Mid-timpani (S1/S2 id)
+	kit	dLowTimpani,		dLowTimpani_S3			; Low-timpani (S1/S2 id)
+	kit	dVLowTimpani,		dLowTimpani_S3			; Very low-timpani (S1/S2 id)
+	kit	dClap,			dClap_S3			; Clap (S1/S2 id)
+	kit	dScratch,		dScratch_S3			; Scratch (S1/S2 id)
+	kit	dHiTom,			dHighTom_S3			; Hi-tom (S1/S2 id)
+	kit	dMidTom,		dMidTom_S3			; Mid-tom (S1/S2 id)
+	kit	dLowTom,		dLowTom_S3			; Low-tom (S1/S2 id)
+	kit	dFloorTom,		dFloorTom_S3			; Floor tom (S1/S2 id)
+	kit	dHighBongo,		dHiWoodBlock_S3			; Hi S2 bongo (MCZ 2P dHiClap)
+	kit	dMidBongo,		dMidWoodBlock_S3		; Mid S2 bongo (MCZ 2P dMidClap)
+	kit	dLowBongo,		dLowWoodBlock_S3		; Low S2 bongo (MCZ 2P dLowClap)
 	dc.b	0
 	even
 

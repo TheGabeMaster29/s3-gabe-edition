@@ -242,6 +242,13 @@ f_pal				= 5
 	v_smps_dac_pending:	ds.b 1
 	v_smps_dac_gate:	ds.b 1
     endif
+    if AudioMapper
+	; Set while Mega PCM is playing a sample that lives in bank 8.
+	; The Z80 reads that page through the $380000 window.
+	v_audiomapper_bank8:	ds.b 1
+	v_audiomapper_hold:	ds.b 1
+	v_audiomapper_song:	ds.b 1
+    endif
 
 	SMPS_running_flag:	ds.b 1
 SMPS_RAM ENDSTRUCT

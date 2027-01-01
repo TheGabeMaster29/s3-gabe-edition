@@ -596,5 +596,5 @@ Snd_DPZ_Jump01:
 	smpsJump            Snd_DPZ_Jump01
 
 	even
-	include "Sound/Music/Proto/Clownacy/DPZ-Proto-cherry.asm"
+	include "Sound/Music/Proto/DPZ-Proto-cherry.asm"
 

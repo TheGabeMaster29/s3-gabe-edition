@@ -58,8 +58,8 @@ ptr_mus33:		SMPS_MUSIC_METADATA	Music33, s3TempotoS1($FF), 0
 	if Sonic3_Complete
 ; $34 is the S3D picker. SongVersion_Retarget swaps the header.
 ; The metadata here only supplies the speed-shoes tempo byte.
-; $35-$38 sound-test aliases; MJ protos share Music26/2D/1F bodies; $36 = PresSega; $39-$3E → campaign proto.
-ptr_mus34:		SMPS_MUSIC_METADATA	S3D_GreenGZ1, s3TempotoS1($FF), 0
+; $35 Super theme; $36-$38 MJ/proto aliases; $39-$3E campaign proto; $3F Yellow Desert.
+	ptr_mus34:		SMPS_MUSIC_METADATA	S3D_GreenGZ1, s3TempotoS1($FF), 0
 ptr_mus35:		SMPS_MUSIC_METADATA	Music35, s3TempotoS1($FF), 0
 ptr_mus36:		SMPS_MUSIC_METADATA	Music36, s3TempotoS1($FF), 0
 ptr_mus37:		SMPS_MUSIC_METADATA	Music37, s3TempotoS1($FF), 0

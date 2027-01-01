@@ -14,8 +14,8 @@ Snd_ICZ1_Header:
 	smpsHeaderPSG       Snd_ICZ1_PSG2_Retail,	$E8, $02, $00, sTone_06
 	smpsHeaderPSG       Snd_ICZ1_PSG3,	$00, $03, $00, sTone_02
 
-	include "Sound/Music/Proto/Clownacy/ICZ1-Proto-voices.asm"
-	include "Sound/Music/Proto/Clownacy/ICZ1-Origins-voices.asm"
+	include "Sound/Music/Proto/ICZ1-Proto-voices.asm"
+	include "Sound/Music/Proto/ICZ1-Origins-voices.asm"
 
 Snd_ICZ1_Proto_Header:
 	smpsHeaderStartSong 3
@@ -507,5 +507,5 @@ Snd_ICZ_Voices:
 	smpsVcReleaseRate   $09, $00, $00, $00
 	smpsVcTotalLevel    $00, $18, $04, $05
 
-	include "Sound/Music/Proto/ICZ1-Flint-cherry.asm"
-	include "Sound/Music/Proto/Clownacy/ICZ1-Proto-cherry.asm"
+	include "Sound/Music/Custom/SiivaGunner/ICZ1-Flint-cherry.asm"
+	include "Sound/Music/Proto/ICZ1-Proto-cherry.asm"

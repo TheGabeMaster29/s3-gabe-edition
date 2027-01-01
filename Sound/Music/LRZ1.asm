@@ -465,4 +465,4 @@ Snd_LRZ1_Jump03:
 	dc.b	nBb6, $60, $0C
 	smpsJump            Snd_LRZ1_Jump03
 
-	include "Sound/Music/Proto/Clownacy/LRZ1-Proto-cherry.asm"
+	include "Sound/Music/Proto/LRZ1-Proto-cherry.asm"
