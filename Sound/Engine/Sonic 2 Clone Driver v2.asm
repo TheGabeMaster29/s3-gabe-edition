@@ -4281,6 +4281,7 @@ S3K_ApplySTProto:
 .stinv:
 	tst.b	(Sound_test_raw).w
 	beq.w	.stno
+	moveq	#0,d1
 	move.b	(S3_Invinc).w,d1
 	beq.s	.stinvsk
 	subq.b	#1,d1
