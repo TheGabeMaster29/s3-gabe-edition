@@ -100,7 +100,7 @@ AudioMapper_HoldIfBank8:
 ; streaming. Mapping page 7, or rewriting the Z80 table, while that
 ; sample is running makes the Z80 read song bytes as DAC. Leaving page
 ; 8 mapped makes the 68k read drum bytes as the next song's FM voices.
-; INPUT: a0 = kit sample table, preserved.
+; Preserves a0.
 AudioMapper_QuiesceForTableLoad:
 	MPCM_stop
 	move.b	#AudioMapper_Page,($A130FF).l
@@ -110,130 +110,6 @@ AudioMapper_QuiesceForTableLoad:
 	clr.b	(Clone_Driver_RAM+SMPS_RAM.v_smps_dac_on).w
 	clr.b	(Clone_Driver_RAM+SMPS_RAM.v_smps_dac_gate).w
     endif
-	rts
-
-; Load a kit table without a 68k read of $400000. MegaPCM peeks
-; sample_start for RIFF. Bank-8 PCM sits past the $380000 window, so
-; that peek aliases and can garble DAC, FM, and the mapper page the
-; 68k uses for plane tiles. The S3KHQ table is $4C6 bytes. Copying it
-; onto the stack walks through the $100-byte stack into the palettes
-; and DMA queue, which blacks the screen and stalls plane updates
-; while objects still move. Walk the ROM table, skip every sample
-; peek, and write Z80 records directly. Bank-8 addresses are shifted
-; into the $380000 window. Kits with no bank-8 rows keep MegaPCM.
-; INPUT: a0 = kit sample table. OUTPUT: d0 = error code.
-AudioMapper_LoadKitSampleTable:
-	movem.l	d1-d5/a0-a3,-(sp)
-	bsr.w	AudioMapper_QuiesceForTableLoad
-	bsr.w	AudioMapper_TableHasBank8
-	beq.w	.plain
-	move.b	#AudioMapper_Page,($A130FF).l
-	move.w	sr,-(sp)
-	move.w	#$2700,sr
-	MPCM_stopZ80
-	lea	(MPCM_Z80_RAM+Z_MPCM_SampleTable).l,a1
-.loop:
-	move.b	(a0)+,d4
-	bmi.w	.done
-	move.b	d4,d5
-	andi.b	#$8E,d5
-	beq.s	.empty
-	cmpi.b	#TYPE_PCM,d5
-	beq.s	.pcm
-	cmpi.b	#TYPE_PCM_TURBO,d5
-	bne.w	.badtype
-.pcm:
-	move.b	(a0)+,d3
-	movea.l	(a0)+,a2
-	movea.l	(a0)+,a3
-	ori.b	#$80,d4
-	move.b	d4,(a1)+
-	move.b	d3,(a1)+
-	move.l	a2,d0
-	bsr.w	AudioMapper_SampleAddrToZ80
-	move.b	d1,d5
-	move.w	d2,d3
-	move.l	a3,d0
-	bsr.w	AudioMapper_SampleAddrToZ80
-	move.b	d5,(a1)+
-	move.b	d1,(a1)+
-	move.b	d3,(a1)+
-	lsr.w	#8,d3
-	move.b	d3,(a1)+
-	move.b	d2,(a1)+
-	lsr.w	#8,d2
-	move.b	d2,(a1)+
-	bra.w	.loop
-.empty:
-	ori.b	#$80,d4
-	move.b	d4,(a1)+
-	moveq	#0,d0
-	move.b	d0,(a1)+
-	move.b	d0,(a1)+
-	move.b	d0,(a1)+
-	move.b	d0,(a1)+
-	move.b	d0,(a1)+
-	move.b	d0,(a1)+
-	move.b	d0,(a1)+
-	lea	9(a0),a0
-	bra.w	.loop
-.badtype:
-	MPCM_startZ80
-	move.w	(sp)+,sr
-	moveq	#MPCM_ST_UNKNOWN_SAMPLE_TYPE,d0
-	bra.s	.out
-.done:
-	MPCM_startZ80
-	move.w	(sp)+,sr
-	moveq	#0,d0
-	bra.s	.out
-.plain:
-	move.b	#AudioMapper_Page,($A130FF).l
-	jsr	(MegaPCM_LoadSampleTable).l
-	bsr.w	AudioMapper_ReholdZ80
-	tst.w	d0
-	bne.s	.out
-	bsr.w	AudioMapper_RetargetBank8
-.out:
-	movem.l	(sp)+,d1-d5/a0-a3
-	rts
-
-; Z flag set when the table has no bank-8 sample. a0 preserved.
-AudioMapper_TableHasBank8:
-	movea.l	a0,a1
-.loop:
-	move.b	(a1),d0
-	bmi.s	.none
-	move.l	2(a1),d0
-	cmpi.l	#AudioMapper_Page8File,d0
-	bhs.s	.found
-	lea	10(a1),a1
-	bra.s	.loop
-.found:
-	moveq	#1,d0
-	rts
-.none:
-	moveq	#0,d0
-	rts
-
-; d0.l = sample address. Even-align like MegaPCM. Bank-8 addresses
-; move into the $380000 window. Returns d1.b = Z80 bank,
-; d2.w = Z80 offset | $8000. Clobbers d0.
-AudioMapper_SampleAddrToZ80:
-	btst	#0,d0
-	beq.s	.even
-	subq.l	#1,d0
-.even:
-	cmpi.l	#AudioMapper_Page8File,d0
-	blo.s	.conv
-	subi.l	#AudioMapper_Page8File-AudioMapper_Window,d0
-.conv:
-	add.l	d0,d0
-	addq.w	#1,d0
-	ror.w	#1,d0
-	move.w	d0,d2
-	swap	d0
-	move.b	d0,d1
 	rts
 
 ; After a kit table load, point bank-8 records at the $380000 window.

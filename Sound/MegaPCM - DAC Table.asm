@@ -1651,9 +1651,11 @@ DAC_LoadKitSampleTable:
 	move.l	a0,-(sp)
 	bsr.s	DAC_KitSampleTablePtr
 	if AudioMapper
-		jsr	(AudioMapper_LoadKitSampleTable).l
-	else
-		jsr	(MegaPCM_LoadSampleTable).l
+		jsr	(AudioMapper_QuiesceForTableLoad).l
+	endif
+	jsr	(MegaPCM_LoadSampleTable).l
+	if AudioMapper
+		jsr	(AudioMapper_ReholdZ80).l
 	endif
 	movea.l	(sp)+,a0
 	tst.w	d0
@@ -1664,4 +1666,7 @@ DAC_LoadKitSampleTable:
 		illegal
 	endif
 .ok:
+	if AudioMapper
+		jsr	(AudioMapper_RetargetBank8).l
+	endif
 	rts
