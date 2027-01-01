@@ -34,8 +34,18 @@ SMPS_UpdateDriver:
 	lea	(Clone_Driver_RAM).w,a6
     endif
 
+    if AudioMapper
+	jsr	(AudioMapper_BeginSongRead).l
+    endif
+
 	tst.b	SMPS_RAM.f_pause(a6)
-	bne.w	HandlePause
+	beq.s	.notpaused
+	bsr.w	HandlePause
+    if AudioMapper
+	jsr	(AudioMapper_EndSongRead).l
+    endif
+	rts
+.notpaused:
 
 	tst.b	SMPS_RAM.variables.v_fadeout_counter(a6)
 	beq.s	.skipfadeout
@@ -122,6 +132,9 @@ SMPS_UpdateDriver:
     endif
     if SMPS_Z80DACInterrupts
 	bsr.w	Z80DAC_Service
+    endif
+    if AudioMapper
+	jsr	(AudioMapper_EndSongRead).l
     endif
 	rts
 ; End of function SMPS_UpdateDriver
@@ -386,7 +399,7 @@ Z80DAC_Service:
 	rts
 .no_new:
 	tst.b	SMPS_RAM.v_smps_dac_on(a6)
-	beq.s	.drop
+	beq.w	.drop
 	MPCM_stopZ80
 	move.b	(Z80_RAM+Z_MPCM_LoopId).l,d0
 	move.b	(Z80_RAM+Z_MPCM_ActiveSamplePitch-1).l,d1

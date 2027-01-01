@@ -148,7 +148,7 @@ EntryPoint:
 		tst.w	(HW_Expansion_Control-1).l
 
 +
-		bne.s	Init_SkipPowerOn	; in case of a soft reset
+		bne.w	Init_SkipPowerOn	; in case of a soft reset
 		lea	SetupValues(pc),a5
 		movem.w	(a5)+,d5-d7
 		movem.l	(a5)+,a0-a4
@@ -158,6 +158,16 @@ EntryPoint:
 		move.l	#'SEGA',Security_addr-Z80_bus_request(a1)	; satisfy the TMSS
 
 SkipSecurity:
+	if AudioMapper
+		; Full mapper boot must see banks 1-7 before the first far call.
+		move.b	#1,($A130F3).l
+		move.b	#2,($A130F5).l
+		move.b	#3,($A130F7).l
+		move.b	#4,($A130F9).l
+		move.b	#5,($A130FB).l
+		move.b	#6,($A130FD).l
+		move.b	#AudioMapper_Page,($A130FF).l
+	endif
 		move.w	(a4),d0	; check if VDP works
 		moveq	#0,d0
 		movea.l	d0,a6

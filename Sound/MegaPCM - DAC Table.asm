@@ -1094,7 +1094,10 @@ MegaPCM_DAC_Table_S2P:
 
 MegaPCM_DAC_Table_HQ2:
 ; HQ2 voice rows use the Emenheiser HQ masters below. Drums use the
-; Sonic 2 HQ kit block at the end of this table.
+; Sonic 2 HQ kit block at the end of this table. S3 HQ hits that the
+; HQ2 list does not replace with an S2 HQ drum use the current S3 HQ
+; samples: crash, high/higher/mid metal, S3 pitched snares, power kick,
+; and bassy kick. PowerKickHQ is the existing S3 HQ sample.
 	if SMPS_S1DACSamples||SMPS_S2DACSamples
 			; Sonic 1 & 2
 			; type	pointer	Hz
@@ -1137,27 +1140,30 @@ MegaPCM_DAC_Table_HQ2:
 	dcSample	TYPE_PCM, TomS3, 6490				; $96	- Floor-Tom (S3)
 	dcSample	TYPE_PCM, KickS3, 19090				; $97	- Kick (S3)
 	dcSample	TYPE_PCM, MuffledSnare, 19090			; $98	- Muffled Snare
-	dcSample	TYPE_PCM, CrashCymbal, 16766			; $99	- Crash Cymbal
+	dcSample	TYPE_PCM_TURBO, CrashCymbalHQ, 32000		; $99	- Crash Cymbal HQ
 	dcSample	TYPE_PCM, MetalHit, 9050			; $9B	- Low-Metal Hit
 	dcSample	TYPE_PCM, MetalHit, 7357			; $9C	- Metal Hit
-	dcSample	TYPE_PCM, MetalHit2, 14945			; $9D	- High-Metal Hit
-	dcSample	TYPE_PCM, MetalHit3, 12852			; $9E	- Higher-Metal Hit
-	dcSample	TYPE_PCM, MetalHit3, 10040			; $9F	- Mid-Metal Hit
+	dcSample	TYPE_PCM_TURBO, MetalHit2HQ, 32000		; $9D	- High-Metal Hit HQ
+	dcSample	TYPE_PCM, MetalHit3HQ, 25100			; $9E	- Higher-Metal Hit HQ
+	dcSample	TYPE_PCM, MetalHit3HQ, 19608			; $9F	- Mid-Metal Hit HQ
 	dcSample	TYPE_PCM, ClapS3, 14945				; $A0	- Clap (S3)
 	dcSample	TYPE_PCM, ElectricTom, 20513			; $A1	- Electric High-Tom
 	dcSample	TYPE_PCM, ElectricTom, 15803			; $A2	- Electric Mid-Tom
 	dcSample	TYPE_PCM, ElectricTom, 13482			; $A3	- Electric Low-Tom
 	dcSample	TYPE_PCM, ElectricTom, 11274			; $A4	- Electric Floor-Tom
-	dcSample	TYPE_PCM, SnareS32, 16766			; $A5	- Tight Snare
-	dcSample	TYPE_PCM, SnareS32, 13482			; $A6	- Mid-Pitch Snare
-	dcSample	TYPE_PCM, SnareS32, 11755			; $A7	- Loose Snare
-	dcSample	TYPE_PCM, SnareS32, 9687			; $A8	- Looser Snare
+			; Tight, loose, and looser S3 snares have no S2 HQ replacement.
+			; Mid-pitch song hits are remapped to the S2 HQ snare; the row
+			; itself stays the S3 HQ take for a direct $A6 play.
+	dcSample	TYPE_PCM, SnareS32HQ, 25100			; $A5	- Tight Snare HQ
+	dcSample	TYPE_PCM, SnareS32HQ, 20184			; $A6	- Mid-Pitch Snare HQ
+	dcSample	TYPE_PCM, SnareS32HQ, 17598			; $A7	- Loose Snare HQ
+	dcSample	TYPE_PCM, SnareS32HQ, 14502			; $A8	- Looser Snare HQ
 	dcSample	TYPE_PCM, TimpaniS3, 12852			; $A9	- Hi-Timpani (S3)
 	dcSample	TYPE_PCM, TimpaniS3, 9358			; $AA	- Low-Timpani (S3)
 	dcSample	TYPE_PCM, TimpaniS3, 8492			; $AB	- Mid-Timpani (S3)
 	dcSample	TYPE_PCM, SnareS33, 12279			; $AC	- Quick Loose Snare
 	dcSample	TYPE_PCM, Click, 13482				; $AD	- Click
-	dcSample	TYPE_PCM, PowerKick, 7998			; $AE	- Power Kick
+	dcSample	TYPE_PCM_TURBO, PowerKickHQ, 32000		; $AE	- Power Kick HQ
 	dcSample	TYPE_PCM, QuickGlassCrash, 7998			; $AF	- Quick Glass Crash
 	endif
 
@@ -1168,7 +1174,7 @@ MegaPCM_DAC_Table_HQ2:
 	dcSample	TYPE_PCM_TURBO, GlassCrashKickHQ, 32000		; $B2	- Glass Crash Kick HQ
 	dcSample	TYPE_PCM_TURBO, QuietGlassCrashHQ, 32000		; $B3	- Quiet Glass Crash HQ
 	dcSample	TYPE_PCM, SnareKick, 7998			; $B4	- Snare + Kick
-	dcSample	TYPE_PCM, KickBass, 7998			; $B5	- Bassy Kick
+	dcSample	TYPE_PCM_TURBO, KickBassHQ, 32000		; $B5	- Bassy Kick HQ
 	dcSample	TYPE_PCM_TURBO, ComeOnHQ, 32000			; $B6	- "Come On!" HQ
 	dcSample	TYPE_PCM, LooseKick2, 7998			; $B9	- Mod Loose Kick
 	dcSample	TYPE_PCM_TURBO, WooHQ, 32000			; $BA	- "Woo!" HQ
@@ -1649,4 +1655,7 @@ DAC_LoadKitSampleTable:
 		illegal
 	endif
 .ok:
+	if AudioMapper
+		jsr	(AudioMapper_RetargetBank8).l
+	endif
 	rts

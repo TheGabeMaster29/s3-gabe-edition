@@ -138,6 +138,12 @@ incdac:	macro NAME, PATH
 ; ------------------------------------------------------------------------------
 
 MPCM_play:	macro SAMPLEIDOP
+	if AudioMapper
+		move.w	d0, -(sp)
+		move.b	SAMPLEIDOP, d0
+		jsr	(AudioMapper_SelectForPlay).l
+		move.w	(sp)+, d0
+	endif
 	MPCM_stopZ80
 	move.b	SAMPLEIDOP, (MPCM_Z80_RAM+Z_MPCM_CommandInput).l
 	MPCM_startZ80
@@ -262,6 +268,10 @@ MPCM_setPitch:	macro PITCHOP
 ; ------------------------------------------------------------------------------
 
 MPCM_stopZ80:	macro OPBUSREQ
+	if AudioMapper
+		tst.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
+		bne.s	.mapperheld
+	endif
 	disableIntsSave
 	if ARGCOUNT==1
 		move.w	#$100, OPBUSREQ
@@ -274,6 +284,9 @@ MPCM_stopZ80:	macro OPBUSREQ
 			btst	#0, (MPCM_Z80_BUSREQ).l
 			bne.s	.wait
 	endif
+	if AudioMapper
+.mapperheld:
+	endif
 	endm
 
 ; ------------------------------------------------------------------------------
@@ -281,12 +294,21 @@ MPCM_stopZ80:	macro OPBUSREQ
 ; ------------------------------------------------------------------------------
 
 MPCM_startZ80:	macro OPBUSREQ
+	if AudioMapper
+		tst.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
+		bne.s	.mapperheld
+	endif
 	if ARGCOUNT==1
 		move.w	#0, OPBUSREQ
 	else
 		move.w	#0, (MPCM_Z80_BUSREQ).l
 	endif
 	enableIntsSave
+	if AudioMapper
+.mapperheld:
+		; If the driver update already owns the Z80 bus, the branch
+		; above lands here and leaves the Z80 stopped.
+	endif
 	endm
 
 ; ------------------------------------------------------------------------------
