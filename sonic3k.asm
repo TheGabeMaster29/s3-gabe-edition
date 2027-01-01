@@ -14939,9 +14939,10 @@ DriverOptions_Load:
 		bra.s	.slotkits
 ; Indexed by d1 as it counts down. d1=12 is the $34 track, d1=0 is Comp. menu.
 ; d1=12 includes S1/S2 zone themes after the S3D acts. d1=11 Mini-Boss max 10,
-; d1=10 Boss max 8. d1=2 is Knuckles: 0 default, 1 S3, 2 proto.
+; d1=10 Boss max 8. d1=3 is Invincibility: 0 default through 6 Lava Chicken.
+; d1=2 is Knuckles: 0 default, 1 S3, 2 proto.
 .s3dmax:
-		dc.b	3, 5, 2, 5, 2, 2, 3, 3, 2, 4, 8, 10, S3D_TrackCount+S12_TrackCount-1
+		dc.b	3, 5, 2, 6, 2, 2, 3, 3, 2, 4, 8, 10, S3D_TrackCount+S12_TrackCount-1
 		even
 .slotkits:
 		lea	(SRAM_slot_kits).l,a0
@@ -15294,7 +15295,7 @@ DriverOptions_Save:
 		blo.s	.jver
 		bra.s	.slotkits
 .s3dmax:
-		dc.b	3, 5, 2, 5, 2, 2, 3, 3, 2, 4, 8, 10, S3D_TrackCount+S12_TrackCount-1
+		dc.b	3, 5, 2, 6, 2, 2, 3, 3, 2, 4, 8, 10, S3D_TrackCount+S12_TrackCount-1
 .jvermax:
 		dc.b	3, 3, 0, 1, 1, 0
 		even
