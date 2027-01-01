@@ -4781,7 +4781,7 @@ S12_InvincTable:
 	dc.l	AudioPtr(S3D_Snd_Invic_Header)
 	dc.l	AudioPtr(Snd_LavaChicken_Invic_Header)
 	dc.l	AudioPtr(S2_Super_Sonic_Header)
-	dc.l	AudioPtr(S2_Super_Sonic_SW_Header)
+	dc.l	AudioPtr(SW_Super_Mus_Super_Header)
 S3D_BossTable:
 	dc.l	AudioPtr(S3D_Snd_Boss1_Header)
 	dc.l	AudioPtr(S3D_Snd_Boss2_Header)

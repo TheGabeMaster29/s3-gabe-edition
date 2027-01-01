@@ -293,3 +293,23 @@ S2_Super_Sonic_Voices:
 	smpsVcReleaseRate   $0F, $0F, $0F, $0F
 	smpsVcTotalLevel    $00, $31, $47, $21
 
+; Simon Wai Super Sonic Version: dual header cherry-picked against this retail song.
+	even
+SW_Super_Mus_Super_Header:
+	smpsHeaderStartSong 2
+	smpsHeaderVoice     S2_Super_Sonic_Voices
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $01, $0B
+
+	smpsHeaderDAC       S2_Super_Sonic_DAC
+	smpsHeaderFM        SW_Super_Mus_Super_FM1,	$F4, $13
+	smpsHeaderFM        SW_Super_Mus_Super_FM2,	$F4, $0A
+	smpsHeaderFM        SW_Super_Mus_Super_FM3,	$F4, $13
+	smpsHeaderFM        SW_Super_Mus_Super_FM4,	$F4, $13
+	smpsHeaderFM        SW_Super_Mus_Super_FM5,	$F4, $13
+	smpsHeaderPSG       SW_Super_Mus_Super_PSG1,	$D0, $01, $00, fTone_09
+	smpsHeaderPSG       S2_Super_Sonic_PSG2,	$D0, $03, $00, $00
+	smpsHeaderPSG       S2_Super_Sonic_PSG3,	$00, $03, $00, fTone_04
+
+	include "Sound/Music/S2/Proto/SuperSonic-cherry.asm"
+
