@@ -159,7 +159,7 @@ Music3B:		equ	Music0B
 Music3C:		equ	Music0C
 Music3D:		equ	Music0D
 Music3E:		equ	Music0E
-Music3F:	include "Sound/Music/Yellow Desert.asm"
+Music3F:	include "Sound/Music/Custom/Yellow Desert.asm"
 	even
 ; Sonic 3D Blast (Clownacy improved). Game Over, Act Clear, 1-up,
 ; invincibility, and the chaos emerald are not here: they match S3&K
@@ -198,9 +198,9 @@ S3D_Boss2:	include "Sound/Music/S3D/Boss2.asm"
 	even
 S3D_UnusedBoss:	include "Sound/Music/S3D/Unused boss theme.asm"
 	even
-Snd_Nineko_SMSBoss:	include "Sound/Music/Nineko/Snd_Nineko_SMSBoss.asm"
+Snd_Nineko_SMSBoss:	include "Sound/Music/Custom/Nineko/Snd_Nineko_SMSBoss.asm"
 	even
-Snd_Nineko_GGBoss:	include "Sound/Music/Nineko/Snd_Nineko_GGBoss.asm"
+Snd_Nineko_GGBoss:	include "Sound/Music/Custom/Nineko/Snd_Nineko_GGBoss.asm"
 	even
 S3D_FinalFight:	include "Sound/Music/S3D/The Final Fight.asm"
 	even
@@ -328,18 +328,18 @@ S3_ContinueSong:	include "Sound/Music/Continue (Sonic 3).asm"
 	even
 S3_InvincSong:	include "Sound/Music/Invincible (Sonic 3).asm"
 	even
-S3_LavaChickenInvic:	include "Sound/Music/Lava Chicken (Invincibility).asm"
+S3_LavaChickenInvic:	include "Sound/Music/Custom/Lava Chicken (Invincibility).asm"
 	even
 S3_KnucklesSong:	include "Sound/Music/Knuckles (Sonic 3).asm"
 	even
 S3_Ending:	include "Sound/Music/Game Complete (Sonic 3).asm"
 	even
-S3_SSZProtoSong:	include "Sound/Music/Proto/Clownacy/SSZ-Proto.asm"
+S3_SSZProtoSong:	include "Sound/Music/Proto/SSZ-Proto.asm"
 	even
 ; Clownacy bugfixed Sonic 3C 0517 credits. Credits Version S3C 0517.
-S3C0517_CreditsSong:	include "Sound/Music/Proto/Clownacy/S3C-0517-Credits.asm"
+S3C0517_CreditsSong:	include "Sound/Music/Proto/S3C-0517-Credits.asm"
 	even
 ; Mini Boss version INSPECTOR GADGET: full copy of the Sonic 3 Mini Boss.
-S3_InspectorGadget:	include "Sound/Music/Inspector Gadget.asm"
+S3_InspectorGadget:	include "Sound/Music/Custom/SiivaGunner/Inspector Gadget.asm"
 	even
 	endif

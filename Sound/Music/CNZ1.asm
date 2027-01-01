@@ -544,4 +544,4 @@ Snd_CNZ1_Voices:
 	smpsVcReleaseRate   $0B, $0F, $0F, $0F
 	smpsVcTotalLevel    $04, $1C, $18, $0F
 
-	include "Sound/Music/Proto/Clownacy/CNZ1-Proto-cherry.asm"
+	include "Sound/Music/Proto/CNZ1-Proto-cherry.asm"

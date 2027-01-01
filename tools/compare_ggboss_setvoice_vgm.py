@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ASM = ROOT / "Sound/Music/Nineko/Snd_Nineko_GGBoss.asm"
+ASM = ROOT / "Sound/Music/Custom/Nineko/Snd_Nineko_GGBoss.asm"
 VGM = Path("/cursor/stores/self/uploads/GG Sonic 2 Boss Sonic Delta Origins v0.79.vgm")
 
 # voice_id, alg byte at B0, fm chip ch 0-2, header vol, pan $B4 (AMS/FMS in high nibble often $C0)

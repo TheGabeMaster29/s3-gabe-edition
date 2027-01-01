@@ -131,4 +131,4 @@ Snd_ICZ1_RLoop1A:
 	smpsModSet          $00, $00, $00, $00
 	smpsJump            Snd_ICZ1_RJump00
 
-	include "Sound/Music/Proto/ICZ-Flint-shared.asm"
+	include "Sound/Music/Custom/SiivaGunner/ICZ-Flint-shared.asm"

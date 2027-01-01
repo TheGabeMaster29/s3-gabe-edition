@@ -655,4 +655,4 @@ Snd_HCZ2_Loop06:
 	dc.b	nMaxPSG1, $06, smpsNoAttack, $18, smpsNoAttack, $18, smpsNoAttack, $18, smpsNoAttack, $18
 	smpsJump            Snd_HCZ2_Jump01
 
-	include "Sound/Music/Proto/Clownacy/HCZ2-Proto-cherry.asm"
+	include "Sound/Music/Proto/HCZ2-Proto-cherry.asm"
