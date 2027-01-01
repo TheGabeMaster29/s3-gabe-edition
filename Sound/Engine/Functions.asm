@@ -151,6 +151,11 @@ SMPS_QueueSound3_Extended:
 ; ---------------------------------------------------------------------------
 
 SMPS_PlayDACSample:
+	if AudioMapper
+		jsr	(AudioMapper_SelectForPlay).l
+		tst.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
+		bne.s	.mapperheld
+	endif
 	SMPS_stopZ80_safe
 	move.b  d0,(SMPS_z80_ram+Z_MPCM_CommandInput).l
 
@@ -158,6 +163,12 @@ SMPS_PlayDACSample:
 	clr.b	(SMPS_z80_ram+Z_MPCM_VolumeInput).l					; 100% volume
 	SMPS_startZ80_safe
 	rts
+	if AudioMapper
+.mapperheld:
+		move.b  d0,(SMPS_z80_ram+Z_MPCM_CommandInput).l
+		clr.b	(SMPS_z80_ram+Z_MPCM_VolumeInput).l
+		rts
+	endif
 
     if SMPS_EnablePWM
 ; ---------------------------------------------------------------------------

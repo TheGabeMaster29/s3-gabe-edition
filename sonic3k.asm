@@ -201277,13 +201277,6 @@ S2KSprite_NULL:
 		dc.w $FFFF, 0, 0
 	endif
 
-	if HQ_S2_Kit
-		; Glass crash kick sits in the pad before uncompressed Sonic art.
-S3KHQ_ArtPad set 1
-		include "Sound/DAC HQ S3 Bank8.asm"
-S3KHQ_ArtPad set 0
-	endif
-
 		align $8000
 
 ArtUnc_Sonic:
@@ -203607,6 +203600,9 @@ S3KHQ_LowBank set 0
 		include "General/Hardcore Save.asm"
 		include "General/Sound Options.asm"
 	endif
+	if AudioMapper
+		include "Sound/Engine/AudioMapper.MegaPCM.asm"
+	endif
 		include "Sound/Engine/Sonic 2 Clone Driver v2.asm"
 
 	if MSUMode
@@ -203661,15 +203657,6 @@ EndOfROM:
 	if AudioMapper
 		; Bank 7. Boot pins this page and leaves it there. ConvSym appends
 		; after the file, so the error handler does not see names here.
-	if HQ_S2_Kit
-		; KickS3HQ fits in the gap under the song bank.
-S3KHQ_SongGap set 1
-		include "Sound/DAC HQ S3 Bank8.asm"
-S3KHQ_SongGap set 0
-		if *>AudioMapper_Window
-			fatal "HQ samples crossed the song bank"
-		endif
-	endif
 		org	AudioMapper_PageFile
 		include "Sound/Music Data.asm"
 		include "Sound/SFX Data.asm"
@@ -203677,12 +203664,18 @@ S3KHQ_SongGap set 0
 		; Remaining S3K HQ drums sit after the songs. Bank 7 stays
 		; mapped, so MegaPCM can read these samples.
 		include "Sound/DAC HQ S3.asm"
-S3KHQ_Page7Tail set 1
-		include "Sound/DAC HQ S3 Bank8.asm"
-S3KHQ_Page7Tail set 0
 		if *>$400000
 			fatal "S3K HQ drums crossed bank 7 page"
 		endif
+	if HQ_S2_Kit
+		org	AudioMapper_Page8File
+S3KHQ_Bank8 set 1
+		include "Sound/DAC HQ S3 Bank8.asm"
+S3KHQ_Bank8 set 0
+		if *>AudioMapper_Page8End
+			fatal "S3K HQ bank-8 drums overflowed the page"
+		endif
+	endif
 	endif
 	endif
 

@@ -31,10 +31,10 @@ common.fix_header("sonic3k.bin")
 -- is what Genesis Plus GX matches for this cart.
 --
 -- A header end past 4MB plus the SRAM header makes BlastEm use the SRAM-only
--- mapper, which stops at $400000 and ignores bank writes. Songs live in
--- page 7, so that mapper never shows them. Cap the header end at $3FFFFF
--- so BlastEm uses the full Sega mapper. Boot writes banks 1-7 before the
--- first far call. The file itself stays at its real length.
+-- mapper, which stops at $400000 and ignores bank writes. Bank-8 DAC then
+-- misses the sample. Cap the header end at $3FFFFF so BlastEm uses the full
+-- Sega mapper. Boot writes banks 1-7 before the first far call. The file
+-- itself stays at its real length.
 local function blastem_over_4mb(filename)
 	local rom = io.open(filename, "r+b")
 
