@@ -633,13 +633,6 @@ VInt_Music:
 		clr.b	(SMPS_masked_vblank).w		; this VBlank already ran the driver while interrupts were masked
 		bra.s	VInt_Done
 .updatesound:
-		tst.w	(Dynamic_object_RAM+(object_size*5)+objoff_48).w
-		beq.s	.titleCardArtDone
-		; Title-card Kos decompression runs on this frame (see loc_62CC). At high
-		; overclock, f_ym_no_busy gaps are too short for some YM cores (PicoDrive).
-		bclr	#f_ym_no_busy,(Clone_Driver_RAM+SMPS_RAM.variables.bitfield2).w
-		bset	#f_ym_has_busy,(Clone_Driver_RAM+SMPS_RAM.variables.bitfield2).w
-.titleCardArtDone:
 		SMPS_UpdateSoundDriver										; update SMPS	; warning: a5-a6 will be overwritten
 
 VInt_Done:
