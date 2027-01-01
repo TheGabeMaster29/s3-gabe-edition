@@ -1470,7 +1470,10 @@ SoundOptions_VersionInfo:
 		beq.w	.lbz1tri
 		bsr.w	SoundOptions_S3KVerInfo
 		tst.w	d0
-		bmi.w	.soundid
+		; AIZ1 and the other campaign rows with no version of their own
+		; must stay Default. Falling through to Sound_test_sound made a
+		; leftover $32 show the Ending list on AIZ1 after reload.
+		bmi.w	.none
 		rts
 .pastzones:
 		subi.b	#GOLevel_Count,d0
