@@ -45,15 +45,7 @@ AudioMapper_SelectForPlay:
 	blo.s	.song
 	st	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_bank8).w
 	tst.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_song).w
-	beq.s	.map8
-	; Still inside the song update. Keep page 7 and hold the Z80 so
-	; the new hit cannot start until page 8 is mapped at the end.
-	tst.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
 	bne.s	.done
-	st	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
-	MPCM_stopZ80
-	bra.s	.done
-.map8:
 	move.b	#AudioMapper_Page+1,($A130FF).l
 	bra.s	.done
 .song:
@@ -63,6 +55,21 @@ AudioMapper_SelectForPlay:
 	move.b	#AudioMapper_Page,($A130FF).l
 .done:
 	movem.l	(sp)+,d0-d1/a0
+	rts
+
+; Stop the Z80 for the rest of this song update when the hit just
+; selected lives in bank 8. The saved interrupt mask stays on the
+; stack until EndSongRead starts the Z80 again.
+AudioMapper_HoldIfBank8:
+	tst.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_song).w
+	beq.s	.done
+	tst.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_bank8).w
+	beq.s	.done
+	tst.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
+	bne.s	.done
+	MPCM_stopZ80
+	st	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
+.done:
 	rts
 
 ; After a kit table load, point bank-8 records at the $380000 window.
@@ -98,8 +105,10 @@ AudioMapper_BeginSongRead:
 	st	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_song).w
 	tst.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_bank8).w
 	beq.s	.song
-	st	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
+	; Stop before setting hold. Hold makes MPCM_stopZ80 a no-op, and
+	; the matching start would then pop a status word that was never saved.
 	MPCM_stopZ80
+	st	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
 	move.b	(Z80_RAM+Z_MPCM_LoopId).l,d0
 	cmpi.b	#Z_MPCM_LOOP_PCM,d0
 	bhs.s	.song
@@ -122,6 +131,8 @@ AudioMapper_EndSongRead:
 .release:
 	tst.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
 	beq.s	.done
+	; Clear hold first so this start actually releases the bus and
+	; restores the interrupt mask saved by the matching stop.
 	clr.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
 	MPCM_startZ80
 .done:

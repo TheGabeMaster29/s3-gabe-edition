@@ -143,6 +143,7 @@ MPCM_play:	macro SAMPLEIDOP
 		move.b	SAMPLEIDOP, d0
 		jsr	(AudioMapper_SelectForPlay).l
 		move.w	(sp)+, d0
+		jsr	(AudioMapper_HoldIfBank8).l
 	endif
 	MPCM_stopZ80
 	move.b	SAMPLEIDOP, (MPCM_Z80_RAM+Z_MPCM_CommandInput).l

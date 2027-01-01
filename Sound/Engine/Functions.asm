@@ -153,6 +153,7 @@ SMPS_QueueSound3_Extended:
 SMPS_PlayDACSample:
 	if AudioMapper
 		jsr	(AudioMapper_SelectForPlay).l
+		jsr	(AudioMapper_HoldIfBank8).l
 		tst.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
 		bne.s	.mapperheld
 	endif
