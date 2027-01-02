@@ -15148,15 +15148,18 @@ JingleVer_LoadFromSRAM:
 		move.b	(a0),d0
 		cmpi.w	#1,d1
 		bne.s	.clearok
-		; Act Clear: drop Simon Wai (2→S1*S2). Proto was 3 or 4, now stored as 2.
+		; Act Clear in SRAM: 1 S1*S2, 2 the removed Simon Wai, 3 and 4 S3 proto.
+		; RAM holds proto as 2. Anything else, such as the $FF of a blank
+		; cartridge, falls through to the limit check and becomes Default.
 		cmpi.b	#2,d0
-		bne.s	.clearproto
-		moveq	#1,d0
-		bra.s	.clearok
-.clearproto:
-		cmpi.b	#3,d0
 		blo.s	.clearok
+		beq.s	.clears12
+		cmpi.b	#4,d0
+		bhi.s	.clearok
 		moveq	#2,d0
+		bra.s	.clearok
+.clears12:
+		moveq	#1,d0
 .clearok:
 		cmp.b	JingleVer_LoadMax(pc,d1.w),d0
 		bls.s	.ok
@@ -15322,6 +15325,12 @@ DriverOptions_Save:
 		bls.s	.jverok
 		moveq	#0,d0
 .jverok:
+		cmpi.w	#1,d1
+		bne.s	.jverstore
+		cmpi.b	#2,d0
+		bne.s	.jverstore
+		moveq	#3,d0			; Act Clear proto; 2 in SRAM still means Simon Wai
+.jverstore:
 		move.b	d0,(a0)
 		addq.w	#2,a0
 		addq.w	#1,d1
@@ -15331,7 +15340,7 @@ DriverOptions_Save:
 .s3dmax:
 		dc.b	3, 5, 2, 6, 2, 2, 3, 3, 2, 4, 8, 10, S3D_TrackCount+S12_TrackCount-1
 .jvermax:
-		dc.b	3, 3, 0, 1, 1, 0
+		dc.b	3, 2, 0, 1, 1, 0
 		even
 .slotkits:
 		lea	(SRAM_slot_kits).l,a0
