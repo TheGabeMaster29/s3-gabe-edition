@@ -142,7 +142,8 @@ Hardcore_SetBossHits:
 		bra.s	loc_HcStoreBossHits
 
 ; Knuckles MGZ2 end boss can still hold retail 8 if init ran before Hardcore applied.
-; If HP is still 8 when the fight opens and Hardcore is on, promote to 12.
+; Call only at init: later fight cycles reuse the same HP byte, and 8 then means
+; four Hardcore hits have already landed.
 Hardcore_UpgradeMGZKnuxBossHits:
 		tst.b	(Hardcore_Mode).w
 		beq.s	locret_HcMGZKnuxUpg
