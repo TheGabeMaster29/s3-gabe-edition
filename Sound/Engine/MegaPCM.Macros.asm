@@ -335,14 +335,34 @@ MPCM_startZ80:	macro OPBUSREQ
 MPCM_ensureYMWriteReady:	macro OPBUSREQ
 	.chk_ready:
 		tst.b	(MPCM_Z80_RAM+Z_MPCM_DriverReady).l
-		bne.s	.ready
+		bne.w	.ready
+	if AudioMapper
+		tst.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
+		bne.s	.heldwait
+	endif
 		MPCM_startZ80	OPBUSREQ
 		move.w	d0, -(sp)
 		moveq	#10, d0
 		dbf		d0, *						; waste 100+ cycles
 		move.w	(sp)+, d0
 		MPCM_stopZ80	OPBUSREQ
-		bra.s	.chk_ready
+		bra.w	.chk_ready
+	if AudioMapper
+	.heldwait:
+		; Song-start hold keeps MPCM_startZ80 from releasing the bus.
+		; Pulse the Z80 here so a YM write that was already underway
+		; can set DriverReady, then take the bus back.
+		move.w	#0, (MPCM_Z80_BUSREQ).l
+		move.w	d0, -(sp)
+		moveq	#10, d0
+		dbf		d0, *
+		move.w	(sp)+, d0
+		move.w	#$100, (MPCM_Z80_BUSREQ).l
+	.heldgrant:
+		btst	#0, (MPCM_Z80_BUSREQ).l
+		bne.s	.heldgrant
+		bra.w	.chk_ready
+	endif
 	.ready:
 	endm
 

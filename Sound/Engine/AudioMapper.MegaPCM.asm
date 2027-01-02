@@ -55,10 +55,23 @@ AudioMapper_SelectForPlay:
 AudioMapper_HoldStop:
 	move.w	sr,(AudioMapper_SavedSR).w
 	move.w	#$2700,sr
+	; Mega PCM clears DriverReady for each YM write. Holding the Z80
+	; in that window leaves ready at 0, and the next FM write waits
+	; forever because the hold keeps MPCM_startZ80 from running it.
+.waitready:
 	move.w	#$100,(MPCM_Z80_BUSREQ).l
 .wait:
 	btst	#0,(MPCM_Z80_BUSREQ).l
 	bne.s	.wait
+	tst.b	(MPCM_Z80_RAM+Z_MPCM_DriverReady).l
+	bne.s	.held
+	move.w	#0,(MPCM_Z80_BUSREQ).l
+	move.w	d0,-(sp)
+	moveq	#10,d0
+	dbf	d0,*
+	move.w	(sp)+,d0
+	bra.s	.waitready
+.held:
 	st	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
 	rts
 
@@ -68,10 +81,21 @@ AudioMapper_HoldStop:
 AudioMapper_ReholdZ80:
 	tst.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
 	beq.s	.done
+	; LoadSampleTable releases the Z80 between rows. Taking the bus
+	; back while DriverReady is clear leaves the same stuck FM wait.
+.waitready:
 	move.w	#$100,(MPCM_Z80_BUSREQ).l
 .wait:
 	btst	#0,(MPCM_Z80_BUSREQ).l
 	bne.s	.wait
+	tst.b	(MPCM_Z80_RAM+Z_MPCM_DriverReady).l
+	bne.s	.done
+	move.w	#0,(MPCM_Z80_BUSREQ).l
+	move.w	d0,-(sp)
+	moveq	#10,d0
+	dbf	d0,*
+	move.w	(sp)+,d0
+	bra.s	.waitready
 .done:
 	rts
 
@@ -91,7 +115,7 @@ AudioMapper_HoldIfBank8:
 	beq.s	.done
 	tst.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_hold).w
 	bne.s	.done
-	bsr.s	AudioMapper_HoldStop
+	bsr.w	AudioMapper_HoldStop
 .done:
 	rts
 
