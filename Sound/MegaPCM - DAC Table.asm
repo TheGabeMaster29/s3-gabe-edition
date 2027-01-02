@@ -1186,10 +1186,10 @@ MegaPCM_DAC_Table_HQ2:
 	dcSample	TYPE_PCM, PowerTom, 16766			; $BD	- Power Tom
 	dcSample	TYPE_PCM, WoodBlock, 10420			; $BE	- Hi-Wood Block
 	dcSample	TYPE_PCM, WoodBlock, 7998			; $BF	- Low-Wood Block
-	dcSample	TYPE_PCM, HitDrumHQ, 25100			; $C0	- Hi-Hit Drum HQ
-	dcSample	TYPE_PCM, HitDrumHQ, 17152			; $C1	- Low-Hit Drum HQ
+	dcSample	TYPE_PCM, HitDrum, 14176			; $C0	- Hi-Hit Drum
+	dcSample	TYPE_PCM, HitDrum, 9687				; $C1	- Low-Hit Drum
 	dcSample	TYPE_PCM_TURBO, MetalCrashHitHQ, 32000		; $C2	- Metal Crash Hit HQ
-	dcSample	TYPE_PCM_TURBO, EchoedClapHitHQ, 32000		; $C3	- Echoed Clap Hit HQ
+	dcSample	TYPE_PCM, EchoedClapHit, 8492			; $C3	- Echoed Clap Hit
 	dcSample	TYPE_PCM, HipHopHitKickHQ, 23981		; $C5	- HipHop Hit Kick HQ
 	dcSample	TYPE_PCM_TURBO, HipHopPowerKickHQ, 32000	; $C6	- HipHop Hit Power Kick HQ
 	dcSample	TYPE_PCM_TURBO, BassHeyHQ, 32000			; $C7	- Bass + "Hey!" HQ
@@ -1215,8 +1215,8 @@ MegaPCM_DAC_Table_HQ2:
 
 	if SMPS_S3DACSamples
 			; Sonic 3
-	dcSample	TYPE_PCM, EchoedClapHitS3HQ, 25100		; $D7	- Echoed Clap Hit (S3) HQ
-	dcSample	TYPE_PCM, EchoedClapHitS3HQ, 19183		; $D8	- Lower Echoed Clap Hit(S3) HQ
+	dcSample	TYPE_PCM, EchoedClapHitS3, 8492			; $D7	- Echoed Clap Hit (S3)
+	dcSample	TYPE_PCM, EchoedClapHitS3, 6490			; $D8	- Lower Echoed Clap Hit(S3)
 	endif
 
 	if SMPS_SCDACSamples
@@ -1325,9 +1325,10 @@ MegaPCM_DAC_Table_S3KHQ:
 ; voices are 32 kHz turbo (Emenheiser pack). Matched Korg 01/W drums
 ; replace the retail S3 hits below. Unpitched drums are 32 kHz turbo.
 ; TomS3, ElectricTom, MetalHit3, SnareS32, MetalHit, TimpaniS3,
-; WoodBlock, HitDrum, HipHopHitKick, and EchoedClapHitS3 stay TYPE_PCM
-; at 25100 Hz so the lower rows can pitch-step. Kick S3, Power Kick,
-; and Intro Kick stay on their current samples.
+; WoodBlock, and HipHopHitKick stay TYPE_PCM at 25100 Hz so the lower
+; rows can pitch-step. Hit Drum and the S3 echoed clap stay on the
+; retail samples. Kick S3, Power Kick, and Intro Kick stay on their
+; current samples.
 ; S1/S2 slots follow DACKit_ListS3K: those ids play the S3 drums, using
 ; the HQ samples and rates already on this kit. $85 Timpani stays the
 ; S1/S2 recording, because the S3K list does not remap that id.
@@ -1472,10 +1473,10 @@ MegaPCM_DAC_Table_S3KHQ:
 	endif
 	dcSample	TYPE_PCM, WoodBlockHQ, 25100			; $BE	- Hi-Wood Block HQ
 	dcSample	TYPE_PCM, WoodBlockHQ, 19266			; $BF	- Low-Wood Block HQ
-	dcSample	TYPE_PCM, HitDrumHQ, 25100			; $C0	- Hi-Hit Drum HQ
-	dcSample	TYPE_PCM, HitDrumHQ, 17152			; $C1	- Low-Hit Drum HQ
+	dcSample	TYPE_PCM, HitDrum, 14176			; $C0	- Hi-Hit Drum
+	dcSample	TYPE_PCM, HitDrum, 9687				; $C1	- Low-Hit Drum
 	dcSample	TYPE_PCM_TURBO, MetalCrashHitHQ, 32000		; $C2	- Metal Crash Hit HQ
-	dcSample	TYPE_PCM_TURBO, EchoedClapHitHQ, 32000		; $C3	- Echoed Clap Hit HQ
+	dcSample	TYPE_PCM, EchoedClapHit, 8492			; $C3	- Echoed Clap Hit
 	dcSample	TYPE_PCM, HipHopHitKickHQ, 23981		; $C5	- HipHop Hit Kick HQ
 	dcSample	TYPE_PCM_TURBO, HipHopPowerKickHQ, 32000	; $C6	- HipHop Hit Power Kick HQ
 	dcSample	TYPE_PCM_TURBO, BassHeyHQ, 32000			; $C7	- Bass + "Hey!" HQ
@@ -1501,8 +1502,8 @@ MegaPCM_DAC_Table_S3KHQ:
 
 	if SMPS_S3DACSamples
 			; Sonic 3
-	dcSample	TYPE_PCM, EchoedClapHitS3HQ, 25100		; $D7	- Echoed Clap Hit (S3) HQ
-	dcSample	TYPE_PCM, EchoedClapHitS3HQ, 19183		; $D8	- Lower Echoed Clap Hit(S3) HQ
+	dcSample	TYPE_PCM, EchoedClapHitS3, 8492			; $D7	- Echoed Clap Hit (S3)
+	dcSample	TYPE_PCM, EchoedClapHitS3, 6490			; $D8	- Lower Echoed Clap Hit(S3)
 	endif
 
 	if SMPS_SCDACSamples
