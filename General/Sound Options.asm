@@ -310,7 +310,7 @@ SoundOptions_Exit:
 
 ; Soft-RAM init only — no VDP. Safe during the stock open path.
 ; Reload Song_Kit_Table from FeRAM on every open; never copy into DAC_DrumKit
-; here (DAC sync is C-play / kit audition only).
+; here (DAC sync is C-play / Sound Test song start only).
 SoundOptions_InitState:
 		clr.b	(Sound_options_cursor).w
 		bclr	#0,(Sound_options_page).w
@@ -338,7 +338,7 @@ SoundOptions_InitSongKits:
 		move.b	#DACKit_NA,(Jingle_Kit_Table+2).w
 		rts
 
-; Copy Song_Kit_Table[level] → DAC_DrumKit for audition / C-play only.
+; Copy Song_Kit_Table[level] → DAC_DrumKit for C-play only.
 SoundOptions_SyncLiveKit:
 		bsr.w	SoundOptions_KitPtr
 		move.b	(a1),d0
@@ -521,22 +521,6 @@ SoundOptions_YdzSoundTestKit:
 		bls.s	.ok
 		move.b	#DACKit_S3K,d2
 .ok:
-		rts
-
-; d0 = sound id. If this id starts a BGM, remember which row that track
-; is and tell Apply_LevelSongKit to keep the kit already in DAC_DrumKit.
-SoundOptions_ArmHeldKit:
-		move.w	d0,d1
-		cmpi.w	#MusID__First,d1
-		blo.s	.no
-		cmpi.w	#mus_YellowDesert,d1
-		bhi.s	.no
-.music:
-		movem.l	d0-d3/a0-a1,-(sp)
-		bsr.w	SoundOptions_ResolveKit
-		movem.l	(sp)+,d0-d3/a0-a1
-		st	(Sound_kit_hold).w
-.no:
 		rts
 
 ; =============== S U B R O U T I N E =======================================
@@ -2126,8 +2110,9 @@ SoundOptions_StampVersion:
 		dbf	d1,.char
 		rts
 
-; Cycle the highlighted row's kit. The live drums change only when that
-; row is the song already playing. C-play still starts the row either way.
+; Cycle the highlighted row's kit. Record the new kit on that row only.
+; The current song keeps the kit it started with. C-play, Sound Test,
+; and the next song start apply the stored kit and load its table.
 SoundOptions_CycleKit:
 		bsr.w	SoundOptions_KitPtr
 		moveq	#0,d0
@@ -2151,11 +2136,6 @@ SoundOptions_CycleKit:
 		move.b	SoundOptions_KitNext(pc,d0.w),d0
 .store:
 		move.b	d0,(a1)
-		move.b	(Game_options_level_index).w,d1
-		cmp.b	(Sound_playing_event).w,d1
-		bne.s	SoundOptions_PlayIfC
-		move.b	d0,(DAC_DrumKit).w
-		jsr	(DAC_LoadKitSampleTableKeepHit).l					; audition kit change: let the current hit finish
 SoundOptions_PlayIfC:
 		move.b	(Ctrl_1_pressed).w,d1
 		btst	#button_C,d1

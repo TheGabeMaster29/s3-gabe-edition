@@ -4587,8 +4587,11 @@ S3D_Apply:
 .invincSuper:
 	move.b	(S3_Super).w,d2
 	andi.b	#7,d2
+	; Default Super keeps the retail header. Falling through to the
+	; invincibility picker made Super play Lava Chicken when that was
+	; the invincibility choice.
 	cmpi.b	#3,d2
-	beq.w	.invincStar
+	beq.w	.no
 	cmpi.b	#6,d2
 	beq.w	.no
 	cmpi.b	#7,d2

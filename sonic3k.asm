@@ -16705,7 +16705,6 @@ loc_D3B0:
 		move.b	3(a1),d0
 		move.b	d0,$37(a0)
 		move.b	d0,$3A(a0)
-		move.b	d0,$36(a0)
 		move.b	(a1),d0
 		andi.b	#3,d0
 		move.b	d0,$3B(a0)
@@ -16736,9 +16735,7 @@ loc_D42C:
 		subq.b	#1,d0
 		cmp.b	$2E(a0),d0
 		beq.s	Load_Level_Icons
-		move.b	3(a1),d0
-		move.b	d0,$37(a0)
-		move.b	d0,$36(a0)
+		move.b	3(a1),$37(a0)
 		clr.w	$38(a0)
 
 loc_D44A:
@@ -143221,6 +143218,9 @@ loc_6C72A:
 		jsr	(SetUp_ObjAttributes).l
 		st	$46(a0)
 		jsr	(Hardcore_SetBossHits).l
+		; Upgrade only at init. The fight re-enters loc_6C788 / loc_6C7A0
+		; after each drill cycle, and 8 hits then means four landed.
+		jsr	(Hardcore_UpgradeMGZKnuxBossHits).l
 		move.b	#$1C,y_radius(a0)
 		move.w	#$C,angle(a0)
 		move.b	#2,subtype(a0)
@@ -143242,7 +143242,6 @@ loc_6C782:
 ; ---------------------------------------------------------------------------
 
 loc_6C788:
-		jsr	(Hardcore_UpgradeMGZKnuxBossHits).l
 		move.b	#4,routine(a0)
 		bset	#1,$38(a0)
 		rts
@@ -143255,7 +143254,6 @@ loc_6C796:
 ; ---------------------------------------------------------------------------
 
 loc_6C7A0:
-		jsr	(Hardcore_UpgradeMGZKnuxBossHits).l
 		move.b	#6,routine(a0)
 		move.w	#$1F,$2E(a0)
 		move.l	#loc_6C7BC,$34(a0)
