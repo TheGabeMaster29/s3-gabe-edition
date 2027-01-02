@@ -1198,7 +1198,7 @@ MegaPCM_DAC_Table_HQ2:
 	dcSample	TYPE_PCM_TURBO, RevFadingWindHQ, 32000		; $CA	- Reverse Fading Wind HQ
 	dcSample	TYPE_PCM, ScratchS3, 7998			; $CB	- Scratch (S3)
 	dcSample	TYPE_PCM_TURBO, LooseSnareNoiseHQ, 32000	; $CC	- Loose-Snare Noise HQ
-	dcSample	TYPE_PCM_TURBO, CrashNoiseWooHQ, 32000		; $CE	- Crash Noise + "Woo!" HQ
+	dcSample	TYPE_PCM, CrashNoiseWoo, 12279			; $CE	- Crash Noise + "Woo!" (retail)
 	dcSample	TYPE_PCM, QuickHit, 7166			; $CF	- Quick Hit
 	dcSample	TYPE_PCM_TURBO, KickHeyHQ, 32000		; $D0	- Kick (S3) + "Hey!" HQ
 	dcSample	TYPE_PCM, HipHopHitKickHQ, 21151		; $D1	- Power Kick Hit HQ
@@ -1485,7 +1485,7 @@ MegaPCM_DAC_Table_S3KHQ:
 	dcSample	TYPE_PCM_TURBO, RevFadingWindHQ, 32000		; $CA	- Reverse Fading Wind HQ
 	dcSample	TYPE_PCM_TURBO, ScratchS3HQ, 32000		; $CB	- Scratch (S3) HQ
 	dcSample	TYPE_PCM_TURBO, LooseSnareNoiseHQ, 32000	; $CC	- Loose-Snare Noise HQ
-	dcSample	TYPE_PCM_TURBO, CrashNoiseWooHQ, 32000		; $CE	- Crash Noise + "Woo!" HQ
+	dcSample	TYPE_PCM, CrashNoiseWoo, 12279			; $CE	- Crash Noise + "Woo!"
 	dcSample	TYPE_PCM_TURBO, QuickHitHQ, 32000		; $CF	- Quick Hit HQ
 	dcSample	TYPE_PCM_TURBO, KickHeyHQ, 32000		; $D0	- Kick (S3) + "Hey!" HQ
 	dcSample	TYPE_PCM, HipHopHitKickHQ, 21151		; $D1	- Power Kick Hit HQ
