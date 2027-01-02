@@ -15581,6 +15581,29 @@ locret_C360:
 		rts
 ; End of function Read_SRAM
 
+	if SoundOptionsMenu_Enable
+
+; =============== S U B R O U T I N E =======================================
+
+; Must live below $200000. ClownMDEmu maps the upper 2MB to SRAM once the
+; access flag is set, so this routine cannot sit in banked ROM above $200000.
+
+Hardcore_SyncModeFromSram:
+		movem.l	d0/a0,-(sp)
+		move.b	#1,(SRAM_access_flag).l
+		lea	(SRAM_driver_hardcore).l,a0
+		movep.w	0(a0),d0
+		move.b	#0,(SRAM_access_flag).l
+		clr.b	(Hardcore_Mode).w
+		cmpi.b	#1,d0
+		bne.s	.Hardcore_SyncModeFromSram_done
+		move.b	#1,(Hardcore_Mode).w
+.Hardcore_SyncModeFromSram_done:
+		movem.l	(sp)+,d0/a0
+		rts
+; End of function Hardcore_SyncModeFromSram
+
+	endif
 
 ; =============== S U B R O U T I N E =======================================
 
