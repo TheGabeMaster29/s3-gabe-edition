@@ -10,7 +10,7 @@
 ; is not listed keeps the sample DAC_Remap.asm gave it. S1P is the
 ; exception: a drum missing there uses the S2 line instead.
 ;
-; Live kit is DAC_DrumKit (per-song from Song_Kit_Table / audition).
+; Live kit is DAC_DrumKit (per-song from Song_Kit_Table on song start).
 ; DAC_ApplyKit runs only when a new hit is sent. It does not write to the
 ; Z80, so the sample already playing finishes on the old kit.
 ;
