@@ -23616,6 +23616,11 @@ SonicKnux_SuperHyper:
 		bsr.w	S3K_GetSuperMusic
 		cmpi.b	#7,d0
 		bne.s	.superSpeeds
+		btst	#Status_SpeedShoes,status_secondary(a0)
+		beq.s	.superEndSlowdown
+		tst.b	speed_shoes_timer(a0)
+		bne.s	.superSpeeds
+.superEndSlowdown:
 		moveq	#signextendB(mus_Slowdown),d0
 		jsr	(Play_Music).l
 .superSpeeds:
