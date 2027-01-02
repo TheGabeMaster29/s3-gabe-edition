@@ -1325,9 +1325,9 @@ MegaPCM_DAC_Table_S3KHQ:
 ; voices are 32 kHz turbo (Emenheiser pack). Matched Korg 01/W drums
 ; replace the retail S3 hits below. Unpitched drums are 32 kHz turbo.
 ; TomS3, ElectricTom, MetalHit3, SnareS32, MetalHit, TimpaniS3,
-; WoodBlock, HipHopHitKick, and EchoedClapHitS3 stay TYPE_PCM at
-; 25100 Hz so the lower rows can pitch-step. Hit Drum stays on the
-; retail sample. Kick S3, Power Kick, and Intro Kick stay on their
+; WoodBlock, and HipHopHitKick stay TYPE_PCM at 25100 Hz so the lower
+; rows can pitch-step. Hit Drum and the S3 echoed clap stay on the
+; retail samples. Kick S3, Power Kick, and Intro Kick stay on their
 ; current samples.
 ; S1/S2 slots follow DACKit_ListS3K: those ids play the S3 drums, using
 ; the HQ samples and rates already on this kit. $85 Timpani stays the
@@ -1502,8 +1502,8 @@ MegaPCM_DAC_Table_S3KHQ:
 
 	if SMPS_S3DACSamples
 			; Sonic 3
-	dcSample	TYPE_PCM, EchoedClapHitS3HQ, 25100		; $D7	- Echoed Clap Hit (S3) HQ
-	dcSample	TYPE_PCM, EchoedClapHitS3HQ, 19183		; $D8	- Lower Echoed Clap Hit(S3) HQ
+	dcSample	TYPE_PCM, EchoedClapHitS3, 8492			; $D7	- Echoed Clap Hit (S3)
+	dcSample	TYPE_PCM, EchoedClapHitS3, 6490			; $D8	- Lower Echoed Clap Hit(S3)
 	endif
 
 	if SMPS_SCDACSamples
