@@ -59550,6 +59550,7 @@ loc_2B266:
 		move.l	#loc_2B26C,(a0)
 
 loc_2B26C:
+		bsr.w	AIZDrawBridge_HoldPlayer
 		tst.b	(_unkFAA3).w
 		beq.s	loc_2B2B0
 		tst.b	$36(a0)
@@ -59654,6 +59655,41 @@ loc_2B37A:
 
 loc_2B380:
 		jmp	(Draw_Sprite).l
+
+; =============== S U B R O U T I N E =======================================
+
+; The AIZ2 end boss scrolls its arena far enough right to expose the gap while
+; the bridge is still up. Stop Player 1 at the ledge until the bridge is down.
+
+AIZDrawBridge_HoldPlayer:
+		tst.w	(Debug_placement_mode).w
+		bne.s	.return
+		lea	(Player_1).w,a1
+		cmpi.b	#6,routine(a1)
+		bhs.s	.return			; Dying or dead
+		move.w	$32(a0),d0
+		sub.w	y_pos(a1),d0
+		addi.w	#$40,d0
+		cmpi.w	#$140,d0		; From $40 below the bridge to $100 above it
+		bhs.s	.return
+		move.w	$30(a0),d1
+		subi.w	#$C8,d1			; Left end of the lowered bridge
+		move.w	x_pos(a1),d0
+		sub.w	d1,d0
+		bls.s	.return
+		cmpi.w	#$C8,d0
+		bhs.s	.return
+		move.w	d1,x_pos(a1)
+		clr.w	2+x_pos(a1)
+		tst.w	x_vel(a1)
+		bmi.s	.return
+		clr.w	x_vel(a1)
+		clr.w	ground_vel(a1)
+
+.return:
+		rts
+; End of function AIZDrawBridge_HoldPlayer
+
 
 ; =============== S U B R O U T I N E =======================================
 
