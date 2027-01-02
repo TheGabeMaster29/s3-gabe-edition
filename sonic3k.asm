@@ -21993,8 +21993,7 @@ Sonic_ChkShoes:	; Checks if Speed Shoes have expired and disables them if they h
 
 loc_10D32:
 		bclr	#Status_SpeedShoes,status_secondary(a0)
-		moveq	#signextendB(mus_Slowdown),d0		; Slow down tempo
-		jmp	(Play_Music).l
+		jmp	(S3K_PlayMusicOnShoesExpire).l
 ; ---------------------------------------------------------------------------
 
 Sonic_ExitChk:
@@ -23411,6 +23410,29 @@ S3K_SuperKeepsLevelMusic:
 		rts
 .yes:
 		moveq	#0,d0
+		rts
+
+; Play mus_Slowdown when speed shoes expire, unless Super/Hyper is active
+; with FAST LEVEL Super music (tempo should stay fast). a0 = player object.
+S3K_PlayMusicOnShoesExpire:
+		moveq	#0,d0
+		move.b	character_id(a0),d0
+		cmpi.b	#1,d0
+		beq.s	.tailsSuper
+		tst.b	(Super_Sonic_Knux_flag).w
+		beq.s	.slowdown
+		bra.s	.checkFastLevel
+.tailsSuper:
+		tst.b	(Super_Tails_flag).w
+		beq.s	.slowdown
+.checkFastLevel:
+		jsr	(S3K_GetSuperMusic).l
+		cmpi.b	#7,d0
+		beq.s	.return
+.slowdown:
+		moveq	#signextendB(mus_Slowdown),d0
+		jmp	(Play_Music).l
+.return:
 		rts
 
 ; Play music when entering Super/Hyper from emerald transform or monitor.
@@ -26307,8 +26329,7 @@ loc_1394E:
 
 loc_13998:
 		bclr	#Status_SpeedShoes,status_secondary(a0)
-		moveq	#signextendB(mus_Slowdown),d0		; Slow down tempo
-		jmp	(Play_Music).l
+		jmp	(S3K_PlayMusicOnShoesExpire).l
 ; ---------------------------------------------------------------------------
 
 locret_139A6:
@@ -30505,8 +30526,7 @@ loc_1669A:
 
 loc_166DE:
 		bclr	#Status_SpeedShoes,status_secondary(a0)
-		moveq	#signextendB(mus_Slowdown),d0		; Slow down tempo
-		jmp	(Play_Music).l
+		jmp	(S3K_PlayMusicOnShoesExpire).l
 ; ---------------------------------------------------------------------------
 
 locret_166EC:
