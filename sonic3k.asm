@@ -21059,8 +21059,6 @@ Touch_Special:
 ; ---------------------------------------------------------------------------
 
 loc_103FA:
-		tst.b	(Hardcore_Mode).w
-		bne.s	locret_103FA
 		move.w	a0,d1				; Get RAM address of what object hit this
 		subi.w	#Object_RAM,d1
 		beq.s	.ismaincharacter		; If the main character hit it, branch
@@ -21068,7 +21066,6 @@ loc_103FA:
 
 	.ismaincharacter:
 		addq.b	#1,collision_property(a1)	; So hitting a boss with your Tails sidekick does double damage?
-locret_103FA:
 		rts
 
 
@@ -21277,8 +21274,6 @@ HyperTouch_Harmful:
 ; ---------------------------------------------------------------------------
 
 HyperTouch_Special:
-		tst.b	(Hardcore_Mode).w
-		bne.w	locret_HyperTouch_Special
 		ori.b	#3,collision_property(a1)
 		cmpi.w	#3,(Player_mode).w		; Are we in Knuckles Alone mode?
 		bne.s	.sonicortails			; If not, branch
@@ -21288,7 +21283,6 @@ HyperTouch_Special:
 	.sonicortails:
 		move.b	#2,(Player_2+anim).w		; Put sidekick in his rolling animation
 		bset	#Status_InAir,(Player_2+status).w
-locret_HyperTouch_Special:
 		rts
 ; End of function HyperTouch_ChkValue
 
@@ -21941,8 +21935,6 @@ Sonic_ChkInvin:	; Checks if invincibility has expired and disables it if it has.
 		bne.s	Sonic_RmvInvin
 		cmpi.b	#12,air_left(a0)	; Don't change music if drowning
 		blo.s	Sonic_RmvInvin
-		jsr	(S3K_SuperKeepsLevelMusic).l
-		beq.s	Sonic_RmvInvin
 		move.w	(Current_music).w,d0
 		jsr	(Play_Music).l		; stop playing invincibility theme and resume normal level music
 
@@ -23393,19 +23385,36 @@ S3K_SuperKeepsLevelMusic:
 		rts
 
 ; Play music when entering Super/Hyper from emerald transform or monitor.
+; Also clears the monitor invincibility timer: zero means "invincible until
+; Super ends". LEVEL / FAST LEVEL have no song of their own, so a monitor's
+; invincibility theme has to be swapped back to the level song here. Nothing
+; else would end it once the timer is gone.
 S3K_ApplySuperMusic:
-		jsr	(S3K_GetSuperMusic).l
-		cmpi.b	#6,d0
-		beq.s	locret_S3KApplySuper
-		cmpi.b	#7,d0
+		jsr	(S3K_SuperKeepsLevelMusic).l
 		bne.s	.invinc
+		tst.b	(Player_1+invincibility_timer).w
+		beq.s	.levelplaying
+		clr.b	(Player_1+invincibility_timer).w
+		tst.b	(Boss_flag).w
+		bne.s	.levelplaying
+		cmpi.b	#12,(Player_1+air_left).w
+		blo.s	.levelplaying
+		move.w	(Current_music).w,d0
+		jsr	(Play_Music).l
+
+.levelplaying:
+		jsr	(S3K_GetSuperMusic).l
+		cmpi.b	#7,d0
+		bne.s	.return
 		moveq	#signextendB(mus_Speedup),d0
 		jmp	(Play_Music).l
+
 .invinc:
+		clr.b	(Player_1+invincibility_timer).w
 		moveq	#signextendB(mus_Invincibility),d0
 		jmp	(Play_Music).l
 
-locret_S3KApplySuper:
+.return:
 		rts
 
 Sonic_Transform:
@@ -23432,7 +23441,6 @@ Sonic_Transform:
 		move.w	#$A00,Max_speed-Max_speed(a4)
 		move.w	#$30,Acceleration-Max_speed(a4)
 		move.w	#$100,Deceleration-Max_speed(a4)
-		move.b	#0,invincibility_timer(a0)
 		bset	#Status_Invincible,status_secondary(a0)
 		moveq	#signextendB(sfx_SuperTransform),d0
 		jsr	(Play_SFX).l
@@ -26241,8 +26249,6 @@ loc_13912:
 		bne.s	loc_13948
 		cmpi.b	#12,air_left(a0)
 		blo.s	loc_13948
-		jsr	(S3K_SuperKeepsLevelMusic).l
-		beq.s	loc_13948
 		move.w	(Current_music).w,d0
 		jsr	(Play_Music).l
 
@@ -28624,7 +28630,6 @@ Tails_Transform:
 		move.w	#$800,Max_speed_P2-Max_speed_P2(a4)
 		move.w	#$18,Acceleration_P2-Max_speed_P2(a4)
 		move.w	#$C0,Deceleration_P2-Max_speed_P2(a4)
-		move.b	#0,invincibility_timer(a0)
 		bset	#Status_Invincible,status_secondary(a0)
 		moveq	#signextendB(sfx_SuperTransform),d0
 		jsr	(Play_SFX).l
@@ -32555,7 +32560,6 @@ Knux_Transform:
 		move.w	#$800,Max_speed-Max_speed(a4)
 		move.w	#$18,Acceleration-Max_speed(a4)
 		move.w	#$C0,Deceleration-Max_speed(a4)
-		move.b	#0,invincibility_timer(a0)
 		bset	#Status_Invincible,status_secondary(a0)
 		moveq	#signextendB(sfx_SuperTransform),d0
 		jsr	(Play_SFX).l
@@ -35150,8 +35154,6 @@ Obj_SuperTailsBirds_GetDestination:
 ; ---------------------------------------------------------------------------
 
 	.special:
-		tst.b	(Hardcore_Mode).w
-		bne.s	.done
 		ori.b	#2,collision_property(a1)
 
 	.done:
@@ -40945,7 +40947,6 @@ Monitor_Give_SuperSonic:
 
 	.continued:
 		move.b	#$81,(Player_1+object_control).w
-		move.b	#0,(Player_1+invincibility_timer).w
 		bset	#Status_Invincible,status_secondary(a1)
 		moveq	#signextendB(sfx_SuperTransform),d0
 		jsr	(Play_SFX).l
