@@ -72,3 +72,4 @@ PalID_LRZBoss:		palptr Pal_LRZBoss,		Normal_palette_line_2,	$60	; $3E
 PalID_HPZIntro:		palptr Pal_HPZIntro,		Normal_palette_line_2,	$60	; $3F
 PalID_DEZBoss:		palptr Pal_DEZBoss,		Normal_palette_line_2,	$60	; $40
 PalID_DEZBoss_2:	palptr Pal_DEZBoss,		Normal_palette_line_2,	$60	; $41
+PalID_GHZ:		palptr Pal_GHZ,			Normal_palette_line_2,	$60	; $42

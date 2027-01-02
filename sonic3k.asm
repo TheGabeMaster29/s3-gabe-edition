@@ -3140,6 +3140,10 @@ ArcTanTable:
 
 AnPal_Load:
 		bsr.w	SuperHyper_PalCycle
+		cmpi.b	#$18,(Current_zone).w
+		bne.s	AnPal_Load_Normal
+		jmp	(AnPal_GHZ).l
+AnPal_Load_Normal:
 		moveq	#0,d2
 		moveq	#0,d0
 		move.w	(Current_zone_and_act).w,d0
@@ -3200,6 +3204,8 @@ OffsAnPal:
 		dc.w AnPal_HPZ-OffsAnPal
 		dc.w AnPal_None-OffsAnPal
 		dc.w AnPal_HPZ-OffsAnPal
+		dc.w AnPal_None-OffsAnPal
+		dc.w AnPal_None-OffsAnPal
 ; ---------------------------------------------------------------------------
 
 AnPal_None:
@@ -6428,6 +6434,7 @@ LevelMusic_Playlist:
 		dc.b mus_Slots,		mus_Slots	; SLOTS
 		dc.b mus_EndBoss,	mus_LRZ2	; LAVA REEF ZONE BOSS & HIDDEN PALACE ZONE
 		dc.b mus_DEZ2,		mus_LRZ2	; FINAL BOSS & SPECIAL STAGE HUB
+		dc.b $34,		$34		; GREEN HILL ZONE
 		even
 ; ---------------------------------------------------------------------------
 
@@ -6612,6 +6619,11 @@ loc_61FC:
 		lsr.w	#7,d0
 		lea	(LevelMusic_Playlist).l,a1
 		move.b	(a1,d0.w),d0
+		cmpi.b	#$18,(Current_zone).w
+		bne.s	loc_61FC_GHZDone
+		move.b	#S3D_TrackCount,(S3D_Track).w	; GREEN HILL, version comes from S12 SRAM
+		moveq	#$34,d0
+loc_61FC_GHZDone:
 		cmpi.w	#1,(Current_zone_and_act).w
 		bne.s	loc_622A
 		cmpi.b	#3,(Last_star_post_hit).w
@@ -7587,6 +7599,8 @@ DynamicWaterHeight_Index:
 		dc.w DynamicWaterHeight_Null2-DynamicWaterHeight_Index
 		dc.w DynamicWaterHeight_Null2-DynamicWaterHeight_Index
 		dc.w DynamicWaterHeight_Ending-DynamicWaterHeight_Index
+		dc.w DynamicWaterHeight_Null2-DynamicWaterHeight_Index
+		dc.w DynamicWaterHeight_Null2-DynamicWaterHeight_Index
 		dc.w DynamicWaterHeight_Null2-DynamicWaterHeight_Index
 		dc.w DynamicWaterHeight_Null2-DynamicWaterHeight_Index
 		dc.w DynamicWaterHeight_Null2-DynamicWaterHeight_Index
@@ -15743,6 +15757,8 @@ SaveGame_NextLevel:
 
 
 SaveGame:
+		cmpi.b	#$18,(Current_zone).w
+		beq.w	loc_C4CC			; Green Hill does not write a retail save
 		tst.w	(SK_alone_flag).w
 		bne.w	loc_C4CC			; If this is SK, saving is disabled
 		move.l	(Save_pointer).w,d0
@@ -16229,6 +16245,24 @@ DataSelect_Zone_Nums:
 		dc.b    1,   2	; 12
 		dc.b    1,   3	; 13
 		dc.b    1,   4	; 14
+		dc.b    1,   5	; 15
+		dc.b    1,   6	; 16
+		dc.b    1,   7	; 17
+		dc.b    1,   8	; 18
+		dc.b    1,   9	; 19
+		dc.b    2,   0	; 20
+		dc.b    2,   1	; 21
+		dc.b    2,   2	; 22
+		dc.b    2,   3	; 23
+		dc.b    2,   4	; 24
+		dc.b    2,   5	; 25
+		dc.b    2,   6	; 26
+		dc.b    2,   7	; 27
+		dc.b    2,   8	; 28
+		dc.b    2,   9	; 29
+		dc.b    3,   0	; 30
+		dc.b    3,   1	; 31
+		dc.b    3,   2	; 32
 ; ---------------------------------------------------------------------------
 
 loc_C97A:
@@ -16678,8 +16712,8 @@ Obj_SaveScreen_NoSave_Slot:
 		beq.s	loc_D376
 		move.b	#GameMode_Level,(Game_mode).w
 		move.w	(Dataselect_nosave_player).w,(Player_option).w
-		clr.w	(Current_zone_and_act).w
-		clr.w	(Apparent_zone_and_act).w
+		move.w	#$1800,(Current_zone_and_act).w	; NO SAVE starts Green Hill Act 1
+		move.w	#$1800,(Apparent_zone_and_act).w
 		clr.w	(Current_special_stage).w
 		clr.w	(Emerald_counts).w
 		clr.l	(Collected_emeralds_array).w
@@ -16800,6 +16834,7 @@ loc_D4A4:
 		tst.b	$3B(a0)
 		beq.w	loc_D534
 		st	$38(a0)
+		clr.w	$36(a0)			; cleared picker starts at ZONE 01
 
 loc_D4B6:
 		tst.w	(Player_2+object_control).w
@@ -16814,13 +16849,18 @@ loc_D4B6:
 loc_D4D0:
 		moveq	#$B,d6
 		cmpi.w	#3,$34(a0)
-		beq.s	loc_D4EE
+		beq.s	loc_D4EE_Clear
 		moveq	#$C,d6
 		cmpi.w	#2,$34(a0)
-		beq.s	loc_D4EE
+		beq.s	loc_D4EE_Clear
 		cmpi.b	#2,$3B(a0)
-		blo.s	loc_D4EE
+		blo.s	loc_D4EE_Clear
 		moveq	#$D,d6
+
+loc_D4EE_Clear:
+		tst.b	$3B(a0)
+		beq.s	loc_D4EE
+		addi.w	#18,d6			; cleared picker: 01-18 then the S3&K zones
 
 loc_D4EE:
 		moveq	#0,d2
@@ -16873,8 +16913,28 @@ loc_D540:
 		tst.b	$3B(a0)
 		beq.s	loc_D57A
 		move.w	$36(a0),d0
+		tst.b	$3B(a0)
+		beq.s	loc_D57A_Progress
+		cmpi.w	#0,d0
+		beq.s	loc_D57A_GHZ
+		cmpi.w	#18,d0
+		blo.w	loc_D44A		; ZONE 02-18 are listed and do not start
+		subi.w	#18,d0
+		bra.s	loc_D57A_Picked
+loc_D57A_GHZ:
+		moveq	#0,d0
+		move.b	2(a1),d0
+		lsr.b	#4,d0
+		move.w	d0,(Player_option).w
+		clr.l	(Save_pointer).w	; do not write Green Hill into a retail save
+		move.w	#$1800,d0
+		move.w	d0,(Current_zone_and_act).w
+		move.w	d0,(Apparent_zone_and_act).w
+		bra.w	loc_D57A_GHZGo
+loc_D57A_Progress:
 		cmp.b	$3A(a0),d0
 		bhs.w	loc_D44A
+loc_D57A_Picked:
 		clr.l	(Collected_special_ring_array).w
 
 loc_D57A:
@@ -16894,6 +16954,7 @@ loc_D57A:
 		move.b	d1,(Chaos_emerald_count).w
 		move.b	d2,(Super_emerald_count).w
 		move.l	a1,(Save_pointer).w
+loc_D57A_GHZGo:
 		jsr	(Set_Lives_and_Continues).l
 		move.b	8(a1),d0
 		beq.s	loc_D5CE
@@ -16912,8 +16973,11 @@ loc_D5DE:
 		move.b	8(a1),(Life_count).w
 		move.b	9(a1),(Continue_count).w
 		jsr	(Hardcore_ClampLives).l
+		cmpi.w	#$1800,(Current_zone_and_act).w
+		beq.s	loc_D5DE_GHZ
 		st	(SRAM_mask_interrupts_flag).w
 		jsr	Write_SaveGame(pc)
+loc_D5DE_GHZ:
 		move.b	#GameMode_Level,(Game_mode).w
 		jmp	(Draw_Sprite).l
 ; ---------------------------------------------------------------------------
@@ -17253,6 +17317,12 @@ locret_D968:
 
 
 Load_Icon_Art:
+		tst.b	$3B(a0)
+		beq.s	loc_D9A2_Check
+		cmpi.w	#18,d1
+		blo.s	loc_D9A2		; S1/S2 previews use the unselected Sonic 3 static
+		subi.w	#18,d1			; S3&K cards follow ZONE 19
+loc_D9A2_Check:
 		cmp.b	$3A(a0),d1
 		bne.s	loc_D9A2
 		tst.b	$3B(a0)
@@ -19138,7 +19208,7 @@ loc_F282:
 		move.b	(a2,d0.w),d0
 		andi.w	#$FF,d0
 		beq.s	loc_F274
-		lea	(AngleArray).l,a2
+		jsr	(GHZ_LoadAngle).l
 		move.b	(a2,d0.w),(a4)
 		lsl.w	#4,d0
 		move.w	d3,d1
@@ -19157,7 +19227,7 @@ loc_F2AA:
 loc_F2BA:
 		andi.w	#$F,d1
 		add.w	d0,d1
-		lea	(HeightMaps).l,a2
+		jsr	(GHZ_LoadHeight).l
 		move.b	(a2,d1.w),d0
 		ext.w	d0
 		eor.w	d6,d4
@@ -19220,7 +19290,7 @@ loc_F32A:
 		move.b	(a2,d0.w),d0
 		andi.w	#$FF,d0
 		beq.s	loc_F31C
-		lea	(AngleArray).l,a2
+		jsr	(GHZ_LoadAngle).l
 		move.b	(a2,d0.w),(a4)
 		lsl.w	#4,d0
 		move.w	d3,d1
@@ -19239,7 +19309,7 @@ loc_F352:
 loc_F362:
 		andi.w	#$F,d1
 		add.w	d0,d1
-		lea	(HeightMaps).l,a2
+		jsr	(GHZ_LoadHeight).l
 		move.b	(a2,d1.w),d0
 		ext.w	d0
 		eor.w	d6,d4
@@ -19315,7 +19385,7 @@ loc_F3F4:
 		move.b	(a2,d0.w),d0
 		andi.w	#$FF,d0
 		beq.s	loc_F3EE
-		lea	(AngleArray).l,a2
+		jsr	(GHZ_LoadAngle).l
 		move.b	(a2,d0.w),(a4)
 		lsl.w	#4,d0
 		move.w	d3,d1
@@ -19334,7 +19404,7 @@ loc_F41C:
 loc_F42C:
 		andi.w	#$F,d1
 		add.w	d0,d1
-		lea	(HeightMaps).l,a2
+		jsr	(GHZ_LoadHeight).l
 		move.b	(a2,d1.w),d0
 		ext.w	d0
 		eor.w	d6,d4
@@ -19446,7 +19516,7 @@ loc_F4FA:
 		move.b	(a2,d0.w),d0
 		andi.w	#$FF,d0
 		beq.s	loc_F4EC
-		lea	(AngleArray).l,a2
+		jsr	(GHZ_LoadAngle).l
 		move.b	(a2,d0.w),(a4)
 		lsl.w	#4,d0
 		move.w	d2,d1
@@ -19465,7 +19535,7 @@ loc_F52A:
 loc_F532:
 		andi.w	#$F,d1
 		add.w	d0,d1
-		lea	(HeightMapsRot).l,a2
+		jsr	(GHZ_LoadHeightRot).l
 		move.b	(a2,d1.w),d0
 		ext.w	d0
 		eor.w	d6,d4
@@ -19528,7 +19598,7 @@ loc_F5A2:
 		move.b	(a2,d0.w),d0
 		andi.w	#$FF,d0
 		beq.s	loc_F594
-		lea	(AngleArray).l,a2
+		jsr	(GHZ_LoadAngle).l
 		move.b	(a2,d0.w),(a4)
 		lsl.w	#4,d0
 		move.w	d2,d1
@@ -19547,7 +19617,7 @@ loc_F5D2:
 loc_F5DA:
 		andi.w	#$F,d1
 		add.w	d0,d1
-		lea	(HeightMapsRot).l,a2
+		jsr	(GHZ_LoadHeightRot).l
 		move.b	(a2,d1.w),d0
 		ext.w	d0
 		eor.w	d6,d4
@@ -37393,6 +37463,8 @@ Load_Sprites_Index:
 loc_1B6A8:
 		move.l	#Sprite_ListingK,d0
 		move.b	(Current_zone).w,d1
+		cmpi.b	#$18,d1
+		beq.s	loc_1B6C4			; GHZ uses the Sonic 3 object listing
 		cmpi.b	#$16,d1
 		bhs.s	loc_1B6CA
 		cmpi.b	#$E,d1
@@ -38119,6 +38191,8 @@ LevelSizes:	;     xstart    xend  ystart    yend	; Level
 		dc.w       0,  $1880,      0,   $B20	; HPZ
 		dc.w       0,  $6000,    $20,    $20	; DEZ Boss
 		dc.w   $1500,  $1640,   $320,   $320	; Special Stage Arena (HPZ)
+		dc.w    $100,  $26BF,      0,   $300	; GHZ1
+		dc.w    $100,  $26BF,      0,   $300	; GHZ2 unused
 ; ---------------------------------------------------------------------------
 
 loc_1BE46:
@@ -38802,6 +38876,8 @@ LevelResizeArray:
 		dc.w ICZ2_Resize-LevelResizeArray
 		dc.w LBZ1_Resize-LevelResizeArray
 		dc.w LBZ2_Resize-LevelResizeArray
+		dc.w No_Resize-LevelResizeArray
+		dc.w No_Resize-LevelResizeArray
 		dc.w No_Resize-LevelResizeArray
 		dc.w No_Resize-LevelResizeArray
 		dc.w No_Resize-LevelResizeArray
@@ -53819,6 +53895,11 @@ word_27718:
 
 
 Animate_Tiles:
+		cmpi.b	#$18,(Current_zone).w
+		bne.s	Animate_Tiles_Normal
+		lea	(AniPLC_GHZ).l,a2
+		jmp	(AnimateTiles_DoAniPLC).l
+Animate_Tiles_Normal:
 		moveq	#0,d0
 		move.w	(Current_zone_and_act).w,d0
 		ror.b	#1,d0
@@ -53930,6 +54011,10 @@ Offs_AniPLC:	dc.w AniPLC_AIZ1-Offs_AniFunc
 		dc.w AnimateTiles_NULL3-Offs_AniFunc
 		dc.w AnimateTiles_DoAniPLC-Offs_AniFunc
 		dc.w AniPLC_HPZ-Offs_AniFunc
+		dc.w AnimateTiles_NULL-Offs_AniFunc
+		dc.w AniPLC_NULL-Offs_AniFunc
+		dc.w AnimateTiles_NULL-Offs_AniFunc
+		dc.w AniPLC_NULL-Offs_AniFunc
 ; ---------------------------------------------------------------------------
 
 AnimateTiles_NULL:
@@ -62184,6 +62269,13 @@ loc_2D716:
 		cmpi.w	#$1700,(Current_zone_and_act).w	; If in Death Egg boss, set it to Death Egg's card
 		beq.s	loc_2D746
 		move.b	(Apparent_zone_and_act).w,d0		; Otherwise, just use current zone
+		cmpi.b	#$18,d0
+		bne.s	loc_2D746_GHZ
+		lea	(ArtKosM_GHZTitleCard).l,a1
+		move.w	#tiles_to_bytes($54D),d2
+		jsr	(Queue_Kos_Module).l
+		bra.s	TitleCard_InitCommon
+loc_2D746_GHZ:
 
 loc_2D746:
 		lsl.w	#2,d0
@@ -62208,6 +62300,8 @@ Obj_TitleCardCreate:
 		beq.s	loc_2D79A
 		cmpi.w	#$1700,(Current_zone_and_act).w
 		beq.s	loc_2D79A
+		cmpi.b	#$18,(Current_zone).w
+		beq.s	loc_2D79A			; GHZ uses the campaign title card, not the bonus card
 		lea	ObjArray_TtlCardBonus(pc),a2
 		moveq	#1,d1
 		cmpi.b	#$13,(Current_zone).w
@@ -62322,6 +62416,8 @@ loc_2D88A:
 		beq.s	loc_2D8A2
 		cmpi.w	#$1700,(Current_zone_and_act).w
 		beq.s	loc_2D8A2
+		cmpi.b	#$18,(Current_zone).w
+		beq.s	loc_2D8A2			; GHZ loads campaign PLCs; enemy art is skipped in LoadEnemyArt
 		cmpi.b	#$13,(Current_zone).w
 		bhs.s	loc_2D8DC
 
@@ -62390,6 +62486,11 @@ loc_2D920:
 
 Obj_TitleCardName:
 		move.b	(Apparent_zone).w,d0
+		cmpi.b	#$18,d0
+		bne.s	loc_2D934_GHZName
+		move.b	#21,mapping_frame(a0)		; GREEN HILL
+		bra.s	loc_2D956
+loc_2D934_GHZName:
 		add.b	d0,mapping_frame(a0)
 		moveq	#$D,d0
 		cmpi.w	#$1600,(Current_zone_and_act).w
@@ -64390,6 +64491,8 @@ Map_Results:
 
 
 LoadEnemyArt:
+		cmpi.b	#$18,(Current_zone).w
+		beq.s	LoadEnemyArt_GHZReturn		; GHZ has no enemy art in this slice
 		lea	Offs_LoadEnemyArt(pc),a6
 		move.w	#$D00,d0
 		cmpi.b	#$16,(Current_zone).w
@@ -64420,6 +64523,7 @@ loc_2F7A2:
 		dbf	d6,.loop
 
 .return:
+LoadEnemyArt_GHZReturn:
 		rts
 ; End of function LoadEnemyArt
 
@@ -102510,6 +102614,10 @@ LevelEventArray:dc.l	AIZ1_ScreenEvent,	AIZ1_BackgroundEvent
 		dc.l	HPZS_ScreenInit,	HPZS_BackgroundInit
 		dc.l	DEZ3_ScreenEvent,	DEZ3_BackgroundEvent
 		dc.l	HPZS_ScreenEvent,	HPZS_BackgroundEvent
+		dc.l	GHZ1_ScreenInit,	GHZ1_BackgroundInit
+		dc.l	GHZ1_ScreenInit,	GHZ1_BackgroundInit
+		dc.l	GHZ1_ScreenEvent,	GHZ1_BackgroundEvent
+		dc.l	GHZ1_ScreenEvent,	GHZ1_BackgroundEvent
 
 ; =============== S U B R O U T I N E =======================================
 
@@ -181155,6 +181263,7 @@ PLCLoad_Animals_Index:
 		dc.w PLC_Animals_LRZ3-PLCLoad_Animals_Index
 		dc.w PLC_Animals_LRZ3-PLCLoad_Animals_Index
 		dc.w PLC_Animals_LRZ3-PLCLoad_Animals_Index
+		dc.w PLC_Animals_GHZ-PLCLoad_Animals_Index
 PLC_Animals_AIZ: plrlistheader
 		plreq ArtTile_Animals1, ArtNem_BlueFlicky
 		plreq ArtTile_Animals2, ArtNem_Chicken
@@ -181224,6 +181333,11 @@ PLC_Animals_LRZ3: plrlistheader
 		plreq ArtTile_Animals1, ArtNem_BlueFlicky
 		plreq ArtTile_Animals2, ArtNem_Chicken
 PLC_Animals_LRZ3_End
+
+PLC_Animals_GHZ: plrlistheader
+		plreq ArtTile_Animals1, ArtNem_BlueFlicky
+		plreq ArtTile_Animals2, ArtNem_Chicken
+PLC_Animals_GHZ_End
 ; ---------------------------------------------------------------------------
 
 AddRings:
@@ -199746,6 +199860,8 @@ LevelLoadBlock:
 	levartptrs PLCID_48, PLCID_48, PalID_HPZIntro,	ArtKosM_HPZ_Primary,   ArtKosM_HPZ_Secondary,   HPZ_16x16_Primary_Kos,  HPZ_16x16_Secondary_Kos,  HPZ_128x128_Primary_Kos,  HPZ_128x128_Secondary_Kos		; HIDDEN PALACE ZONE
 	levartptrs PLCID_4C, PLCID_4C, PalID_DEZBoss,	ArtKosM_DEZ3,          ArtKosM_DEZ3,            DEZ3_16x16_Kos,         DEZ3_16x16_Kos,           DEZ3_128x128_Kos,         DEZ3_128x128_Kos			; SONIC/TAILS FINAL BOSS
 	levartptrs PLCID_48, PLCID_48, PalID_HPZIntro,	ArtKosM_HPZ_Primary,   ArtKosM_HPZ_Secondary,   HPZ_16x16_Primary_Kos,  HPZ_16x16_Secondary_Kos,  HPZ_128x128_Primary_Kos,  HPZ_128x128_Secondary_Kos		; SPECIAL STAGE HUB
+	levartptrs PLCID_01, PLCID_01, PalID_GHZ,	GHZ_8x8_KosM,          GHZ_8x8_KosM,            GHZ_16x16_Kos,          GHZ_16x16_Kos,            GHZ_128x128_Kos,          GHZ_128x128_Kos			; GREEN HILL ZONE ACT 1
+	levartptrs PLCID_01, PLCID_01, PalID_GHZ,	GHZ_8x8_KosM,          GHZ_8x8_KosM,            GHZ_16x16_Kos,          GHZ_16x16_Kos,            GHZ_128x128_Kos,          GHZ_128x128_Kos			; GREEN HILL ZONE ACT 2 (unused)
 
 ; ---------------------------------------------------------------------------
 
@@ -200663,6 +200779,8 @@ SolidIndexes:
 		dc.l Solid_HPZ
 		dc.l Solid_HPZ
 		dc.l Solid_HPZ
+		dc.l Solid_GHZ1+1+Noninterleaved_Solid_Flag
+		dc.l Solid_GHZ1+1+Noninterleaved_Solid_Flag
 Solid_FBZ:
 		binclude "Levels/FBZ/Collision/1.bin"
 		even
@@ -200755,6 +200873,8 @@ LevelPtrs:
 		dc.l Layout_HPZ
 		dc.l Layout_DEZBoss
 		dc.l Layout_HPZ
+		dc.l Layout_GHZ1
+		dc.l Layout_GHZ1
 Layout_FBZ1:
 		binclude "Levels/FBZ/Layout/1.bin"
 		even
@@ -202290,6 +202410,8 @@ SOZ2_Start:	binclude "Levels/SOZ/Start Location/Sonic/2.bin"
 		binclude "Levels/HPZ/Start Location/Sonic/1.bin"
 		binclude "Levels/DEZ/Start Location/Sonic/Boss.bin"
 		binclude "Levels/HPZ/Start Location/Sonic/Special Stage.bin"
+		binclude "Levels/GHZ/Start Location/Sonic/1.bin"
+		binclude "Levels/GHZ/Start Location/Sonic/1.bin"
 Knux_Start_Locations:
 		binclude "Levels/AIZ/Start Location/Knuckles/1.bin"
 		binclude "Levels/AIZ/Start Location/Knuckles/2.bin"
@@ -202339,6 +202461,8 @@ Knux_Start_Locations:
 		binclude "Levels/HPZ/Start Location/Knuckles/1.bin"
 		binclude "Levels/DEZ/Start Location/Knuckles/Boss.bin"
 		binclude "Levels/HPZ/Start Location/Knuckles/Special Stage.bin"
+		binclude "Levels/GHZ/Start Location/Knuckles/1.bin"
+		binclude "Levels/GHZ/Start Location/Knuckles/1.bin"
 SpriteLocPtrs:
 		dc.l AIZ1_Sprites
 		dc.l AIZ2_Sprites
@@ -202388,6 +202512,8 @@ SpriteLocPtrs:
 		dc.l HPZ_Sprites
 		dc.l DEZ3_Sprites
 		dc.l HPZMini_Sprites
+		dc.l GHZ1_Sprites
+		dc.l GHZ1_Sprites
 RingLocPtrs:
 		dc.l AIZ1_Rings
 		dc.l AIZ2_Rings
@@ -202437,6 +202563,8 @@ RingLocPtrs:
 		dc.l HPZ_Rings
 		dc.l DEZ3_Rings
 		dc.l DEZ3_Rings
+		dc.l GHZ1_Rings
+		dc.l GHZ1_Rings
 AutoTunnel_Data:
 		dc.l AutoTunnel_00
 		dc.l AutoTunnel_01_02
@@ -203649,6 +203777,7 @@ SSLayoutData2_Kos:
 		binclude "General/Special Stage/Layout/SK Set 2.kos"
 		even
 
+		include "Levels/GHZ/GHZ.asm"
 		include "Lockon S3/LockOn Data.asm"
 
 ; ---------------------------------------------------------------------------
