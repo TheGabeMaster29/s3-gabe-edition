@@ -680,10 +680,12 @@ _unkEEFA			ds.w 1			; used exclusively in SSZ background events code
 			ds.b 4
 Camera_RAM_end =		*
 
-Hardcore_Mode			ds.b 1			; outside Camera_RAM; survives title clear. Driver SRAM $2003FD
-Dataselect_entry_retail		ds.b 1			; last Data Select highlight, regular mode; soft RAM only
-Dataselect_entry_hardcore	ds.b 1			; last Data Select highlight, Hardcore mode; soft RAM only
-			ds.b $37			; used in some instances (see above)
+; Vscroll_buffer is $50 bytes at $FFFFEEEE and runs through $FFFFEF3D.
+; These three flags used to sit at $FFFFEF04, inside that buffer. MGZ and
+; other column-scroll stages then wrote Hardcore_Mode, and the next level
+; load clamped a regular game to 1 life. Keep the retail pad so later RAM
+; addresses stay put, and place the flags on unused bytes past the buffer.
+			ds.b $3A			; used in some instances (see above)
 
 Spritemask_flag			ds.w 1			; when set, indicates that special sprites are used for sprite masking
 
@@ -703,12 +705,13 @@ Competition_menu_zone		ds.b 1			; competition mode zone id. This is different fr
 Dataselect_entry		ds.b 1			; the selected save entry in data select menu. This includes no save and delete options, too
 Dataselect_nosave_player	ds.w 1			; Player mode for NO SAVE option in data select menu
 Competition_menu_items		ds.b 1			; 0 = Enabled, FF = Disabled
-			ds.b 1				; unused
+Hardcore_Mode			ds.b 1			; survives title clear. Driver SRAM $2003FD. Must stay outside Vscroll_buffer.
 Demo_start_button		ds.b 1			; keeps track of whether controller 1 has pressed the start button. May be used by the demo data itself
-			ds.b 1				; unused
+Dataselect_entry_retail		ds.b 1			; last Data Select highlight, regular mode; soft RAM only
 Demo_data_addr			ds.l 1			; keeps getting incremented as the demo progresses
 SRAM_mask_interrupts_flag	ds.w 1			; if this is set SRAM routines will mask all interrupts (by setting the SR to $2700)
-			ds.w 1				; unused
+Dataselect_entry_hardcore	ds.b 1			; last Data Select highlight, Hardcore mode; soft RAM only
+			ds.b 1				; unused
 Object_index_addr		ds.l 1			; points to either the object index for S3 levels or that for S&K levels
 Act3_ring_count			ds.w 1			; stores ring count during act 3 transition
 Act3_timer			ds.l 1			; stores timer during act 3 transition
