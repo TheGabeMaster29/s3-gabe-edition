@@ -14757,6 +14757,11 @@ loc_C248:
 loc_C252:
 	if SoundOptionsMenu_Enable
 		bsr.w	DriverOptions_Load
+		; Retail SK slots are empty whenever only Hardcore has a save.
+		; Write_SaveGame follows Hardcore_Mode, so writing the default
+		; buffer here would erase the Hardcore block before it is loaded.
+		tst.b	(Hardcore_Mode).w
+		bne.s	loc_C256
 	endif
 		jsr	Write_SaveGame(pc)
 

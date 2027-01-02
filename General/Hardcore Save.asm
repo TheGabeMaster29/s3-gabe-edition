@@ -15,13 +15,23 @@ Hardcore_SaveData_Default:
 ; Match (Hardcore_Mode).w to the persisted driver SRAM flag so SaveGame writes
 ; the Hardcore FeRAM block even if soft RAM was cleared before the results screen.
 Hardcore_SyncModeFromSram:
+		; Save start and save delete call Write_SaveGame and then keep using
+		; a0 as the save-slot object. This read must not leave a0 pointing at
+		; SRAM, or the next Draw_Sprite takes an address error.
+		; SRAM is unmapped unless the access flag is set. Data Select disables
+		; SRAM before this read, so the flag has to be raised here or Hardcore
+		; mode is cleared and data select falls back to the regular music.
+		movem.l	d0/a0,-(sp)
+		move.b	#1,(SRAM_access_flag).l
 		lea	(SRAM_driver_hardcore).l,a0
 		movep.w	0(a0),d0
+		move.b	#0,(SRAM_access_flag).l
 		clr.b	(Hardcore_Mode).w
 		cmpi.b	#1,d0
-		bne.s	locret_HcSync
+		bne.s	.done
 		move.b	#1,(Hardcore_Mode).w
-locret_HcSync:
+.done:
+		movem.l	(sp)+,d0/a0
 		rts
 
 ; Load the save block that matches Hardcore_Mode into Saved_data.

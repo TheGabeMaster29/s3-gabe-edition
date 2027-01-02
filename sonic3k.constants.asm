@@ -397,9 +397,13 @@ SRAM_s3_super		ds.w 1	; Game Options Super music (0–7), appended after revfreq
 	if SRAM_slot_kits<>SRAM_jingle_ver+Jingle_Count*2
 		fatal "slot kits must follow jingle versions"
 	endif
-SRAM_hardcore_size = $54	; 8 slots + magic + checksum, same layout as retail SK saves
-SRAM_hardcore		ds.w SRAM_hardcore_size/2
-SRAM_hardcore_backup	ds.w SRAM_hardcore_size/2
+SRAM_hardcore_size = $54	; 8 slots + magic + checksum, same data size as retail SK saves
+; movep writes each save byte on an odd address and skips the even byte, so the
+; block occupies twice the data size in the $200001 map. Retail SK saves use
+; ds.w SRAM_SKgame_size for that span. Halving it made the backup overlap the
+; primary block, and the backup checksum landed past the cartridge SRAM end.
+SRAM_hardcore		ds.w SRAM_hardcore_size
+SRAM_hardcore_backup	ds.w SRAM_hardcore_size
 	endif
 SRAM_end	=		*
 	if SRAM_driver_titlecard<>$2003F9
@@ -418,7 +422,7 @@ SRAM_end	=		*
 		fatal "SRAM_driver_kits must extend past the retail FeRAM window"
 	endif
 	if Sonic3_Complete
-	if SRAM_end<>SRAM_hardcore_backup+SRAM_hardcore_size
+	if SRAM_end<>SRAM_hardcore_backup+(SRAM_hardcore_size*2)
 		fatal "SRAM_end must include hardcore save block after revfreq tail"
 	endif
 	endif
