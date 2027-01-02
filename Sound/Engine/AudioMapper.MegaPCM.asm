@@ -119,24 +119,20 @@ AudioMapper_HoldIfBank8:
 .done:
 	rts
 
-; Put the song page back before a table reload. A live bank-8 hit is
-; stopped first: mapping page 7, or rewriting the Z80 table, while that
-; sample is running makes the Z80 read song bytes as DAC. Leaving page
-; 8 mapped makes the 68k read drum bytes as the next song's FM voices.
-; A hit that is not in bank 8 keeps playing. Those samples already live
-; in the song page, and stopping them made every song start cut the
-; current DAC.
+; Put the song page back before a table reload. Stop Mega PCM first:
+; rewriting the Z80 table or flipping the mapper while a hit is still
+; streaming (including page-7 HQ kick/snare) makes the Z80 read stale
+; pointers or song bytes as DAC. Bank-8 hits still need the stop so page
+; 7 can be pinned; leaving page 8 mapped makes the 68k read drum ROM as
+; the next song's FM data.
 ; Preserves a0.
 AudioMapper_QuiesceForTableLoad:
-	tst.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_bank8).w
-	beq.s	.page
 	MPCM_stop
     if SMPS_Z80DACInterrupts
 	clr.b	(Clone_Driver_RAM+SMPS_RAM.v_smps_dac_pending).w
 	clr.b	(Clone_Driver_RAM+SMPS_RAM.v_smps_dac_on).w
 	clr.b	(Clone_Driver_RAM+SMPS_RAM.v_smps_dac_gate).w
     endif
-.page:
 	move.b	#AudioMapper_Page,($A130FF).l
 	clr.b	(Clone_Driver_RAM+SMPS_RAM.v_audiomapper_bank8).w
 	rts
