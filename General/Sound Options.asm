@@ -523,22 +523,6 @@ SoundOptions_YdzSoundTestKit:
 .ok:
 		rts
 
-; d0 = sound id. If this id starts a BGM, remember which row that track
-; is and tell Apply_LevelSongKit to keep the kit already in DAC_DrumKit.
-SoundOptions_ArmHeldKit:
-		move.w	d0,d1
-		cmpi.w	#MusID__First,d1
-		blo.s	.no
-		cmpi.w	#mus_YellowDesert,d1
-		bhi.s	.no
-.music:
-		movem.l	d0-d3/a0-a1,-(sp)
-		bsr.w	SoundOptions_ResolveKit
-		movem.l	(sp)+,d0-d3/a0-a1
-		st	(Sound_kit_hold).w
-.no:
-		rts
-
 ; =============== S U B R O U T I N E =======================================
 
 SoundOptions_BuildPlane:
