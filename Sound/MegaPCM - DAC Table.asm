@@ -1195,9 +1195,9 @@ MegaPCM_DAC_Table_HQ2:
 	dcSample	TYPE_PCM_TURBO, BassHeyHQ, 32000			; $C7	- Bass + "Hey!" HQ
 	dcSample	TYPE_PCM, DanceStyleKick, 7998			; $C8	- Dance-Style Kick
 	dcSample	TYPE_PCM, HipHopHitKick2, 12279			; $C9	- HipHop Hit Kick 2
-	dcSample	TYPE_PCM_TURBO, RevFadingWindHQ, 32000		; $CA	- Reverse Fading Wind HQ
+	dcSample	TYPE_PCM, RevFadingWind, 7998			; $CA	- Reverse Fading Wind
 	dcSample	TYPE_PCM, ScratchS3, 7998			; $CB	- Scratch (S3)
-	dcSample	TYPE_PCM_TURBO, LooseSnareNoiseHQ, 32000	; $CC	- Loose-Snare Noise HQ
+	dcSample	TYPE_PCM, LooseSnareNoise, 7998			; $CC	- Loose-Snare Noise
 	dcSample	TYPE_PCM, CrashNoiseWoo, 12279			; $CE	- Crash Noise + "Woo!" (retail)
 	dcSample	TYPE_PCM, QuickHit, 7166			; $CF	- Quick Hit
 	dcSample	TYPE_PCM_TURBO, KickHeyHQ, 32000		; $D0	- Kick (S3) + "Hey!" HQ
@@ -1481,10 +1481,10 @@ MegaPCM_DAC_Table_S3KHQ:
 	dcSample	TYPE_PCM_TURBO, HipHopPowerKickHQ, 32000	; $C6	- HipHop Hit Power Kick HQ
 	dcSample	TYPE_PCM_TURBO, BassHeyHQ, 32000			; $C7	- Bass + "Hey!" HQ
 	dcSample	TYPE_PCM_TURBO, DanceStyleKickHQ, 32000		; $C8	- Dance-Style Kick HQ
-	dcSample	TYPE_PCM_TURBO, HipHopHitKick2HQ, 32000		; $C9	- HipHop Hit Kick 2 HQ
-	dcSample	TYPE_PCM_TURBO, RevFadingWindHQ, 32000		; $CA	- Reverse Fading Wind HQ
+	dcSample	TYPE_PCM, HipHopHitKick2, 12279			; $C9	- HipHop Hit Kick 2
+	dcSample	TYPE_PCM, RevFadingWind, 7998			; $CA	- Reverse Fading Wind
 	dcSample	TYPE_PCM_TURBO, ScratchS3HQ, 32000		; $CB	- Scratch (S3) HQ
-	dcSample	TYPE_PCM_TURBO, LooseSnareNoiseHQ, 32000	; $CC	- Loose-Snare Noise HQ
+	dcSample	TYPE_PCM, LooseSnareNoise, 7998			; $CC	- Loose-Snare Noise
 	dcSample	TYPE_PCM, CrashNoiseWoo, 12279			; $CE	- Crash Noise + "Woo!"
 	dcSample	TYPE_PCM_TURBO, QuickHitHQ, 32000		; $CF	- Quick Hit HQ
 	dcSample	TYPE_PCM_TURBO, KickHeyHQ, 32000		; $D0	- Kick (S3) + "Hey!" HQ
